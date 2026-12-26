@@ -6,7 +6,6 @@ import {
   type DoorLeafName,
   type DoorLeafRest,
   type DoorSide,
-  doorLeafRestsFromNodes,
   type SunOccluder,
   SunOcclusionTracker,
   TrainDoorDriver,
@@ -17,20 +16,23 @@ import {
   keepClearcoatOffMetal,
 } from '@senkiro/world-3d-renderer';
 import * as THREE from 'three';
-import {
-  disposeTemplateGeometry,
-  type MergedPart,
-  type ModelSource,
-  mergeByMaterial,
-  mergePlainPaints,
-  readSurfaceAttribute,
-  requireNode,
-  trackParts,
-} from './glb-kit.ts';
+import type { FleetSpec } from './fleet.ts';
+import { applyPlateSwaps, FleetPlates } from './fleet-plates.ts';
+import { FleetScreens } from './fleet-screens.ts';
+import { type MergedPart, type ModelSource, readSurfaceAttribute, trackParts } from './glb-kit.ts';
 import { applyLedDots } from './led-surface.ts';
 import type { FleetPackRef } from './rail-alignment.ts';
 import { DETAIL_LAYER } from './reflection-buffers.ts';
 import { TrainDisplays } from './train-displays.ts';
+import {
+  type BogieModel,
+  type CarModel,
+  loadTrainSet,
+  NOSE_GREEN,
+  PAINT,
+  type TrainCarPlan,
+  type TrainSet,
+} from './train-models.ts';
 import { consistIndexOfCar } from './train-run.ts';
 import { TrainSigns } from './train-signs.ts';
 import {
@@ -39,27 +41,6 @@ import {
   type WorldLightingContext,
 } from './world-lighting.ts';
 
-const INTERIOR_NODES = new Set([
-  'saloon_benches',
-  'tsurikawa',
-  'luggage_racks',
-  'saloon_ceiling',
-  'cab_partition',
-  'cab_sliding_door',
-  'cab_partition_desk_seat',
-  'cab_master_controller',
-]);
-const SCREEN_NODES = [
-  'cab_mfd_left',
-  'cab_mfd_right',
-  'saloon_lcd_left',
-  'saloon_lcd_right',
-] as const;
-type ScreenNode = (typeof SCREEN_NODES)[number];
-/** All untextured paints and bare metals of a car, joined into one draw. */
-const PAINT = 'senk-car-paint';
-/** The outer green of the nose is recoloured in the driver's view, so it stays on its own. */
-const NOSE_GREEN = 'mat_v3_green';
 /** Destination signs baked into the models; the running train draws its own. */
 const NOSE_SIGN = 'mat_v3_destination';
 const SIDE_SIGN = 'mat_v3_side_led';
@@ -68,21 +49,18 @@ const SIGN_DOTS = {
   side: new THREE.Vector2(256, 64),
 } as const;
 /** What a glass front or a puddle can show of a passing car. */
-const REFLECTED = new Set([PAINT, 'mat_v3_brushed', 'mat_v3_dull', 'mat_v3_front']);
-const BOGIE_NODES = new Set(['bogie_front', 'bogie_rear']);
-/** Cars with a pantograph in the 11-car formation (docs/3d-research, E235-000). */
-const PANTOGRAPH_CARS = new Set([3, 6, 9]);
+const REFLECTED = new Set([
+  PAINT,
+  'mat_v3_brushed',
+  'mat_v3_dull',
+  'mat_v3_front',
+  'mat_v3_maroon',
+]);
 const INTERIOR_DISTANCE_M = 70;
-
-type ModelKey = 'lead' | 'mid' | 'car10' | 'leadRear';
-
-interface CarModel {
-  readonly exterior: readonly MergedPart[];
-  readonly interior: readonly MergedPart[];
-  readonly pantograph: readonly MergedPart[];
-  readonly screens: readonly { readonly node: ScreenNode; readonly parts: readonly MergedPart[] }[];
-  readonly rests: readonly DoorLeafRest[];
-}
+/** Cars of the pack hold up to 700,000 triangles, two thirds of them inside. */
+const PACK_INTERIOR_DISTANCE_M = 40;
+/** Signs of a pack car: lit panels, so daylight and lamps hardly change their colours. */
+const PACK_SIGNS = /^mat_v3_(?:destination|side_led|(?:front|side)_(?:dest|type))$/;
 
 interface Car {
   readonly number: number;
@@ -100,6 +78,21 @@ interface Car {
   /** Printed film on the outside of the door leaves. */
   readonly doorFilm: THREE.MeshStandardMaterial[];
   readonly signs: THREE.MeshStandardMaterial[];
+  /** Length, floor, ceiling and walls of the space the saloon lamps light. */
+  readonly lamps: { readonly value: THREE.Matrix3 };
+  /** Middles of the destination signs of a pack car, in the car's own axes. */
+  readonly signPlaces: CarModel['signs'];
+  readonly bogies: BogieSet;
+  readonly bogieX: number;
+  /** Which of the bogies of its set are this car's: two from here on. */
+  readonly bogieSlot: number;
+}
+
+/** All bogies of one kind; motor and trailer bogies of a pack differ. */
+interface BogieSet {
+  readonly model: BogieModel;
+  readonly frames: THREE.InstancedMesh[];
+  readonly wheels: THREE.InstancedMesh[];
 }
 
 export interface TrainLayerOptions {
@@ -126,101 +119,65 @@ export class TrainLayer {
   readonly sun: SunOcclusionTracker;
   readonly displays: TrainDisplays | null;
   readonly signs: TrainSigns | null;
+  /** Signs and displays of a train from the pack. */
+  readonly screens: FleetScreens | null;
   /** Middle of one door pane at each of the four doors, where a passenger looks out. */
   readonly doorPaneCentersX: readonly number[];
   /** A wide cone with no visible rim: a narrow one draws arcs on every wall beside the track. */
   readonly headlight = new THREE.SpotLight(0xfff1dc, 0, 190, 0.36, 1, 1.4);
   readonly #registry: GpuResourceRegistry;
   readonly #cabinLight = { value: new THREE.Color(1.5, 1.42, 1.28) };
-  readonly #bogies: THREE.InstancedMesh[];
-  readonly #wheels: THREE.InstancedMesh[];
+  readonly #bogies: BogieSet[] = [];
+  readonly #plates: FleetPlates | null;
+  readonly #set: TrainSet;
   readonly #scratch = new THREE.Matrix4();
   readonly #spin = new THREE.Matrix4();
-  readonly #axles: readonly number[];
   /** Bogie pivots of these cars, metres from the middle. */
   readonly bogieX: number;
 
   static async load(options: TrainLayerOptions): Promise<TrainLayer> {
-    const pack = options.fleetPack;
-    if (pack) {
-      const prefix = `p4-fleet/${pack.series}/${pack.version}`;
-      const hasLeadRear = pack.hasLeadRear === true;
-      const hasMidPanto = pack.hasMidPantograph !== false;
-      const leadFile = `${prefix}/lead.glb`;
-      const midFile = `${prefix}/mid.glb`;
-      const pantoFile = hasMidPanto ? `${prefix}/mid-pantograph.glb` : midFile;
-      const rearFile = hasLeadRear ? `${prefix}/lead-rear.glb` : leadFile;
-      const uniqueFiles = [...new Set([leadFile, midFile, pantoFile, rearFile])];
-      const loadedRoots = await Promise.all(uniqueFiles.map((f) => options.models.load(f)));
-      const byFile = new Map<string, THREE.Object3D>(
-        uniqueFiles.map((f, i) => [f, loadedRoots[i] as THREE.Object3D]),
-      );
-      const leadRoot = byFile.get(leadFile) as THREE.Object3D;
-      const midRoot = byFile.get(midFile) as THREE.Object3D;
-      const pantoRoot = byFile.get(pantoFile) as THREE.Object3D;
-      const rearRoot = byFile.get(rearFile) as THREE.Object3D;
-      const models: Record<ModelKey, CarModel> = {
-        lead: bakeCar(leadRoot, leadFile, false),
-        mid: bakeCar(midRoot, midFile, false),
-        car10: bakeCar(pantoRoot, pantoFile, false),
-        leadRear: bakeCar(rearRoot, rearFile, false),
-      };
-      const layer = new TrainLayer(options, models, midRoot);
-      for (const root of loadedRoots) {
-        disposeTemplateGeometry(root);
-      }
-      return layer;
-    }
-
-    const keys = ['lead', 'mid', 'car10'] as const;
-    const roots = await Promise.all(
-      keys.map((k) => options.models.load(`v3-fleet/e235-v3-${k}.glb`)),
-    );
-    const models = {} as Record<ModelKey, CarModel>;
-    keys.forEach((k, i) => {
-      models[k] = bakeCar(roots[i] as THREE.Object3D, `e235-v3-${k}.glb`, true);
-    });
-    models.leadRear = models.lead;
-    const layer = new TrainLayer(options, models, roots[1] as THREE.Object3D);
-    for (const root of roots) {
-      disposeTemplateGeometry(root);
-    }
-    return layer;
+    return new TrainLayer(options, await loadTrainSet(options));
   }
 
-  private constructor(
-    options: TrainLayerOptions,
-    models: Record<ModelKey, CarModel>,
-    midRoot: THREE.Object3D,
-  ) {
-    const { carCount, registry } = options;
+  private constructor(options: TrainLayerOptions, set: TrainSet) {
+    const { registry } = options;
+    const carCount = set.cars.length;
     this.#registry = registry;
+    this.#set = set;
     this.group.name = 'senk-train';
-    this.displays = typeof document === 'undefined' ? null : new TrainDisplays();
-    if (this.displays) {
-      registry.trackDisposable(this.displays);
-    }
-    this.signs = typeof document === 'undefined' ? null : new TrainSigns();
-    if (this.signs) {
-      registry.trackDisposable(this.signs);
+    const { spec } = set;
+    if (typeof document === 'undefined') {
+      this.displays = null;
+      this.signs = null;
+      this.screens = null;
+      this.#plates = null;
+    } else {
+      const own = spec === null;
+      const track = <T extends { dispose(): void } | null>(disposable: T): T => {
+        if (disposable) {
+          registry.trackDisposable(disposable);
+        }
+        return disposable;
+      };
+      const gauges = own || Object.keys(spec.gauges).length > 0;
+      this.displays = track(gauges ? new TrainDisplays() : null);
+      this.signs = track(own ? new TrainSigns() : null);
+      this.screens = track(own ? null : new FleetScreens(spec));
+      this.#plates = track(own ? null : new FleetPlates(spec, set.lettering));
     }
     this.sun = new SunOcclusionTracker(carCount, options.occluders);
     const sunUniforms = createSunOcclusionUniforms(this.sun);
 
-    for (let i = 0; i < carCount; i += 1) {
-      const number = consistIndexOfCar(i + 1, options.headCarNumber, carCount);
-      this.cars.push(this.#buildCar(number + 1, i, options, models, sunUniforms));
+    const bogies = new Map<string, { set: BogieSet; count: number }>();
+    for (const { model } of set.cars) {
+      const { bogie } = model;
+      const known = bogies.get(bogie.key);
+      if (known) {
+        known.count += 1;
+      } else {
+        bogies.set(bogie.key, { set: { model: bogie, frames: [], wheels: [] }, count: 1 });
+      }
     }
-    const foundDoors = [1, 2, 3, 4]
-      .map((n) => models.mid.rests.find((r) => r.name === `door_L${n}_b`)?.x0)
-      .filter((x): x is number => x !== undefined);
-    // SixViewCamera requires four door window positions; pad 3-door cars by repeating the last door.
-    while (foundDoors.length > 0 && foundDoors.length < 4) {
-      foundDoors.push(foundDoors[foundDoors.length - 1] as number);
-    }
-    this.doorPaneCentersX = foundDoors.length === 4 ? foundDoors : [-7.2, -2.4, 2.4, 7.2];
-    this.doors = new TrainDoorDriver({ cars: this.cars.map((c) => c.rests) });
-
     const lit = (parts: readonly MergedPart[], count: number, name: string) => {
       trackParts(parts, registry);
       return parts.map((p) => {
@@ -237,57 +194,47 @@ export class TrainLayer {
         return mesh;
       });
     };
-    const bogie = requireNode(
-      midRoot,
-      'bogie_front',
-      options.fleetPack ? `${options.fleetPack.series}/mid.glb` : 'e235-v3-mid.glb',
-    );
-    this.bogieX = Math.abs(bogie.position.x) || 6.9;
-    const wheelsets = bogie.children.filter((c) => c.name.startsWith('wheelset_'));
-    const fallbackAxles = [-1.05, 1.05];
-    this.#axles = wheelsets.length > 0 ? wheelsets.map((w) => w.position.x) : fallbackAxles;
-    const wheel = wheelsets[0] ?? midRoot.getObjectByName('wheelset_L1');
-    if (!wheel) {
-      throw new Error('mid car has no wheelset.');
+    for (const { set: b, count } of bogies.values()) {
+      b.frames.push(...lit(b.model.frame, count * 2, 'senk-bogies'));
+      b.wheels.push(...lit(b.model.wheelset, count * 2 * b.model.axles.length, 'senk-wheelsets'));
+      this.#bogies.push(b);
     }
-    this.#wheelY = wheel.position.y;
-    this.#bogies = lit(
-      mergeByMaterial(bogie, { include: (n) => !n.name.startsWith('wheelset_') }),
-      carCount * 2,
-      'senk-bogies',
-    );
-    this.#wheels = lit(
-      mergeByMaterial(wheel),
-      carCount * 2 * Math.max(1, this.#axles.length),
-      'senk-wheelsets',
-    );
+
+    const used = new Map<BogieSet, number>();
+    for (let i = 0; i < carCount; i += 1) {
+      const number = consistIndexOfCar(i + 1, options.headCarNumber, carCount);
+      const plan = set.cars[number] as TrainCarPlan;
+      const own = bogies.get(plan.model.bogie.key)?.set as BogieSet;
+      const slot = used.get(own) ?? 0;
+      used.set(own, slot + 2);
+      this.cars.push(this.#buildCar(plan, i, options, sunUniforms, own, slot));
+    }
+    const { rests, bogie } = set.middle;
+    const foundDoors = [1, 2, 3, 4]
+      .map((n) => rests.find((r) => r.name === `door_L${n}_b`)?.x0)
+      .filter((x): x is number => x !== undefined);
+    // The views from the doors need four of them: a car with three lists its last one twice.
+    while (foundDoors.length > 0 && foundDoors.length < 4) {
+      foundDoors.push(foundDoors[foundDoors.length - 1] as number);
+    }
+    this.doorPaneCentersX = foundDoors.length === 4 ? foundDoors : [-7.2, -2.4, 2.4, 7.2];
+    this.doors = new TrainDoorDriver({ cars: this.cars.map((c) => allLeaves(c.rests)) });
+    this.bogieX = bogie.x;
     this.headlight.name = 'senk-headlight';
     this.group.add(this.headlight, this.headlight.target);
   }
 
-  readonly #wheelY: number;
-
   #buildCar(
-    number: number,
+    plan: TrainCarPlan,
     index: number,
     options: TrainLayerOptions,
-    models: Record<ModelKey, CarModel>,
     sunUniforms: ReturnType<typeof createSunOcclusionUniforms>,
+    bogies: BogieSet,
+    bogieSlot: number,
   ): Car {
-    const { carCount, registry, lighting, gi } = options;
-    const model =
-      models[
-        number === 1
-          ? 'lead'
-          : number === carCount
-            ? 'leadRear'
-            : number === carCount - 1
-              ? 'car10'
-              : 'mid'
-      ];
-    // Models point towards the car with the highest number, except car 1, which faces outwards.
-    const travelIsUp = options.headCarNumber !== 1;
-    const flipped = number === 1 ? travelIsUp : !travelIsUp;
+    const { registry, lighting, gi } = options;
+    const { number, model, flipped } = plan;
+    const { spec, wallM } = this.#set;
     const group = new THREE.Group();
     group.name = `senk-car-${number}`;
     group.matrixAutoUpdate = false;
@@ -308,6 +255,20 @@ export class TrainLayer {
       noseGreen: [],
       doorFilm: [],
       signs: [],
+      lamps: {
+        value: new THREE.Matrix3().fromArray([
+          model.halfLengthM,
+          ...plan.lampsM,
+          ...wallM,
+          0,
+          ...this.#set.partitionM,
+          0,
+        ]),
+      },
+      signPlaces: model.signs,
+      bogies,
+      bogieX: model.bogie.x,
+      bogieSlot,
     };
     const own = new Map<THREE.Material, THREE.Material>();
     const material = (source: THREE.Material): THREE.Material => {
@@ -320,6 +281,17 @@ export class TrainLayer {
         ? createClearcoatPaint(source as THREE.MeshStandardMaterial)
         : (source.clone() as THREE.MeshStandardMaterial);
       own.set(source, m);
+      const gauge = spec?.gauges[source.name];
+      if (gauge && this.displays) {
+        const live = this.displays.textures[gauge === 'speed' ? 'cab_mfd_left' : 'cab_mfd_right'];
+        m.map = live;
+        m.emissiveMap = live;
+      }
+      this.screens?.mount(source.name, m);
+      if (spec && PACK_SIGNS.test(source.name)) {
+        m.color.setScalar(0.1);
+        car.signs.push(m);
+      }
       if (this.signs && (source.name === NOSE_SIGN || source.name === SIDE_SIGN)) {
         const role = source.name === SIDE_SIGN ? 'side' : index === 0 ? 'front' : 'rear';
         m.name = `senk-sign-${role}`;
@@ -332,7 +304,7 @@ export class TrainLayer {
       }
       // Sun occlusion replaces the compile hook, so it goes first and the others chain onto it.
       applyRailV4SunOcclusion(m, sunUniforms, index);
-      if (car.signs.includes(m)) {
+      if (!spec && car.signs.includes(m)) {
         applyLedDots(m, source.name === SIDE_SIGN ? SIGN_DOTS.side : SIGN_DOTS.front);
       }
       if (source.name === PAINT) {
@@ -340,6 +312,9 @@ export class TrainLayer {
       }
       if (m instanceof THREE.MeshPhysicalMaterial) {
         keepClearcoatOffMetal(m);
+      }
+      if (this.#plates) {
+        applyPlateSwaps(m, this.#plates.texture, this.#plates.swaps(number, source.name));
       }
       applyWorldLighting(m, lighting, gi.uniforms, { stationProbe: true });
       this.#applyCar(m, car);
@@ -351,7 +326,7 @@ export class TrainLayer {
         car.tailLights.push(m);
       } else if (source.name === 'mat_v3_cab_glass') {
         car.cabGlass.push(m);
-      } else if (source.name === NOSE_GREEN) {
+      } else if (source.name === NOSE_GREEN && !spec) {
         car.noseGreen.push(m);
       } else if (source.name === 'mat_v3_door') {
         car.doorFilm.push(m);
@@ -373,7 +348,7 @@ export class TrainLayer {
     };
     add(group, model.exterior, true);
     add(interior, model.interior, false);
-    if (PANTOGRAPH_CARS.has(number)) {
+    if (plan.pantograph) {
       add(group, model.pantograph, true);
     }
     for (const { node, parts } of model.screens) {
@@ -435,6 +410,7 @@ export class TrainLayer {
       shader.uniforms.uSenkDoorDx = car.doorDx;
       shader.uniforms.uSenkCarInverse = car.inverse;
       shader.uniforms.uSenkCabinLight = cabin;
+      shader.uniforms.uSenkLamps = car.lamps;
       shader.vertexShader = shader.vertexShader
         .replace(
           '#include <common>',
@@ -447,21 +423,24 @@ export class TrainLayer {
       shader.fragmentShader = shader.fragmentShader
         .replace(
           '#include <common>',
-          '#include <common>\nuniform mat4 uSenkCarInverse;\nuniform vec3 uSenkCabinLight;',
+          '#include <common>\nuniform mat4 uSenkCarInverse;\nuniform vec3 uSenkCabinLight;\nuniform mat3 uSenkLamps;',
         )
         .replace(
           '#include <lights_fragment_end>',
           `#if defined( STANDARD )
 {
   vec3 senkCar = (uSenkCarInverse * vec4(vSenkLightWorldPos, 1.0)).xyz;
-  float senkInside = step(abs(senkCar.x), 9.72) *
-    (1.0 - smoothstep(1.41, 1.44, abs(senkCar.z))) *
-    smoothstep(1.08, 1.14, senkCar.y) * (1.0 - smoothstep(3.36, 3.42, senkCar.y));
+  // Columns: half length, floor, ceiling; the two faces of the wall; the two of the partition.
+  vec3 senkRoom = uSenkLamps[0];
+  float senkInside = step(abs(senkCar.x), senkRoom.x) *
+    (1.0 - smoothstep(uSenkLamps[1].x, uSenkLamps[1].y, abs(senkCar.z))) *
+    smoothstep(senkRoom.y, senkRoom.y + 0.06, senkCar.y) *
+    (1.0 - smoothstep(senkRoom.z - 0.06, senkRoom.z, senkCar.y));
   if (senkInside > 0.001) {
     vec3 senkCabinN = inverseTransformDirection(normal, viewMatrix);
     #if SENK_HAS_CAB
       // Saloon lamps stop at the cab partition; drivers run with the cab light off.
-      float senkSaloon = 1.0 - smoothstep(7.5, 7.75, senkCar.x);
+      float senkSaloon = 1.0 - smoothstep(uSenkLamps[2].x, uSenkLamps[2].y, senkCar.x);
     #else
       float senkSaloon = 1.0;
     #endif
@@ -491,6 +470,11 @@ export class TrainLayer {
 
   get #carCount(): number {
     return this.sun.carCount;
+  }
+
+  /** Eyes of the driver and of a seated passenger, where they differ from the built-in train. */
+  get eyes(): Pick<FleetSpec, 'cabEyeM' | 'seatEyeM'> | null {
+    return this.#set.spec;
   }
 
   /** Consist index of a painted car number. */
@@ -524,8 +508,9 @@ export class TrainLayer {
   }): void {
     const { poses, eye } = input;
     const m = this.#scratch;
-    let bogie = 0;
-    let wheel = 0;
+    // The lamps of the pack are flat discs in their true size; the built-in ones need more.
+    const tail = this.#set.spec ? 2 : 5;
+    const reach = this.#set.spec ? PACK_INTERIOR_DISTANCE_M : INTERIOR_DISTANCE_M;
     poses.forEach((pose, i) => {
       const car = this.cars[i];
       if (!car) {
@@ -543,22 +528,21 @@ export class TrainLayer {
       const e = pose.matrix.elements;
       const d = Math.hypot(e[12] - eye.x, e[13] - eye.y, e[14] - eye.z);
       car.interior.visible =
-        d < INTERIOR_DISTANCE_M ||
-        (input.insideIndex !== null && Math.abs(input.insideIndex - i) <= 1);
+        d < reach || (input.insideIndex !== null && Math.abs(input.insideIndex - i) <= 1);
       const front = i === 0;
       const rear = i === poses.length - 1;
       for (const h of car.headLights) {
         h.emissiveIntensity = front ? 8 : 0;
       }
       for (const t of car.tailLights) {
-        t.emissiveIntensity = rear ? 5 : 0;
+        t.emissiveIntensity = rear ? tail : 0;
       }
       // From a cab or a door one looks past the inside of the shell: dark trim, not the livery.
       for (const g of car.noseGreen) {
         g.color.copy(front && input.cabView ? CAB_TRIM : NOSE_PAINT);
       }
       for (const sign of car.signs) {
-        sign.emissiveIntensity = 2.6 - 1.2 * input.night;
+        sign.emissiveIntensity = this.#set.spec ? 2.2 - 1.2 * input.night : 2.6 - 1.2 * input.night;
       }
       for (const f of car.doorFilm) {
         f.color.setScalar(input.doorView && input.insideIndex === i ? 0.04 : 1);
@@ -566,36 +550,39 @@ export class TrainLayer {
       for (const g of car.cabGlass) {
         g.opacity = front && input.cabView ? 0.06 : 0.61;
       }
-      for (const [x, yaw] of [
-        [this.bogieX, pose.frontBogieYawRad],
-        [-this.bogieX, pose.rearBogieYawRad],
-      ] as const) {
+      const { model, frames, wheels } = car.bogies;
+      const { axles, wheelY } = model;
+      [
+        [car.bogieX, pose.frontBogieYawRad] as const,
+        [-car.bogieX, pose.rearBogieYawRad] as const,
+      ].forEach(([x, yaw], k) => {
+        const slot = car.bogieSlot + k;
         m.copy(pose.matrix)
           .multiply(this.#spin.makeTranslation(x, 0, 0))
           .multiply(this.#spin.makeRotationY(yaw));
-        for (const mesh of this.#bogies) {
-          mesh.setMatrixAt(bogie, m);
+        for (const mesh of frames) {
+          mesh.setMatrixAt(slot, m);
         }
-        bogie += 1;
-        for (const axle of this.#axles) {
+        axles.forEach((axle, n) => {
           const w = m
             .clone()
-            .multiply(this.#spin.makeTranslation(axle, this.#wheelY, 0))
+            .multiply(this.#spin.makeTranslation(axle, wheelY, 0))
             .multiply(this.#spin.makeRotationZ(-pose.wheelSpinRad));
-          for (const mesh of this.#wheels) {
-            mesh.setMatrixAt(wheel, w);
+          for (const mesh of wheels) {
+            mesh.setMatrixAt(slot * axles.length + n, w);
           }
-          wheel += 1;
-        }
-      }
+        });
+      });
     });
-    for (const mesh of [...this.#bogies, ...this.#wheels]) {
-      mesh.instanceMatrix.needsUpdate = true;
+    for (const { frames, wheels } of this.#bogies) {
+      for (const mesh of [...frames, ...wheels]) {
+        mesh.instanceMatrix.needsUpdate = true;
+      }
     }
     this.sun.update(poses, input.sunDirection, input.dt);
     const head = poses[0];
     if (head) {
-      this.headlight.position.set(9.9, 2.9, 0).applyMatrix4(head.matrix);
+      this.headlight.position.set(this.#set.noseM + 0.1, 2.9, 0).applyMatrix4(head.matrix);
       this.headlight.target.position.set(60, 0, 0).applyMatrix4(head.matrix);
       this.headlight.intensity = 620 * input.night;
     }
@@ -605,77 +592,17 @@ export class TrainLayer {
   dispose(): void {
     this.group.removeFromParent();
     this.headlight.dispose();
-    if (this.displays) {
-      this.#registry.untrackAndDispose(this.displays);
-    }
-    if (this.signs) {
-      this.#registry.untrackAndDispose(this.signs);
+    for (const own of [this.displays, this.signs, this.screens, this.#plates]) {
+      if (own) {
+        this.#registry.untrackAndDispose(own);
+      }
     }
   }
 }
 
-function bakeCar(root: THREE.Object3D, file: string, requireAllDoors: boolean): CarModel {
-  const closed: Record<string, number> = {};
-  for (const name of DOOR_LEAF_NAMES) {
-    if (requireAllDoors) {
-      closed[name] = requireNode(root, name, file).position.x;
-    } else {
-      const node = root.getObjectByName(name);
-      if (node) {
-        closed[name] = node.position.x;
-      }
-    }
-  }
-  const partIndex = (n: THREE.Object3D) => DOOR_LEAF_NAMES.indexOf(n.name as DoorLeafName) + 1;
-  const isScreen = (n: THREE.Object3D) => SCREEN_NODES.includes(n.name as ScreenNode);
-  const top = (n: THREE.Object3D): string => {
-    let node = n;
-    while (node.parent && node.parent !== root) {
-      node = node.parent;
-    }
-    return node.name;
-  };
-  const skip = (n: THREE.Object3D) =>
-    n !== root && (isScreen(n) || BOGIE_NODES.has(n.name) || n.name === 'pantograph_main');
-  const special = (name: string) =>
-    name === NOSE_GREEN || name === 'mat_v3_head' || name === 'mat_v3_tail';
-  const baked: CarModel = {
-    exterior: mergePlainPaints(
-      mergeByMaterial(root, {
-        include: (n) => !skip(n) && (n === root || !INTERIOR_NODES.has(top(n))),
-        partIndex,
-      }),
-      PAINT,
-      special,
-    ),
-    interior: mergePlainPaints(
-      mergeByMaterial(root, {
-        include: (n) => !skip(n) && (n === root || INTERIOR_NODES.has(top(n))),
-      }),
-      PAINT,
-      special,
-    ),
-    pantograph: root.getObjectByName('pantograph_main')
-      ? mergeByMaterial(root, { include: (n) => n === root || top(n) === 'pantograph_main' })
-      : [],
-    screens: SCREEN_NODES.flatMap((node) =>
-      root.getObjectByName(node)
-        ? [
-            {
-              node,
-              parts: mergeByMaterial(root, { include: (n) => n === root || top(n) === node }),
-            },
-          ]
-        : [],
-    ),
-    rests: doorLeafRestsFromNodes(
-      closed,
-      undefined,
-      DOOR_LEAF_NAMES.some((n) => n.charAt(6) === '4' && n in closed) ? 4 : 3,
-    ),
-  };
-  if (baked.exterior.length === 0 || (requireAllDoors && baked.screens.length < 2)) {
-    throw new Error(`${file} has no body or no saloon displays.`);
-  }
-  return baked;
+/** The driver only times the sides, but wants a car with all its leaves. */
+function allLeaves(rests: readonly DoorLeafRest[]): DoorLeafRest[] {
+  return DOOR_LEAF_NAMES.map(
+    (name) => rests.find((r) => r.name === name) ?? { name, x0: 0, strokeX: 0 },
+  );
 }

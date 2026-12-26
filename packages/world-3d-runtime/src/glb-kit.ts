@@ -1,14 +1,24 @@
 import type { GpuResourceRegistry } from '@senkiro/world-3d-renderer';
 import * as THREE from 'three';
 import { DRACOLoader } from 'three/examples/jsm/loaders/DRACOLoader.js';
-import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
+import {
+  GLTFLoader,
+  type GLTFLoaderPlugin,
+  type GLTFParser,
+} from 'three/examples/jsm/loaders/GLTFLoader.js';
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 import { type AssetLedger, fetchBinary } from './asset-ledger.ts';
 import { WorldRuntimeError } from './errors.ts';
 
+/** Pictures that several files carry a copy of, by name and size. */
+export type ImagePool = Map<string, Promise<THREE.Texture | null>>;
+
 export interface ModelSource {
-  /** Loads `path` (below the model base URL) and returns its scene root. */
-  load(path: string): Promise<THREE.Object3D>;
+  /**
+   * Loads `path` (below the model base URL) and returns its scene root. Files loaded with the same
+   * pool decode and upload each picture once.
+   */
+  load(path: string, pool?: ImagePool): Promise<THREE.Object3D>;
   dispose(): void;
 }
 
@@ -30,10 +40,13 @@ export function createGlbSource(options: {
   const gltf = new GLTFLoader().setDRACOLoader(draco);
   let decoded = false;
   return {
-    async load(path) {
+    async load(path, pool) {
       const url = `${options.baseUrl.replace(/\/+$/, '')}/${path}`;
       const bytes = await fetchBinary(url, options.fetchFn);
-      const { scene } = await gltf.parseAsync(bytes, '');
+      const loader = pool
+        ? new GLTFLoader().setDRACOLoader(draco).register((parser) => pooledTextures(parser, pool))
+        : gltf;
+      const { scene } = await loader.parseAsync(bytes, '');
       if (!decoded) {
         decoded = true;
         options.ledger.succeeded('draco');
@@ -43,6 +56,35 @@ export function createGlbSource(options: {
     },
     dispose() {
       draco.dispose();
+    },
+  };
+}
+
+interface GltfImages {
+  readonly textures?: readonly { readonly source?: number; readonly extensions?: unknown }[];
+  readonly images?: readonly { readonly name?: string; readonly bufferView?: number }[];
+  readonly bufferViews?: readonly { readonly byteLength: number }[];
+}
+
+function pooledTextures(parser: GLTFParser, pool: ImagePool): GLTFLoaderPlugin {
+  const { textures, images, bufferViews } = parser.json as GltfImages;
+  return {
+    name: 'senk-pooled-textures',
+    loadTexture(index) {
+      const { source, extensions } = textures?.[index] ?? {};
+      const image = source === undefined ? undefined : images?.[source];
+      const view = bufferViews?.[image?.bufferView ?? -1];
+      if (source === undefined || extensions || !image?.name || !view) {
+        return null;
+      }
+      const key = `${image.name}|${view.byteLength}`;
+      const known = pool.get(key);
+      if (known) {
+        return known.then((t) => t?.clone() ?? null) as Promise<THREE.Texture>;
+      }
+      const first = parser.loadTextureImage(index, source, parser.textureLoader);
+      pool.set(key, first);
+      return first as Promise<THREE.Texture>;
     },
   };
 }

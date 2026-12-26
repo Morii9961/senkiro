@@ -505,10 +505,17 @@ export class WorldRuntime {
     for (const c of this.#probe.cubeCamera.children) {
       c.layers.enable(SKY_LAYER);
     }
+    const eyes = this.#world.train?.eyes;
     this.#six = new SixViewCamera({
       camera,
       carCount: this.#world.service.carCount,
       ...(this.#world.train ? { doorCentersX: this.#world.train.doorPaneCentersX } : {}),
+      ...(eyes
+        ? {
+            cabEyeLocal: eyes.cabEyeM,
+            seatEyeLocal: { x: eyes.seatEyeM[0], y: eyes.seatEyeM[1], zAbs: eyes.seatEyeM[2] },
+          }
+        : {}),
       doorWindowInsetZ: DOOR_EYE_Z_M,
       ...(options.reducedMotion ? { transitionOmega: 60 } : {}),
       onEnterStationExplorer: (id) => options.events?.onStationExplorer?.(id),
@@ -933,6 +940,11 @@ export class WorldRuntime {
       service: world.service,
       month: this.#month,
     });
+    train?.screens?.update(dt, {
+      telemetry: run.telemetry(),
+      stations: world.displayStations,
+      service: world.service,
+    });
     const approaches: TrackApproach[] = [];
     if (train) {
       const doorProgress = train.doors.progress(run.platformSide ?? 'L', run.doorClockS);
@@ -1127,6 +1139,23 @@ export class WorldRuntime {
     return this.#held !== null;
   }
 
+  /**
+   * The same in a car of the train that stands: metres in the axes of its model, whose cars look
+   * towards car 1. False without a train.
+   */
+  holdInCar(carNumber: number, eye: PlatformPoint, target: PlatformPoint, fovDeg?: number) {
+    const car = this.#world.train?.cars.find((c) => c.number === carNumber);
+    this.#inspecting = null;
+    this.#held = car
+      ? {
+          eye: new THREE.Vector3(...eye).applyMatrix4(car.group.matrix),
+          target: new THREE.Vector3(...target).applyMatrix4(car.group.matrix),
+          fovDeg,
+        }
+      : null;
+    return this.#held !== null;
+  }
+
   #held: {
     readonly eye: THREE.Vector3;
     readonly target: THREE.Vector3;
@@ -1161,7 +1190,7 @@ export class WorldRuntime {
       boards: this.#world.stations
         .boardContents()
         .map(({ track, content }) => ({ hubId: track.anchorId, trackId: track.trackId, content })),
-      train: this.#world.train?.signs?.shown ?? null,
+      train: (this.#world.train?.signs ?? this.#world.train?.screens)?.shown ?? null,
     };
   }
 
@@ -1176,19 +1205,28 @@ export class WorldRuntime {
     if (!train && subject !== 'board' && subject !== 'name_sign') {
       return;
     }
-    const turn = train?.cars[index]?.flipped ? -1 : 1;
+    const car = train?.cars[index];
+    const turn = car?.flipped ? -1 : 1;
     type Point = readonly [number, number, number];
+    const [front, side]: readonly [Point, Point] = [
+      car?.signPlaces.front?.toArray() ?? [9.77, 3.1, 0.15],
+      car?.signPlaces.side?.toArray() ?? [0, 3.05, 1.475],
+    ];
     const [frame, eye, target]: readonly [THREE.Matrix4 | null | undefined, Point, Point] =
       subject === 'board'
         ? [stations.boardPlace(hubId ?? '', trainTrackId), [0.5, -1, 2.5], [0, -0.82, 0]]
         : subject === 'name_sign'
           ? [stations.nameSignPlace(hubId ?? '', trainTrackId), [-2.1, -0.55, 2.85], [0.1, -0.2, 0]]
           : subject === 'side_sign'
-            ? [cars[index]?.matrix, [0.12 * turn, 3, 2.3 * turn], [0, 3.05, 1.475 * turn]]
+            ? [
+                cars[index]?.matrix,
+                [(side[0] + 0.12) * turn, side[1] - 0.05, (side[2] + 0.825) * turn],
+                [side[0] * turn, side[1], side[2] * turn],
+              ]
             : [
                 cars[index]?.matrix,
-                [12.2 * turn, 3.2, 0.5 * turn],
-                [9.77 * turn, 3.1, 0.15 * turn],
+                [(front[0] + 2.43) * turn, front[1] + 0.1, (front[2] + 0.35) * turn],
+                [front[0] * turn, front[1], front[2] * turn],
               ];
     if (frame) {
       camera.position.set(...eye).applyMatrix4(frame);
