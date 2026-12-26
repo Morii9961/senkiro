@@ -66,7 +66,9 @@ A21 通过 `bogies.sideFrame` 选择有下沉梁心、宽轴箱上盖、轴臂�
 | 第二窗口 trace.py | 0 | 与 f9ee2d5 比较 13 件默认路径，传给 Batch 及圆角函数的调用和参数完全相同。通过记录器检查，未运行 Blender 几何生成，不能代替 GLB 严格回归 |
 | 第二窗口 Blender 启动检查、后台 12 次采样 | 70、71 | 提交余量不足，未启动。见 resource.log |
 
-**BLOCKED** · 第二窗口 16:19，新规则扣除 5% 后提交余量仍为负数，物理足够。新 GLB、audit、validator、Cycles 审片、compare.py --strict、二进制比较和清单更新均未运行。§6 从构建接续，发布前重跑包内测试和根检查。该版不具备合入条件。
+**PAUSED_QUOTA** · 第三窗口 21:23，按主控指令保存。合入后的 6af7840 首版五件 build、audit、40 采样 GPU review 14 张、validator、unchanged.py、gap.py 均退出 0。validator 五件 0 错 0 警，非走行部分 Draco 及纹理不变。顶点实测 4、5 号车双侧箱轮静态间隙各 50.01 和 50.10 mm。期间资源前检 70 后重试成功。首版审片在 plates，已看 14 张。正侧 82 梁遮轮，80 先头车后端改两级箱体，83 见风缸弯管与密排螺栓。83–85 背侧旧箱线头露出，已改 9、10 号车背面箱体，dimensions-final.log 参数检查和 Biome 格式化退出 0。
+
+已启动两批，先看 runs.log。95898 重建阪急（已 0）、E233-0 后跑 compare_all.py，查 hankyu.log、e233.log、strict.log。99354 重建 mid 和 mid-pantograph 后运行 validator、40 采样复拍 82–85、88–89，查 repair.log、validator.log、recheck.log 和 recheck 目录，脚本 finally 放锁。未确认两批最终退出码。下一窗口先收结果和检查复拍，再跑 audit、unchanged.py、确认 13 件 strict 和 filecmp、出包更新清单、根检查与包测试，补逐图对照，未完成验收。
 
 ## 4. 协调
 
@@ -78,7 +80,7 @@ A21 通过 `bogies.sideFrame` 选择有下沉梁心、宽轴箱上盖、轴臂�
 
 ## 6. 复现与接续
 
-在本单工作树启动 PowerShell 7，所有中间 GLB 留在 packs 下的独立目录。下列本机脚本仅在证据目录中，`blender.ps1` 按 2026-12-26 新版 lanes §5 仅为 Cycles 原子创建全局渲染锁并写 owner。所有 Blender 进程启动前检查提交与物理余量，分别扣去各自总量的 5%，至少 4.0 / 2.3 GB，850 秒超时，finally 核对 owner 后释放。内存不足返回 70，锁忙或非零退出时停止本批，勿占锁等待。重新启动时只执行未完成段。仓外脚本缺失时按 [common 使用说明](../../../packages/rail-3d-assets/blender-src/p4-fleet/common/README.md) 运行相同入口，仍须按 lanes 与 Codex 线规则取锁和检查内存。
+在本单工作树启动 PowerShell 7，所有中间 GLB 留在 packs 下的独立目录。下列本机脚本仅在证据目录中，`blender.ps1` 按 2026-12-26 新版 lanes §5 仅为 Cycles 原子创建全局渲染锁并写 owner。所有 Blender 进程启动前检查提交与物理余量，分别扣去各自总量的 5%，提交余量加上新版 §5 的 $grow，至少 4.0 / 2.3 GB，850 秒超时，finally 核对 owner 后释放。内存不足返回 70，锁忙或非零退出时停止本批，勿占锁等待。重新启动时只执行未完成段。仓外脚本缺失时按 [common 使用说明](../../../packages/rail-3d-assets/blender-src/p4-fleet/common/README.md) 运行相同入口，仍须按 lanes 与 Codex 线规则取锁和检查内存。
 
 ```powershell
 $w='E:\Workteree\SENKIRO\cx-running-gear'
