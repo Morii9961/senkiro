@@ -5,7 +5,7 @@
   "integration_branch": "integration/phase-4",
   "integration_worktree": "E:/SENKIRO/worktrees/integration-phase-4",
   "fork": "38ba910",
-  "updated_at": "2026-12-26T18:41:57+08:00",
+  "updated_at": "2026-12-26T23:16:58+08:00",
   "units": [
     {
       "id": "P4-W0-S1",
@@ -1163,11 +1163,13 @@
       "owned_paths": [
         "docs/dispatch/reports/p4-operating-km.md"
       ],
-      "status": "in_progress",
+      "status": "merged",
       "lane": "claude",
-      "note": "第一步只查合法来源、写报告；有来源再另开 Opus 会话录数据",
+      "note": "没有现行且可再分发的站间营业公里，不录数据",
       "launch": "9855a4c",
-      "session": "local_1584ca50-3070-4051-91ff-2b2e4bdc7ddf"
+      "session": "local_1584ca50-3070-4051-91ff-2b2e4bdc7ddf",
+      "head": "5b4642c",
+      "merge": "3bc399f"
     },
     {
       "id": "P4-S5-F",
