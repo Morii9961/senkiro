@@ -98,9 +98,10 @@ JR 东海自己公开的区段级公里资料，本次没有找到（未核实�
 
 | 资料 | 网址 | 精度 | 格式 | 覆盖 |
 |---|---|---|---|---|
+| 「各駅間の営業キロ（運賃計算キロ）」 | <https://www.jrhokkaido.co.jp/fare/pdf/05.pdf> | **站间级**（三角矩阵，黑字营业公里、红字运费计算公里、蓝字地方交通线营业公里） | PDF，2 页，文本工具能读出文字 | 按地区分表（札幌近郊、室兰近郊、旭川近郊、钏路近郊等）；是否覆盖北海道全部车站，未核实 |
 | 「2025年度 線区別の収支とご利用状況」 | <https://www.jrhokkaido.co.jp/CM/Info/press/pdf/20260703_KO_daiyonshihanki.pdf> | **区段级**，全社分 20 个线区，每个线区给营业公里（例：宗谷線 名寄～稚内 183.2） | PDF | 北海道全部线区和北海道新干线 |
 
-没有找到站间公里的公开资料。
+北海道是本次在六社官网里看到站间公里做得最全的一家，但许可不允许转载，这张表不能录。
 
 ### 1.5 JR 四国
 
@@ -117,9 +118,10 @@ JR 东海自己公开的区段级公里资料，本次没有找到（未核实�
 | 资料 | 网址 | 精度 | 格式 | 覆盖 |
 |---|---|---|---|---|
 | 「区間別平均通過人員（輸送密度）および旅客運輸収入（2025年度）」 | <https://www.jr-shikoku.co.jp/04_company/disclose/pdf/average/2025.pdf> | **区段级**（例：予讃線 高松～多度津 32.7） | PDF | 四国全部线区 |
+| 运费・料金表（予讃线、土讃线） | <https://www.jr-shikoku.co.jp/01_trainbus/rosen/yosan.pdf>、<https://www.jr-shikoku.co.jp/01_trainbus/rosen/dosan.pdf>（入口 <https://www.jr-shikoku.co.jp/01_trainbus/jikoku/index.html#mainprice-box>） | **主要站到高松的距离**，不是相邻站间。列名只写「距離」，是营业公里还是运费计算公里未核实 | PDF | 打开了予讃、土讃两份；高德・牟岐、德岛、本州方向三份未打开 |
 | 「2025年度線区別収支及び営業係数の公表について」 | <https://www.jr-shikoku.co.jp/03_news/press/assets/2026/10/30/20261030.pdf> | 区段级 | PDF | 四国全部线区 |
 
-没有找到站间公里和擬制キロ的公开资料。
+相邻站间的营业公里和擬制キロ，本次没有找到公开资料。
 
 ### 1.6 JR 九州
 
@@ -138,4 +140,89 @@ JR 东海自己公开的区段级公里资料，本次没有找到（未核实�
 | 「路線別鉄道営業キロ数」（2025年3月15日现在） | <https://www.jrkyushu.co.jp/company/info/data/line_km.html> | **只有全线公里**；页面分幹线和地方交通线两组，合计 23 条路线 2,342.6 | HTML 表 | 全部路线 |
 | 「線区別ご利用状況」2025 年度 | <https://www.jrkyushu.co.jp/company/info/data/pdf/2025senku.pdf>（入口页 <https://www.jrkyushu.co.jp/company/info/data/senkubetsu.html>） | **区段级**（例：鹿児島本線 博多～久留米 35.7） | PDF，3 页 | 新干线和在来线 |
 
-没有找到站间公里和擬制キロ的公开资料。
+站间公里和擬制キロ，本次没有找到公开资料。
+
+### 1.7 六社小结
+
+| 公司 | 本次看到的最细公开精度 | 许可结论 |
+|---|---|---|
+| JR 北海道 | 站间（矩阵） | 不能用 |
+| JR 东日本 | 全线 | 不能用 |
+| JR 东海 | 全线 | 不能用 |
+| JR 西日本 | 区段；マイ・ダイヤ可逐对查任意两站 | 不能用 |
+| JR 四国 | 区段；运费表给主要站到高松的距离 | 不能用 |
+| JR 九州 | 区段 | 许可不清楚，按不能用 |
+
+## 2. 国土交通省与其他政府资料
+
+### 2.1 国土交通省网站的通用条款
+
+「リンク・著作権・免責事項」<https://www.mlit.go.jp/link.html>：网站内容适用《公共データ利用規約（第1.0版）》（PDL1.0，<https://www.digital.go.jp/resources/open_data/public_data_license_v1.0>，与 CC BY 4.0 兼容）。
+
+| 项目 | 内容 |
+|---|---|
+| 再分发 | **可以** |
+| 商用 | 可以 |
+| 归因 | 「出典：国土交通省ウェブサイト（该页网址）」；改过或加工过要另外写明，不能让人以为是国交省做的 |
+| 备注 | PDL1.0 正文说明：数值数据、简单的表和图不受著作权保护 |
+
+### 2.2 鉄道統計年報
+
+入口 <https://www.mlit.go.jp/tetudo/tetudo_tk6_000032.html>，最新年度（令和6年度）<https://www.mlit.go.jp/tetudo/tetudo_tk1_000077.html>。许可同 2.1。
+
+| 表 | 网址 | 内容 | 能否用于本单 |
+|---|---|---|---|
+| (4) 営業キロ及び走行キロ表 | <https://www.mlit.go.jp/tetudo/content/002047410.xlsx> | JR 只有六社各自的合计（例：东日本 7302.2、东海 1970.8） | 只能核对合计 |
+| (24) ＪＲ旅客会社運輸成績表 | <https://www.mlit.go.jp/tetudo/content/002047432.xlsx> | 按线名给全线的「延日キロ」，约 180 行 | 只有全线级，而且公里数是推算的 |
+
+(24) 表的「延日キロ」除以当年天数可以得到线路公里。本次试算：180 行里 177 行用 365 或 366 天能得到整齐的一位小数（东海、四国、九州多数用 365，西日本、北海道不少行只有用 366 才整齐，原因未核实）。对不上的 3 行是西日本的东海道线、北陆线和北陆新干线。这是推算值，不是官方写明的营业公里。
+
+### 2.3 Project LINKS 鉄道事業者データ
+
+<https://www.geospatial.jp/ckan/dataset/links-tetsudoujigyou-2025>（介绍页 <https://www.mlit.go.jp/links/open-data.html>，利用条款 <https://www.mlit.go.jp/links/terms-of-use.html>）。PDL1.0，可再分发、可商用。有 2012～2022 年度的 CSV，但 JR 只有公司级合计，没有线路和区间。
+
+### 2.4 地方运输局的路线营业公里表
+
+运输局公开「线名・区间・营业公里」表。精度是线路级，个别线路分成几段（多在运输局管界处）。
+
+| 运输局 | 资料（基准日） | JR 内容 | 利用条件 | 结论 |
+|---|---|---|---|---|
+| 关东 | <https://wwwtb.mlit.go.jp/kanto/content/000364615.pdf>（2025-03-31；旧版 <https://wwwtb.mlit.go.jp/kanto/content/000314179.pdf>） | JR 东日本各线、东海道新干线等，带区间（例：吾妻線 渋川～大前 55.3） | <https://wwwtb.mlit.go.jp/kanto/copyright.html>（PDL1.0） | **能用** |
+| 中部 | <https://wwwtb.mlit.go.jp/chubu/kousei/suuji/data/2-2-1-2.pdf>（令和6年度） | JR 东海、西日本、东日本在管内的线路 | <https://wwwtb.mlit.go.jp/chubu/link/copyright.html>（PDL1.0） | **能用** |
+| 中国 | <https://wwwtb.mlit.go.jp/chugoku/content/000341726.pdf>（2023-10-01） | JR 西日本管内各线和区间 | 本次没有找到利用条件页（首页 <https://wwwtb.mlit.go.jp/chugoku/>，链接说明页 <https://wwwtb.mlit.go.jp/chugoku/txt/link01.html>） | 按不能用处理 |
+| 四国 | <https://wwwtb.mlit.go.jp/shikoku/content/000321255.pdf>（2023-09-01） | 四国各线全线公里（例：予讃線 327.0） | 本次没有找到（首页 <https://wwwtb.mlit.go.jp/shikoku/>） | 按不能用处理 |
+| 九州 | <https://wwwtb.mlit.go.jp/kyushu/content/000321907.pdf>（2023 年 3 月） | 九州各线和区间（例：九州新幹線 博多～鹿児島中央 288.9） | 本次没有找到（首页 <https://wwwtb.mlit.go.jp/kyushu/>） | 按不能用处理 |
+| 北海道 | 本次没有找到 JR 线路表 | — | <https://wwwtb.mlit.go.jp/hokkaido/menseki/index.html>（PDL1.0） | 无资料 |
+| 近畿 | 本次没有找到 JR 线路表 | — | <https://wwwtb.mlit.go.jp/kinki/annai/hp_riyoukijyun.html>（PDL1.0） | 无资料 |
+| 东北、北陆信越 | 本次各搜了一次，没有找到 | — | 未核实 | 无资料 |
+
+中国、四国、九州三局是国交省的下属机关，本省条款（2.1）是否覆盖它们的页面，未核实。
+
+### 2.5 国土数値情報（N02 铁道数据）
+
+<https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N02-2025.html>，利用条款 <https://nlftp.mlit.go.jp/ksj/other/agreement.html>。2020 年起的版本是 CC BY 4.0。属性有铁道区分、事业者种别、路线名、运营公司、站名、站代码、组代码，**没有任何公里字段**。只能用来校验站序。用线形长度推算公里属于估算，本单不做。
+
+### 2.6 e-Stat 与铁道运输统计
+
+e-Stat 利用规约 <https://www.e-stat.go.jp/terms-of-use>（与 CC BY 4.0 兼容）。「鉄道輸送統計調査」<https://www.mlit.go.jp/k-toukei/tetudouyusou.html> 按月、按年公布营业公里，看到的是按公司等分类的汇总。各张表没有逐一打开，未核实是否另有线路级的表。
+
+## 3. 其他公共来源
+
+### 3.1 国立国会图书馆：《停車場一覧 昭和41年3月現在》（日本国有铁道）
+
+<https://dl.ndl.go.jp/pid/1873236>（书目 <https://ndlsearch.ndl.go.jp/books/R100000039-I1873236>）。
+
+- **许可**：图书馆标注为网络公开、公有领域（PDM），可再分发、可商用；出处写书名、编者和馆藏标识即可。
+- **读取**：不用登录就能看，共 331 幅扫描图，没有文字数据，要人工或 OCR 转录。
+- **内容**：按线逐站列出营业公里（站间和累计两栏），还有所在地、开业日期、接续线。本次打开第 22 幅（東海道線）核对过表头和版式。
+- **问题**：数据停在 1966 年 3 月。此后开设和撤销的车站、改线、新线都不在里面；地方交通线的划分和换算公里也没有。**不能当现行营业公里直接用。**
+
+同一系列的较新版本（例如 1985 年版）本次看到只限个人送信等受限访问，需要注册，不用。
+
+### 3.2 公共交通オープンデータセンター（ODPT）
+
+利用规约页 <https://developer.odpt.org/terms>：CC 类许可的数据不注册也能用，「基本许可」和「挑战赛限定许可」的数据要注册开发者账号。数据目录里搜「JR」<https://ckan.odpt.org/dataset/?q=JR> 共 19 个数据集，17 个是挑战赛限定许可，2 个是基本许可，没有 CC 许可的。**按本单规则（不注册）不能用。** 数据里有没有公里字段，未核实。
+
+### 3.3 没有转录的第三方来源
+
+换乘网站、运费计算网站、商业时刻表、维基百科按派单要求没有转录。
