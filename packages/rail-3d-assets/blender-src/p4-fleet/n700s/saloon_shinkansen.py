@@ -290,7 +290,7 @@ def build(car):
                         build_ordinary_seat_unit(seats, rx, z, 1, facing, floor_y)
                     seats.box("seat_shell",rx,1.85,-.835,.41,.065,.40,.016)
                 else:
-                    build_ordinary_seat_unit(seats, rx, -side*.84, 3, facing, floor_y)
+                    build_ordinary_seat_unit(seats, rx, -side*.845, 3, facing, floor_y)
                 build_ordinary_seat_unit(seats, rx, side*1.03, 2, facing, floor_y)
         seats.emit("saloon_seats")
 

@@ -98,3 +98,9 @@ M1 改用双向三次 B 样条。横截面 18 个控制点，纵向 13 站。鼻
 16 辆均导出，分批 build 退出 0。全编 audit 退出 1，ordinary-2 walk 0 与 saloon_seats 扶手 Z=-0.0999 相交。已调灰白分界、灯圈及侧窗，两先头重建、40 样本 m1d 五图、两端 audit 分别退出 0。m1d 目录在证据根下，同名 m1-01 至 m1-05，未及复看片。M3 提交前带包 vitest 174/174 退出 0。工作脚本 bl.ps1 现仅渲染锁，自动检查新版双余量。
 
 下窗口先复看 m1d，对照 J27-4，再调座椅扶手净空，重建并整编 audit。11 号门宽未通过，待主控契约。shots.json 其余审片、validator、出包清单、含新包 vitest、pnpm check/build 未跑。
+
+## 10. 第三窗口停点（2026-12-26，基于 9ee571c，未完工）
+
+复看 E:\Workteree\SENKIRO-evidence\2026-12-26\P4-S5-C2\m1d\ 下 01–05 原图。正面两组灯芯可辨，侧面及斜前客门白板截断蓝带，尚需闭门实拍确认。俯视肩部台阶及斜前高光中断仍在，斑马纹只覆盖鼻部，不能据此认定两侧法线连续。下一步对齐车顶断面和法线、同机位复拍。
+
+依 INBOX 18:20 在共用四文件接入 doors.perDoor，空项继承，11 号车 x=8.95 为 710 mm、x=-9.25 为 1010 mm，同步侧墙开口。三人座向外移 5 mm，审计净空不变。证据同上级目录，bl.ps1 已采用含 grow 余量。build 和 audit 指定 ordinary-2,accessible-11 均退出 0（fix1-build.log、fix1-audit.log）。本包设 SENKIRO_PACKS_DIR 后 npx vitest run --maxWorkers=2 退出 0，13 文件 188 项，无跳过，尚未登记本车包。旧车贴图两件退出 0，回归构建与逐字节比对收尾时仍在运行，见 reg-e233-0-build.log、reg-hankyu-9300-build.log 和线程回报。下一步先核对两件 mid.glb 与各自 2026.12.25-1，未核定前不算通过。再重建整编、审计、补齐审片与实拍对照、验证 GLB、出包登记及终验，尚未执行本版 pnpm check/build。
