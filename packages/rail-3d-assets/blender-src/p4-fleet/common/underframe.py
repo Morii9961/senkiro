@@ -293,9 +293,15 @@ def cabinet(m, s, x, w, h, z, n, vent, body="service"):
                       (x + .4, y, s * (z - .115))], .021)
 
 
-def tank(m, x0, x1, y, z, r, pipe=True, k=None):
+def tank(m, x0, x1, y, z, r, pipe=True, k=None, elbows=0):
     if k:
         # Painted reservoir with dished ends on two straps.
+        if elbows:
+            from kit import rounded
+            for x, d in ((x0, -1), (x1, 1)):
+                a = x + d * elbows
+                m.tube(k, rounded([(x - d * .01, y, z), (a, y, z), (a, .91, z)], .045), .018)
+                m.rod("graphite", (x, y, z), (x + d * .043, y, z), .032, 16)
         m.lathe(k, (x0, y, z), (1, 0, 0), [(0, .02), (.012, r * .55), (.035, r * .85), (.075, r), (x1 - x0 - .075, r), (x1 - x0 - .035, r * .85), (x1 - x0 - .012, r * .55), (x1 - x0, .02)], 44)
         for x in (x0 + .24, x1 - .24):
             m.rod("graphite", (x - .02, y, z), (x + .02, y, z), r + .006, 40)
