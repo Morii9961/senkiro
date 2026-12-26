@@ -66,7 +66,13 @@ describe('parseResourcePackIndex', () => {
       builtFrom: { commit: '08c8528'.padEnd(40, '0'), command: 'blender -b -P build.py' },
     };
     expect(parseResourcePackIndex(kit)).toEqual(kit);
-    expect(RESOURCE_PACK_KINDS).toEqual(['pmtiles', 'city-3d', 'fleet-glb', 'station-kit', 'timetable']);
+    expect(RESOURCE_PACK_KINDS).toEqual([
+      'pmtiles',
+      'city-3d',
+      'fleet-glb',
+      'station-kit',
+      'timetable',
+    ]);
   });
 
   it('refuses an unknown kind, schema version or key', () => {

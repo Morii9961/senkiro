@@ -115,16 +115,34 @@ export function serviceCalendarRunsOn(
   date: string,
   localDay?: 'weekday' | 'saturday' | 'holiday',
 ): boolean | null {
-  const day = new Date(date + 'T00:00:00Z');
-  if (!Number.isFinite(day.getTime()) || day.toISOString().slice(0, 10) !== date) return null;
-  if (calendar.removedDates.includes(date)) return false;
-  if (calendar.addedDates.includes(date)) return true;
-  if ((calendar.startDate !== null && date < calendar.startDate) ||
-      (calendar.endDate !== null && date > calendar.endDate)) return false;
-  if (calendar.dayType === undefined) return calendar.weekdays[(day.getUTCDay()+6)%7] ?? null;
-  if (calendar.dayType === 'daily') return true;
-  if (localDay === undefined) return null;
-  return calendar.dayType === 'saturday_holiday' ? localDay !== 'weekday' : calendar.dayType === localDay;
+  const day = new Date(`${date}T00:00:00Z`);
+  if (!Number.isFinite(day.getTime()) || day.toISOString().slice(0, 10) !== date) {
+    return null;
+  }
+  if (calendar.removedDates.includes(date)) {
+    return false;
+  }
+  if (calendar.addedDates.includes(date)) {
+    return true;
+  }
+  if (
+    (calendar.startDate !== null && date < calendar.startDate) ||
+    (calendar.endDate !== null && date > calendar.endDate)
+  ) {
+    return false;
+  }
+  if (calendar.dayType === undefined) {
+    return calendar.weekdays[(day.getUTCDay() + 6) % 7] ?? null;
+  }
+  if (calendar.dayType === 'daily') {
+    return true;
+  }
+  if (localDay === undefined) {
+    return null;
+  }
+  return calendar.dayType === 'saturday_holiday'
+    ? localDay !== 'weekday'
+    : calendar.dayType === localDay;
 }
 
 export interface ServiceGraph {

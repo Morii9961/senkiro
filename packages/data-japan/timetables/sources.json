@@ -13,7 +13,8 @@
         "url": "https://api-public.odpt.org/api/v4/files/Toei/data/Toei-Train-GTFS.zip",
         "sha256": "6f1287ad797be66718ee5f24948bfc473bbb35d7a2ffcd1488ac5fe070a8f4f3"
       }
-    ]
+    ],
+    "convertedSha256": "a277eae41d3a2fa2e82f322dd53151d803dd8499b979adb46a1e3f24cd3a7505"
   },
   "kobe": {
     "publisher": "神戸市交通局",
@@ -64,7 +65,8 @@
         "url": "https://catalog.city.kobe.lg.jp/dataset/f2d416e9-7dae-4938-b62e-7c717002d715/resource/80b7cc7c-1ea3-4f5b-9bfb-badea44b9f41/download/open_kaigan_h_west.csv",
         "sha256": "01cca80655e785bc9d582d637018e3a6bcbad5c6fdc7d691a7b9afe97aff3beb"
       }
-    ]
+    ],
+    "convertedSha256": "4f555a67c750a0aebd5631102d6db3ea040101513ab6204f4714eeedaaf96204"
   },
   "nagoya": {
     "publisher": "名古屋市交通局",
@@ -105,7 +107,8 @@
         "url": "https://data.bodik.jp/ja/dataset/e4b42f45-e415-4a48-9ff3-20faeb7c3400/resource/b0a77882-daae-45ee-b07a-8ed7d51f1bde/download/20240316_subway-timetable-kamiidaline.zip",
         "sha256": "f69d74f42f8b5276bbad4a5d0e9e8fed6f4d9d000bf931ff79821a73b37e1fb9"
       }
-    ]
+    ],
+    "convertedSha256": "4e61fc12a2bf432f2c85a317de5622956e4e721e55bdb6f110a2cea99824c46b"
   },
   "fukuoka": {
     "publisher": "福岡市交通局",
@@ -126,6 +129,7 @@
         "url": "https://subway.city.fukuoka.lg.jp/subway/about/data/nanakuma_timetable.xlsx",
         "sha256": "174526ea3c6c9174ab41d410735b91bd5ec27c1b1fa6143bbc1128857b70987d"
       }
-    ]
+    ],
+    "convertedSha256": "a2a24a9694b14b4459bb738cf3d3f605337e73832056e07f44db2e923f269f99"
   }
 }

@@ -6,11 +6,11 @@
 import {
   requiresSyntheticDisclosure,
   type ServiceCalendar,
-  serviceCalendarRunsOn,
   type ServiceGraph,
   type ServicePattern,
   type SkId,
   type StopTime,
+  serviceCalendarRunsOn,
   type ThroughService,
   type Trip,
 } from '@senkiro/contracts';
@@ -42,7 +42,11 @@ export class ServiceGraphIndex {
     this.stopTimesByTrip = byTrip;
   }
 
-  resolveServiceDay(calendarId: string, date: string, localDay?: 'weekday' | 'saturday' | 'holiday'): boolean | null {
+  resolveServiceDay(
+    calendarId: string,
+    date: string,
+    localDay?: 'weekday' | 'saturday' | 'holiday',
+  ): boolean | null {
     const calendar = this.calendars.get(calendarId);
     return calendar === undefined ? null : serviceCalendarRunsOn(calendar, date, localDay);
   }
