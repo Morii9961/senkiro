@@ -296,6 +296,31 @@ describe('timetable RAPTOR', () => {
     return input;
   }
 
+  it('uses the graph calendar and does not replace a missed train with frequency', () => {
+    const input = inputWithTrip();
+    input.serviceGraph.calendars = [
+      {
+        calendarId: 'weekday',
+        weekdays: [true, true, true, true, true, false, false],
+        startDate: null,
+        endDate: null,
+        addedDates: [],
+        removedDates: [],
+      },
+    ];
+    const network = buildRouteNetwork(input);
+    const depart = (time: string) =>
+      planRoute(
+        network,
+        query('a', 'd', { time: { kind: 'depart_at', date: '2026-11-30', time } }),
+      );
+    expect(depart('12:03').itineraries[0]?.legs[0]).toMatchObject({
+      schedulePrecision: 'timetable',
+      departureTime: '12:03',
+    });
+    expect(depart('12:04').status).toBe('NO_ROUTE');
+  });
+
   it.each([undefined, false, null])('uses frequency when the resolver gives %s', (resolution) => {
     const input = inputWithTrip();
     if (resolution !== undefined) {
