@@ -622,8 +622,8 @@ h1 { font-size: clamp(32px, 3.8vw, 59px); line-height: 1.12; letter-spacing: .06
   </dialog>
   <script id="atlas-data" type="application/json">{
   "snapshot": {
-    "hash": "cfc01b9ddfdb751640a532fefaab509bfbd769ba",
-    "date": "2026-12-26T13:32:08+08:00",
+    "hash": "d48c9aa585b1b6bc4b37720cab7fbb75724e8639",
+    "date": "2026-12-26T13:36:33+08:00",
     "at": "2026-12-17T21:29:56+08:00",
     "summary": "Phase 3.5 第二轮 15 单已合入集成线，E1、E3、E4、E7、E10 已修复。余 7 个 E 项，另列 WebKit 图库风险与发布前验收。main 仍为 a489c20。",
     "path": "docs/status/project-status.json"
@@ -679,7 +679,7 @@ h1 { font-size: clamp(32px, 3.8vw, 59px); line-height: 1.12; letter-spacing: .06
     }
   ],
   "phaseFour": {
-    "updatedAt": "2026-12-26T13:32:07+08:00",
+    "updatedAt": "2026-12-26T13:36:31+08:00",
     "branch": "integration/phase-4"
   },
   "environment": "Blender 5.3.1 已装好并核对（E:\\Program Files\\Blender Foundation\\Blender 5.3）",
@@ -29457,14 +29457,42 @@ h1 { font-size: clamp(32px, 3.8vw, 59px); line-height: 1.12; letter-spacing: .06
             "insertions": 17,
             "deletions": 14
           }
+        },
+        {
+          "hash": "f9ee2d53bd2041d5c147b0743587dede1ad34899",
+          "parents": [
+            "cfc01b9ddfdb751640a532fefaab509bfbd769ba"
+          ],
+          "date": "2026-12-26T13:33:37+08:00",
+          "author": "Morii9961",
+          "subject": "docs(status): show the running Claude lane on the workflow atlas",
+          "shortstat": {
+            "files": 2,
+            "insertions": 245,
+            "deletions": 33
+          }
+        },
+        {
+          "hash": "d48c9aa585b1b6bc4b37720cab7fbb75724e8639",
+          "parents": [
+            "3d62e0ce90843d11d27cd520cc982982d0945681"
+          ],
+          "date": "2026-12-26T13:36:33+08:00",
+          "author": "Morii9961",
+          "subject": "docs(phase-4): record the P4-S5-C3 lacquer check and tell the Gemini lane",
+          "shortstat": {
+            "files": 5,
+            "insertions": 18,
+            "deletions": 5
+          }
         }
       ],
       "signals": [],
       "milestones": [],
       "shortstat": {
-        "files": 357,
-        "insertions": 51708,
-        "deletions": 11672
+        "files": 364,
+        "insertions": 51971,
+        "deletions": 11710
       },
       "touched": [],
       "packages": [],
@@ -35977,16 +36005,49 @@ h1 { font-size: clamp(32px, 3.8vw, 59px); line-height: 1.12; letter-spacing: .06
       "nextCrew": null,
       "relay": null,
       "starts": "658ea716017e7cb6fbe6829d5fbb50e6367b8780",
-      "merges": [],
-      "commits": [],
+      "merges": [
+        {
+          "hash": "3d62e0ce90843d11d27cd520cc982982d0945681",
+          "parents": [
+            "f9ee2d53bd2041d5c147b0743587dede1ad34899",
+            "e03a3191bd2fefba39d4da567a783d88dff93c9a"
+          ],
+          "date": "2026-12-26T13:34:18+08:00",
+          "author": "Morii9961",
+          "subject": "Merge branch 'feat/p4-fleet-lacquer-check' into integration/phase-4 (P4-S5-C3 lacquer check for painted, stainless and painted-front trains)",
+          "kind": "unit",
+          "label": "清漆检查分三类车体",
+          "packages": [
+            "rail-3d-assets"
+          ]
+        }
+      ],
+      "commits": [
+        {
+          "hash": "e03a3191bd2fefba39d4da567a783d88dff93c9a",
+          "parents": [
+            "cfc01b9ddfdb751640a532fefaab509bfbd769ba"
+          ],
+          "date": "2026-12-26T13:34:17+08:00",
+          "author": "Morii9961",
+          "subject": "test(p4-fleet): tell painted, stainless and painted-front trains apart",
+          "shortstat": {
+            "files": 1,
+            "insertions": 105,
+            "deletions": 25
+          }
+        }
+      ],
       "signals": [],
       "milestones": [],
       "shortstat": {
-        "files": 0,
-        "insertions": 0,
-        "deletions": 0
+        "files": 1,
+        "insertions": 105,
+        "deletions": 25
       },
-      "touched": [],
+      "touched": [
+        "rail-3d-assets"
+      ],
       "packages": [],
       "owned": [
         "`packages/rail-3d-assets/blender-src/p4-fleet/225-100/**`",
@@ -36003,7 +36064,7 @@ h1 { font-size: clamp(32px, 3.8vw, 59px); line-height: 1.12; letter-spacing: .06
           "path": "docs/dispatch/phase-4/board.json"
         },
         {
-          "text": "225 系半成品 658ea71 已保存，14 条用例未过；先修清漆检查单独合入，再做 E259",
+          "text": "清漆检查已单独合入 3d62e0c；225 系外观按照片解算的尺寸重做，随后做 E259",
           "path": "docs/dispatch/phase-4/board.json"
         }
       ],
@@ -54248,6 +54309,120 @@ h1 { font-size: clamp(32px, 3.8vw, 59px); line-height: 1.12; letter-spacing: .06
         "world-3d-runtime"
       ],
       "validation": null
+    },
+    {
+      "hash": "f9ee2d53bd2041d5c147b0743587dede1ad34899",
+      "label": "docs(status): show the running Claude lane on the workflow atlas",
+      "phase": "P4",
+      "unitId": "P4-Coord",
+      "date": "2026-12-26T13:33:37+08:00",
+      "workspaces": [
+        "api",
+        "web",
+        "city-3d-compiler",
+        "city-3d-core",
+        "contracts",
+        "data-japan",
+        "data-kansai",
+        "data-pipeline",
+        "data-stations",
+        "data-tokyo-3d",
+        "domain-core",
+        "fare-engine",
+        "journey-store",
+        "local-db",
+        "rail-3d-assets",
+        "rail-3d-core",
+        "rail-3d-pipeline",
+        "rail-3d-scene",
+        "rolling-stock",
+        "route-engine",
+        "station-3d",
+        "sync-client",
+        "ticket-museum",
+        "ui-kit",
+        "world-3d-assets",
+        "world-3d-motion",
+        "world-3d-renderer",
+        "world-3d-runtime"
+      ],
+      "validation": null
+    },
+    {
+      "hash": "3d62e0ce90843d11d27cd520cc982982d0945681",
+      "label": "清漆检查分三类车体",
+      "phase": "P4",
+      "unitId": "P4-S5-C3",
+      "date": "2026-12-26T13:34:18+08:00",
+      "workspaces": [
+        "api",
+        "web",
+        "city-3d-compiler",
+        "city-3d-core",
+        "contracts",
+        "data-japan",
+        "data-kansai",
+        "data-pipeline",
+        "data-stations",
+        "data-tokyo-3d",
+        "domain-core",
+        "fare-engine",
+        "journey-store",
+        "local-db",
+        "rail-3d-assets",
+        "rail-3d-core",
+        "rail-3d-pipeline",
+        "rail-3d-scene",
+        "rolling-stock",
+        "route-engine",
+        "station-3d",
+        "sync-client",
+        "ticket-museum",
+        "ui-kit",
+        "world-3d-assets",
+        "world-3d-motion",
+        "world-3d-renderer",
+        "world-3d-runtime"
+      ],
+      "validation": null
+    },
+    {
+      "hash": "d48c9aa585b1b6bc4b37720cab7fbb75724e8639",
+      "label": "docs(phase-4): record the P4-S5-C3 lacquer check and tell the Gemini lane",
+      "phase": "P4",
+      "unitId": "P4-Coord",
+      "date": "2026-12-26T13:36:33+08:00",
+      "workspaces": [
+        "api",
+        "web",
+        "city-3d-compiler",
+        "city-3d-core",
+        "contracts",
+        "data-japan",
+        "data-kansai",
+        "data-pipeline",
+        "data-stations",
+        "data-tokyo-3d",
+        "domain-core",
+        "fare-engine",
+        "journey-store",
+        "local-db",
+        "rail-3d-assets",
+        "rail-3d-core",
+        "rail-3d-pipeline",
+        "rail-3d-scene",
+        "rolling-stock",
+        "route-engine",
+        "station-3d",
+        "sync-client",
+        "ticket-museum",
+        "ui-kit",
+        "world-3d-assets",
+        "world-3d-motion",
+        "world-3d-renderer",
+        "world-3d-runtime"
+      ],
+      "validation": null
     }
   ],
   "matrix": [
@@ -54428,8 +54603,8 @@ h1 { font-size: clamp(32px, 3.8vw, 59px); line-height: 1.12; letter-spacing: .06
     }
   ],
   "kpis": {
-    "commits": 1294,
-    "merges": 169,
+    "commits": 1297,
+    "merges": 170,
     "relays": 27,
     "parallelMean": 3,
     "parallelPeak": 4
