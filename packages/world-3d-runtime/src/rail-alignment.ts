@@ -21,6 +21,13 @@ export interface UndergroundStationStyle {
   readonly screenDoors?: UndergroundScreenDoorKind;
   readonly tunnelKind?: UndergroundTunnelKind;
   readonly accentColorHex?: string;
+  /**
+   * Colours of single kit materials, as photographs of this line show them. Textured ones take
+   * linear factors, which may exceed one to lighten the texture.
+   */
+  readonly surfaceColors?: Readonly<Record<string, string | readonly [number, number, number]>>;
+  /** Sliding panels of the screen doors where they are not as white as the fixed ones. */
+  readonly screenDoorLeafHex?: string;
   readonly kitVersion?: string;
 }
 
@@ -90,8 +97,15 @@ export interface AlignmentService {
   /** Train service class label (e.g. Local / Rapid) when a board displays one. */
   readonly trainType?: SignText;
   readonly trainTypeColorHex?: string;
-  /** Optional external fleet pack (`p4-fleet/<series>/<version>`) overriding the default train. */
-  readonly fleetPack?: FleetPackRef;
+  /**
+   * External fleet pack (`p4-fleet/<series>/<version>`) overriding the default train. `null` says
+   * that the trains of this line are not modelled: none is shown, rather than one of another line.
+   */
+  readonly fleetPack?: FleetPackRef | null;
+  /** Series that runs here, for the note shown while it is not modelled. */
+  readonly rollingStock?: SignText;
+  /** Coupler to coupler; sets where doors and boarding marks are. The built-in train has 20 m. */
+  readonly carLengthM?: number;
   /** Optional suspended colour-coded boarding lamp rack style. */
   readonly boardingLamps?: 'five' | 'four' | 'none';
 }
@@ -122,6 +136,10 @@ export interface PlatformFace {
 export interface AlignmentPlatform {
   readonly wayId: number;
   readonly ref: string | null;
+  /** Documented form of an underground platform; its width then follows the track spacing. */
+  readonly kind?: UndergroundPlatformKind;
+  /** Screen doors of this platform where they differ from the rest of the line. */
+  readonly screenDoors?: UndergroundScreenDoorKind;
   readonly outline: readonly (readonly [number, number])[];
   readonly faces: readonly PlatformFace[];
 }
