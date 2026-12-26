@@ -5,7 +5,7 @@
   "integration_branch": "integration/phase-4",
   "integration_worktree": "E:/SENKIRO/worktrees/integration-phase-4",
   "fork": "38ba910",
-  "updated_at": "2026-12-26T18:31:12+08:00",
+  "updated_at": "2026-12-26T18:41:57+08:00",
   "units": [
     {
       "id": "P4-W0-S1",
@@ -1152,8 +1152,8 @@
       "executor": "Claude Sonnet 5.6",
       "effort": "high",
       "trailer": "Co-Authored-By: Claude Sonnet 5.6 <noreply@anthropic.com>",
-      "branch": "cx/p4-operating-km",
-      "worktree": "E:/Workteree/SENKIRO/cx-operating-km",
+      "branch": "claude/p4-operating-km-6cd3f6",
+      "worktree": "E:/Workteree/SENKIRO/p4-operating-km-6cd3f6",
       "brief": "docs/dispatch/phase-4/codex-compute.md",
       "report": "docs/dispatch/reports/p4-operating-km.md",
       "depends_on": [
@@ -1161,12 +1161,13 @@
         "P4-S3"
       ],
       "owned_paths": [
-        "packages/data-japan/**",
-        "packages/fare-engine/**"
+        "docs/dispatch/reports/p4-operating-km.md"
       ],
-      "status": "planned",
+      "status": "in_progress",
       "lane": "claude",
-      "note": "从 Codex 队列转来；先查有没有合法来源，有才另开 Opus 会话录数据"
+      "note": "第一步只查合法来源、写报告；有来源再另开 Opus 会话录数据",
+      "launch": "9855a4c",
+      "session": "local_1584ca50-3070-4051-91ff-2b2e4bdc7ddf"
     },
     {
       "id": "P4-S5-F",
@@ -1175,8 +1176,8 @@
       "executor": "Claude Opus 5.6",
       "effort": "high",
       "trailer": "Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
-      "branch": "cx/p4-fleet-lod",
-      "worktree": "E:/Workteree/SENKIRO/cx-fleet-lod",
+      "branch": "claude/p4-fleet-lod-0db41d",
+      "worktree": "E:/Workteree/SENKIRO/p4-fleet-lod-0db41d",
       "brief": "docs/dispatch/phase-4/codex-compute.md",
       "report": "docs/dispatch/reports/p4-fleet-lod.md",
       "depends_on": [
@@ -1187,9 +1188,11 @@
         "packages/rail-3d-assets/tools/fleet-lod/**",
         "packages/rail-3d-assets/src/manifests/p4-fleet-lod.ts"
       ],
-      "status": "planned",
+      "status": "in_progress",
       "lane": "claude",
-      "note": "从 Codex 队列转来；先出 E233-0 与 E235-1000，供 S6-B 接列车"
+      "note": "先出 E233-0 与 E235-1000 的分级包，供 S6-B 接列车",
+      "launch": "9855a4c",
+      "session": "local_fc37c836-c4c5-4d3b-9a69-9edc38b4bea1"
     },
     {
       "id": "P4-S5-H",
@@ -1198,8 +1201,8 @@
       "executor": "Claude Opus 5.6",
       "effort": "high",
       "trailer": "Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
-      "branch": "claude/p4-fleet-e233-3000",
-      "worktree": "E:/Workteree/SENKIRO/p4-fleet-e233-3000",
+      "branch": "claude/p4-fleet-e233-3000-b2d400",
+      "worktree": "E:/Workteree/SENKIRO/p4-fleet-e233-3000-b2d400",
       "brief": "docs/dispatch/phase-4/s5-h-e233-3000.md",
       "report": "docs/dispatch/reports/p4-fleet-e233-3000.md",
       "depends_on": [
@@ -1210,9 +1213,11 @@
         "packages/rail-3d-assets/blender-src/p4-fleet/e233-3000/**",
         "packages/rail-3d-assets/src/manifests/p4-fleet-e233-3000.ts"
       ],
-      "status": "planned",
+      "status": "in_progress",
       "lane": "claude",
-      "note": "从 Gemini D1 转来，与 E233-0 同型"
+      "note": "从 Gemini D1 转来，与 E233-0 同型；先解照片与灯组",
+      "launch": "9855a4c",
+      "session": "local_fad6bbfa-aacd-4cb3-8eca-d2a482fb5f0d"
     },
     {
       "id": "P4-S11",
