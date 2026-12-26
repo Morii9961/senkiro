@@ -80,8 +80,18 @@ test('coming from the 3D world, the close button is on top and leads back to the
   test.setTimeout(150_000);
   await page.goto('/?region=kanto&corridor=tokyo-core-sandbox');
   await waitForWorld(page);
+  // The drawer's «see this platform in 3D» gives way to the header's in one step: never two.
+  await page.evaluate(() => {
+    Reflect.set(window, '__MOST_WORLD_BUTTONS__', 0);
+    new MutationObserver(() => {
+      const now = document.querySelectorAll('[data-station-enter-world]').length;
+      const most = Number(Reflect.get(window, '__MOST_WORLD_BUTTONS__'));
+      Reflect.set(window, '__MOST_WORLD_BUTTONS__', Math.max(most, now));
+    }).observe(document.body, { childList: true, subtree: true });
+  });
   await page.locator('[data-rail-3d-enter-shinjuku="14"]').click();
   await expect(exit(page)).toBeVisible();
+  expect(await page.evaluate(() => Reflect.get(window, '__MOST_WORLD_BUTTONS__'))).toBe(1);
   await expectHeaderReachable(page, 'shinjuku from the world');
   await close(page).click();
   await expect(drawer(page)).toHaveCount(0);

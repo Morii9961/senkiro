@@ -384,7 +384,8 @@ function HubExplorer({
   const notifyFullscreenChange = useEffectEvent((active: boolean) => {
     onFullscreenChange?.(active);
   });
-  useEffect(() => {
+  // Before paint: the host swaps its own controls for the ones in here, never showing both.
+  useLayoutEffect(() => {
     notifyFullscreenChange(fullscreen);
   }, [fullscreen]);
   useEffect(() => {
