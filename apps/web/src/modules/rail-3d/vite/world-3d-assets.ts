@@ -7,11 +7,19 @@
  *   /world-3d/models/<group>/**       @senkiro/rail-3d-assets/assets/glb/{v3-fleet,v3-station,v2-shared}
  *   /world-3d/draco/**                three/examples/jsm/libs/draco/gltf
  *
- * `vite dev` and `vite preview` stream them through a middleware; `vite build` emits them
- * unchanged under `dist/world-3d/`. A path below `/world-3d/` that is not one of these files is a
- * real 404: the SPA fallback page must never pass for a tile or a model.
+ * Packs that live outside the repository come from `SENKIRO_PACKS_DIR`, when that folder exists:
+ *
+ *   /world-3d/packs/<city>/**                              <dir>/<city>
+ *   /world-3d/models/p4-station-kit/underground/<version>  <dir>/p4-station-kit/underground/<version>
+ *   /world-3d/models/p4-fleet/<series>/<version>           <dir>/p4-fleet/<series>/<version>
+ *
+ * `vite dev` and `vite preview` stream them through a middleware; `vite build` emits the
+ * repository's own files unchanged under `dist/world-3d/` and never the external ones: a site
+ * mounts those from object storage with `VITE_SENKIRO_PACK_BASE_URL`. A path below `/world-3d/`
+ * that is not one of these files is a real 404: the SPA fallback page must never pass for a tile
+ * or a model.
  */
-import { createReadStream, readdirSync, readFileSync, statSync } from 'node:fs';
+import { createReadStream, existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import type { IncomingMessage, ServerResponse } from 'node:http';
 import { createRequire } from 'node:module';
 import { dirname, extname, join } from 'node:path';
@@ -21,6 +29,16 @@ export const WORLD_3D_PREFIX = '/world-3d/';
 /** City packs published with the app. */
 export const WORLD_3D_PACKS = ['tokyo-yamanote-west'] as const;
 const MODEL_GROUPS = ['v3-fleet', 'v3-station', 'v2-shared'] as const;
+/** City packs kept outside the repository. */
+export const EXTERNAL_PACKS = [
+  'osaka-umeda-loop',
+  'osaka-namba',
+  'kyoto-station-shijo',
+  'yokohama-minatomirai',
+  'nagoya-meieki-sakae',
+  'sapporo-chuo',
+] as const;
+const DEFAULT_PACKS_DIR = 'E:/Workteree/SENKIRO-packs';
 
 const TYPES: Readonly<Record<string, string>> = {
   '.bin': 'application/octet-stream',
@@ -50,6 +68,19 @@ export function world3dMounts(): ReadonlyMap<string, string> {
     ...MODEL_GROUPS.map((g) => [`models/${g}`, join(models, g)] as const),
     ['draco', draco],
   ]);
+}
+
+/** The same for the packs outside the repository; empty where that folder does not exist. */
+export function externalWorld3dMounts(
+  packsDir: string = process.env.SENKIRO_PACKS_DIR || DEFAULT_PACKS_DIR,
+): ReadonlyMap<string, string> {
+  return new Map(
+    [
+      ...EXTERNAL_PACKS.map((id) => [`packs/${id}`, join(packsDir, id)] as const),
+      ['models/p4-station-kit', join(packsDir, 'p4-station-kit')] as const,
+      ['models/p4-fleet', join(packsDir, 'p4-fleet')] as const,
+    ].filter(([, dir]) => existsSync(dir)),
+  );
 }
 
 /** Every file of the mounted directories: path below the prefix → absolute path. */
@@ -112,21 +143,20 @@ export function world3dMiddleware(files: ReadonlyMap<string, string>): Connect.N
 }
 
 export function world3dAssets(): Plugin {
-  let files: ReadonlyMap<string, string> | null = null;
-  const list = () => {
-    files ??= listWorld3dFiles();
-    return files;
-  };
+  const served = () =>
+    world3dMiddleware(
+      new Map([...listWorld3dFiles(externalWorld3dMounts()), ...listWorld3dFiles()]),
+    );
   return {
     name: 'senkiro-world-3d-assets',
     configureServer(server) {
-      server.middlewares.use(world3dMiddleware(list()));
+      server.middlewares.use(served());
     },
     configurePreviewServer(server) {
-      server.middlewares.use(world3dMiddleware(list()));
+      server.middlewares.use(served());
     },
     generateBundle() {
-      for (const [name, path] of list()) {
+      for (const [name, path] of listWorld3dFiles()) {
         this.emitFile({
           type: 'asset',
           fileName: `${WORLD_3D_PREFIX.slice(1)}${name}`,

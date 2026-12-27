@@ -9,6 +9,7 @@ import {
 import { describe, expect, it } from 'vitest';
 import { shinagawaHubDataset as barrelData, shinagawaHub as barrelHub } from '../src/index.ts';
 import { keikyu } from '../src/shinagawa/keikyu.ts';
+import { jrMap } from '../src/shinagawa/sources.ts';
 import { doorSync, unconfirmedConnections } from '../src/shinagawa/unconfirmed.ts';
 
 const platforms = data.places.filter(({ kind }) => kind === 'platform');
@@ -273,6 +274,24 @@ describe('Shinagawa Station', () => {
     }
   });
 
+  it('names the plan of JR East when only the way through its paid area is left', () => {
+    const from = place('jr-central-platform-21-22').id;
+    const to = place('keikyu-platform-1').id;
+    const query = { complexId: data.complex.id, fromPlaceId: from, mode: 'step_free' as const };
+    const usual = findStationRoutesFrom(graph, query)(to);
+    expect(usual).toMatchObject({ reachable: true, gatePasses: 2 });
+    expect(usual).not.toHaveProperty('viaPaidAreas');
+    const closed = buildIndoorGraph({
+      ...data,
+      links: data.links.filter(({ id }) => short(id) !== 'keikyu-takanawa-gate'),
+    });
+    expect(findStationRoutesFrom(closed, query)(to)).toMatchObject({
+      reachable: true,
+      gatePasses: 2,
+      viaPaidAreas: [{ fareZone: 'paid:jr-east', drawnWay: { sourceIds: [jrMap.id] } }],
+    });
+  });
+
   it('stands without the Keikyu part, so that part can be replaced alone', () => {
     const drop = new Set(
       keikyu.sectors.flatMap(({ places, links: own }) => [...places, ...own]).map(({ id }) => id),
@@ -294,6 +313,7 @@ describe('Shinagawa Station', () => {
       externalLinks: data.externalLinks?.filter(({ url }) => !url.includes('keikyu')) ?? [],
       sources: data.sources.filter(({ id }) => keikyu.sources.every((s) => s.id !== id)),
     };
+    delete rest.paidAreaWays; // Its one entry stands in the Keikyu part.
     expect(validateStationHubDataset(rest)).toEqual([]);
     expect(JSON.stringify(rest).toLowerCase()).not.toContain('sk:place:shinagawa:keikyu');
     const without = buildIndoorGraph(rest);

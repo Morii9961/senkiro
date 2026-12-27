@@ -74,6 +74,7 @@ walk(
   southEastCorridor,
   false,
   'Seibu draws steps at the start of the corridor to stair H.',
+  { ways: ['steps'] },
 );
 
 /** Seibu South Gate, at the south end of platform 1. */
