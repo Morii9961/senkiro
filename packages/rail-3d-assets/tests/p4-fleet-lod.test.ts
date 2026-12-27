@@ -15,7 +15,7 @@ import {
 } from '../src/manifests/p4-fleet-lod.ts';
 import { makeLevel, measure, readGlb } from '../tools/fleet-lod/lod.ts';
 import { decodePng, encodePng, shrink } from '../tools/fleet-lod/png.ts';
-import { CONTRACT_NODES, RULES } from '../tools/fleet-lod/rules.ts';
+import { CONTRACT_NODES, RULES, SKIN, sinkM } from '../tools/fleet-lod/rules.ts';
 
 // Packs live outside Git. Without them the tests that read them are reported as skipped.
 const packs =
@@ -256,6 +256,8 @@ describe('fleet LOD tool', () => {
       );
     };
     leaf(doc)?.addPrimitive(sheet);
+    expect(sinkM('door_L1_a', 'mat_v3_red', true)).toBeGreaterThan(0);
+    expect(sinkM('door_L1_a', 'mat_v3_red', false)).toBe(0);
     // Without stripes the sheet is the outermost layer and stays.
     expect((await outside(doc)).get('mat_v3_dull')).toBeCloseTo(-0.026, 4);
     leaf(doc)?.addPrimitive(layer('mat_v3_stripe_green', 0.0014));
@@ -295,6 +297,9 @@ describe('fleet LOD tool', () => {
     // On other nodes the labels are inside the car and give up their picture.
     node.setName('door_headers_and_sills');
     expect(await pictureOf(doc)).toBeNull();
+    for (const name of ['body_decals', 'e353_side_trim', 'pocket_glazing', 'door_frieze_caps']) {
+      expect(SKIN.test(name), name).toBe(true);
+    }
     for (const name of ['saloon_benches', 'saloon_boxes', 'saloon_seats', 'saloon_end_seat']) {
       expect(RULES.mid.drop.test(name), name).toBe(false);
     }
