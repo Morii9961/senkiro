@@ -5,7 +5,7 @@
   "integration_branch": "integration/phase-4",
   "integration_worktree": "E:/SENKIRO/worktrees/integration-phase-4",
   "fork": "38ba910",
-  "updated_at": "2026-12-27T21:08:45+08:00",
+  "updated_at": "2026-12-27T21:13:24+08:00",
   "units": [
     {
       "id": "P4-W0-S1",
@@ -427,7 +427,7 @@
         "apps/web/tests/{rail-3d,world-3d}/**"
       ],
       "status": "in_progress",
-      "note": "其余 170 条用例全过；3D 组还差走廊往返 4 条，等处理器不再限频后重跑",
+      "note": "走廊往返超时已查明是机器慢；市电恢复后正在独占机器跑 3D 组",
       "lane": "claude",
       "launch": "95061a0",
       "session": "local_39dd0901-c55c-4aac-a2f1-b1a3cb78bcce"
@@ -1280,11 +1280,13 @@
         "packages/contracts/src/station*.ts",
         "packages/data-stations/src/**"
       ],
-      "status": "in_progress",
+      "status": "merged",
       "lane": "claude",
-      "note": "新宿站外连接已做完，20 条只走电梯的换乘有了路线；待走廊用例对照后合入",
+      "note": "新宿一般路线借道由 10,742 对降到 0；西口施工变更待录入",
       "launch": "23310c7",
-      "session": "local_889f2538-9a9e-46d5-88e4-9062d258fb77"
+      "session": "local_889f2538-9a9e-46d5-88e4-9062d258fb77",
+      "head": "f9dc39c",
+      "merge": "823eed3"
     },
     {
       "id": "P4-S8",
