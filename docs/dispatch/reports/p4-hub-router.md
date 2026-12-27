@@ -1,6 +1,6 @@
 # Dispatch Report — P4-S11 站内寻路
 
-- **Status**: `IN_PROGRESS（等测试锁跑 Chromium 全部用例）`
+- **Status**: `READY_FOR_MERGE`
 - **Branch**: `claude/p4-hub-router-3b96fd`
 - **Base Commit**: `23310c7`（已含 P4-FIX1；合入前再同步一次）
 - **Model Used**: Claude Opus 5.6 · High
@@ -173,7 +173,9 @@
 | `data-stations`：`vitest run` | 0 | 13 个文件，176 条 |
 | `contracts`：`vitest run` | 0 | 20 个文件，267 条 |
 | `route-engine`：`vitest run`（含十三座换乘时间表） | 0 | 7 个文件，49 条 |
-| Chromium 全部用例 | @@E2E@@ | @@E2ER@@ |
+| Chromium 全部用例 | 0 | 200 条：196 过、4 跳过、0 失败，16.0 分钟。跳过的是 2 条截图用例和 2 条要接账户后端的用例 |
+
+跑完之后只改了文档，并同步了总线 `0a63722`（也只有文档）。日志在 `E:\Workteree\SENKIRO-evidence\2026-12-27\P4-S11\logs\`。
 
 ## 7. 没做与没核实的
 
