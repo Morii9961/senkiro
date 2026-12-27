@@ -5,7 +5,7 @@
   "integration_branch": "integration/phase-4",
   "integration_worktree": "E:/SENKIRO/worktrees/integration-phase-4",
   "fork": "38ba910",
-  "updated_at": "2026-12-27T21:22:31+08:00",
+  "updated_at": "2026-12-27T22:06:38+08:00",
   "units": [
     {
       "id": "P4-W0-S1",
@@ -426,11 +426,13 @@
         "apps/web/src/{modules,features}/rail-3d/**",
         "apps/web/tests/{rail-3d,world-3d}/**"
       ],
-      "status": "in_progress",
-      "note": "走廊往返超时已查明是机器慢；市电恢复后正在独占机器跑 3D 组",
+      "status": "merged",
+      "note": "七城八线可切换，3D 组 40 条全过，首包 188.9 KiB；五城线路待车模",
       "lane": "claude",
       "launch": "95061a0",
-      "session": "local_39dd0901-c55c-4aac-a2f1-b1a3cb78bcce"
+      "session": "local_39dd0901-c55c-4aac-a2f1-b1a3cb78bcce",
+      "head": "7ea48f6",
+      "merge": "36ae927"
     },
     {
       "id": "P4-S6-D1",
@@ -644,11 +646,13 @@
       "owned_paths": [
         "packages/rail-3d-assets/blender-src/p4-fleet/e233-0/**"
       ],
-      "status": "in_progress",
+      "status": "merged",
       "lane": "claude",
-      "note": "三十余处已按实拍改好，正在重出分级包，随后合入",
+      "note": "三十余处按实拍改好，车模与分级都已换新包；待 Morii 终审",
       "launch": "ada300f",
-      "session": "local_fad6bbfa-aacd-4cb3-8eca-d2a482fb5f0d"
+      "session": "local_fad6bbfa-aacd-4cb3-8eca-d2a482fb5f0d",
+      "head": "0a838af",
+      "merge": "85dbf39"
     },
     {
       "id": "P4-S4",

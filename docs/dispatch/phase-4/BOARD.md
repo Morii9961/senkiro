@@ -2,9 +2,9 @@
 
 > 由 `render-board.mjs` 从 `board.json` 生成，不要手改本文件。
 
-更新时间：2026-12-27 21:22 · 集成线：`integration/phase-4` · 主控：P4-Coord (Claude Opus 5.6)
+更新时间：2026-12-27 22:06 · 集成线：`integration/phase-4` · 主控：P4-Coord (Claude Opus 5.6)
 
-共 50 单：等前置 3 · 进行中 10 · 已合入 37
+共 50 单：等前置 3 · 进行中 8 · 已合入 39
 
 ## W0 · 契约与调研
 
@@ -39,7 +39,7 @@
 | [P4-S6-D2](s6-d-hubs.md) | 难波、三宫站内 3D | Claude | Opus 5.6 · High | `claude/p4-hubs-namba-sannomiya-733871` | P4-S6-A、P4-W0-R3 | 已合入 `22ea288` | JR 三ノ宮按 2025-12-31 的图，车站仍在施工 |
 | [P4-S6-D3](s6-d-hubs.md) | 东京・大手町站内 3D | Claude | Opus 5.6 · XHigh | `claude/p4-hub-tokyo-dc7c29` | P4-S6-A、P4-W0-R3 | 已合入 `d31ab5c` | 四条地面人行道为推定；不少路段有无台阶没有资料，界面标「未核实」 |
 | [P4-S5-C](s5-c-fleet-batch-1.md) | E233-0 与阪急 9300 两类标杆车 | Claude | Opus 5.6 + Gemini 4 Neon · XHigh | `claude/p4-fleet-batch-1-744626` | P4-S5-A、P4-W0-R1 | 已合入 `13e8322` | E233-0 圆灯组返工、备用弓与 12 号车车底；阪急 9300 侧面屏比例；两款均为 2026.12.25-1 |
-| [P4-S5-R3](README.md) | E233-0 对照实拍复查 | Claude | Opus 5.6 · High | `claude/p4-fleet-e233-3000-b2d400` | P4-S5-C、P4-S5-H | 进行中 | 三十余处已按实拍改好，正在重出分级包，随后合入 |
+| [P4-S5-R3](README.md) | E233-0 对照实拍复查 | Claude | Opus 5.6 · High | `claude/p4-fleet-e233-3000-b2d400` | P4-S5-C、P4-S5-H | 已合入 `85dbf39` | 三十余处按实拍改好，车模与分级都已换新包；待 Morii 终审 |
 | [P4-S4](s4-pass-profile-ui.md) | 通票地图、回本工作台、账户同步界面，行李与通票优先路线 | Claude | Opus 5.6 · High | `claude/p4-pass-profile-ui-2a5664` | P4-S2、P4-S3 | 已合入 `feb4fe2` | 截图已交 Morii 终审；GitHub、Google 真实登录与实体通行密钥没有验证；选站候选的返修已合入 |
 
 ## W3 · 合流后：界面、实景与批产
@@ -47,7 +47,7 @@
 | 单号 | 内容 | 主控 | 模型 | 分支 | 前置 | 状态 | 备注 |
 |---|---|---|---|---|---|---|---|
 | [P4-S6-B1](s6-b1-city-tiles.md) | 城市编译器加固与六城瓦片编译 | Claude | Opus 5.6 + Gemini 4 Neon · High | `claude/p4-city-tiles-build-a20817` | P4-S6-C、P3.5-3D-V3 | 已合入 `0663785` | 六城走廊瓦片全部编完，山手线与大阪环状线全环已干跑；前三城 Claude，后三城 Gemini |
-| [P4-S6-B](s6-b-city-tiles.md) | 重点城市实景接入：六城瓦片、地下站台、列车与案内板 | Claude | Gemini 4 Neon + Opus 5.6 · XHigh | `claude/p4-city-tiles-wiring-1f5652` | P4-S6-B1、P4-S6-E、P4-S7、P3.5-3D-V3 | 进行中 | 走廊往返超时已查明是机器慢；市电恢复后正在独占机器跑 3D 组 |
+| [P4-S6-B](s6-b-city-tiles.md) | 重点城市实景接入：六城瓦片、地下站台、列车与案内板 | Claude | Gemini 4 Neon + Opus 5.6 · XHigh | `claude/p4-city-tiles-wiring-1f5652` | P4-S6-B1、P4-S6-E、P4-S7、P3.5-3D-V3 | 已合入 `36ae927` | 七城八线可切换，3D 组 40 条全过，首包 188.9 KiB；五城线路待车模 |
 | [P4-S6-F](s6-f-hubs-wiring.md) | 十处枢纽接入网页，站内 3D 与实景站台互跳 | Claude | Opus 5.6 + Gemini 4 Neon · High | `claude/p4-hubs-wiring-4e5756` | P4-S6-A、P4-S6-D1、P4-S6-D2、P4-S6-D3、P4-S6-G1、P4-S6-G2、P4-S6-G3、P4-S6-G4、P3.5-3D-V3 | 已合入 `a755b0f` | 十三座枢纽通用互跳；入口首包 187 KiB；关闭按钮被遮挡由 P4-FIX1 修 |
 | [P4-S6-E](s6-e-underground-platform.md) | 日本地下站台通用高精套件 | Claude | Opus 5.6 + Gemini 4 Neon · High | `claude/p4-underground-platform-f5eb1d` | P4-S5-A、P3.5-3D-V3 | 已合入 `d317dd5` | 21 件地下站台模组与 99 条扫掠截面已出包 |
 | [P4-S5-C2](s5-e-codex-heavy.md) | N700S | Claude | Gemini 4 Neon + Codex GPT-6.3 Astra + Opus 5.6 · XHigh | `cx/p4-n700s` | P4-S5-C、P4-S5-A-R1、P4-W0-R4 | 进行中 | J27 十六辆已出包，待逐图对照与分级；转 Claude 接手，12-28 开工 |
