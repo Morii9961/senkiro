@@ -1,0 +1,88 @@
+/** What each level keeps, and how coarse it may get. Metres; names are regular expressions. */
+export type LodLevel = 'mid' | 'far';
+
+export interface LevelRule {
+  /** Largest distance a surface may move. */
+  readonly errorM: number;
+  /** The same for skin, stripes, windows and doors, which lie millimetres apart. */
+  readonly skinErrorM: number;
+  /** The same for what stands behind the windows. */
+  readonly insideErrorM: number;
+  /** Loose parts smaller than this are left out. */
+  readonly pruneM: number;
+  /** Nodes that keep their name and pivot. Everything else is joined into `body_shell`. */
+  readonly keep: RegExp;
+  /** Nodes left out altogether. */
+  readonly drop: RegExp;
+  /** Door leaves slide, so what they hide while closed stays. */
+  readonly doorsOpen: boolean;
+  /** Longest side of a picture, by the name of its material; the first match counts. */
+  readonly pictures: readonly (readonly [RegExp, number])[];
+  /** Cell of the depth pictures used to find out what can be seen from outside. */
+  readonly cellM: number;
+  readonly positionBits: number;
+}
+
+/** Runtime contract, see `blender-src/p4-fleet/common/README.md`. */
+export const CONTRACT_NODES =
+  /^(?:door_[LR]\d_[ab]|bogie_\w+|wheelset_\w+|sign_\w+|saloon_lcd_\w+|cab_\w+)$/;
+
+/** Parts of the saloon: seen from outside only through the windows. */
+export const INSIDE = /^(?:saloon_(?!lcd_)|tsurikawa|luggage_racks|toilet_|washroom_)/;
+
+/** Outer skin with everything that sits flush in it. */
+export const SKIN =
+  /^(?:body_shell|side_glazing|deck_(?:shell|glazing)|door_[LR]\d_[ab]|door_headers_and_sills|cab_(?:front|chin|fender)\w*|roof_covers|sign_\w+)$/;
+
+/**
+ * Layers with paint only 1 to 1.5 mm above them: the roof under its colour, the core of a door
+ * under its sheet. From 80 m a depth buffer cannot tell such a pair apart, and coarser triangles
+ * would cross, so the lower layer sinks into the car.
+ */
+export function isUnderlay(source: string, material: string): boolean {
+  return /^door_[LR]\d_[ab]$/.test(source)
+    ? material === 'mat_v3_alloy'
+    : SKIN.test(source) && material === 'mat_v3_roof';
+}
+export const UNDERLAY_SINK_M = 0.005;
+
+/** Pictures, lamps and lettering: never pruned away. */
+export const SIGNAL_MATERIALS =
+  /^mat_v3_(?:head|tail|decals|destination|side_led|service_id|(?:front|side)_(?:dest|type)|lcd\w*|speed|monitor\w*)$/;
+
+export const RULES: Readonly<Record<LodLevel, LevelRule>> = {
+  mid: {
+    errorM: 0.008,
+    skinErrorM: 0.002,
+    insideErrorM: 0.03,
+    pruneM: 0.02,
+    keep: /./,
+    drop: /^(?:tsurikawa|luggage_racks|saloon_(?!lcd_|floor|ceiling|benches|seats)|toilet_|washroom_)/,
+    doorsOpen: true,
+    pictures: [
+      [/_(?:decals|front)$/, 1024],
+      [/_(?:destination|side_led|service_id|\w+_dest|\w+_type)$/, 768],
+      [/_(?:lcd\w*|speed|monitor\w*)$/, 256],
+      [/_(?:brushed|dull)$/, 512],
+      [/./, 256],
+    ],
+    cellM: 0.02,
+    positionBits: 16,
+  },
+  far: {
+    errorM: 0.03,
+    skinErrorM: 0.003,
+    insideErrorM: 0.06,
+    pruneM: 0.07,
+    keep: /^(?:body_shell|bogie_\w+|wheelset_\w+|sign_\w+|light_\w+)$/,
+    drop: /^(?:tsurikawa|luggage_racks|saloon_(?!floor|ceiling)|toilet_|washroom_|cab_(?:master|reverser|mfd|seat|partition_desk))/,
+    doorsOpen: false,
+    pictures: [
+      [/_(?:decals|front)$/, 512],
+      [/_head$/, 64],
+      [/_(?:destination|side_led|\w+_dest|\w+_type)$/, 384],
+    ],
+    cellM: 0.03,
+    positionBits: 14,
+  },
+};
