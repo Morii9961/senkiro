@@ -5,7 +5,7 @@
   "integration_branch": "integration/phase-4",
   "integration_worktree": "E:/SENKIRO/worktrees/integration-phase-4",
   "fork": "38ba910",
-  "updated_at": "2026-12-26T18:41:57+08:00",
+  "updated_at": "2026-12-27T10:48:52+08:00",
   "units": [
     {
       "id": "P4-W0-S1",
@@ -427,7 +427,7 @@
         "apps/web/tests/{rail-3d,world-3d}/**"
       ],
       "status": "in_progress",
-      "note": "M1 已合入 6655438：七条线路线形与封闭的地下站台；接着做 M2 六城瓦片",
+      "note": "正在跑全部浏览器用例，通过后合入",
       "lane": "claude",
       "launch": "95061a0",
       "session": "local_39dd0901-c55c-4aac-a2f1-b1a3cb78bcce"
@@ -674,7 +674,7 @@
         "packages/rail-3d-assets/src/manifests/p4-fleet-cx.ts"
       ],
       "status": "in_progress",
-      "note": "16 辆都已导出，全编审计还差一处座椅扶手净空；车头代表图已交 Morii，接缝与门板蓝带待改",
+      "note": "车顶与鼻端法线、门板蓝带已改（b2ee2d8）；额度 15:00 重置后重审全编",
       "launch": "974c6d3",
       "lane": "codex"
     },
@@ -701,11 +701,13 @@
         "packages/rail-3d-assets/src/manifests/p4-fleet.ts",
         "packages/rail-3d-assets/tests/p4-fleet*.test.ts"
       ],
-      "status": "in_progress",
-      "note": "225 系 100 番台五件已合入 85b8324，正在做 E259",
+      "status": "merged",
+      "note": "225 系 100 番台与 E259 都已合入",
       "launch": "658ea71",
       "session": "local_622e2a50-a43a-4241-8f10-115ebf54772f",
-      "lane": "claude"
+      "lane": "claude",
+      "head": "db29caf",
+      "merge": "dd7cad5"
     },
     {
       "id": "P4-S7",
@@ -901,21 +903,23 @@
         "apps/web/src/assets/fonts/**",
         "apps/web/tests/e2e/**"
       ],
-      "status": "in_progress",
+      "status": "merged",
       "lane": "claude",
-      "note": "Chromium 全量 183 条有 7 条失败，修到 0",
+      "note": "3D 组 30 条全过后合入",
       "launch": "8525b5e",
-      "session": "local_68c60ce4-603c-4dd1-8200-bf2680e5acb3"
+      "session": "local_68c60ce4-603c-4dd1-8200-bf2680e5acb3",
+      "head": "9c6657b",
+      "merge": "23310c7"
     },
     {
       "id": "P4-S6-H",
       "wave": "P4-W4",
       "title": "神户与函馆城市包（没有 PLATEAU）",
-      "executor": "Codex GPT-6.3 Astra",
+      "executor": "Claude Opus 5.6",
       "effort": "high",
-      "trailer": "Co-authored-by: Codex <267193182+codex@users.noreply.github.com>",
-      "branch": "cx/p4-city-no-plateau",
-      "worktree": "E:/Workteree/SENKIRO/cx-city-no-plateau",
+      "trailer": "Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
+      "branch": "claude/p4-city-no-plateau",
+      "worktree": "E:/Workteree/SENKIRO/p4-city-no-plateau",
       "brief": "docs/dispatch/phase-4/codex-compute.md",
       "report": "docs/dispatch/reports/p4-city-no-plateau.md",
       "depends_on": [
@@ -926,8 +930,8 @@
         "packages/city-3d-core/src/**"
       ],
       "status": "planned",
-      "lane": "codex",
-      "note": "神户 DSM 许可不明确就不用，改按 OSM 层数估高并标注"
+      "lane": "claude",
+      "note": "从 Codex 转来；等 S6-I 合入。神户 DSM 许可不明确就不用，改按 OSM 层数估高并标注"
     },
     {
       "id": "P4-S5-D1",
@@ -1013,11 +1017,11 @@
       "id": "P4-S5-E1",
       "wave": "P4-W5",
       "title": "E5 与 H5",
-      "executor": "Codex GPT-6.3 Astra",
+      "executor": "Claude Opus 5.6",
       "effort": "xhigh",
-      "trailer": "Co-authored-by: Codex <267193182+codex@users.noreply.github.com>",
-      "branch": "cx/p4-e5-h5",
-      "worktree": "E:/Workteree/SENKIRO/cx-e5-h5",
+      "trailer": "Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
+      "branch": "claude/p4-e5-h5",
+      "worktree": "E:/Workteree/SENKIRO/p4-e5-h5",
       "brief": "docs/dispatch/phase-4/s5-e-codex-heavy.md",
       "report": "docs/dispatch/reports/p4-fleet-e5-h5.md",
       "depends_on": [
@@ -1027,18 +1031,18 @@
         "packages/rail-3d-assets/blender-src/p4-fleet/e5-h5/**"
       ],
       "status": "planned",
-      "lane": "codex",
-      "note": "复用 N700S 的车头曲面工具与高速转向架"
+      "lane": "claude",
+      "note": "从 Codex 转来；等 N700S 的车头曲面工具合入"
     },
     {
       "id": "P4-S5-E2",
       "wave": "P4-W5",
       "title": "近铁 80000 与小田急 70000",
-      "executor": "Codex GPT-6.3 Astra",
+      "executor": "Claude Opus 5.6",
       "effort": "xhigh",
-      "trailer": "Co-authored-by: Codex <267193182+codex@users.noreply.github.com>",
-      "branch": "cx/p4-panorama",
-      "worktree": "E:/Workteree/SENKIRO/cx-panorama",
+      "trailer": "Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
+      "branch": "claude/p4-panorama-20856b",
+      "worktree": "E:/Workteree/SENKIRO/p4-panorama-20856b",
       "brief": "docs/dispatch/phase-4/s5-e-codex-heavy.md",
       "report": "docs/dispatch/reports/p4-fleet-panorama.md",
       "depends_on": [
@@ -1048,8 +1052,11 @@
         "packages/rail-3d-assets/blender-src/p4-fleet/kintetsu-80000/**",
         "packages/rail-3d-assets/blender-src/p4-fleet/odakyu-70000/**"
       ],
-      "status": "planned",
-      "lane": "codex"
+      "status": "in_progress",
+      "lane": "claude",
+      "note": "在量近铁 80000 的尺寸，14:50 后续做",
+      "launch": "23310c7",
+      "session": "local_31503e64-3be3-485d-9ff0-0dda3160f30b"
     },
     {
       "id": "P4-S5-E3",
@@ -1163,11 +1170,13 @@
       "owned_paths": [
         "docs/dispatch/reports/p4-operating-km.md"
       ],
-      "status": "in_progress",
+      "status": "merged",
       "lane": "claude",
-      "note": "第一步只查合法来源、写报告；有来源再另开 Opus 会话录数据",
+      "note": "没有现行且可再分发的站间营业公里，不录数据",
       "launch": "9855a4c",
-      "session": "local_1584ca50-3070-4051-91ff-2b2e4bdc7ddf"
+      "session": "local_1584ca50-3070-4051-91ff-2b2e4bdc7ddf",
+      "head": "5b4642c",
+      "merge": "3bc399f"
     },
     {
       "id": "P4-S5-F",
@@ -1188,11 +1197,13 @@
         "packages/rail-3d-assets/tools/fleet-lod/**",
         "packages/rail-3d-assets/src/manifests/p4-fleet-lod.ts"
       ],
-      "status": "in_progress",
+      "status": "merged",
       "lane": "claude",
-      "note": "先出 E233-0 与 E235-1000 的分级包，供 S6-B 接列车",
+      "note": "五款分级包都已合入",
       "launch": "9855a4c",
-      "session": "local_fc37c836-c4c5-4d3b-9a69-9edc38b4bea1"
+      "session": "local_fc37c836-c4c5-4d3b-9a69-9edc38b4bea1",
+      "head": "8e9ac6a",
+      "merge": "e2b9fd3"
     },
     {
       "id": "P4-S5-H",
@@ -1215,7 +1226,7 @@
       ],
       "status": "in_progress",
       "lane": "claude",
-      "note": "从 Gemini D1 转来，与 E233-0 同型；先解照片与灯组",
+      "note": "十三种车体已做好，待重新导出、打包、合入",
       "launch": "9855a4c",
       "session": "local_fad6bbfa-aacd-4cb3-8eca-d2a482fb5f0d"
     },
@@ -1223,22 +1234,27 @@
       "id": "P4-S11",
       "wave": "P4-W6",
       "title": "站内寻路：付费区规则与坡道",
-      "executor": "Codex GPT-6.3 Astra",
+      "executor": "Claude Opus 5.6",
       "effort": "high",
-      "trailer": "Co-authored-by: Codex <267193182+codex@users.noreply.github.com>",
-      "branch": "cx/p4-hub-router",
-      "worktree": "E:/Workteree/SENKIRO/cx-hub-router",
+      "trailer": "Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
+      "branch": "claude/p4-hub-router-3b96fd",
+      "worktree": "E:/Workteree/SENKIRO/p4-hub-router-3b96fd",
       "brief": "docs/dispatch/phase-4/codex-compute.md",
       "report": "docs/dispatch/reports/p4-hub-router.md",
       "depends_on": [
         "P4-FIX1"
       ],
       "owned_paths": [
-        "packages/station-3d/src/{graph,route}/**",
-        "packages/contracts/src/station*.ts"
+        "packages/station-3d/src/{graph,route,ui,plan2d}/**",
+        "packages/station-3d/src/i18n.ts",
+        "packages/contracts/src/station*.ts",
+        "packages/data-stations/src/**"
       ],
-      "status": "planned",
-      "lane": "codex"
+      "status": "in_progress",
+      "lane": "claude",
+      "note": "寻路已合入；还差界面说明与新宿站外连接，14:50 后续做",
+      "launch": "23310c7",
+      "session": "local_889f2538-9a9e-46d5-88e4-9062d258fb77"
     },
     {
       "id": "P4-S8",
@@ -1247,19 +1263,23 @@
       "executor": "Claude Opus 5.6",
       "effort": "high",
       "trailer": "Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
-      "branch": "claude/p4-vehicle-gallery",
-      "worktree": "E:/Workteree/SENKIRO/claude-vehicle-gallery",
-      "brief": null,
+      "branch": "claude/p4-vehicle-gallery-cb8a99",
+      "worktree": "E:/Workteree/SENKIRO/p4-vehicle-gallery-cb8a99",
+      "brief": "docs/dispatch/phase-4/s8-vehicle-gallery.md",
       "report": "docs/dispatch/reports/p4-vehicle-gallery.md",
       "depends_on": [
-        "P4-S6-B"
+        "P4-S5-C",
+        "P4-S5-C3"
       ],
       "owned_paths": [
-        "apps/web/src/features/vehicles/**"
+        "apps/web/src/features/vehicles/**",
+        "packages/rolling-stock/src/pack-stage/**"
       ],
-      "status": "planned",
+      "status": "in_progress",
       "lane": "claude",
-      "note": "等 S6-B 装好车模加载后开工"
+      "note": "展示台能看真车；在改布光，14:50 后续做",
+      "launch": "653dd85",
+      "session": "local_02cc4571-123c-48f8-9d0b-e88fbe095a3e"
     },
     {
       "id": "P4-EXIT",

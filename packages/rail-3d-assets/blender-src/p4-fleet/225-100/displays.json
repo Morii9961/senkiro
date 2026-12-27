@@ -22,12 +22,12 @@
     "nextNumber": "JR-A49",
     "nextArrivals": {
       "尼崎": "10:21",
-      "芦屋": "10:29",
+      "芦屋": "10:28",
       "三ノ宮": "10:38",
       "神戸": "10:41",
       "明石": "10:53",
       "西明石": "10:56",
-      "加古川": "11:07",
+      "加古川": "11:08",
       "姫路": "11:18"
     },
     "source": ["timetable"],
@@ -39,7 +39,7 @@
       "author": "JR West",
       "licence": "all rights reserved; facts only",
       "date": "read 2026-12-24",
-      "shows": "Weekday train 3431M Special Rapid for Himeji: Osaka 10:15, Amagasaki 10:21, Ashiya 10:29, Sannomiya 10:38, Kobe 10:41, Akashi 10:53, Nishi-Akashi 10:56, Kakogawa 11:07, Himeji 11:18."
+      "shows": "Weekday train 3431M Special Rapid for Himeji: Osaka 10:15, Amagasaki 10:21, Ashiya 10:28, Sannomiya 10:38, Kobe 10:41, Akashi 10:53, Nishi-Akashi 10:56, Kakogawa 11:08, Himeji 11:18."
     },
     "front-type-srapid": {
       "url": "https://commons.wikimedia.org/wiki/File:225-100_S.Rapid.jpg",
