@@ -5,7 +5,7 @@
   "integration_branch": "integration/phase-4",
   "integration_worktree": "E:/SENKIRO/worktrees/integration-phase-4",
   "fork": "38ba910",
-  "updated_at": "2026-12-27T16:23:58+08:00",
+  "updated_at": "2026-12-27T20:50:39+08:00",
   "units": [
     {
       "id": "P4-W0-S1",
@@ -982,7 +982,7 @@
       "status": "in_progress",
       "lane": "gemini",
       "launch": "66b3abf",
-      "note": "323 已合入；在做横滨高速 Y500"
+      "note": "323 已合入，车头外观返修；在做横滨高速 Y500"
     },
     {
       "id": "P4-S5-D2",
@@ -1008,7 +1008,7 @@
       ],
       "status": "in_progress",
       "lane": "gemini",
-      "note": "阪急 2300 与 9300 PRiVACE 已合入；在做京阪 8000",
+      "note": "阪急 2300、PRiVACE、京阪 8000 已合入，外观返修；在做阪神 1000",
       "launch": "66b3abf"
     },
     {
@@ -1035,7 +1035,7 @@
       "status": "in_progress",
       "lane": "gemini",
       "launch": "66b3abf",
-      "note": "E353 已出图，在收尾"
+      "note": "E353 已合入，外观返修；在做大阪地铁 400"
     },
     {
       "id": "P4-S5-E1",

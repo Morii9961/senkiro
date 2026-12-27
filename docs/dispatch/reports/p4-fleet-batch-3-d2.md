@@ -135,3 +135,114 @@
 - PRiVACE `2350`/`2359` 裾部金带目前止于门框未跨闭门门扇；座椅外壳为平色胡桃木材质未贴木纹；`43-privace-inside.png` 视角未能直接展示行李架与轮椅区全貌（实际几何已在 `privace.py` 中生成）。
 - `2300` 正面象牙白顶罩正视偏薄、`03-side.png` 乘务门顶缘偶见 ~2 px 浅斑、下部银灯框偏方（发光灯带已斜切）、驾驶台 T 型手柄与白听筒造型偏简。
 - `2300` 一般车侧面 LED（`side_dest`）实拍熄灭，已按京都线规格合成点亮并在 `displays.json` 注明；`10500 号` 由 `18000 号` 推算。
+
+
+---
+
+# Dispatch Report — P4-S5-D2（第 2 款：京阪 8000 系 `keihan-8000`，8 辆编组含 4 号车双层 `8801` + 6 号车 Premium Car `8551`）
+
+- **Status**: `READY_FOR_MERGE`
+- **Worktree**: `E:\Workteree\SENKIRO\gm-d2-keihan-8000`
+- **Branch**: `gm/p4-d2-keihan-8000`
+- **Source Commit (packed `2026.12.27-3`)**: `33d71da2a777a5657db7e8e86aa5ac723cb191f3`
+- **Scope**: 仅新增 `keihan-8000`（8 辆编组 `8001F` 对应 7 个 GLB 车体键），保留既有 `hankyu-2300` 与 `hankyu-9300` 章节及 manifest 数据未动；未触碰 `common/`、`v3-*`、`tests/p4-fleet-{spec,glb,lod}.test.ts`、`tools/fleet-lod/rules.ts`、`packages/rolling-stock/`、`p4-fleet.ts`、`pnpm-lock.yaml` 与根目录配置。
+
+## 8. `keihan-8000` Owned Paths Check
+
+- `packages/rail-3d-assets/blender-src/p4-fleet/keihan-8000/**`（9 文件：`art.ps1`、`dd8800.py`、`desk.py`、`displays.json`、`panto.py`、`parts.py`、`premium8550.py`、`shots.json`、`spec.json`）
+- `packages/rail-3d-assets/src/manifests/p4-fleet-d2.ts`（经 `common/pack.py` 在 `// new series go above` 上方追加/更新 `keihan-8000` 段）
+- `packages/rail-3d-assets/src/manifests/p4-fleet-lod.ts`（经 `node tools/fleet-lod/build.ts --series keihan-8000 --version 2026.12.27-3` 更新 `keihan-8000` 段；既有 `jr-east-e235-1000` 等条目未改）
+- `docs/dispatch/reports/p4-fleet-batch-3-d2.md`（仅追加本节，保留 §1–§7 原文）
+
+## 9. `keihan-8000` 实拍量测与关键设计
+
+观测图与官方时刻表仅存仓外 `E:\Workteree\SENKIRO-evidence\2026-12-27\p4-fleet-keihan-8000\photos\`，不入 Git；严禁且**未绘制**京阪社章、`KEIHAN` 字标、鸽子特急徽标（鸠标）与 `PREMIUM CAR` 商业标识。
+
+### 9.1 RailFile `8001F` 正侧标定（`60.04 px/m`）
+
+| 编组图 | 尺寸 (px) | 内侧车体中心距 | 比例尺 | 来源页面（仅观察） |
+|---|---:|---:|---:|---|
+| 8001F 整编 8 辆 | 9244 × 378 | 1122.8 px / 18.70 m | **60.0428 px/m** | <https://railfile.jp/keihan/formation/2024/04/8001f.html> |
+
+### 9.2 主要尺寸与依据
+
+| 项目 | 取值 | 依据 |
+|---|---|---|
+| 轨距 / 连结面距 / 车体宽 / 全高 | `1.435 m` / `18.90 m`（先头）·`18.70 m`（中间） / `2.78 m`（实测 `2.7801`·`2.7799 m`）/ `4.205 m` | 官方与日文维基 |
+| 先头 / 中间车体长 | 先头 `18.3030 m`（`plan` `9.18` + `0.003` 眉带外偏）、中间 `18.2400 m` | RailFile + `audit.py` 实测 |
+| 转向架 | 有摇枕 `bolster`、`gauge: 1.435`、`centers: [-6.25, 6.25]`、`wheelbase: 2.10 m`、`wheel: 0.86 m` | Rail Hobidas（KW-88/KW-88B）+ RailFile |
+| 车门与空心 `戸袋窓`（pocket windows） | 单开 `1.10 m` 内藏拉门（普通/双层每侧 2 门，Premium Car 每侧 1 门 `x=+5.00`）；`recess: 0.025`，`pocket_glazing` 外片与 `frit` 框 `z >= 1.380`、内框 `z <= 1.290`，门扇扫掠区间 `z ∈ [1.312, 1.3525]` 完全净空，门上红额墙由 `door_frieze_caps`（`y ∈ [2.990, 3.390]`）补齐 | RailFile 实测 + `audit.py` 扫掠校验 |
+| 纵向色带高度 | 底黄 `0.95–1.74 m`、金腰带 `1.74–1.82 m`、优雅红 `1.82–3.39 m`、侧窗 `1.98–2.93 m`、车顶肩 `3.39–3.69 m`、顶脊 `3.74 m`、空调罩 `3.70–4.045 m` | RailFile 实测 |
+| 4 号车双层（`8801`，`dd8800.py`） | 中央 `[-4.60, +4.60]` 黄色下沉腹舱底 `y = 0.56 m`；橄榄金新月弧 `dd_arch`（`#7c6c3b`）由中心 `0.80 m` 顺滑上扬至 `±4.55 m` `1.80 m`（衬框内退 `3 mm` 杜绝 Z-fighting）；空心拱形灰白顶罩 `[-5.58, +5.58]` 顶 `4.05 m`（`[-4.45, +4.45]` 内腔高于 `3.84 m` 2F 天花板与 `3.816 m` 灯带）；双层 2+2 深色花绒座席 + 珊瑚红头枕 + 橘红圆环扶手；两端紧凑空调盒 `±6.95 m`；侧面 LED 位于出町柳端窗上方 `x = +7.50, y = 3.17 m` | RailFile + `dd_side.jpg` + `dd_1f.jpg` + `dd_2f.jpg` |
+| 6 号车 Premium Car（`8551`，`premium8550.py`） | 全身优雅红配三条金细线（`1.07 / 1.77 / 3.13 m`）；单开 45° 金色菱格门（`gold_lattice`）+ 竖椭圆窗 + 两侧格栅门框，无商业字标；2+1 黑底点纹高背席 + 绯红头枕饰条 + 抛光金球抓手；同心米色地毯与灰走道；门厅上方 `lcd_premium`（`right=(0,0,1)` 正置）；侧显 `side_led` 位于 `x=-1.60, y=3.25 m`（`0.64 × 0.16 m`） | RailFile + `premium_8551.jpg` + `premium_inside.jpg` + `premium_seat.jpg` |
+| 受电弓（`8001` / `8151`，`panto.py`） | PT4805 式下枠交差形双台 `x = ±6.10 m`、接触高 `5.10 m` + 车顶母线 | RailFile 实测 |
+| 整车涂装规则 | 全部 7 节 `audit.steel: false`；`red`/`yellow`/`gold`/`dd_arch`/`mask` 均标 `paint: true`（`clearcoat: 0.89–0.96`, `clearcoatRoughness: 0.05–0.07`）；GLB 中不含 `brushed` 或 `dull` | `INBOX.md` + `p4-fleet-glb.test.ts` |
+| LOD 信号白名单命中 | `lead`/`lead-rear` 6 个（`head`, `tail`, `front_type`, `front_dest`, `side_dest`, `decals`）；`mid`/`mid-siv`/`mid-pantograph`/`dd` 2 个（`side_dest`, `decals`）；`premium` 2 个（`side_led`, `decals`） | `tests/p4-fleet-lod.test.ts:299` |
+
+## 10. `keihan-8000` 方向幕与车内屏（`displays.json`）
+
+- **真实默认车次**：平日京阪本线 **特急 `B1205A`（淀屋橋行）**，出町柳 `12:25` → 三条 `12:28` → **祇園四条 `12:30`（KH39 停车中）** → 七条 `12:32` → ... → 北浜 `13:17` → 淀屋橋（KH01）。指定席号 `1205号` 按官方 PDF 中 `B0809A` 对应 `0809号` 推算，已在 `displays.json` 诚实注明。
+- **屏幕与方点误差**：
+  - `frontType`（`front_type`）：`96×32` 点（`margin [2,2]`，`100×36 = 2.78:1` vs `0.56×0.195 m = 2.87:1`），洋红底白字 `特急 / Limited Exp.`。
+  - `frontDestination`（`front_dest`）：`112×32` 点（`margin [2,2]`，`116×36 = 3.22:1` vs `0.64×0.195 m = 3.28:1`，误差 `1.8%`），黑底白字 `淀屋橋 / Yodoyabashi`。
+  - `sideDestination`（`side_dest`）：`128×32` 方点（`4.000:1` vs `0.74×0.185 m = 4.000:1`，误差 `0.00%`；对照 `side_led_8109.jpg` 实测发光区 `1082×265 px = 4.083:1`），左洋红 `特急 Ltd. Exp.` + 右黑 `淀屋橋 Yodoyabashi`（合成自实拍色彩与点阵几何，已入 `notPhotographed`）。
+  - `premiumSideLed`（`side_led`）：`160×40` 方点（`4.000:1` vs `0.64×0.16 m = 4.000:1`，误差 `0.00%`），`特急 淀屋橋 / 1205号 指定席 12:30`（合成帧，无商业标志，已入 `notPhotographed`）。
+  - `doorLcd`（`lcd_info`）：`1024×600`，`特急 | 3号車 | 淀屋橋 よどやばし ゆき | 祇園四条-京橋-淀屋橋 | 12:30`（经 `framesheet_keihan8000.png` 核验）。
+  - `premiumDoorLcd`（`lcd_premium`）：`1280×720`，`特急 | 淀屋橋 ゆき | 6号車 12:30 | KH39 停車中 祇園四条 次は 七条` + 楼梯/电梯图标 + `8–1` 编组（高亮 `6`），无运营商标。
+
+## 11. `keihan-8000` 编组与 `2026.12.27-3` 仓外包清单
+
+`2026.12.27-1` 为首轮审片中间包，`2026.12.27-2` 为二轮整车定稿包（commit `c4a3d48e`）；最终发布与 manifest 均指向 **`2026.12.27-3`**（仅返修 `dd8800.py` `hoop_red`，源码提交 `33d71da2a777a5657db7e8e86aa5ac723cb191f3`，其余 6 节 SHA-256 与 `2026.12.27-2` 完全一致）：
+
+- 主包目录：`E:\Workteree\SENKIRO-packs\p4-fleet\keihan-8000\2026.12.27-3\`
+- 分级包目录：`E:\Workteree\SENKIRO-packs\p4-fleet-lod\keihan-8000\2026.12.27-3\`
+
+| 车体键 | 实车 | 号车 | 大小 (B) | 三角面 | 节点 | SHA-256 前 12 位 | LOD mid / far (B) |
+|---|---|---:|---:|---:|---:|---|---|
+| `lead` | 8001（Mc） | 1 | 4,262,924 | 556,368 | 55 | `c3b81b75f91c` | 908,632 / 269,280 |
+| `mid-siv` | 8101（M） | 2 | 3,737,544 | 512,394 | 34 | `c9d1eb0da738` | 511,600 / 151,056 |
+| `mid` | 8501（T，复用 3/5 号车） | 3 | 3,713,820 | 505,866 | 34 | `d8cb94af5646` | 501,828 / 145,400 |
+| `dd` | 8801（T · 双层） | 4 | 2,527,224 | 209,388 | 27 | `8d41ab6803a2` | 525,364 / 147,448 |
+| `premium` | 8551（T · Premium Car） | 6 | 2,578,548 | 191,940 | 25 | `5617f98a0aa1` | 680,708 / 145,672 |
+| `mid-pantograph` | 8151（M） | 7 | 3,818,888 | 528,842 | 37 | `6a8bc271dce2` | 535,852 / 155,324 |
+| `lead-rear` | 8051（Mc） | 8 | 4,181,584 | 539,920 | 52 | `194f2e790b93` | 884,388 / 265,020 |
+
+## 12. `keihan-8000` 两轮 40-sample Cycles 审片（实拍 / 模型 / 结论）
+
+审片图存仓外 `E:\Workteree\SENKIRO-evidence\2026-12-27\p4-fleet-keihan-8000\plates\`（共 22 张 + `framesheet_keihan8000.png` + `sheets/`）。首轮审片检出 6 项问题（`53-prem-lcd` 水平镜像、`40-dd-side` 橄榄金新月弧扁平且与内衬盒共面 Z-fighting、`43-dd-2f` 实心顶罩遮挡 2F 天花板灯带导致全暗、单开拉门上方红额墙缺口露出白色门楣、`1`/`6` 号车标压窗框、排障器略亮与金格栅为正方棋盘），全部在提交 `c4a3d48e` 修复并复渲 14 张 40-sample GPU 核验：**0 P0、0 P1 残留**。
+
+| 视角（代表图） | 实拍 | 模型（40 samples，第二轮复核） | 结论 |
+|---|---|---|---|
+| `01-front.png`, `02-quarter.png`, `04-front-detail.png`, `70-sign-front.png`, `75-lamps-head.png` | `front_8051`, `quarter_8057` | 弧形亮黑面罩平滑下探；红/金腰带顺接两侧；`特急 / Limited Exp.` 与 `淀屋橋 / Yodoyabashi` 正置锐利；上排白 LED 前照灯点亮、下排银框尾灯熄灭；无鸠标与 `KEIHAN` 字标；深灰蓝排障器 `#686f76` 贴合自然 | **PASS**（P2：排障器转角略方；顶红眉上方灰顶脊微露） |
+| `05-rear-lamps.png`, `76-lamps-tail.png` | `front_8051` | 尾端前照灯全熄、下排双红尾灯点亮；`8051` 清晰无裁切 | **PASS** |
+| `03-side.png`, `20-panto-side.png`, `30-panto-quarter.png` | RailFile `8001F` | 门上红额墙 `door_frieze_caps` 无白漏；`1`/`7` 车标居中于红柱净空；双下枠交差形受电弓完整入镜无裁切；空心 `戸袋窓` 玻璃通透；红黄清漆高光自然 | **PASS** |
+| `40-dd-side.png`, `41-dd-quarter.png`, `42-dd-1f.png`, `43-dd-2f.png` | RailFile `8801`, `dd_side`, `dd_1f`, `dd_2f` | 橄榄金新月弧 `0.80→1.80 m` 饱满顺滑、零 Z-fighting；`4` 车标与 `8801` 正置净空；1F/2F 明亮通透；第 3 轮返修（`33d71da2`）已将 `hoop_red` 移至过道侧椅背外角顶、圆心抬至 `top+0.132 m` 并加短立柱衔接、改为 24×12 无缝闭合圆环，`42-dd-1f`/`43-dd-2f` 全高清复核零穿模零断缝 | **PASS** |
+| `50-prem-side.png`, `51-prem-door.png`, `52-prem-inside.png`, `53-prem-lcd.png` | RailFile `8551`, `premium_8551`, `premium_seat`, `lcd_premium_2` | 全红车体配三金细线；45° 金色菱格单开拉门配竖椭圆窗、无商业标志；`6` 车标居中红柱净空；2+1 黑绒高背席配金球扶手、同心米毯；`53-prem-lcd` 已修正正置可读（`KH39 祇園四条`、`8–1` 高亮 `6`） | **PASS**（P2：金菱格尺寸可再细化） |
+| `07-cab.png`, `08-saloon.png` | `cab_8059`, `saloon_8505` | 棕色驾驶台配双圆形白底模拟表盘（`SPEED`、`MR / BC`）、T 型手柄与换向柄；普通客室浅灰白壁面、珊瑚红头枕、金色褶帘、灰地砖 | **PASS**（P2：右黑色听筒在棕台上对比偏低） |
+| `60-consist.png` | — | 4 节代表编组（`lead`+`dd`+`premium`+`lead-rear`）齐平连挂、色带连续 | **PASS / P2**（`common/review.py` 未自动将 `lead-rear` 绕 Y 旋 180°，尾车驾驶室朝内；单车尾端见 `05`/`76`） |
+| `71-sign-side.png`, `framesheet_keihan8000.png` | `side_led_8109`, `lcd_8505` | 侧面 `特急 Ltd. Exp. | 淀屋橋 Yodoyabashi` 正置锐利；`doorLcd` 与 `premiumSideLed` 已在 `framesheet` 核验 | **PASS**（`doorLcd` 未单独设 Cycles 室内镜头） |
+
+代表图路径（4 张）：
+- `E:\Workteree\SENKIRO-evidence\2026-12-27\p4-fleet-keihan-8000\plates\{01-front,40-dd-side,43-dd-2f,51-prem-door}.png`
+
+## 13. `keihan-8000` 验证命令与真实退出码
+
+| 命令 | 退出码 | 结果 |
+|---|---:|---|
+| `art.ps1` + `FrameSheet` | 0 | 全部贴图与 `framesheet_keihan8000.png` 生成成功（目视核验 6 帧） |
+| `build.py`（第二轮全部 7 车） | 0 | 7/7 导出成功（51s 含 `audit.py`） |
+| `audit.py`（第二轮全部 7 车逐车） | 0 | 7/7 OK（`lead`/`lead-rear` `width 2.7801, length 18.3030, cab_mfd 63/63`；其余 `2.7799, 18.2400`；门扫掠、通道、玻璃射线全过） |
+| `build.py --car dd` & `audit.py --car dd`（第 3 轮抓手返修） | 0 | `dd` 导出 4.4s，`AUDIT dd OK: 27 meshes, 4 door sweeps, 2 walkway boxes, 3 glazing rays` |
+| `pack.py`（`2026.12.27-3`，commit `33d71da2`） | 0 | 7/7 打包并更新 `p4-fleet-d2.ts`（仅 `dd` 哈希变更） |
+| `node tools/fleet-lod/build.ts --series keihan-8000 --version 2026.12.27-3` | 0 | 7/7 分级并更新 `p4-fleet-lod.ts` |
+| Khronos `gltf-validator@2.0.0-dev.3.10`（`2026.12.27-3` 全部 7 `.glb`） | 0 | 7/7 `err=0 warn=0 hint=0` |
+| `SENKIRO_PACKS_DIR=E:\Workteree\SENKIRO-packs` 下 `packages/rail-3d-assets` `npx vitest run` | 1 | **13/14 文件、368/369 用例通过，0 跳过**；`keihan-8000` 全过（`p4-fleet-spec` 48/48、`p4-fleet-glb` 84/84、`p4-fleet-lod` 中 `keihan-8000` 15/15）；唯一失败为既有分支遗留：`jr-east-e235-1000` LOD `sourceVersion` `'2026.12.26-1'` vs manifest `'2026.12.27-1'`（非本单写区，未改动） |
+| `pnpm check` & `pnpm build`（最终提交前复跑） | 0 / 0 | `biome check --error-on-warnings .`（1682 文件 0 错 0 警）+ 28/28 typecheck（8.491s）+ 28/28 build（8.837s） |
+
+## 14. `keihan-8000` 未核实 / 遗留说明
+
+- 普通车日常 `特急` 侧面全彩 LED 与 Premium Car `1205号` 侧面 LED 在 Wikimedia Commons 无正拍实图，已在 `displays.json` `notPhotographed` 中诚实标注为按实测 `4.000:1` 点阵与官方时刻表合成。
+- `doorLcd`（`lcd_info`）与 `premiumSideLed` 未单独设 Cycles 近景镜头，仅通过 `framesheet_keihan8000.png`（及 `50-prem-side.png` 远景）目视核验。
+- `60-consist.png` 因 `common/review.py` 不旋转 `lead-rear`，8 号车驾驶室朝内；未改 `common/review.py`。
+- `mid`（`8501`）同时代表 3/5 号车，`art.ps1` 已预留 `8751` 贴图位。
+- `jr-east-e235-1000` 的 `p4-fleet-lod.test.ts` 版本不匹配为既有分支状态，本单未触碰 `jr-east-e235-1000`。
