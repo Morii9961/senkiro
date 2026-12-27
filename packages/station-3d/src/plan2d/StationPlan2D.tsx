@@ -11,7 +11,14 @@ import type {
 } from '@senkiro/contracts';
 import { type CSSProperties, type KeyboardEvent, useMemo, useState } from 'react';
 import { isVerticalLinkKind } from '../graph/build.ts';
-import { linkKindLabel, nameText, passageWayLabel, placeKindLabel, t } from '../i18n.ts';
+import {
+  linkKindLabel,
+  linkWayLabel,
+  nameText,
+  passageWayLabel,
+  placeKindLabel,
+  t,
+} from '../i18n.ts';
 import {
   clampToFootprint,
   deckWalls,
@@ -94,18 +101,34 @@ const CHIP_ALONG = [
   0,
   ...[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11].flatMap((n) => [-n * 0.04, n * 0.04]),
 ];
+/** Offsets of a half-level mark along the edge it stands on, px, until it is clear. */
+const HALF_LEVEL_SHIFTS = [0, 18, -18, 36, -36, 54, -54];
 /** Offsets across the platform, px: on it first, then just beside it. */
 const CHIP_ACROSS = [0, -20, 20, -38, 38];
+
+/** Symbols of a link: its kind, or the ways a passage climbs. */
+function linkMarks({ kind, ways }: StationLink): readonly AccessKind[] {
+  if (kind === 'passage') {
+    return ways ?? [];
+  }
+  return kind === 'gate' ? [] : [kind];
+}
 
 function accessMarks(place: StationPlace, bank: readonly StationLink[]): AccessKind[] {
   if (place.kind === 'entrance') {
     return ['entrance'];
   }
-  const kinds = new Set(
-    bank.flatMap(({ kind, ways }) => (kind === 'passage' ? (ways ?? []) : kind)),
-  );
+  const kinds = new Set(bank.flatMap(linkMarks));
   const marks = ACCESS_KINDS.filter((kind) => kinds.has(kind));
   return marks.length ? marks : ['landing'];
+}
+
+/** A badge or label on the plan by its centre, px. */
+interface Box {
+  x: number;
+  y: number;
+  width: number;
+  height: number;
 }
 
 function accessBadgeWidth(marks: readonly AccessKind[]) {
@@ -168,17 +191,13 @@ export function StationPlan2D({
     () => new Map(dataset.places.map((place) => [place.id, place])),
     [dataset.places],
   );
-  // Ramps and moving walkways join the legend only where one changes floors.
-  const shownKinds = new Set<AccessKind>([
-    'stairs',
-    'escalator',
-    'elevator',
-    ...dataset.links.flatMap((link) =>
-      joinsFloors(link, placeById, floorOf)
-        ? (link.ways ?? []).flatMap((way) => (way === 'steps' ? [] : way))
-        : [],
-    ),
-  ]);
+  // The legend lists what this floor has: ways to other floors, and half-level ones within it.
+  const shownKinds = new Set<AccessKind>(
+    dataset.links.flatMap((link) => {
+      const ends = [link.fromPlaceId, link.toPlaceId].flatMap((id) => placeById.get(id) ?? []);
+      return ends.some(({ levelId }) => floorOf(levelId) === floor) ? linkMarks(link) : [];
+    }),
+  );
   const routePoints = useMemo(
     () => (route ? buildRoutePoints(dataset, route) : []),
     [dataset, route],
@@ -361,6 +380,40 @@ export function StationPlan2D({
     );
   }
 
+  function badge(
+    { x, y }: { x: number; y: number },
+    marks: readonly AccessKind[],
+    fill: string,
+    isSelected: boolean,
+  ) {
+    const badgeWidth = accessBadgeWidth(marks);
+    return (
+      <>
+        <rect
+          x={x - badgeWidth / 2}
+          y={y - 8}
+          width={badgeWidth}
+          height={16}
+          rx={3}
+          fill={fill}
+          stroke={isSelected ? palette.selection : palette.panel}
+          strokeWidth={1}
+        />
+        {marks.map((kind, index) => (
+          <g
+            key={kind}
+            data-plan-symbol={kind}
+            transform={`translate(${x - badgeWidth / 2 + 2 + index * 13} ${y - 6})`}
+            style={{ color: '#ffffff' }}
+            pointerEvents="none"
+          >
+            <AccessSymbol kind={kind} />
+          </g>
+        ))}
+      </>
+    );
+  }
+
   function accessPosition(place: StationPlace, bank: StationLink[]) {
     const shown =
       bank.find((link) => link.id === selectedId || onRoute.has(link.id)) ??
@@ -379,7 +432,6 @@ export function StationPlan2D({
     const { shown, real } = accessPosition(place, bank);
     const p = projection.point(real);
     const marks = accessMarks(place, bank);
-    const badgeWidth = accessBadgeWidth(marks);
     const id = shown?.id ?? place.id;
     const title = shown
       ? (nameText(shown.names, locale) ?? linkKindLabel(locale, shown.kind))
@@ -408,27 +460,7 @@ export function StationPlan2D({
         onKeyDown={chooseKey(id)}
         style={{ cursor: 'pointer' }}
       >
-        <rect
-          x={p.x - badgeWidth / 2}
-          y={p.y - 8}
-          width={badgeWidth}
-          height={16}
-          rx={3}
-          fill={fill}
-          stroke={selectedId === id ? palette.selection : palette.panel}
-          strokeWidth={1}
-        />
-        {marks.map((kind, index) => (
-          <g
-            key={kind}
-            data-plan-symbol={kind}
-            transform={`translate(${p.x - badgeWidth / 2 + 2 + index * 13} ${p.y - 6})`}
-            style={{ color: '#ffffff' }}
-            pointerEvents="none"
-          >
-            <AccessSymbol kind={kind} />
-          </g>
-        ))}
+        {badge(p, marks, fill, selectedId === id)}
         <title>
           {bank.length > 1
             ? bank
@@ -436,6 +468,82 @@ export function StationPlan2D({
                 .join(' · ')
             : title}
         </title>
+      </g>
+    );
+  }
+
+  /** Steps, ramps and the like within this floor, each set where its two places meet. */
+  function halfLevels(ids: ReadonlySet<string>, projection: PanelProjection, taken: Box[]) {
+    const boxes = [...taken];
+    return dataset.links.flatMap((link) => {
+      const a = placeById.get(link.fromPlaceId);
+      const b = placeById.get(link.toPlaceId);
+      if (
+        link.kind !== 'passage' ||
+        !link.ways?.length ||
+        !a ||
+        !b ||
+        !ids.has(a.id) ||
+        !ids.has(b.id) ||
+        floorOf(a.levelId) !== floorOf(b.levelId)
+      ) {
+        return [];
+      }
+      const kinds = new Set(link.ways);
+      const marks = ACCESS_KINDS.filter((kind) => kind !== 'stairs' && kinds.has(kind));
+      const [start, end] = linkPorts(link, a, b);
+      const from = projection.point(start);
+      const to = projection.point(end);
+      const [p, q] = [projection.point(a.anchor), projection.point(b.anchor)];
+      const sideways = Math.abs(p.x - q.x) > Math.abs(p.y - q.y);
+      const size = { width: accessBadgeWidth(marks), height: 16 };
+      const spots = HALF_LEVEL_SHIFTS.map((shift) => ({
+        ...size,
+        x: (from.x + to.x) / 2 + (sideways ? 0 : shift),
+        y: (from.y + to.y) / 2 + (sideways ? shift : 0),
+      }));
+      const spot =
+        spots.find((one) =>
+          boxes.every(
+            (other) =>
+              Math.abs(one.x - other.x) >= (one.width + other.width) / 2 ||
+              Math.abs(one.y - other.y) >= (one.height + other.height) / 2,
+          ),
+        ) ?? spots[0];
+      if (!spot) {
+        return [];
+      }
+      boxes.push(spot);
+      return [{ link, marks, box: spot }];
+    });
+  }
+
+  function halfLevel({ link, marks, box }: ReturnType<typeof halfLevels>[number]) {
+    const title = [nameText(link.names, locale), linkWayLabel(locale, link.kind, link.ways)]
+      .filter(Boolean)
+      .join(' · ');
+    return (
+      // biome-ignore lint/a11y/useSemanticElements: An interactive map feature must be an SVG group.
+      <g
+        key={link.id}
+        data-link-id={link.id}
+        data-kind="passage"
+        data-plan-half-level=""
+        role="button"
+        tabIndex={0}
+        aria-pressed={selectedId === link.id}
+        aria-label={title}
+        onClick={choose(link.id)}
+        onKeyDown={chooseKey(link.id)}
+        style={{ cursor: 'pointer' }}
+      >
+        {badge(
+          box,
+          marks,
+          onRoute.has(link.id) ? palette.route : palette.vertical,
+          selectedId === link.id,
+        )}
+        <title>{title}</title>
       </g>
     );
   }
@@ -459,14 +567,13 @@ export function StationPlan2D({
     return strokes;
   }
 
-  function labels(
+  /** Room the access badges take, px. */
+  function accessBoxes(
     places: StationPlace[],
     projection: PanelProjection,
     bank: ReadonlyMap<SkId<'place'>, StationLink[]>,
-    strokes: ReturnType<typeof course>,
-  ) {
-    const fallback: StationPlace[] = [];
-    const occupied = places.flatMap((place) => {
+  ): Box[] {
+    return places.flatMap((place) => {
       const links = bank.get(place.id);
       if (!links && place.kind !== 'entrance' && place.kind !== 'landing') {
         return [];
@@ -479,6 +586,16 @@ export function StationPlan2D({
         },
       ];
     });
+  }
+
+  function labels(
+    places: StationPlace[],
+    projection: PanelProjection,
+    strokes: ReturnType<typeof course>,
+    badges: readonly Box[],
+  ) {
+    const fallback: StationPlace[] = [];
+    const occupied = [...badges];
     const routeBounds = strokes.flatMap((stroke) =>
       stroke.flatMap((b, index) => {
         const a = stroke[index - 1];
@@ -693,7 +810,12 @@ export function StationPlan2D({
       }
     }
     const strokes = course(extent, projection);
-    const { ordinary, chips, fallback } = labels(places, projection, bank, strokes);
+    const accessRoom = accessBoxes(places, projection, bank);
+    const half = halfLevels(ids, projection, accessRoom);
+    const { ordinary, chips, fallback } = labels(places, projection, strokes, [
+      ...accessRoom,
+      ...half.map(({ box }) => box),
+    ]);
     const drawing = (
       <>
         {floorSpans
@@ -774,6 +896,7 @@ export function StationPlan2D({
           )
           .map((link) => gate(link, projection))}
         {ordinary}
+        {half.map(halfLevel)}
         {places.map((place) => access(place, bank.get(place.id) ?? [], projection))}
         {chips}
         {endpoints.map(({ id, point, label: endLabel }) => {
@@ -1011,7 +1134,7 @@ export function StationPlan2D({
               <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true">
                 <AccessSymbol kind={kind} />
               </svg>
-              {kind === 'ramp' || kind === 'moving_walkway'
+              {kind === 'ramp' || kind === 'moving_walkway' || kind === 'steps'
                 ? passageWayLabel(locale, kind)
                 : linkKindLabel(locale, kind)}
             </li>

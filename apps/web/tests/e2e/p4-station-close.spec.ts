@@ -140,3 +140,32 @@ for (const [lang, label] of Object.entries(LABELS)) {
     await expect(drawer(page)).toHaveCount(0);
   });
 }
+
+test('the plan behind a borrowed paid area opens over fullscreen and leaves close reachable', async ({
+  page,
+}) => {
+  await page.goto(
+    '/?hub=ikebukuro&stepFree=true&hubFrom=sk:place:ikebukuro:jr-east-platform-3-4&hubTo=sk:place:ikebukuro:west-exit-south',
+  );
+  const notice = page.locator('[data-route-via-paid-area]');
+  await expect(notice).toHaveAttribute('data-route-via-paid-area', 'drawn_on_operator_plan', {
+    timeout: 30_000,
+  });
+  await expect(notice).toContainText('东武铁道的站内图画出了这条路线');
+  await enter(page).click();
+  await expect(exit(page)).toBeVisible();
+  const sources = page.getByRole('dialog', { name: '来源', exact: true });
+  await notice.getByRole('button', { name: '查看来源' }).click();
+  await expect(sources.getByRole('listitem')).toHaveCount(1);
+  await sources.getByRole('button', { name: '关闭', exact: true }).click();
+  await expect(sources).toHaveCount(0);
+  // Escape leaves the sources only, not fullscreen.
+  await notice.getByRole('button', { name: '查看来源' }).click();
+  await expect(sources).toBeVisible();
+  await page.keyboard.press('Escape');
+  await expect(sources).toHaveCount(0);
+  await expect(exit(page)).toBeVisible();
+  await expectHeaderReachable(page, 'after the sources');
+  await close(page).click();
+  await expect(drawer(page)).toHaveCount(0);
+});
