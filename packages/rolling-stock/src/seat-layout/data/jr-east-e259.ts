@@ -257,8 +257,8 @@ export const JR_EAST_E259_BOOK: SeatLayoutBook = {
         'Narita Express / Shiosai, 6 cars',
       ),
       ends: {
-        left: text('东京·新宿方向', '東京・新宿方面', 'Tokyo / Shinjuku'),
-        right: text('成田机场·铫子方向', '成田空港・銚子方面', 'Narita Airport / Chōshi'),
+        left: text('东京·新宿', '東京・新宿', 'Tokyo / Shinjuku'),
+        right: text('成田机场·铫子', '成田空港・銚子', 'Narita Airport / Chōshi'),
       },
       cars: [
         car(1, 'e259-car1', 'クハE258'),
@@ -291,6 +291,10 @@ export const JR_EAST_E259_BOOK: SeatLayoutBook = {
         '公式座席PDF未閲覧。荷物棚寸法と5号車車いす席の正式席番は未確認。',
         'Official seat PDFs were not read; exact luggage-rack widths and the car 5 wheelchair seat number remain unverified.',
       ),
+      checked: [
+        'https://ja.wikipedia.org/wiki/JR東日本E259系電車',
+        'https://commons.wikimedia.org/wiki/File:JRE_Kuha-E258-15_Inside.jpg',
+      ],
     },
   ],
 };

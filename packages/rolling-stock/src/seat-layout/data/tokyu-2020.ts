@@ -211,8 +211,8 @@ export const TOKYU_2020_BOOK: SeatLayoutBook = {
       id: 'tokyu-2020-10car',
       names: text('田园都市线 10 节编组', '田園都市線 10両編成', 'Den-en-toshi Line, 10 cars'),
       ends: {
-        left: text('中央林间方向', '中央林間方面', 'Chūō-Rinkan'),
-        right: text('涩谷·押上方向', '渋谷・押上方面', 'Shibuya / Oshiage'),
+        left: text('中央林间', '中央林間', 'Chūō-Rinkan'),
+        right: text('涩谷·押上', '渋谷・押上', 'Shibuya / Oshiage'),
       },
       cars: [
         car(1, 'tokyu-2020-lead-left', '2120'),
@@ -247,6 +247,11 @@ export const TOKYU_2020_BOOK: SeatLayoutBook = {
         '東急公式サイト403のため逐車座席数・6人掛け位置・窓割が未確認。',
         'Official Tokyu site returned HTTP 403; per-car seat counts, 6-seat bay locations and window layouts remain unverified.',
       ),
+      checked: [
+        'https://ja.wikipedia.org/wiki/東急2020系電車',
+        'https://www.tokyu.co.jp/railway/guide/vehicle/2020.html',
+        'https://dkkawachi.web.fc2.com/rail_photograph/tokyu/tokyu_6020-04.html',
+      ],
     },
   ],
 };

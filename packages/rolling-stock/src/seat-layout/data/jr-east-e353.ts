@@ -310,8 +310,8 @@ export const JR_EAST_E353_BOOK: SeatLayoutBook = {
         'Azusa / Kaiji, 9-car basic (cars 4–12)',
       ),
       ends: {
-        left: text('东京·新宿方向', '東京・新宿方面', 'Tokyo / Shinjuku'),
-        right: text('松本·南小谷方向', '松本・南小谷方面', 'Matsumoto / Minami-Otari'),
+        left: text('东京·新宿', '東京・新宿', 'Tokyo / Shinjuku'),
+        right: text('松本·南小谷', '松本・南小谷', 'Matsumoto / Minami-Otari'),
       },
       cars: [
         car(4, 'e353-lead-left', 'クハE353'),
@@ -342,8 +342,8 @@ export const JR_EAST_E353_BOOK: SeatLayoutBook = {
         'Fuji Excursion / attached, 3 cars (cars 1–3)',
       ),
       ends: {
-        left: text('东京·新宿方向', '東京・新宿方面', 'Tokyo / Shinjuku'),
-        right: text('河口湖·松本方向', '河口湖・松本方面', 'Kawaguchiko / Matsumoto'),
+        left: text('东京·新宿', '東京・新宿', 'Tokyo / Shinjuku'),
+        right: text('河口湖·松本', '河口湖・松本', 'Kawaguchiko / Matsumoto'),
       },
       cars: [
         car(1, 'e353-lead-left', 'クモハE353'),
@@ -371,6 +371,10 @@ export const JR_EAST_E353_BOOK: SeatLayoutBook = {
         '公式PDF未閲覧。ドア幅・号車別定員・窓割・一部トイレ位置は未確認。',
         'Official JR East PDFs were not read; door width, per-car ordinary counts, window positions and minor toilets remain unverified.',
       ),
+      checked: [
+        'https://ja.wikipedia.org/wiki/JR東日本E353系電車',
+        'https://commons.wikimedia.org/wiki/File:JRE_Saro-E353-9_Inside.jpg',
+      ],
     },
   ],
 };

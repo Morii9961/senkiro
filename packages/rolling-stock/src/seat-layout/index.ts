@@ -39,9 +39,9 @@ import { N700S_BOOK } from './data/n700s.ts';
 import { ODAKYU_70000_BOOK } from './data/odakyu-70000.ts';
 import { OSAKA_METRO_400_BOOK } from './data/osaka-metro-400.ts';
 import { SHINKANSEN_E5_H5_BOOK } from './data/shinkansen-e5-h5.ts';
+import { TOKYO_METRO_2000_BOOK } from './data/tokyo-metro-2000.ts';
 import { TOKYO_METRO_17000_BOOK } from './data/tokyo-metro-17000.ts';
 import { TOKYO_METRO_18000_BOOK } from './data/tokyo-metro-18000.ts';
-import { TOKYO_METRO_2000_BOOK } from './data/tokyo-metro-2000.ts';
 import { TOKYU_2020_BOOK } from './data/tokyu-2020.ts';
 import { YOKOHAMA_Y500_BOOK } from './data/yokohama-y500.ts';
 

@@ -159,8 +159,8 @@ export const TOKYO_METRO_2000_BOOK: SeatLayoutBook = {
       id: 'metro-2000-6car',
       names: text('丸之内线 6 节编组', '丸ノ内線 6両編成', 'Marunouchi Line, 6 cars'),
       ends: {
-        left: text('荻洼·方南町方向', '荻窪・方南町方面', 'Ogikubo / Hōnanchō'),
-        right: text('池袋方向', '池袋方面', 'Ikebukuro'),
+        left: text('荻洼·方南町', '荻窪・方南町', 'Ogikubo / Hōnanchō'),
+        right: text('池袋', '池袋', 'Ikebukuro'),
       },
       cars: [
         car(1, 'metro-2000-lead-left', '2000'),
@@ -191,6 +191,10 @@ export const TOKYO_METRO_2000_BOOK: SeatLayoutBook = {
         '公式サイト403のため、定員752/792差（40人）・丸窓位置・ドア幅・優先席位置は未確認。',
         'Official site returned HTTP 403; the 752 vs 792 total-capacity discrepancy (40 passengers), round windows, door width and orange priority-seat placements remain unverified.',
       ),
+      checked: [
+        'https://ja.wikipedia.org/wiki/東京メトロ2000系電車',
+        'https://www.tokyometro.jp/corporate/enterprise/passenger_rail/cars/working/marunouchi_2000/index.html',
+      ],
     },
   ],
 };

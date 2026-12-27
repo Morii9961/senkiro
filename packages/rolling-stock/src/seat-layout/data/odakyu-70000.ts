@@ -284,8 +284,8 @@ export const ODAKYU_70000_BOOK: SeatLayoutBook = {
       id: 'odakyu-70000-7car',
       names: text('浪漫特快 GSE 7 节编组', 'ロマンスカーGSE 7両編成', 'Romancecar GSE, 7 cars'),
       ends: {
-        left: text('小田原·箱根汤本方向', '小田原・箱根湯本方面', 'Odawara / Hakone-Yumoto'),
-        right: text('新宿方向', '新宿方面', 'Shinjuku'),
+        left: text('小田原·箱根汤本', '小田原・箱根湯本', 'Odawara / Hakone-Yumoto'),
+        right: text('新宿', '新宿', 'Shinjuku'),
       },
       cars: [
         car(1, 'odakyu-70000-car1', 'クハ70050'),
@@ -317,6 +317,11 @@ export const ODAKYU_70000_BOOK: SeatLayoutBook = {
         '`GSE_70000.pdf` の席番・座標は未転記。ドア位置は片開き1か所/両として推定。',
         'Seat numbers and coordinates from `GSE_70000.pdf` were not transcribed directly; door positions are inferred.',
       ),
+      checked: [
+        'https://ja.wikipedia.org/wiki/小田急70000形電車',
+        'https://www.odakyu.jp/romancecar/features/line_up/70000/seat/pdf/GSE_70000.pdf',
+        'https://response.jp/article/2017/12/06/303406.html',
+      ],
     },
   ],
 };

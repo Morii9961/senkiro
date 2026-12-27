@@ -343,12 +343,8 @@ export const JR_EAST_E233_3000_BOOK: SeatLayoutBook = {
         'Tōkaidō / Shōnan-Shinjuku, 10-car basic',
       ),
       ends: {
-        left: text('沼津·小田原方向', '沼津・小田原方面', 'Numazu / Odawara'),
-        right: text(
-          '东京·宇都宫·高崎方向',
-          '東京・宇都宮・高崎方面',
-          'Tokyo / Utsunomiya / Takasaki',
-        ),
+        left: text('沼津·小田原', '沼津・小田原', 'Numazu / Odawara'),
+        right: text('东京·宇都宫·高崎', '東京・宇都宮・高崎', 'Tokyo / Utsunomiya / Takasaki'),
       },
       cars: [
         car(1, 'e233-3000-lead-toilet-cross', 'クハE232-3000'),
@@ -382,8 +378,8 @@ export const JR_EAST_E233_3000_BOOK: SeatLayoutBook = {
         'Tōkaidō / Shōnan-Shinjuku, 5-car attached',
       ),
       ends: {
-        left: text('东京·小田原方向', '東京・小田原方面', 'Tokyo / Odawara'),
-        right: text('前桥·小金井方向', '前橋・小金井方面', 'Maebashi / Koganei'),
+        left: text('东京·小田原', '東京・小田原', 'Tokyo / Odawara'),
+        right: text('前桥·小金井', '前橋・小金井', 'Maebashi / Koganei'),
       },
       cars: [
         car(11, 'e233-3000-lead-toilet-cross', 'クハE232-3500'),
@@ -413,6 +409,10 @@ export const JR_EAST_E233_3000_BOOK: SeatLayoutBook = {
         '公式形式図・号車別定員表は未閲覧。ボックス席数とグリーン車配置は推定。',
         'Official floor plans and per-car capacities were not read; box-bay counts and Green car layouts are inferred.',
       ),
+      checked: [
+        'https://ja.wikipedia.org/wiki/JR東日本E233系電車',
+        'https://commons.wikimedia.org/wiki/File:JRE_E233-3000_Semi-Cross-Seat.jpg',
+      ],
     },
   ],
 };

@@ -166,8 +166,8 @@ export const TOKYO_METRO_17000_BOOK: SeatLayoutBook = {
         'Yūrakuchō / Fukutoshin, 10 cars',
       ),
       ends: {
-        left: text('新木场·元町中华街方向', '新木場・元町・中華街方面', 'Shin-Kiba / Motomachi'),
-        right: text('和光市·小手指方向', '和光市・小手指方面', 'Wakōshi / Kotesashi'),
+        left: text('新木场·元町中华街', '新木場・元町・中華街', 'Shin-Kiba / Motomachi'),
+        right: text('和光市·小手指', '和光市・小手指', 'Wakōshi / Kotesashi'),
       },
       cars: [
         car(1, 'metro-17000-lead-left', '17100'),
@@ -188,8 +188,8 @@ export const TOKYO_METRO_17000_BOOK: SeatLayoutBook = {
       id: 'metro-17000-8car',
       names: text('副都心线 8 节编组', '副都心線 8両編成', 'Fukutoshin Line, 8 cars'),
       ends: {
-        left: text('元町·中华街方向', '元町・中華街方面', 'Motomachi-Chūkagai'),
-        right: text('和光市方向', '和光市方面', 'Wakōshi'),
+        left: text('元町·中华街', '元町・中華街', 'Motomachi-Chūkagai'),
+        right: text('和光市', '和光市', 'Wakōshi'),
       },
       cars: [
         car(1, 'metro-17000-lead-left', '17180'),
@@ -215,6 +215,10 @@ export const TOKYO_METRO_17000_BOOK: SeatLayoutBook = {
         '公式サイト403のため、ドア幅・逐車座席数・窓割・フリースペース位置が未確認。',
         'Official site returned HTTP 403; door width, per-car seat counts, windows and free-space sides remain unverified.',
       ),
+      checked: [
+        'https://ja.wikipedia.org/wiki/東京メトロ17000系電車',
+        'https://www.tokyometro.jp/corporate/enterprise/passenger_rail/cars/working/yurakucho_17000/index.html',
+      ],
     },
   ],
 };

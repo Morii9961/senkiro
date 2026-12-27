@@ -206,8 +206,8 @@ export const YOKOHAMA_Y500_BOOK: SeatLayoutBook = {
       id: 'y500-8car',
       names: text('港未来线 8 节编组', 'みなとみらい線 8両編成', 'Minatomirai Line, 8 cars'),
       ends: {
-        left: text('涩谷方向', '渋谷方面', 'Shibuya'),
-        right: text('元町·中华街方向', '元町・中華街方面', 'Motomachi-Chūkagai'),
+        left: text('涩谷', '渋谷', 'Shibuya'),
+        right: text('元町·中华街', '元町・中華街', 'Motomachi-Chūkagai'),
       },
       cars: [
         car(1, 'y500-lead-left', 'クハY510'),
@@ -240,6 +240,10 @@ export const YOKOHAMA_Y500_BOOK: SeatLayoutBook = {
         '公式平面図未閲覧。連結面長と車体長の区別、車いすスペースの海山向きは未確認。',
         'Official floor plans were not read; coupled vs body length distinction and side of wheelchair spaces remain unverified.',
       ),
+      checked: [
+        'https://ja.wikipedia.org/wiki/横浜高速鉄道Y500系電車',
+        'https://dkkawachi.web.fc2.com/rail_photograph/tokyu/tokyu_5000_g2.html',
+      ],
     },
   ],
 };

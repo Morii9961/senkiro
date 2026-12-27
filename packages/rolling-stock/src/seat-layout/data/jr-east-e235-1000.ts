@@ -316,8 +316,8 @@ export const JR_EAST_E235_1000_BOOK: SeatLayoutBook = {
         'Yokosuka / Sōbu Rapid, 11-car basic (F set)',
       ),
       ends: {
-        left: text('久里滨·逗子方向', '久里浜・逗子方面', 'Kurihama / Zushi'),
-        right: text('千叶·成田机场方向', '千葉・成田空港方面', 'Chiba / Narita Airport'),
+        left: text('久里滨·逗子', '久里浜・逗子', 'Kurihama / Zushi'),
+        right: text('千叶·成田机场', '千葉・成田空港', 'Chiba / Narita Airport'),
       },
       cars: [
         car(1, 'e235-1000-lead-toilet', 'クハE234-1000'),
@@ -352,8 +352,8 @@ export const JR_EAST_E235_1000_BOOK: SeatLayoutBook = {
         'Yokosuka / Sōbu Rapid, 4-car attached (J set)',
       ),
       ends: {
-        left: text('久里滨方向', '久里浜方面', 'Kurihama'),
-        right: text('千叶方向', '千葉方面', 'Chiba'),
+        left: text('久里滨', '久里浜', 'Kurihama'),
+        right: text('千叶', '千葉', 'Chiba'),
       },
       cars: [
         car(1, 'e235-1000-lead-toilet', 'クハE234-1100'),
@@ -382,6 +382,11 @@ export const JR_EAST_E235_1000_BOOK: SeatLayoutBook = {
         'JR東日本の正式形式図は未閲覧。グリーン車平屋部の2席欠番位置および正確な席番は未確認。',
         'Official JR East floor plans were not read; exact positions of the 2 blank flat-end seats and seat numbers in the Green cars remain unverified.',
       ),
+      checked: [
+        'https://ja.wikipedia.org/wiki/JR東日本E235系電車',
+        'https://news.mynavi.jp/article/20201212-e2351000photo/',
+        'https://odekake.life/jreast_e235-1000/',
+      ],
     },
   ],
 };

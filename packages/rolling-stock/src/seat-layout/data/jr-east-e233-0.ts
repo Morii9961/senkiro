@@ -246,8 +246,8 @@ export const JR_EAST_E233_0_BOOK: SeatLayoutBook = {
         'Chūō Rapid, 12 cars (with double-deck Green)',
       ),
       ends: {
-        left: text('东京方向', '東京方面', 'Tokyo'),
-        right: text('高尾·大月方向', '高尾・大月方面', 'Takao / Ōtsuki'),
+        left: text('东京', '東京', 'Tokyo'),
+        right: text('高尾·大月', '高尾・大月', 'Takao / Ōtsuki'),
       },
       cars: [
         car(1, 'e233-0-lead-car1', 'クハE233-0'),
@@ -288,6 +288,10 @@ export const JR_EAST_E233_0_BOOK: SeatLayoutBook = {
         'JR東日本の形式図および改造後の号車別定員表は未閲覧。グリーン車席番と窓位置は未確認。',
         'Official JR East drawings and post-retrofit per-car capacities were not read; Green car seat numbers and window positions are omitted.',
       ),
+      checked: [
+        'https://ja.wikipedia.org/wiki/JR東日本E233系電車',
+        'https://commons.wikimedia.org/wiki/File:JRE_Series-E233-0_4-Green-cars.jpg',
+      ],
     },
   ],
 };

@@ -169,8 +169,8 @@ export const TOKYO_METRO_18000_BOOK: SeatLayoutBook = {
       id: 'metro-18000-10car',
       names: text('半藏门线 10 节编组', '半蔵門線 10両編成', 'Hanzōmon Line, 10 cars'),
       ends: {
-        left: text('涩谷·中央林间方向', '渋谷・中央林間方面', 'Shibuya / Chūō-Rinkan'),
-        right: text('押上·久喜方向', '押上・久喜方面', 'Oshiage / Kuki'),
+        left: text('涩谷·中央林间', '渋谷・中央林間', 'Shibuya / Chūō-Rinkan'),
+        right: text('押上·久喜', '押上・久喜', 'Oshiage / Kuki'),
       },
       cars: [
         car(1, 'metro-18000-lead-left', '18100'),
@@ -200,6 +200,10 @@ export const TOKYO_METRO_18000_BOOK: SeatLayoutBook = {
         '公式サイト403のため先頭車45席内訳・ドア幅・優先席が未確認。',
         'Official site returned HTTP 403; lead car 45-seat split, door width and priority seats remain unverified.',
       ),
+      checked: [
+        'https://ja.wikipedia.org/wiki/東京メトロ18000系電車',
+        'https://www.tokyometro.jp/corporate/enterprise/passenger_rail/cars/working/hanzomon_18000/index.html',
+      ],
     },
   ],
 };
