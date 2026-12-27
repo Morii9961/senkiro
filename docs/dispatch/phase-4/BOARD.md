@@ -2,7 +2,7 @@
 
 > 由 `render-board.mjs` 从 `board.json` 生成，不要手改本文件。
 
-更新时间：2026-12-27 16:00 · 集成线：`integration/phase-4` · 主控：P4-Coord (Claude Opus 5.6)
+更新时间：2026-12-27 16:13 · 集成线：`integration/phase-4` · 主控：P4-Coord (Claude Opus 5.6)
 
 共 50 单：等前置 3 · 进行中 11 · 已合入 36
 
@@ -63,7 +63,7 @@
 | [P4-S6-G3](s6-g-hubs.md) | 池袋站内 3D | Claude | Opus 5.6 · High | `claude/p4-hub-ikebukuro-d13e31` | P4-S6-D1、P4-W0-R6 | 已合入 `0766178` | 只走电梯时三个出口借道西武或东武付费区，照官方无障碍路线建，测试逐个点名 |
 | [P4-S6-G4](s6-g-hubs.md) | 涩谷站内 3D | Claude | Opus 5.6 · XHigh | `claude/p4-hub-shibuya-aee380` | P4-S6-D1、P4-W0-R6 | 已合入 `69dd2a1` | B2F 与 B3F 之间的坡道和动く歩道缺契约类型，没有建模；公共录入工具的两个转出文件已删除 |
 | P4-W0-R7 | 二十款车的照片与参数缺口 | Gemini | Gemini Helium · High | `feat/p4-w0-fleet-d-gaps` | P4-W0-R4、P4-W0-R5 | 已合入 `95611ac` |  |
-| [P4-FIX1](fix1-station-close.md) | 站内 3D 关闭按钮被遮挡与字体缺字 | Claude | Opus 5.6 · High | `claude/p4-fix1-station-close-6b0a87` | P4-S6-F、P4-S7 | 已合入 `23310c7` | 3D 组 30 条全过后合入 |
+| [P4-FIX1](fix1-station-close.md) | 站内 3D 关闭按钮被遮挡与字体缺字 | Claude | Opus 5.6 · High | `claude/p4-fix1-station-close-6b0a87` | P4-S6-F、P4-S7 | 已合入 `2263630` | 3D 组 30 条全过后合入 |
 | [P4-S6-H](codex-compute.md) | 神户与函馆城市包（没有 PLATEAU） | Claude | Opus 5.6 · High | `claude/p4-city-no-plateau` | P4-S6-I | 等前置 | 等 S6-I 的水面处理合入。神户 DSM 许可不明确就不用，改按 OSM 层数估高并标注 |
 
 ## W5 · 三主控并行

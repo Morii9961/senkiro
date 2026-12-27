@@ -5,7 +5,7 @@
   "integration_branch": "integration/phase-4",
   "integration_worktree": "E:/SENKIRO/worktrees/integration-phase-4",
   "fork": "38ba910",
-  "updated_at": "2026-12-27T16:00:31+08:00",
+  "updated_at": "2026-12-27T16:13:47+08:00",
   "units": [
     {
       "id": "P4-W0-S1",
@@ -932,8 +932,8 @@
       "note": "3D 组 30 条全过后合入",
       "launch": "8525b5e",
       "session": "local_68c60ce4-603c-4dd1-8200-bf2680e5acb3",
-      "head": "9c6657b",
-      "merge": "23310c7"
+      "head": "9acd14e",
+      "merge": "2263630"
     },
     {
       "id": "P4-S6-H",
