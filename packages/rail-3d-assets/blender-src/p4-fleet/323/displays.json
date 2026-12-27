@@ -154,9 +154,9 @@
       "nodes": ["sign_type_front"],
       "material": "front_type",
       "kind": "led",
-      "dots": [48, 32],
-      "dotPx": 22,
-      "counted": "Front type panel measured W/H ~1.53 on upright front_ls01.jpg; modelled as 48x32 (1.50:1) coarse full-color matrix matching visible dot scale.",
+      "dots": [96, 64],
+      "dotPx": 12,
+      "counted": "Front type panel measured W/H ~1.53 on upright front_ls01.jpg; exact dot count unconfirmed in photo, modelled at 96x64 (1.50:1) to keep strokes and macrons crisp.",
       "default": "local",
       "rotation": ["local"],
       "frames": {
@@ -168,13 +168,13 @@
           "seconds": null,
           "source": ["front-ls01", "quarter-ls21", "tail-ls20"],
           "zones": [
-            { "rect": [2, 2, 16, 16], "color": "eb3c2f" },
-            { "rect": [0, 20, 48, 12], "color": "eb3c2f" }
+            { "rect": [4, 4, 32, 32], "color": "eb3c2f" },
+            { "rect": [0, 40, 96, 24], "color": "eb3c2f" }
           ],
           "text": [
-            { "s": "O", "font": "en", "box": [5, 4, 10, 12], "ink": "W" },
-            { "s": "普通", "font": "jp", "box": [20, 3, 26, 14], "ink": "W" },
-            { "s": "Local", "font": "en", "box": [10, 22, 28, 8], "ink": "W" }
+            { "s": "O", "font": "en", "box": [10, 8, 20, 24], "ink": "W" },
+            { "s": "普通", "font": "jp", "box": [40, 6, 52, 28], "ink": "W" },
+            { "s": "Local", "font": "en", "box": [20, 44, 56, 16], "ink": "W" }
           ]
         }
       }
@@ -183,9 +183,9 @@
       "nodes": ["sign_dest_front"],
       "material": "destination",
       "kind": "led",
-      "dots": [48, 32],
-      "dotPx": 22,
-      "counted": "Right windscreen destination panel measured W/H ~1.53 on front_ls01.jpg; modelled as 48x32 (1.50:1) full-color LED.",
+      "dots": [96, 64],
+      "dotPx": 12,
+      "counted": "Right windscreen destination panel measured W/H ~1.53 on front_ls01.jpg; exact dot count unconfirmed in photo, modelled at 96x64 (1.50:1) to keep kanji, English stems and macrons crisp.",
       "default": "loop",
       "rotation": ["loop"],
       "frames": {
@@ -197,9 +197,9 @@
           "seconds": null,
           "source": ["quarter-ls21", "roof-ls13"],
           "text": [
-            { "s": "大阪", "font": "jp", "box": [3, 5, 16, 11], "ink": "W" },
-            { "s": "環状線", "font": "jp", "box": [20, 3, 26, 15], "ink": "W" },
-            { "s": "Ōsaka Loop Line", "font": "enc", "box": [2, 22, 44, 6], "ink": "W" }
+            { "s": "大阪", "font": "jp", "box": [4, 10, 32, 22], "ink": "W" },
+            { "s": "環状線", "font": "jp", "box": [38, 6, 54, 30], "ink": "W" },
+            { "s": "Ōsaka Loop Line", "font": "enc", "box": [3, 42, 90, 15], "ink": "W" }
           ]
         },
         "oji": {
@@ -210,8 +210,8 @@
           "seconds": null,
           "source": ["front-oji"],
           "text": [
-            { "s": "王寺", "font": "jp", "box": [8, 3, 32, 16], "ink": "W" },
-            { "s": "Ōji", "font": "en", "box": [18, 22, 12, 7], "ink": "W" }
+            { "s": "王寺", "font": "jp", "box": [16, 6, 64, 32], "ink": "W" },
+            { "s": "Ōji", "font": "en", "box": [34, 41, 28, 17], "ink": "W" }
           ]
         }
       }
@@ -246,8 +246,8 @@
             { "s": "O", "font": "en", "box": [7, 4, 10, 11], "ink": "W" },
             { "s": "普通", "font": "jp", "box": [24, 1, 36, 16], "ink": "W" },
             { "s": "大阪環状線", "font": "jp", "box": [66, 1, 74, 16], "ink": "W" },
-            { "s": "Local", "font": "en", "box": [18, 22, 32, 7], "ink": "W" },
-            { "s": "Ōsaka Loop Line", "font": "enr", "box": [69, 20, 70, 10], "ink": "V" },
+            { "s": "Local", "font": "en", "box": [17, 21, 34, 9], "ink": "W" },
+            { "s": "Ōsaka Loop Line", "font": "en", "box": [68, 19, 73, 12], "ink": "V" },
             { "s": "1", "font": "en", "box": [145, 8, 10, 16], "ink": "W" }
           ]
         },
@@ -293,8 +293,8 @@
             { "s": "普通", "font": "jp", "box": [24, 1, 36, 16], "ink": "W" },
             { "s": "大阪環状線", "font": "jp", "box": [66, 1, 74, 16], "ink": "W" },
             { "s": "Local", "font": "en", "box": [18, 22, 32, 7], "ink": "W" },
-            { "s": "For Kyōbashi・", "font": "enr", "box": [70, 19, 64, 5], "ink": "V" },
-            { "s": "Tsuruhashi", "font": "enr", "box": [79, 25, 48, 5], "ink": "V" },
+            { "s": "For Kyōbashi・", "font": "enc", "box": [69, 18, 66, 6], "ink": "V" },
+            { "s": "Tsuruhashi", "font": "enc", "box": [78, 25, 50, 6], "ink": "V" },
             { "s": "1", "font": "en", "box": [145, 8, 10, 16], "ink": "W" }
           ]
         },
@@ -338,8 +338,8 @@
             { "s": "普通", "font": "jp", "box": [24, 1, 36, 16], "ink": "W" },
             { "s": "大阪環状線", "font": "jp", "box": [66, 1, 74, 16], "ink": "W" },
             { "s": "Local", "font": "en", "box": [18, 22, 32, 7], "ink": "W" },
-            { "s": "For Shin-Imamiya・", "font": "enr", "box": [69, 19, 70, 5], "ink": "V" },
-            { "s": "Tennōji", "font": "enr", "box": [83, 25, 38, 5], "ink": "V" },
+            { "s": "For Shin-Imamiya・", "font": "enc", "box": [68, 18, 72, 6], "ink": "V" },
+            { "s": "Tennōji", "font": "enc", "box": [82, 25, 40, 6], "ink": "V" },
             { "s": "3", "font": "en", "box": [145, 8, 10, 16], "ink": "W" }
           ]
         }
@@ -433,7 +433,7 @@
             { "t": "rect", "box": [60, 310, 1160, 140], "color": "6e7e93", "radius": 8 },
             { "t": "pict", "s": "stairs", "box": [440, 336, 86] },
             { "t": "pict", "s": "elevator", "box": [680, 336, 86] },
-            { "t": "rect", "box": [132, 490, 112, 68], "color": "bc1716", "radius": 6 },
+            { "t": "rect", "box": [132, 490, 112, 68], "color": "8995ac", "radius": 6 },
             { "t": "text", "s": "8", "font": "en", "box": [172, 504, 32, 40], "color": "ffffff" },
             { "t": "rect", "box": [264, 490, 112, 68], "color": "8995ac", "radius": 6 },
             { "t": "text", "s": "7", "font": "en", "box": [304, 504, 32, 40], "color": "ffffff" },
@@ -447,7 +447,7 @@
             { "t": "text", "s": "3", "font": "en", "box": [832, 504, 32, 40], "color": "ffffff" },
             { "t": "rect", "box": [924, 490, 112, 68], "color": "8995ac", "radius": 6 },
             { "t": "text", "s": "2", "font": "en", "box": [964, 504, 32, 40], "color": "ffffff" },
-            { "t": "rect", "box": [1056, 490, 112, 68], "color": "8995ac", "radius": 6 },
+            { "t": "rect", "box": [1056, 490, 112, 68], "color": "bc1716", "radius": 6 },
             { "t": "text", "s": "1", "font": "en", "box": [1096, 504, 32, 40], "color": "ffffff" },
             { "t": "rect", "box": [0, 608, 1280, 112], "color": "cfd2da" },
             { "t": "text", "s": "のりかえ Transfer", "font": "jp", "box": [64, 636, 360, 44], "color": "1c222a" },
@@ -499,25 +499,25 @@
             { "t": "text", "s": "普通", "font": "jp", "box": [112, 30, 124, 58], "color": "ffffff" },
             { "t": "text", "s": "大阪環状線", "font": "jp", "box": [24, 108, 188, 36], "color": "e6eaee" },
             { "t": "text", "s": "ただいま  O11 大阪", "font": "jp", "box": [320, 44, 520, 72], "color": "ffffff" },
-            { "t": "text", "s": "つぎは 天満", "font": "jpm", "box": [864, 56, 224, 48], "color": "d6dce2" },
+            { "t": "text", "s": "つぎは 天満", "font": "jpm", "box": [852, 56, 212, 46], "color": "d6dce2" },
             { "t": "text", "s": "1号車", "font": "jp", "box": [1118, 46, 128, 52], "color": "f4f6f8" },
             { "t": "round", "box": [250, 250, 780, 360], "radius": 180, "color": "d62828" },
             { "t": "round", "box": [286, 286, 708, 288], "radius": 144, "color": "d8dce2" },
-            { "t": "rect", "box": [92, 424, 180, 28], "color": "1b3f8b" },
+            { "t": "rect", "box": [92, 424, 176, 28], "color": "1b3f8b" },
             { "t": "disc", "at": [640, 268], "d": 48, "color": "e0a214" },
             { "t": "disc", "at": [640, 268], "d": 28, "color": "173e9e" },
             { "t": "disc", "at": [810, 268], "d": 32, "color": "ffffff" },
             { "t": "disc", "at": [996, 364], "d": 32, "color": "ffffff" },
             { "t": "disc", "at": [996, 496], "d": 32, "color": "ffffff" },
             { "t": "disc", "at": [640, 592], "d": 32, "color": "ffffff" },
-            { "t": "disc", "at": [284, 438], "d": 32, "color": "ffffff" },
+            { "t": "disc", "at": [268, 438], "d": 36, "color": "ffffff" },
             { "t": "text", "s": "大阪", "font": "jp", "box": [596, 198, 88, 38], "color": "14181e" },
             { "t": "text", "s": "天満", "font": "jp", "box": [770, 200, 80, 34], "color": "14181e" },
             { "t": "text", "s": "京橋", "font": "jp", "box": [1030, 346, 84, 36], "color": "14181e" },
             { "t": "text", "s": "鶴橋", "font": "jp", "box": [1030, 478, 84, 36], "color": "14181e" },
             { "t": "text", "s": "天王寺", "font": "jp", "box": [584, 628, 112, 38], "color": "14181e" },
-            { "t": "text", "s": "西九条", "font": "jp", "box": [162, 380, 108, 34], "color": "14181e" },
-            { "t": "text", "s": "桜島", "font": "jp", "box": [56, 464, 80, 32], "color": "1b3f8b" }
+            { "t": "text", "s": "西九条", "font": "jp", "box": [92, 372, 116, 36], "color": "14181e" },
+            { "t": "text", "s": "桜島", "font": "jp", "box": [56, 468, 80, 32], "color": "1b3f8b" }
           ]
         }
       }
