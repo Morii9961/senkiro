@@ -221,7 +221,7 @@ def _nose_surface(m, glass):
     """Build E353 narrow metallic-grey mask, recessed black lamp channels, C-curved Azusa Violet band,
     Alpin White sculpted cheeks, white lower skirt + chin apron and crisp horizontal black dividing seam."""
     ys = [
-        0.24, 0.30, 0.36, 0.48, 0.60, 0.72, 0.79, 0.825, 0.88, 0.96,
+        0.24, 0.30, 0.36, 0.48, 0.60, 0.72, 0.79, 0.810, 0.88, 0.96,
         1.10, 1.28, 1.48, 1.72, 1.95, 2.18, 2.42, 2.66, 2.86, 2.98, 3.08,
     ]
     recess = 0.048
@@ -291,7 +291,7 @@ def _nose_surface(m, glass):
         for j in range(len(ys) - 1):
             y0, y1 = ys[j], ys[j + 1]
             is_chin = y1 <= 0.365
-            is_seam = 0.785 <= y0 and y1 <= 0.830
+            is_seam = 0.785 <= y0 and y1 <= 0.815
             is_open_coupler = (y0 >= 0.355 and y1 <= 0.885)
 
             # Zone A (mask_paint / chin alpin_white / open coupler recess)
@@ -326,9 +326,9 @@ def _nose_surface(m, glass):
                          (_surface_x_at_z(y1, z2), y1, s * z2), (_surface_x_at_z(y1, z3), y1, s * z3)]
                     m.face("band_black" if is_seam else "alpin_white", q if s > 0 else q[::-1])
 
-            # Zone C (continuous C-curved Azusa Violet ribbon, crossed cleanly by horizontal black skirt seam)
+            # Zone C (continuous C-curved Azusa Violet ribbon uninterrupted down to chin; crisp black seam on white cheek only)
             if is_seam:
-                emit_strip_grid([viol_rows[j], viol_rows[j + 1]], "band_black", s)
+                emit_strip_grid([viol_rows[j], viol_rows[j + 1]], "azusa_violet", s)
                 emit_strip_grid([white_rows[j], white_rows[j + 1]], "band_black", s)
             elif is_chin:
                 # White lower chin skirt continues across outer corner under violet tip

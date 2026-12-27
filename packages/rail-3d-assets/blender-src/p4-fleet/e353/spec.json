@@ -5,7 +5,7 @@
   "provenance": {
     "official": "Body lengths (lead 21,430 mm, mid 20,500 mm), bogie centres (14,150 mm), body width (2,920 mm), floor height (1,130 mm), roof height (3,540 mm), HVAC max height (4,054 mm), cab nose height (4,045 mm), folded pantograph height (3,950 mm), gauge (1,067 mm), ordinary seat pitch (960 mm) and Green Car seat pitch (1,160 mm) come from Wikipedia (ja) cited in fleet-east.md and fleet-d-gaps.md.",
     "measured": "Door centres, window band bounds, pane widths, bullet-pointed end caps, Azusa Violet eave stripe (3.17-3.46 m), skirt bottom (0.80 m), side LED bezel (0.574 x 0.162 m, ratio 3.54), high-cab dome slope, diagonal chevron curve, HVAC vault shroud, pantograph placement and underfloor box positions were measured on RailFile.jp S102 line-scan side elevations (55.71 px/m mid, 53.29 px/m lead) and Wikimedia Commons photographs.",
-    "paint": "Alpin White (#e4e7eb) was sampled across four RailFile S102 elevations (assumed reflectance 0.88). Azusa Violet was sampled across 10 real photos (6 Commons + 4 RailFile S102): front_s101.jpg #865fd7 (134,95,215, n=1031), front_s107.jpg #525bc4 (82,91,196, n=343), front_s116.jpg #444baf (68,75,175, n=461), tail_azusa33.jpg #6b70af (107,112,175, n=579), coupling.jpg #6e7bc4 (110,123,196, n=674), car12_kuha352.jpg #6159d4 (97,89,212, n=6066), rf_car12_tc_e352-2.jpg #5c6dba (92,109,186, n=684), rf_car8_t_e353-2.jpg #596ab7 (89,106,183, n=476), rf_car9_ts_e353-2.jpg #5a6bb7 (90,107,183, n=550), rf_car5_m_e353-502.jpg #5e6fba (94,111,186, n=749). Commons 6-photo median is #665dc4 (102,93,196); 10-photo median is #5d6bba (93,107,186). Exported azusa_violet uses #5248b8 (82,72,184, clearcoat 0.86, clearcoatRoughness 0.08) so it reads unmistakably violet under clearcoat skylight rather than navy or washed-out lavender. Narrow front center panel mask_paint uses metallic titanium grey #5e6670 (metallic 0.62, roughness 0.28) matching front_s107.jpg, flanked by recessed matte-black frit lamp channels."
+    "paint": "Alpin White (#e4e7eb) was sampled across four RailFile S102 elevations (assumed reflectance 0.88). Azusa Violet was sampled across 10 real photos (6 Commons + 4 RailFile S102): front_s101.jpg #865fd7 (134,95,215, n=1031), front_s107.jpg #525bc4 (82,91,196, n=343), front_s116.jpg #444baf (68,75,175, n=461), tail_azusa33.jpg #6b70af (107,112,175, n=579), coupling.jpg #6e7bc4 (110,123,196, n=674), car12_kuha352.jpg #6159d4 (97,89,212, n=6066), rf_car12_tc_e352-2.jpg #5c6dba (92,109,186, n=684), rf_car8_t_e353-2.jpg #596ab7 (89,106,183, n=476), rf_car9_ts_e353-2.jpg #5a6bb7 (90,107,183, n=550), rf_car5_m_e353-502.jpg #5e6fba (94,111,186, n=749). Commons 6-photo median is #665dc4 (102,93,196); 10-photo median is #5d6bba (93,107,186). Exported azusa_violet uses #443cb0 (68,60,176, clearcoat 0.85, clearcoatRoughness 0.08) so it reads unmistakably violet under clearcoat skylight rather than navy or washed-out lavender. Narrow front center panel mask_paint uses metallic titanium grey #5e6670 (metallic 0.62, roughness 0.28) matching front_s107.jpg, flanked by recessed matte-black frit lamp channels."
   },
   "sources": [
     {
@@ -65,7 +65,7 @@
     "High-cab nose contour, diagonal Azusa Violet chevron sweep, dark gunmetal mask, 5-unit vertical headlamp channel and 3-panel tail-lamp brow: scaled from front_s107.jpg, front_s116.jpg, tail_azusa33.jpg and RailFile tc_e352-2.",
     "Side LED bezel 0.574 x 0.162 m (ratio 3.54, matches measured 3.532-3.591) enclosing square-dot 128 x 32 active matrix 0.520 x 0.130 m (ratio 4.000).",
     "Raised pantograph contact height 5.10 m (standard JR East DC overhead wire height); folded spare height 3.950 m is published.",
-    "Alpin White (#e4e7eb) and Azusa Violet (#5248b8, derived from 10-photo sampling median #5d6bba / 6-photo Commons median #665dc4); narrow metallic-grey nose mask (#5e6670) read from front_s107.jpg; no official Munsell/sRGB paint code published.",
+    "Alpin White (#e4e7eb) and Azusa Violet (#443cb0, derived from 10-photo sampling median #5d6bba / 6-photo Commons median #665dc4); narrow metallic-grey nose mask (#5e6670) read from front_s107.jpg; no official Munsell/sRGB paint code published.",
     "High-floor driving cab desk (floor y=2.48 m, published +1.35 m over saloon) built from Response 2015-08-02 textual preview (no Commons cab photo)."
   ],
   "attributions": [
@@ -89,10 +89,10 @@
     },
     "azusa_violet": {
       "paint": true,
-      "color": "5248b8",
+      "color": "443cb0",
       "metallic": 0.14,
       "roughness": 0.34,
-      "clearcoat": 0.86,
+      "clearcoat": 0.85,
       "clearcoatRoughness": 0.08
     },
     "mask_paint": {
@@ -255,7 +255,7 @@
       "roughness": 0.74
     },
     "aisle_dark": {
-      "color": "2c3036",
+      "color": "383b40",
       "metallic": 0,
       "roughness": 0.8
     },

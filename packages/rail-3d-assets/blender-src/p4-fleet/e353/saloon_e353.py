@@ -91,8 +91,8 @@ def build(car):
             gx = x0 + 0.35
             while gx < x1 - 0.35:
                 for s in BOTH:
-                    for k in range(5):
-                        ceil.box("frit", gx - 0.10 + k * 0.05, 3.383, s * 0.135, 0.026, 0.002, 0.16)
+                    for k in range(6):
+                        ceil.box("frit", gx - 0.11 + k * 0.044, 3.383, s * 0.135, 0.018, 0.002, 0.16)
                 gx += 0.42
         ceil.emit("saloon_ceiling")
         rack.emit("luggage_racks")
