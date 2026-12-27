@@ -13,6 +13,7 @@ import {
   jrMap,
   ksjSource,
   metroMap,
+  paid,
   seibuMap,
   sources,
   tobuMap,
@@ -66,6 +67,24 @@ export const ikebukuroHubDataset: StationHubDataset = {
     '站内示意模型。平面位置、墙体和设备均为示意，不能用来量距离。副都心线站台上方的夹层在官方图上标 B2F，本模型写作 MB2F。商场和巴士站不在模型内。最新通行及无台阶信息请向各运营方确认。',
   ),
   planNorth,
+  paidAreaWays: [
+    {
+      fareZone: paid('seibu'),
+      gateIds: ['sk:link:ikebukuro:seibu-ground-gate', 'sk:link:ikebukuro:seibu-lower-gate'],
+      sourceIds: [seibuMap.id],
+      note: 'Seibu draws its step-free line from the East Exit (Central) through the ground gate, along platform 1, down the lift and out of the B1F gate. Which ticket allows passing through was not found.',
+    },
+    {
+      fareZone: paid('tobu'),
+      gateIds: [
+        'sk:link:ikebukuro:tobu-south-gate',
+        'sk:link:ikebukuro:tobu-central-1-gate',
+        'sk:link:ikebukuro:tobu-jr-transfer-gate',
+      ],
+      sourceIds: [tobuMap.id],
+      note: 'Tobu draws its wheelchair route from the South Gate over the platforms, down their lifts and out of the Central 1 Gate and the gate toward JR. Which ticket allows passing through was not found.',
+    },
+  ],
 };
 
 export const ikebukuroHub = { dataset: ikebukuroHubDataset, planNorth } as const;
