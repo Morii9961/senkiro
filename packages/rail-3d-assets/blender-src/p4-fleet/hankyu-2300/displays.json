@@ -93,7 +93,7 @@
     "w": "f6f4ff"
   },
   "notPhotographed": [
-    "General car exterior side full-colour LED (cars 1-3, 5-8): RailFile shows the panel flush above the middle window switched off while running; no legible lit photo found.",
+    "General car exterior side full-colour LED (cars 1-3, 5-8): RailFile shows the panel flush above the middle window switched off while standing; lit frame is synthesized from front-2400 and Hankyu Kyoto-line convention for revenue service.",
     "Japanese-header page of the over-door widescreen LCD and stop-diagram pages between stations.",
     "Dwell times and page rotation order for all LED and LCD displays."
   ],
@@ -150,9 +150,39 @@
         }
       }
     },
+    "sideDestination": {
+      "nodes": ["sign_dest_side_L", "sign_dest_side_R"],
+      "material": "side_dest",
+      "kind": "led",
+      "dots": [148, 32],
+      "dotPx": 10,
+      "margin": [0, 0],
+      "counted": "Measured panel 0.88x0.19 m (4.632:1) matches 148x32 square dots (4.625:1, 0.14% error). Synthesized from front-2400 and Hankyu Kyoto-line full-colour side display convention because RailFile photographed the panel switched off.",
+      "default": "kyoto-kawaramachi",
+      "rotation": ["kyoto-kawaramachi"],
+      "frames": {
+        "kyoto-kawaramachi": {
+          "content": {
+            "type": "特急",
+            "typeEn": "Limited Exp.",
+            "destination": "京都河原町",
+            "destinationEn": "Kyoto-kawaramachi"
+          },
+          "seconds": null,
+          "source": ["front-2400", "quarter-2303"],
+          "zones": [{ "rect": [0, 0, 44, 32], "color": "ee1c22" }],
+          "text": [
+            { "s": "特急", "font": "jp", "box": [3, 5, 38, 16], "ink": "w" },
+            { "s": "Ltd. Exp.", "font": "en", "box": [3, 22, 38, 7], "ink": "w" },
+            { "s": "京都河原町", "font": "jp", "box": [48, 4, 96, 17], "ink": "w" },
+            { "s": "Kyoto-kawaramachi", "font": "en", "box": [49, 22, 94, 7], "ink": "w" }
+          ]
+        }
+      }
+    },
     "privaceSideLcd": {
       "nodes": ["sign_dest_side_L", "sign_dest_side_R"],
-      "material": "privace_lcd",
+      "material": "side_led",
       "kind": "lcd",
       "canvas": [1000, 600],
       "default": "limited-exp",

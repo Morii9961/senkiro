@@ -94,7 +94,7 @@ def rebuild_diamond_door(car):
 
 
 def side_lcd(car):
-    mat = car["privace"].get("lcdMaterial", "privace_lcd")
+    mat = car["privace"].get("lcdMaterial", "side_led")
     for s, side in SIDES:
         x = -s * 1.85
         w, h = 0.556, 0.334
@@ -210,8 +210,8 @@ def saloon_privace(car):
     rect_num = car["privace"]["numberRect"]
     rect_end = car["privace"]["endNumberRect"]
     for s, _ in SIDES:
-        m_fit.plate((-s * 4.55, 1.56, s * (1.4712 - INSET)), (-s, 0, 0), 0.62, 0.145, rect_num, k="privace_decals")
-        m_fit.plate((s * 8.38, 3.09, s * (1.4712 - INSET)), (-s, 0, 0), 0.44, 0.103, rect_end, k="privace_decals")
+        m_fit.plate((-s * 4.55, 1.56, s * (1.4712 - INSET)), (-s, 0, 0), 0.62, 0.145, rect_num, k="decals")
+        m_fit.plate((s * 8.38, 3.09, s * (1.4712 - INSET)), (-s, 0, 0), 0.44, 0.103, rect_end, k="decals")
     m_seats.emit("saloon_seats")
     m_shell.emit("saloon_end_front")
     m_floor.emit("saloon_floor")

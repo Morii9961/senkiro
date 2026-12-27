@@ -139,7 +139,7 @@ def rebuild_diamond_door(car):
 def side_lcd(car):
     """Vertical side LCD mounted inside the upper half of the window left of the central door on each side."""
     # Point-symmetric: viewer facing L (-Z) sees +X to the left -> x = +1.85; facing R (+Z) sees -X to the left -> x = -1.85.
-    mat = car["privace"].get("lcdMaterial", "privace_lcd")
+    mat = car["privace"].get("lcdMaterial", "side_led")
     for s, side in SIDES:
         x = -s * 1.85
         # Window is w=0.65, h=0.94, y=2.40 -> top=2.87, bot=1.93.
@@ -307,10 +307,9 @@ def saloon_privace(car):
     rect_num = car["privace"]["numberRect"]
     rect_end = car["privace"]["endNumberRect"]
     for s, _ in SIDES:
-        # Lower mid-left number (viewer's left: +X on L side -Z, -X on R side +Z)
-        m_fit.plate((-s * 4.55, 1.56, s * (1.4712 - INSET)), (-s, 0, 0), 0.62, 0.145, rect_num, k="privace_decals")
-        # Upper far-right car number near roof shoulder (viewer's right: -X on L side, +X on R side)
-        m_fit.plate((s * 8.38, 3.09, s * (1.4712 - INSET)), (-s, 0, 0), 0.44, 0.103, rect_end, k="privace_decals")
+        # 2359 is rotated 90 deg CW inside decals.png [1940, 1060, 104, 444]; swap right/up keeping outward normal (-s,0,0)x(0,1,0)=(0,0,-s).
+        m_fit.plate((-s * 4.55, 1.56, s * (1.4712 - INSET)), (0, 1, 0), 0.145, 0.62, rect_num, up=(s, 0, 0), k="decals")
+        m_fit.plate((s * 8.38, 3.09, s * (1.4712 - INSET)), (0, 1, 0), 0.103, 0.44, rect_end, up=(s, 0, 0), k="decals")
 
     m_seats.emit("saloon_seats")
     m_shell.emit("saloon_end_front")

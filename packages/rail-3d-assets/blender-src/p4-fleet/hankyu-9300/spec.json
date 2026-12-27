@@ -514,20 +514,12 @@
       "roughness": 0.92,
       "texture": true
     },
-    "privace_lcd": {
+    "side_led": {
       "color": "ffffff",
       "metallic": 0,
       "roughness": 0.25,
       "emission": 1.35,
       "texture": true,
-      "flatSpecular": true
-    },
-    "privace_decals": {
-      "color": "ffffff",
-      "metallic": 0,
-      "roughness": 0.4,
-      "texture": true,
-      "alphaClip": true,
       "flatSpecular": true
     }
   },
@@ -6091,9 +6083,9 @@
       "number": "2359",
       "position": 4,
       "privace": {
-        "lcdMaterial": "privace_lcd",
-        "numberRect": [0, 0, 1024, 240],
-        "endNumberRect": [0, 0, 1024, 240]
+        "lcdMaterial": "side_led",
+        "numberRect": [1940, 1060, 104, 444],
+        "endNumberRect": [1940, 1060, 104, 444]
       },
       "body": {
         "front": 9.1485,

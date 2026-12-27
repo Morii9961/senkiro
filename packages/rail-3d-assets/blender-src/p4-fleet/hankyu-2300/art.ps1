@@ -9,18 +9,13 @@ Save-DefaultFrames
 
 # ---- Exterior car number atlas (2048x2048 alpha-clipped) ----
 New-ClearCanvas 2048 2048
-$nums = @{'2300'=@(0,0); '2400'=@(1024,0); '2800'=@(0,336); '2900'=@(1024,336); '2450'=@(0,672)}
+$nums = @{'2300'=@(0,0); '2400'=@(1024,0); '2800'=@(0,336); '2900'=@(1024,336); '2450'=@(0,672); '2350'=@(0,1008)}
 foreach($n in $nums.Keys){
     $ox,$oy=$nums[$n]
     Write-Ink $n 'en' @(($ox+80),($oy+54),864,220) 'f1f0ea'
 }
 Add-Poly @(1048,712,1212,712,1130,852) 'f1f0ea'
 Save-Art 'decals'
-
-# ---- PRiVACE car 2350 standalone decals ----
-New-ClearCanvas 2048 2048
-Write-Ink '2350' 'en' @(80,30,860,180) 'f1f0ea'
-Save-Art 'privace_decals'
 
 # ---- Saloon wood grain (warm orange-ochre for general cars, dark walnut for PRiVACE) ----
 function Add-Grain($base,$tones,$n,$w,$h){

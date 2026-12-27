@@ -3597,7 +3597,7 @@
     },
     "privaceSideLcd": {
       "nodes": ["sign_dest_side_L", "sign_dest_side_R"],
-      "material": "privace_lcd",
+      "material": "side_led",
       "kind": "lcd",
       "canvas": [1000, 600],
       "default": "osaka-umeda",

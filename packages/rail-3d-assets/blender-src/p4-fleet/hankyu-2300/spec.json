@@ -490,7 +490,7 @@
       "roughness": 0.92,
       "texture": true
     },
-    "privace_lcd": {
+    "side_led": {
       "color": "ffffff",
       "metallic": 0.0,
       "roughness": 0.25,
@@ -498,18 +498,13 @@
       "texture": true,
       "flatSpecular": true
     },
-    "privace_decals": {
+    "side_dest": {
       "color": "ffffff",
       "metallic": 0.0,
-      "roughness": 0.4,
+      "roughness": 0.42,
+      "emission": 1.65,
       "texture": true,
-      "alphaClip": true,
       "flatSpecular": true
-    },
-    "side_led_off": {
-      "color": "111418",
-      "metallic": 0.15,
-      "roughness": 0.1
     },
     "poster1": {
       "color": "ffffff",
@@ -824,7 +819,7 @@
         "w": 0.88,
         "h": 0.19,
         "r": 0.04,
-        "material": "side_led_off",
+        "material": "side_dest",
         "node": "sign_dest_side_"
       }
     ],
@@ -5211,18 +5206,18 @@
       "number": "2350",
       "position": 4,
       "privace": {
-        "lcdMaterial": "privace_lcd",
+        "lcdMaterial": "side_led",
         "numberRect": [
           0,
-          0,
+          1008,
           1024,
-          240
+          326
         ],
         "endNumberRect": [
           0,
-          0,
+          1008,
           1024,
-          240
+          326
         ]
       },
       "body": {

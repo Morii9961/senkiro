@@ -63,7 +63,7 @@ def desk_console(car):
         c = V((8.532, 2.04, zc))
         bz = Batch()
         bz.box("bezel", c.x + 0.012, c.y, c.z, 0.026, h + 0.038, w + 0.038, 0.008, 3, -tilt)
-        bz.emit(name + "_bezel")
+        bz.emit(name.replace("cab_mfd_", "cab_bezel_"))
         sc = Batch()
         sc.panel(mat, c, (0, 0, 1), up, w, h)
         sc.emit(name)
