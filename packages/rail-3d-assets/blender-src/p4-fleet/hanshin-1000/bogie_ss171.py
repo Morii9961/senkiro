@@ -78,12 +78,13 @@ def _bogie(car, sign, motored):
             for y in (.35, .74):
                 m.rod("cast", (v, y, z + s * .055), (v, y, z + s * .130), .028, 12)
             m.box("cast", (u + v) / 2, .33, z + s * .048, .19, .048, .086, .012)
-            # Tread brake unit & shoe positioned cleanly against 1.435 m wheels (wheel centre z ~0.742 m)
-            w = u - d * (r + .075)
-            m.box("cast", w - d * .07, .48, s * .742, .17, .20, .20, .03, 3)
+            # Tread brake unit, hanger link & shoe positioned cleanly against 1.435 m wheels (wheel tread z ~0.714..0.798 m)
+            w = u - d * (r + .065)
+            m.box("alloy", w - d * .055, .48, s * .785, .18, .22, .18, .03, 3)
+            m.rod("cast", (w - d * .055, .58, s * .83), (w - d * .055, .74, s * .94), .024, 10)
             m.solid("graphite", *[[(u - d * (r + g) * cos(t), r + (r + g) * sin(t), s * q)
-                                   for g, t in [(.006, k * .09) for k in range(-3, 4)] + [(.044, k * .09) for k in range(3, -4, -1)]]
-                                  for q in (.695, .785)])
+                                   for g, t in [(.004, k * .095) for k in range(-3, 4)] + [(.052, k * .095) for k in range(3, -4, -1)]]
+                                  for q in (.692, .795)])
     if motored:
         for d in BOTH:
             u = x + d * (b - .37)

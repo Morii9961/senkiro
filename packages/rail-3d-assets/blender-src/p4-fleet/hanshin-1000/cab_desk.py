@@ -66,41 +66,39 @@ def _desk(spec):
     for k, dy in (("green_lamp", 0.05), ("amber", 0.0), ("red", -0.05)):
         m.box(k, fx + 0.048, top + 0.18 + dy, -0.30, 0.006, 0.024, 0.024, 0.002)
 
-    # Left two-digit LED run indicator + green-lined key tray & switches
+    # Left two-digit LED run indicator + muted dark-green recessed key tray & switches
     m.box("bezel", fx + 0.054, top + 0.18, -0.96, 0.016, 0.09, 0.11, 0.004)
     m.box("red", fx + 0.045, top + 0.18, -0.96, 0.006, 0.045, 0.06, 0.002)
-    m.box("green_lamp", fx - 0.12, top + 0.004, -0.60, 0.12, 0.008, 0.20, 0.003)
+    m.box("tray_green", fx - 0.12, top + 0.003, -0.60, 0.11, 0.006, 0.18, 0.003)
     for dz, k in ((-0.46, "switch_white"), (-0.41, "amber"), (-0.36, "switch_white"), (-0.31, "red")):
         m.box("bezel", fx - 0.16, top + 0.006, dz, 0.028, 0.012, 0.028, 0.003)
         m.box(k, fx - 0.16, top + 0.015, dz, 0.018, 0.010, 0.018, 0.002)
 
-    # Guarded red pantograph-down button + right brake lever
+    # Guarded red pantograph-down button + right brake lever (notched scale plate + inward-pointing L-grip!)
     m.box("bezel", fx - 0.09, top + 0.006, -0.22, 0.055, 0.014, 0.055, 0.004)
     m.rod("red", (fx - 0.09, top + 0.012, -0.22), (fx - 0.09, top + 0.026, -0.22), 0.018, 16)
 
-    # Brake handle (right, vertical slot, curved L-grip)
+    # Brake handle (right, vertical slot, L-grip pointing INWARD/LEFT toward console center per cab.jpg)
     bx, bz = fx - 0.18, -0.18
-    m.box("frit", bx, top + 0.005, bz, 0.20, 0.010, 0.08, 0.003)
+    m.box("frit", bx, top + 0.005, bz, 0.22, 0.010, 0.09, 0.003)
+    m.box("alloy", bx, top + 0.011, bz + 0.055, 0.20, 0.004, 0.022, 0.001)
     m.box("cast", bx - 0.02, top + 0.06, bz, 0.036, 0.12, 0.032, 0.008, 2, 0.30)
-    m.rod("rubber", (bx - 0.04, top + 0.125, bz - 0.02), (bx - 0.04, top + 0.125, bz + 0.10), 0.020, 18)
+    m.rod("rubber", (bx - 0.04, top + 0.125, bz - 0.11), (bx - 0.04, top + 0.125, bz + 0.02), 0.020, 18)
 
-    # Left handset & coiled cord on left console shelf
-    m.box("ivory", fx - 0.14, top + 0.06, -1.16, 0.15, 0.040, 0.058, 0.012, 3, 0.10)
-    m.tube("rubber", [(fx - 0.20 - 0.03 * sin(t / 40 * pi), top + 0.03 - 0.20 * sin(t / 40 * pi), -1.16 + 0.05 * t / 40) for t in range(41)], 0.004, 6)
+    # Left handset & coiled cord tucked against far-left side wall (muted dark grey)
+    m.box("desk", fx - 0.14, top + 0.05, -1.16, 0.14, 0.036, 0.052, 0.010, 3, 0.10)
+    m.tube("rubber", [(fx - 0.20 - 0.03 * sin(t / 40 * pi), top + 0.03 - 0.18 * sin(t / 40 * pi), -1.16 + 0.04 * t / 40) for t in range(41)], 0.004, 6)
 
     # Under-desk brake foot pedal & emergency rotary valve on right
     for z in (-0.64, -0.48):
         m.box("rubber", fx + 0.04, FLOOR + 0.06, z, 0.14, 0.018, 0.08, 0.005, 2, 0.32)
     m.rod("red", (fx - 0.02, top - 0.14, 0.08), (fx - 0.08, top - 0.14, 0.08), 0.034, 16)
 
-    # Timetable metal clip rack on far-right side
-    m.box("alloy", fx - 0.06, top + 0.28, 0.24, 0.018, 0.24, 0.17, 0.004)
-    m.box("white", fx - 0.072, top + 0.28, 0.24, 0.006, 0.20, 0.14, 0.002)
-
     m.emit("cab_partition_desk_seat")
 
-    # Left power master controller (moving node) + small center reverser
+    # Left power master controller (moving node + notched scale plate) + small center reverser
     px, pz = fx - 0.18, -0.86
+    m.box("alloy", px, top + 0.011, pz - 0.065, 0.20, 0.004, 0.022, 0.001)
     ctrl = Batch()
     ctrl.box("rubber", px, top + 0.055, pz, 0.042, 0.12, 0.046, 0.010, 3, 0.34)
     ctrl.rod("rubber", (px - 0.036, top + 0.125, pz - 0.072), (px - 0.036, top + 0.125, pz + 0.072), 0.021, 18)
@@ -170,8 +168,8 @@ def _linings(car, spec):
     m.box("cabceil", (px + hx + 0.05) / 2, 3.30, 0, hx + 0.05 - px, 0.03, 2.50, 0.006)
     m.box("lamp", (px + hx) / 2 + 0.10, 3.278, 0, 0.56, 0.016, 0.14, 0.005, 3)
     m.box(k, hx, 3.245, 0, 0.14, 0.10, 2.34, 0.018, 3)
-    # Green translucent sun visor above driver windscreen
-    m.box("visor_green", front - 0.16, 2.94, -0.68, 0.014, 0.18, 0.62, 0.004, 2, -0.22)
+    # Green translucent sun visor spanning driver windscreen
+    m.box("visor_green", front - 0.14, 2.94, -0.68, 0.014, 0.18, 0.72, 0.004, 2, -0.18)
     # Low cabinet behind driver seat
     m.box(k, px + 0.18, 2.15, -0.96, 0.26, 2.02, 0.54, 0.012, 3)
     m.emit("cab_interior")

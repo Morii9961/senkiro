@@ -196,8 +196,8 @@
           "seconds": null,
           "source": ["re-1205-local", "tail-tsuruhashi"],
           "text": [
-            { "s": "東花園", "font": "jp", "box": [12, 2, 72, 17], "ink": "W" },
-            { "s": "HIGASHI-HANAZONO", "font": "enc", "box": [4, 21, 88, 9], "ink": "W" }
+            { "s": "東花園", "font": "jp", "box": [12, 3, 72, 16], "ink": "W" },
+            { "s": "HIGASHI-HANAZONO", "font": "enc", "box": [6, 21, 84, 8], "ink": "W" }
           ]
         }
       }
@@ -224,10 +224,10 @@
           "composed": "Layout from side-led-kobe adapted to westbound->eastbound Hanshin-side Rapid Express (blue box) bound for Nara.",
           "zones": [{ "rect": [0, 0, 52, 32], "color": "1858d6" }],
           "text": [
-            { "s": "快速急行", "font": "jp", "box": [2, 2, 48, 17], "ink": "W" },
-            { "s": "RAPID EXP.", "font": "enc", "box": [3, 21, 46, 9], "ink": "W" },
-            { "s": "奈良", "font": "jp", "box": [76, 2, 44, 17], "ink": "W" },
-            { "s": "NARA", "font": "en", "box": [78, 21, 40, 9], "ink": "W" }
+            { "s": "快速急行", "font": "jp", "box": [4, 3, 44, 15], "ink": "W" },
+            { "s": "RAPID EXP.", "font": "enc", "box": [5, 21, 42, 8], "ink": "W" },
+            { "s": "奈良", "font": "jp", "box": [76, 3, 44, 15], "ink": "W" },
+            { "s": "NARA", "font": "en", "box": [78, 21, 40, 8], "ink": "W" }
           ]
         },
         "rapid-exp-kobe": {
@@ -241,10 +241,10 @@
           "source": ["side-led-kobe"],
           "zones": [{ "rect": [0, 0, 52, 32], "color": "cf2420" }],
           "text": [
-            { "s": "快速急行", "font": "jp", "box": [2, 2, 48, 17], "ink": "W" },
-            { "s": "RAPID EXP.", "font": "enc", "box": [3, 21, 46, 9], "ink": "W" },
-            { "s": "神戸三宮", "font": "jp", "box": [58, 2, 82, 17], "ink": "W" },
-            { "s": "KOBE-SANNOMIYA", "font": "enc", "box": [58, 21, 82, 9], "ink": "W" }
+            { "s": "快速急行", "font": "jp", "box": [4, 3, 44, 15], "ink": "W" },
+            { "s": "RAPID EXP.", "font": "enc", "box": [5, 21, 42, 8], "ink": "W" },
+            { "s": "神戸三宮", "font": "jp", "box": [58, 3, 80, 15], "ink": "W" },
+            { "s": "KOBE-SANNOMIYA", "font": "enc", "box": [60, 21, 76, 8], "ink": "W" }
           ]
         }
       }
@@ -293,8 +293,8 @@
             { "t": "rect", "box": [64, 388, 888, 70], "color": "1c2e46", "radius": 8 },
             { "t": "text", "s": "VVVF / SIV / CP  正常   ・   戸閉確認   ・   ATS-S / 近鉄ATS", "font": "jpm", "box": [92, 408, 830, 32], "color": "cbd8ea" },
             { "t": "rect", "box": [64, 488, 888, 210], "color": "1c2e46", "radius": 8 },
-            { "t": "text", "s": "停車駅: 西九条 ・ 九条 ・ ドーム前 ・ 桜川 ・ 大阪難波 ・", "font": "jpm", "box": [92, 524, 830, 34], "color": "dce6f2" },
-            { "t": "text", "s": "近鉄日本橋 ・ 大阪上本町 ・ 鶴橋 ・ 生駒 ・ 学園前 ・ 大和西大寺 ・ 新大宮", "font": "jpm", "box": [92, 582, 830, 32], "color": "dce6f2" }
+            { "t": "text", "s": "停車駅: 西九条 ・ 九条 ・ ドーム前 ・ 桜川 ・ 大阪難波 ・ 近鉄日本橋 ・", "font": "jpm", "box": [84, 524, 846, 32], "color": "dce6f2" },
+            { "t": "text", "s": "大阪上本町 ・ 鶴橋 ・ 生駒 ・ 学園前 ・ 大和西大寺 ・ 新大宮 ・ 近鉄奈良", "font": "jpm", "box": [84, 582, 846, 32], "color": "dce6f2" }
           ]
         }
       }

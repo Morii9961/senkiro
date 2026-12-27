@@ -16,10 +16,10 @@ $ink='1a2026'; $paper='ffffff'
 Save-DefaultFrames
 
 # Dual-tone head lamp texture: left half crisp cool white (top LED headlights),
-# right half warm amber-orange (lower 7-cell passing/marker lamps for Rapid Express).
+# right half deep amber-orange (lower 7-cell passing/marker lamps for Rapid Express).
 New-Canvas 512 256 'eef6ff'
 Add-Block 0 0 256 256 'f5fbff'
-Add-Block 256 0 256 256 'ffa226'
+Add-Block 256 0 256 256 'ff7810'
 Save-Art 'head'
 
 # Helper for analog cab dials.

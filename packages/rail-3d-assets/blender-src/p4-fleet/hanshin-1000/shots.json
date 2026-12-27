@@ -48,14 +48,24 @@
     "eye": [6.0, 2.58, 0.05],
     "look": [-4.5, 2.02, 0],
     "lens": 20,
-    "exposure": 0.7
+    "exposure": 0.7,
+    "ends": 1
   },
   "09-seats": {
     "cars": { "lead": 0 },
     "eye": [1.8, 2.40, -0.85],
     "look": [-0.8, 1.88, 1.24],
     "lens": 20,
-    "exposure": 0.7
+    "exposure": 0.7,
+    "ends": 1
+  },
+  "09b-wheelchair": {
+    "cars": { "lead": 0 },
+    "eye": [-6.4, 2.25, 0.45],
+    "look": [-8.45, 1.85, -1.25],
+    "lens": 20,
+    "exposure": 0.75,
+    "ends": 1
   },
   "10-doors-closed": {
     "cars": { "lead": 0 },
@@ -118,9 +128,9 @@
   },
   "71-sign-side": {
     "cars": { "mid": 0 },
-    "eye": [2.785, 2.95, 3.8],
-    "look": [2.785, 3.16, 1.375],
-    "lens": 95,
+    "eye": [2.98, 2.95, 4.45],
+    "look": [2.98, 3.16, 1.375],
+    "lens": 86,
     "size": [1920, 860]
   },
   "75-lamps-head": {

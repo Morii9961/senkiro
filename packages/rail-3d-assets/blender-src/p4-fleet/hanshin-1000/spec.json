@@ -189,10 +189,10 @@
     },
     "head": {
       "color": "ffffff",
-      "unlit": "c6ccd0",
+      "unlit": "22262b",
       "metallic": 0.0,
       "roughness": 0.14,
-      "emission": 7.0,
+      "emission": 8.0,
       "texture": true
     },
     "tail": {
@@ -225,7 +225,7 @@
       "color": "ffffff",
       "metallic": 0.0,
       "roughness": 0.4,
-      "emission": 1.55,
+      "emission": 2.2,
       "texture": true,
       "flatSpecular": true
     },
@@ -233,7 +233,7 @@
       "color": "ffffff",
       "metallic": 0.0,
       "roughness": 0.4,
-      "emission": 1.55,
+      "emission": 2.2,
       "texture": true,
       "flatSpecular": true
     },
@@ -256,14 +256,14 @@
       "color": "ffffff",
       "metallic": 0.0,
       "roughness": 0.26,
-      "emission": 0.75,
+      "emission": 0.45,
       "texture": true
     },
     "pressure": {
       "color": "ffffff",
       "metallic": 0.0,
       "roughness": 0.26,
-      "emission": 0.75,
+      "emission": 0.45,
       "texture": true
     },
     "desk": {
@@ -286,6 +286,11 @@
       "metallic": 0.0,
       "roughness": 0.34,
       "emission": 1.2
+    },
+    "tray_green": {
+      "color": "284a36",
+      "metallic": 0.02,
+      "roughness": 0.62
     },
     "switch_white": {
       "color": "e6e8ea",
@@ -318,7 +323,7 @@
       "color": "0e1c24",
       "metallic": 0.2,
       "roughness": 0.06,
-      "alpha": 0.44
+      "alpha": 0.26
     },
     "visor_green": {
       "color": "1c5a3c",
@@ -413,10 +418,7 @@
       "skin": { "z": 1.4695, "t": 0.011 },
       "lining": { "material": "ivory", "z": 1.385, "t": 0.04, "low": 1.115 },
       "finishes": {
-        "main": [
-          ["dull", 0.93, 1.93],
-          ["brushed", 1.93, 3.49]
-        ],
+        "main": [["brushed", 0.93, 3.49]],
         "door": [
           ["dull", 0.93, 1.13],
           ["brushed", 2.98, 3.49]
@@ -470,14 +472,6 @@
       "leafLabels": [
         { "face": "in", "y": 2.1, "w": 0.05, "h": 1.4, "dx": 0.266, "rect": [1024, 1152, 32, 896] }
       ],
-      "edgeStrip": {
-        "material": "door_yellow",
-        "x": 0.285,
-        "y": 2.055,
-        "w": 0.048,
-        "h": 1.8,
-        "z": 1.4542
-      },
       "kick": { "y1": 1.26, "material": "inox" },
       "header": { "inner": "ivory", "indicator": false },
       "displays": [],
@@ -596,9 +590,9 @@
         "duct": 0.22,
         "posters": [
           {
-            "x": [-4.0, -2.1, 2.1, 4.0],
+            "x": [-3.98, -2.785, 2.785, 3.98],
             "h": 0.28,
-            "w": 0.54,
+            "w": 0.48,
             "materials": ["poster1", "poster2", "poster3", "poster1"]
           }
         ]
@@ -691,7 +685,7 @@
               "y": 2.425,
               "h": 0.99,
               "r": 0.055,
-              "bars": [[0.0, 0.036, 0.008, "alloy"]]
+              "bars": [[0.0, 0.068, 0.0, "alloy"]]
             }
           ]
         },
@@ -706,7 +700,7 @@
               "y": 2.425,
               "h": 0.99,
               "r": 0.055,
-              "bars": [[0.0, 0.036, 0.008, "alloy"]]
+              "bars": [[0.0, 0.068, 0.0, "alloy"]]
             }
           ]
         },
@@ -721,7 +715,7 @@
               "y": 2.425,
               "h": 0.99,
               "r": 0.055,
-              "bars": [[0.0, 0.036, 0.008, "alloy"]]
+              "bars": [[0.0, 0.068, 0.0, "alloy"]]
             }
           ]
         },
@@ -736,7 +730,7 @@
               "y": 2.425,
               "h": 0.99,
               "r": 0.055,
-              "bars": [[0.0, 0.036, 0.008, "alloy"]]
+              "bars": [[0.0, 0.068, 0.0, "alloy"]]
             }
           ]
         }
@@ -795,7 +789,7 @@
                 "y": 2.425,
                 "h": 0.99,
                 "r": 0.055,
-                "bars": [[0.0, 0.036, 0.008, "alloy"]]
+                "bars": [[0.0, 0.068, 0.0, "alloy"]]
               }
             ]
           },
@@ -810,7 +804,7 @@
                 "y": 2.425,
                 "h": 0.99,
                 "r": 0.055,
-                "bars": [[0.0, 0.036, 0.008, "alloy"]]
+                "bars": [[0.0, 0.068, 0.0, "alloy"]]
               }
             ]
           },
@@ -825,7 +819,7 @@
                 "y": 2.425,
                 "h": 0.99,
                 "r": 0.055,
-                "bars": [[0.0, 0.036, 0.008, "alloy"]]
+                "bars": [[0.0, 0.068, 0.0, "alloy"]]
               }
             ]
           },
@@ -863,7 +857,7 @@
       "nose": {
         "roofEnd": 8.7,
         "foot": 0.99,
-        "browTop": 3.73,
+        "browTop": 3.7,
         "browSplitY": 3.22,
         "apronTop": 1.1,
         "maskHalf": 1.18,
@@ -904,8 +898,8 @@
           "h": 0.115,
           "r": 0.045
         },
-        "typeSign": { "z": 0.765, "y": 3.01, "w": 0.58, "h": 0.21, "lift": 0.004 },
-        "destSign": { "z": -0.765, "y": 3.01, "w": 0.58, "h": 0.21, "lift": 0.004 },
+        "typeSign": { "z": 0.755, "y": 2.99, "w": 0.5, "h": 0.185, "lift": -0.016 },
+        "destSign": { "z": -0.755, "y": 2.99, "w": 0.5, "h": 0.185, "lift": -0.016 },
         "wipers": [
           {
             "name": "left",
@@ -1064,7 +1058,7 @@
       },
       "decals": [
         {
-          "x": -2.785,
+          "x": 7.25,
           "y": 1.52,
           "z": 1.4765,
           "w": 0.52,
@@ -1073,8 +1067,8 @@
           "material": "decals"
         },
         {
-          "x": -8.4,
-          "y": 1.46,
+          "x": -6.58,
+          "y": 3.18,
           "z": 1.4765,
           "w": 0.34,
           "h": 0.17,
@@ -1083,10 +1077,10 @@
         },
         {
           "x": -7.22,
-          "y": 1.72,
-          "z": 1.4765,
-          "w": 0.28,
-          "h": 0.14,
+          "y": 2.08,
+          "z": 1.473,
+          "w": 0.26,
+          "h": 0.13,
           "rect": [544, 1024, 512, 256],
           "material": "decals"
         }
@@ -1416,7 +1410,7 @@
       },
       "decals": [
         {
-          "x": -2.785,
+          "x": 7.25,
           "y": 1.52,
           "z": 1.4765,
           "w": 0.52,
@@ -1425,8 +1419,8 @@
           "material": "decals"
         },
         {
-          "x": -8.4,
-          "y": 1.46,
+          "x": -6.58,
+          "y": 3.18,
           "z": 1.4765,
           "w": 0.34,
           "h": 0.17,
@@ -1435,10 +1429,10 @@
         },
         {
           "x": -7.22,
-          "y": 1.72,
-          "z": 1.4765,
-          "w": 0.28,
-          "h": 0.14,
+          "y": 2.08,
+          "z": 1.473,
+          "w": 0.26,
+          "h": 0.13,
           "rect": [544, 1024, 512, 256],
           "material": "decals"
         }
