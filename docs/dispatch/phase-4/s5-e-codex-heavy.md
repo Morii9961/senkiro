@@ -9,8 +9,10 @@
 |---|---|---|---|---|
 | **P4-S5-C2** | N700S（16 辆），接手 `974c6d3` | `n700s/` | `cx/p4-n700s` | `docs/dispatch/reports/p4-fleet-n700s.md` |
 | **P4-S5-E3** | E235-1000 的转向架与车底设备，做成可复用部件 | `common/` 新文件、`underframe.py`、`e235-1000/` | `cx/p4-running-gear` | `docs/dispatch/reports/p4-running-gear.md` |
-| **P4-S5-E1** | E5 与 H5（10 辆） | `e5-h5/` | `cx/p4-e5-h5` | `docs/dispatch/reports/p4-fleet-e5-h5.md` |
-| **P4-S5-E2** | 近铁 80000「ひのとり」、小田急 70000 GSE | `kintetsu-80000/`、`odakyu-70000/` | `cx/p4-panorama` | `docs/dispatch/reports/p4-fleet-panorama.md` |
+| **P4-S5-E1**（转 Claude） | E5 与 H5（10 辆） | `e5-h5/` | `claude/p4-e5-h5-*` | `docs/dispatch/reports/p4-fleet-e5-h5.md` |
+| **P4-S5-E2**（转 Claude） | 近铁 80000「ひのとり」、小田急 70000 GSE | `kintetsu-80000/`、`odakyu-70000/` | `claude/p4-panorama-*` | `docs/dispatch/reports/p4-fleet-panorama.md` |
+
+**2026-12-27 起 E1、E2 归 Claude 线**：模型 Opus 5.6 · XHigh，署名行 `Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>`；自己检查后 `--no-ff` 合入 `integration/phase-4`，不推送，用 `SendMessage` 向 Claude 主控汇报。上面的模型、署名、节奏只对 C2、E3 有效。
 
 **顺序**：先开 C2 与 E3，两单互不相干。C2 的车头曲面工具定型后开 E1、E2。C2 的车头是第一优先。这四单轮不到显卡或内存时，做[计算与数据六单](codex-compute.md)。
 
@@ -65,14 +67,22 @@ E235-1000 外观清点剩下的两项（对照表 `E:\Workteree\SENKIRO-evidence
 
 ## 4. P4-S5-E1 · E5 与 H5
 
+> 归 Claude 线。等 C2 的车头曲面工具合入总线后开工。清单写进新文件 `packages/rail-3d-assets/src/manifests/p4-fleet-e5-h5.ts`。
+
 - 一套车体与车头，E5 和 H5 用配色与内装参数区分，差别见补充资料 §7.1。侧面的列车图案属于标识，不画。
 - 转向架复用 C2 的高速台车参数，尺寸按 E5 的来源。
 - GranClass、绿色车、普通车三种客室都要做。
 
 ## 5. P4-S5-E2 · 近铁 80000 与小田急 70000
 
+> 归 Claude 线，2026-12-27 开工，不等 C2。
+> - **写区**：`packages/rail-3d-assets/blender-src/p4-fleet/{kintetsu-80000,odakyu-70000}/**`；清单新建 `src/manifests/p4-fleet-panorama.ts`，在 `p4-fleet.ts` 里只加导入与展开各一行；测试新建 `tests/p4-fleet-panorama.test.ts`；报告 `docs/dispatch/reports/p4-fleet-panorama.md`。`common/` 已有文件不改，缺能力时在自己目录里写模块；可以只读参考 `cx/p4-n700s` 的车头曲面工具。
+> - **顺序**：先近铁 80000，出包、合入、汇报一次，再做小田急 70000。每款做完前脸先交代表图给主控转 Morii，不停下等。
+> - **灯组逐颗核对**：前照灯点亮、尾灯点亮的正面照各至少两张，数清再建。
+> - 出包后用 `node tools/fleet-lod/build.ts` 补分级包，用法见 `packages/rail-3d-assets/tools/fleet-lod/README.md`；分级清单 `p4-fleet-lod.ts` 归 P4-S5-F，等它收工后再改。
+
 - 重点是大块曲面前窗、展望席和前面的弧形包边。玻璃要有厚度与边框，从车内往外看也成立。
-- 近铁 80000 的 `サ80300`（41 席）单独一件。席位数据文件由 Gemini D2 改，模型按同一份资料做，对不上写进「请求」。
+- 近铁 80000 的 `サ80300`（41 席）单独一件。席位数据文件由 Gemini 的 P4-S5-G 改，模型按同一份资料做，对不上写进「请求」。
 - 小田急 70000 的默认列车按缺口补齐 §3.7 里固定用 GSE 的车次选。
 
 ## 6. 完成标准

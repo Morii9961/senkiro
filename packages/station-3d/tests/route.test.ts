@@ -103,7 +103,31 @@ describe('findStationRoute', () => {
     expect(stairs).not.toHaveProperty('viaPaidAreas');
     const lift = found(findStationRoute(g, query('hall', 'b-free', 'step_free')));
     expect(lift.steps.map((s) => s.linkId)).toEqual([lk('c-in'), lk('c-lift'), lk('c-out')]);
-    expect(lift.viaPaidAreas).toEqual([{ stepIndex: 0, fareZone: 'paid:c', operatorIds: [] }]);
+    const area = { stepIndex: 0, fareZone: 'paid:c', operatorIds: [] };
+    const undrawn = { ...area, reason: 'only_way_in_model' };
+    expect(lift.viaPaidAreas).toEqual([undrawn]);
+    // With a plan on record the route says so, but only for the gates that the plan joins.
+    const plan = {
+      gateIds: [lk('c-in'), lk('c-out')],
+      sourceIds: [hub.sources[0]?.id ?? ''],
+      note: 'synthetic',
+    };
+    const via = (gateIds: typeof plan.gateIds) => {
+      const drawn = { ...hub, paidAreaWays: [{ ...plan, gateIds, fareZone: 'paid:c' as const }] };
+      return (
+        [
+          ['hall', 'b-free'],
+          ['b-free', 'hall'],
+        ] as const
+      ).map(
+        ([from, to]) =>
+          found(findStationRoute(buildIndoorGraph(drawn), query(from, to, 'step_free')))
+            .viaPaidAreas,
+      );
+    };
+    const drawn = { ...area, reason: 'drawn_on_operator_plan', drawnWay: plan };
+    expect(via(plan.gateIds)).toEqual([[drawn], [drawn]]);
+    expect(via([lk('c-in'), lk('a-gate')])).toEqual([[undrawn], [undrawn]]);
     // C's own passengers have business there.
     expect(found(findStationRoute(g, query('c-top', 'b-free', 'step_free')))).not.toHaveProperty(
       'viaPaidAreas',

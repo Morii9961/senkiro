@@ -86,7 +86,7 @@ test('enters Tokyo Core 3D from Kanto Atlas, flies across its hubs, scrubs 24h s
   // Continuous 00:00-24:00 solar slider
   await page.locator('[data-rail-3d-solar-slider]').fill('1047');
   await expect(page.locator('[data-rail-3d-solar-readout]')).toHaveText('17:27');
-  expect((await snapshot(page)).sunAltitudeDeg).toBeLessThan(0);
+  await expect.poll(async () => (await snapshot(page)).sunAltitudeDeg).toBeLessThan(0);
 
   // Follow the train, then let it go
   await page.locator('[data-world-3d-view="chase_360"]').click();
