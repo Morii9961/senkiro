@@ -56,10 +56,12 @@ describe('S3 Vehicle catalog, preview non-mutation, confirmation & deduplication
     expect(confirmSpy).not.toHaveBeenCalled();
     expect(editSpy).not.toHaveBeenCalled();
 
-    // Return to list and toggle archived series (18 total)
+    // Return to list and toggle archived series: every entry of the catalog, however many there are
     fireEvent.click(screen.getByRole('button', { name: /返回图鉴列表/ }));
     fireEvent.click(screen.getByRole('button', { name: '含归档全系列' }));
-    expect(document.querySelectorAll('[data-series-card]')).toHaveLength(18);
+    expect(document.querySelectorAll('[data-series-card]')).toHaveLength(
+      ROLLING_STOCK_CATALOG.length,
+    );
   });
 
   it('deduplicates two rides confirming the same vehicle series to 1, and clearing removes the ridden badge', async () => {
