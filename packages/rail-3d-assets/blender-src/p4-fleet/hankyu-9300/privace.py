@@ -186,9 +186,9 @@ def privace_seat(m, x, z_center, d, s, count, flip_shell=True):
     # Curved wrap-around walnut privacy shell on the outer/aisle side & behind
     z_aisle = z_center - s * (total_w / 2 + 0.028)
     m.box("walnut", x - d * 0.10, (h + top - 0.08) / 2, z_aisle, 0.44, top - h - 0.12, 0.038, 0.016, 4)
-    # Chrome grab handle on aisle upper corner of shell
-    hx = x - d * 0.22
-    m.tube("chrome", rounded([(hx, top - 0.16, z_aisle - s * 0.015), (hx - d * 0.04, top - 0.16, z_aisle - s * 0.045), (hx - d * 0.04, top - 0.36, z_aisle - s * 0.045), (hx, top - 0.36, z_aisle - s * 0.015)], 0.022, 4), 0.011, 10)
+    # Chrome grab handle on aisle upper corner of shell (curves rearward, staying >= 19 mm outside |z|=0.29 walkway)
+    hx = x - d * 0.23
+    m.tube("chrome", rounded([(hx, top - 0.16, z_aisle - s * 0.010), (hx - d * 0.045, top - 0.16, z_aisle - s * 0.012), (hx - d * 0.045, top - 0.36, z_aisle - s * 0.012), (hx, top - 0.36, z_aisle - s * 0.010)], 0.022, 4), 0.011, 10)
     # Armrests (outer, aisle, center divider)
     arm_zs = [z_center - total_w / 2 - 0.012, z_center + total_w / 2 + 0.012]
     if count == 2:
@@ -247,14 +247,14 @@ def saloon_privace(car):
     rows_x = [1.85, 2.90, 3.95, 5.00, 6.05, 7.10, 8.15]
     # +X cabin (facing +X = Osaka-umeda): 2-seater on R (+Z), 1-seater on L (-Z). Omit L row 0 (wheelchair bay).
     for i, rx in enumerate(rows_x):
-        privace_seat(m_seats, rx, 0.795, 1, 1, 2)
+        privace_seat(m_seats, rx, 0.82, 1, 1, 2)
         if i > 0:
-            privace_seat(m_seats, rx, -1.01, 1, -1, 1)
+            privace_seat(m_seats, rx, -1.02, 1, -1, 1)
     # -X cabin (facing +X = forward): 2-seater on L (-Z), 1-seater on R (+Z). Omit R row 0 (luggage rack).
     for i, rx in enumerate([-v for v in rows_x]):
-        privace_seat(m_seats, rx, -0.795, 1, -1, 2)
+        privace_seat(m_seats, rx, -0.82, 1, -1, 2)
         if i > 0:
-            privace_seat(m_seats, rx, 1.01, 1, 1, 1)
+            privace_seat(m_seats, rx, 1.02, 1, 1, 1)
     # Luggage rack shelf in -X cabin at x = -1.85, R side (+Z)
     for y_s in (FLOOR + 0.08, FLOOR + 0.86, FLOOR + 1.54):
         m_fit.box("walnut", -1.85, y_s, 0.96, 0.72, 0.032, 0.56, 0.008, 2)
