@@ -155,6 +155,7 @@ describe('Phase 4 vehicle views', () => {
     fireEvent.click(screen.getByRole('button', { name: '客室' }));
     act(() => stage.onState?.({ phase: 'failed', download: null, failure: 'missing' }));
     expect(instead()).not.toBeNull();
+    expect(pack()).toBeNull();
     expect(views()).toEqual([]);
     expect(within(screen.getByRole('status')).getByText(/暂时取不到/)).toBeInTheDocument();
     expect(document.querySelector('[data-vehicle-formation]')).toBeNull();
@@ -163,6 +164,7 @@ describe('Phase 4 vehicle views', () => {
     act(() => stage.onState?.({ phase: 'failed', download: null, failure: 'network' }));
     fireEvent.click(screen.getByRole('button', { name: '再取一次' }));
     expect(instead()).toBeNull();
+    expect(pack()).not.toBeNull();
   });
 
   it('fetches the original with data saving on only when asked', async () => {

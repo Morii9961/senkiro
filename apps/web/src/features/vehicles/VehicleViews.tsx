@@ -59,10 +59,9 @@ export function VehicleViews({
   const [view, setView] = useState<View>('exterior');
   const [carNo, setCarNo] = useState(train?.cars.find((c) => c.model.startsWith('lead'))?.no ?? 1);
   const [asked, setAsked] = useState(false);
-  const [attempt, setAttempt] = useState(0);
   const [lessData] = useState(wantsLessData);
   const [light] = useState(isPhone);
-  // Why the simplified body stands in. Kept while the next car is tried, so nothing flickers.
+  // Why the simplified body stands in. Until the reader asks again the stage is not even mounted.
   const [instead, setInstead] = useState<Pick<PackStageState, 'phase' | 'failure'> | null>(null);
 
   const seriesName = resolveLocalizedName(series.names, lang).text;
@@ -80,8 +79,6 @@ export function VehicleViews({
   const onState = ({ phase, failure }: PackStageState) => {
     if (phase === 'failed' || phase === 'empty') {
       setInstead({ phase, failure });
-    } else if (phase !== 'loading') {
-      setInstead(null);
     }
   };
   const openView = (next: View) => {
@@ -136,11 +133,10 @@ export function VehicleViews({
         </div>
       )}
 
-      {car ? (
-        <div hidden={!detailed || active === 'seats'}>
+      {car && detailed ? (
+        <div hidden={active === 'seats'}>
           <Suspense fallback={<div className={styles.stageLoading}>{f.loading}</div>}>
             <PackStage
-              key={attempt}
               car={car}
               view={active === 'seats' ? 'exterior' : active}
               theme={theme}
@@ -184,14 +180,11 @@ export function VehicleViews({
                 >
                   {f.load((car.original.bytes / 1e6).toFixed(1))}
                 </button>
-              ) : instead.failure === 'network' ? (
+              ) : instead.failure !== 'missing' && instead.failure !== 'webgl' ? (
                 <button
                   type="button"
                   className={styles.secondaryBtn}
-                  onClick={() => {
-                    setAttempt(attempt + 1);
-                    setInstead(null);
-                  }}
+                  onClick={() => setInstead(null)}
                 >
                   {f.retry}
                 </button>

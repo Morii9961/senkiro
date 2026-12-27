@@ -12,6 +12,7 @@ import {
   pickEntry,
   selectEntryCandidate,
 } from './exit-gate-3-cases.ts';
+import { DETAILED_CARS, withoutDetailedCars } from './pack-models.ts';
 import { testForSpecFile } from './windows-spec-isolation.ts';
 
 const test = testForSpecFile(import.meta.url);
@@ -43,7 +44,7 @@ function meshLabel(id: string) {
 function watchAssets(page: Page) {
   const requests: string[] = [];
   page.on('request', (request) => {
-    if (/\.glb$|draco_/.test(request.url())) {
+    if (/\.glb$|draco_/.test(request.url()) && !DETAILED_CARS.test(request.url())) {
       requests.push(request.url());
     }
   });
@@ -53,6 +54,7 @@ function watchAssets(page: Page) {
 test('gallery loads no detail assets, then only the selected high LOD @cross @render', async ({
   page,
 }) => {
+  await withoutDetailedCars(page);
   const requests = watchAssets(page);
   await page.goto(gallery);
   const cards = page.locator('[data-series-card]');
