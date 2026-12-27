@@ -969,7 +969,8 @@
       "keihanPanto": { "centers": [6.10, -6.10], "contact": 5.10 },
       "sideDecals": { "numRect": [0, 1280, 512, 210], "carNoRect": [0, 1792, 256, 256], "markerX": 6.08 },
       "nose": { "number": { "rect": [0, 0, 1024, 320] } },
-      "bogies": { "motors": true }
+      "bogies": { "motors": true },
+      "audit": { "steel": false, "length": 18.303 }
     },
     "mid-siv": {
       "file": "mid-siv.glb",
@@ -977,7 +978,8 @@
       "position": 2,
       "group": "mid-common",
       "sideDecals": { "numRect": [1024, 1280, 512, 210], "carNoRect": [256, 1792, 256, 256], "markerX": 6.00 },
-      "bogies": { "motors": true }
+      "bogies": { "motors": true },
+      "audit": { "steel": false, "length": 18.24 }
     },
     "mid": {
       "file": "mid.glb",
@@ -985,7 +987,8 @@
       "position": 3,
       "group": "mid-common",
       "sideDecals": { "numRect": [1536, 1280, 512, 210], "carNoRect": [512, 1792, 256, 256], "markerX": 6.00 },
-      "bogies": { "motors": false }
+      "bogies": { "motors": false },
+      "audit": { "steel": false, "length": 18.24 }
     },
     "dd": {
       "file": "dd.glb",
@@ -1121,7 +1124,8 @@
       "group": "mid-common",
       "keihanPanto": { "centers": [6.10, -6.10], "contact": 5.10 },
       "sideDecals": { "numRect": [1024, 1536, 512, 210], "carNoRect": [1536, 1792, 256, 256], "markerX": 6.00 },
-      "bogies": { "motors": true }
+      "bogies": { "motors": true },
+      "audit": { "steel": false, "length": 18.24 }
     },
     "lead-rear": {
       "file": "lead-rear.glb",
@@ -1142,7 +1146,8 @@
       ],
       "sideDecals": { "numRect": [512, 1280, 512, 210], "carNoRect": [1792, 1792, 256, 256], "markerX": 6.08 },
       "nose": { "number": { "rect": [1024, 0, 1024, 320] } },
-      "bogies": { "motors": true }
+      "bogies": { "motors": true },
+      "audit": { "steel": false, "length": 18.303 }
     }
   }
 }
