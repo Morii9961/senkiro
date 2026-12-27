@@ -266,7 +266,16 @@ def _third_rail_collector(car):
                         m.box("chrome", bx + 0.30 + d * 0.14, 0.36, z_beam + s * 0.132, 0.022, 0.07, 0.014, 0.004)
                         m.box("bogie", bx + 0.30 + d * 0.12, 0.29, z_beam + s * 0.115, 0.036, 0.14, 0.045, 0.006)
                     m.box("chrome", bx + 0.30, 0.225, z_beam + s * 0.15, 0.38, 0.030, 0.22, 0.008)
-        m.emit(f"third_rail_shoe_{b_idx}", (bx, 0, 0), parent)
+        # Merge directly into bogie_rear / bogie_front so the collector shoe rotates with the
+        # bogie on curves while keeping bogie children identical to near across far LODs (rules.ts).
+        shoe = m.emit(f"_shoe_tmp_{b_idx}", (bx, 0, 0))
+        if shoe.data.uv_layers and parent.data.uv_layers:
+            shoe.data.uv_layers[0].name = parent.data.uv_layers[0].name
+        bpy.ops.object.select_all(action="DESELECT")
+        shoe.select_set(True)
+        parent.select_set(True)
+        bpy.context.view_layer.objects.active = parent
+        bpy.ops.object.join()
 
 
 def _nose_and_lamps(car):

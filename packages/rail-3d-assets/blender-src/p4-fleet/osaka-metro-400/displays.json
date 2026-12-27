@@ -218,23 +218,83 @@
           "source": ["lcd-yumeshima", "lcd-gakken", "timetable"],
           "elements": [
             { "t": "rect", "box": [0, 0, 1280, 88], "color": "283c50" },
-            { "t": "text", "s": "学研奈良登美ヶ丘 ゆき", "font": "jp", "box": [32, 20, 480, 48], "color": "f2f6fa" },
+            {
+              "t": "text",
+              "s": "学研奈良登美ヶ丘 ゆき",
+              "font": "jp",
+              "box": [32, 20, 480, 48],
+              "color": "f2f6fa"
+            },
             { "t": "round", "box": [1170, 16, 78, 56], "radius": 8, "color": "f0f3f6" },
             { "t": "round", "box": [1176, 22, 66, 44], "radius": 5, "color": "1b242e" },
             { "t": "text", "s": "4", "font": "en", "box": [1196, 26, 26, 36], "color": "f4f8ff" },
             { "t": "rect", "box": [0, 88, 1280, 272], "color": "455361", "to": "c8d0d8" },
-            { "t": "text", "s": "つぎは", "font": "jp", "box": [540, 118, 200, 48], "color": "ffffff" },
-            { "t": "text", "s": "さかいすじほんまち", "font": "jp", "box": [120, 194, 1040, 118], "color": "ffffff" },
+            {
+              "t": "text",
+              "s": "つぎは",
+              "font": "jp",
+              "box": [540, 118, 200, 48],
+              "color": "ffffff"
+            },
+            {
+              "t": "text",
+              "s": "さかいすじほんまち",
+              "font": "jp",
+              "box": [120, 194, 1040, 118],
+              "color": "ffffff"
+            },
             { "t": "rect", "box": [0, 360, 1280, 48], "color": "00a85c" },
-            { "t": "text", "s": "C17", "font": "en", "box": [590, 366, 100, 36], "color": "ffffff" },
+            {
+              "t": "text",
+              "s": "C17",
+              "font": "en",
+              "box": [590, 366, 100, 36],
+              "color": "ffffff"
+            },
             { "t": "rect", "box": [0, 408, 1280, 312], "color": "3c434a" },
             { "t": "rect", "box": [638, 434, 4, 260], "color": "626a72" },
-            { "t": "text", "s": "for Gakken-Nara-Tomigaoka", "font": "enr", "box": [44, 438, 540, 38], "color": "d4dce4" },
-            { "t": "text", "s": "Next", "font": "en", "box": [44, 504, 120, 42], "color": "9ee8c4" },
-            { "t": "text", "s": "Sakaisujihommachi", "font": "en", "box": [44, 574, 550, 62], "color": "f6f9fc" },
-            { "t": "text", "s": "开往 学研奈良登美丘", "font": "zh", "box": [686, 438, 430, 40], "color": "d4dce4" },
-            { "t": "text", "s": "下一站", "font": "zh", "box": [686, 504, 150, 44], "color": "9ee8c4" },
-            { "t": "text", "s": "堺筋本町", "font": "zh", "box": [686, 572, 340, 68], "color": "f6f9fc" }
+            {
+              "t": "text",
+              "s": "for Gakken-Nara-Tomigaoka",
+              "font": "enr",
+              "box": [44, 438, 540, 38],
+              "color": "d4dce4"
+            },
+            {
+              "t": "text",
+              "s": "Next",
+              "font": "en",
+              "box": [44, 504, 120, 42],
+              "color": "9ee8c4"
+            },
+            {
+              "t": "text",
+              "s": "Sakaisujihommachi",
+              "font": "en",
+              "box": [44, 574, 550, 62],
+              "color": "f6f9fc"
+            },
+            {
+              "t": "text",
+              "s": "开往 学研奈良登美丘",
+              "font": "zh",
+              "box": [686, 438, 430, 40],
+              "color": "d4dce4"
+            },
+            {
+              "t": "text",
+              "s": "下一站",
+              "font": "zh",
+              "box": [686, 504, 150, 44],
+              "color": "9ee8c4"
+            },
+            {
+              "t": "text",
+              "s": "堺筋本町",
+              "font": "zh",
+              "box": [686, 572, 340, 68],
+              "color": "f6f9fc"
+            }
           ]
         },
         "gakken-arriving": {
@@ -246,20 +306,80 @@
           "source": ["lcd-gakken"],
           "elements": [
             { "t": "rect", "box": [0, 0, 1280, 88], "color": "283c50" },
-            { "t": "text", "s": "学研奈良登美ヶ丘 ゆき", "font": "jp", "box": [32, 20, 480, 48], "color": "f2f6fa" },
+            {
+              "t": "text",
+              "s": "学研奈良登美ヶ丘 ゆき",
+              "font": "jp",
+              "box": [32, 20, 480, 48],
+              "color": "f2f6fa"
+            },
             { "t": "rect", "box": [0, 88, 1280, 272], "color": "455361", "to": "c8d0d8" },
-            { "t": "text", "s": "まもなく終点", "font": "jp", "box": [470, 118, 340, 48], "color": "ffffff" },
-            { "t": "text", "s": "がっけんならとみがおか", "font": "jp", "box": [80, 194, 1120, 112], "color": "ffffff" },
+            {
+              "t": "text",
+              "s": "まもなく終点",
+              "font": "jp",
+              "box": [470, 118, 340, 48],
+              "color": "ffffff"
+            },
+            {
+              "t": "text",
+              "s": "がっけんならとみがおか",
+              "font": "jp",
+              "box": [80, 194, 1120, 112],
+              "color": "ffffff"
+            },
             { "t": "rect", "box": [0, 360, 1280, 48], "color": "00a85c" },
-            { "t": "text", "s": "C30", "font": "en", "box": [590, 366, 100, 36], "color": "ffffff" },
+            {
+              "t": "text",
+              "s": "C30",
+              "font": "en",
+              "box": [590, 366, 100, 36],
+              "color": "ffffff"
+            },
             { "t": "rect", "box": [0, 408, 1280, 312], "color": "3c434a" },
             { "t": "rect", "box": [638, 434, 4, 260], "color": "626a72" },
-            { "t": "text", "s": "for Gakken-Nara-Tomigaoka", "font": "enr", "box": [44, 438, 540, 38], "color": "d4dce4" },
-            { "t": "text", "s": "Arriving at Final Stop", "font": "en", "box": [44, 504, 420, 38], "color": "9ee8c4" },
-            { "t": "text", "s": "Gakken-Nara-Tomigaoka", "font": "en", "box": [44, 574, 550, 56], "color": "f6f9fc" },
-            { "t": "text", "s": "开往 学研奈良登美丘", "font": "zh", "box": [686, 438, 430, 40], "color": "d4dce4" },
-            { "t": "text", "s": "即将到达 终点站", "font": "zh", "box": [686, 504, 340, 42], "color": "9ee8c4" },
-            { "t": "text", "s": "学研奈良登美丘", "font": "zh", "box": [686, 572, 480, 62], "color": "f6f9fc" }
+            {
+              "t": "text",
+              "s": "for Gakken-Nara-Tomigaoka",
+              "font": "enr",
+              "box": [44, 438, 540, 38],
+              "color": "d4dce4"
+            },
+            {
+              "t": "text",
+              "s": "Arriving at Final Stop",
+              "font": "en",
+              "box": [44, 504, 420, 38],
+              "color": "9ee8c4"
+            },
+            {
+              "t": "text",
+              "s": "Gakken-Nara-Tomigaoka",
+              "font": "en",
+              "box": [44, 574, 550, 56],
+              "color": "f6f9fc"
+            },
+            {
+              "t": "text",
+              "s": "开往 学研奈良登美丘",
+              "font": "zh",
+              "box": [686, 438, 430, 40],
+              "color": "d4dce4"
+            },
+            {
+              "t": "text",
+              "s": "即将到达 终点站",
+              "font": "zh",
+              "box": [686, 504, 340, 42],
+              "color": "9ee8c4"
+            },
+            {
+              "t": "text",
+              "s": "学研奈良登美丘",
+              "font": "zh",
+              "box": [686, 572, 480, 62],
+              "color": "f6f9fc"
+            }
           ]
         },
         "yumeshima-final": {
@@ -271,20 +391,80 @@
           "source": ["lcd-yumeshima"],
           "elements": [
             { "t": "rect", "box": [0, 0, 1280, 88], "color": "283c50" },
-            { "t": "text", "s": "夢洲 ゆき", "font": "jp", "box": [32, 20, 260, 48], "color": "f2f6fa" },
+            {
+              "t": "text",
+              "s": "夢洲 ゆき",
+              "font": "jp",
+              "box": [32, 20, 260, 48],
+              "color": "f2f6fa"
+            },
             { "t": "rect", "box": [0, 88, 1280, 272], "color": "455361", "to": "c8d0d8" },
-            { "t": "text", "s": "つぎは終点", "font": "jp", "box": [500, 118, 280, 48], "color": "ffffff" },
-            { "t": "text", "s": "ゆめしま", "font": "jp", "box": [340, 190, 600, 126], "color": "ffffff" },
+            {
+              "t": "text",
+              "s": "つぎは終点",
+              "font": "jp",
+              "box": [500, 118, 280, 48],
+              "color": "ffffff"
+            },
+            {
+              "t": "text",
+              "s": "ゆめしま",
+              "font": "jp",
+              "box": [340, 190, 600, 126],
+              "color": "ffffff"
+            },
             { "t": "rect", "box": [0, 360, 1280, 48], "color": "00a85c" },
-            { "t": "text", "s": "C09", "font": "en", "box": [590, 366, 100, 36], "color": "ffffff" },
+            {
+              "t": "text",
+              "s": "C09",
+              "font": "en",
+              "box": [590, 366, 100, 36],
+              "color": "ffffff"
+            },
             { "t": "rect", "box": [0, 408, 1280, 312], "color": "3c434a" },
             { "t": "rect", "box": [638, 434, 4, 260], "color": "626a72" },
-            { "t": "text", "s": "for Yumeshima", "font": "enr", "box": [44, 438, 360, 38], "color": "d4dce4" },
-            { "t": "text", "s": "Next Final Stop", "font": "en", "box": [44, 504, 340, 38], "color": "9ee8c4" },
-            { "t": "text", "s": "Yumeshima", "font": "en", "box": [44, 574, 390, 64], "color": "f6f9fc" },
-            { "t": "text", "s": "开往 梦岛", "font": "zh", "box": [686, 438, 250, 40], "color": "d4dce4" },
-            { "t": "text", "s": "下一站 终点站", "font": "zh", "box": [686, 504, 320, 42], "color": "9ee8c4" },
-            { "t": "text", "s": "梦岛", "font": "zh", "box": [686, 572, 200, 68], "color": "f6f9fc" }
+            {
+              "t": "text",
+              "s": "for Yumeshima",
+              "font": "enr",
+              "box": [44, 438, 360, 38],
+              "color": "d4dce4"
+            },
+            {
+              "t": "text",
+              "s": "Next Final Stop",
+              "font": "en",
+              "box": [44, 504, 340, 38],
+              "color": "9ee8c4"
+            },
+            {
+              "t": "text",
+              "s": "Yumeshima",
+              "font": "en",
+              "box": [44, 574, 390, 64],
+              "color": "f6f9fc"
+            },
+            {
+              "t": "text",
+              "s": "开往 梦岛",
+              "font": "zh",
+              "box": [686, 438, 250, 40],
+              "color": "d4dce4"
+            },
+            {
+              "t": "text",
+              "s": "下一站 终点站",
+              "font": "zh",
+              "box": [686, 504, 320, 42],
+              "color": "9ee8c4"
+            },
+            {
+              "t": "text",
+              "s": "梦岛",
+              "font": "zh",
+              "box": [686, 572, 200, 68],
+              "color": "f6f9fc"
+            }
           ]
         }
       }
@@ -310,8 +490,20 @@
           "elements": [
             { "t": "rect", "box": [0, 0, 1280, 720], "color": "e6eaee" },
             { "t": "rect", "box": [0, 0, 1280, 74], "color": "283c50" },
-            { "t": "text", "s": "路線案内  Route Map", "font": "jp", "box": [32, 18, 390, 38], "color": "f2f6fa" },
-            { "t": "text", "s": "12:09", "font": "en", "box": [1120, 18, 124, 38], "color": "d4e2f0" },
+            {
+              "t": "text",
+              "s": "路線案内  Route Map",
+              "font": "jp",
+              "box": [32, 18, 390, 38],
+              "color": "f2f6fa"
+            },
+            {
+              "t": "text",
+              "s": "12:09",
+              "font": "en",
+              "box": [1120, 18, 124, 38],
+              "color": "d4e2f0"
+            },
             { "t": "rect", "box": [90, 270, 1100, 26], "color": "98a2ac" },
             { "t": "rect", "box": [300, 270, 890, 26], "color": "00a85c" },
             { "t": "disc", "at": [150, 283], "d": 48, "color": "68727c" },
@@ -322,15 +514,51 @@
             { "t": "disc", "at": [1090, 283], "d": 48, "color": "00a85c" },
             { "t": "poly", "points": [230, 262, 268, 283, 230, 304], "color": "d82820" },
             { "t": "text", "s": "C16", "font": "en", "box": [114, 198, 72, 32], "color": "4a525a" },
-            { "t": "text", "s": "本町", "font": "jp", "box": [102, 326, 96, 34], "color": "3c434a" },
+            {
+              "t": "text",
+              "s": "本町",
+              "font": "jp",
+              "box": [102, 326, 96, 34],
+              "color": "3c434a"
+            },
             { "t": "text", "s": "C17", "font": "en", "box": [314, 192, 72, 34], "color": "008648" },
-            { "t": "text", "s": "堺筋本町", "font": "jp", "box": [270, 326, 160, 34], "color": "182026" },
+            {
+              "t": "text",
+              "s": "堺筋本町",
+              "font": "jp",
+              "box": [270, 326, 160, 34],
+              "color": "182026"
+            },
             { "t": "text", "s": "C18", "font": "en", "box": [554, 198, 72, 32], "color": "008648" },
-            { "t": "text", "s": "谷町四丁目", "font": "jp", "box": [504, 326, 172, 30], "color": "2c343c" },
+            {
+              "t": "text",
+              "s": "谷町四丁目",
+              "font": "jp",
+              "box": [504, 326, 172, 30],
+              "color": "2c343c"
+            },
             { "t": "text", "s": "C23", "font": "en", "box": [794, 198, 72, 32], "color": "008648" },
-            { "t": "text", "s": "長田", "font": "jp", "box": [788, 326, 84, 34], "color": "2c343c" },
-            { "t": "text", "s": "C30", "font": "en", "box": [1054, 198, 72, 32], "color": "008648" },
-            { "t": "text", "s": "学研奈良登美ヶ丘", "font": "jp", "box": [956, 326, 268, 28], "color": "2c343c" },
+            {
+              "t": "text",
+              "s": "長田",
+              "font": "jp",
+              "box": [788, 326, 84, 34],
+              "color": "2c343c"
+            },
+            {
+              "t": "text",
+              "s": "C30",
+              "font": "en",
+              "box": [1054, 198, 72, 32],
+              "color": "008648"
+            },
+            {
+              "t": "text",
+              "s": "学研奈良登美ヶ丘",
+              "font": "jp",
+              "box": [956, 326, 268, 28],
+              "color": "2c343c"
+            },
             { "t": "round", "box": [340, 404, 90, 56], "radius": 8, "color": "c8d0d8" },
             { "t": "round", "box": [442, 404, 90, 56], "radius": 8, "color": "c8d0d8" },
             { "t": "round", "box": [544, 404, 90, 56], "radius": 8, "color": "c8d0d8" },
@@ -348,8 +576,20 @@
             { "t": "rect", "box": [122, 526, 6, 162], "color": "2486ce" },
             { "t": "poly", "points": [125, 558, 172, 636, 78, 636], "color": "f5cf20" },
             { "t": "text", "s": "!", "font": "en", "box": [116, 578, 18, 46], "color": "1c2228" },
-            { "t": "text", "s": "扉にご注意ください", "font": "jp", "box": [248, 542, 760, 68], "color": "ffffff" },
-            { "t": "text", "s": "Please be careful with doors.", "font": "en", "box": [248, 632, 720, 42], "color": "e6f4ff" }
+            {
+              "t": "text",
+              "s": "扉にご注意ください",
+              "font": "jp",
+              "box": [248, 542, 760, 68],
+              "color": "ffffff"
+            },
+            {
+              "t": "text",
+              "s": "Please be careful with doors.",
+              "font": "en",
+              "box": [248, 632, 720, 42],
+              "color": "e6f4ff"
+            }
           ]
         },
         "cosmosquare-arrival": {
@@ -363,20 +603,50 @@
           "elements": [
             { "t": "rect", "box": [0, 0, 1280, 720], "color": "f0f3f6" },
             { "t": "rect", "box": [0, 0, 1280, 108], "color": "283c50" },
-            { "t": "text", "s": "まもなく終点", "font": "jp", "box": [40, 26, 300, 52], "color": "ffffff" },
+            {
+              "t": "text",
+              "s": "まもなく終点",
+              "font": "jp",
+              "box": [40, 26, 300, 52],
+              "color": "ffffff"
+            },
             { "t": "round", "box": [42, 140, 126, 126], "radius": 12, "color": "00a85c" },
             { "t": "text", "s": "C", "font": "en", "box": [78, 152, 54, 42], "color": "ffffff" },
             { "t": "text", "s": "10", "font": "en", "box": [64, 200, 82, 54], "color": "ffffff" },
-            { "t": "text", "s": "コスモスクエア", "font": "jp", "box": [200, 158, 760, 96], "color": "1c242c" },
+            {
+              "t": "text",
+              "s": "コスモスクエア",
+              "font": "jp",
+              "box": [200, 158, 760, 96],
+              "color": "1c242c"
+            },
             { "t": "rect", "box": [60, 310, 1160, 160], "color": "ced4da" },
             { "t": "rect", "box": [60, 310, 1160, 18], "color": "f2d200" },
             { "t": "round", "box": [140, 356, 300, 68], "radius": 8, "color": "f2d200" },
-            { "t": "text", "s": "西改札 Ticket Gate", "font": "jp", "box": [164, 372, 252, 34], "color": "182026" },
+            {
+              "t": "text",
+              "s": "西改札 Ticket Gate",
+              "font": "jp",
+              "box": [164, 372, 252, 34],
+              "color": "182026"
+            },
             { "t": "round", "box": [640, 356, 380, 68], "radius": 8, "color": "f2d200" },
-            { "t": "text", "s": "ニュートラム のりかえ", "font": "jp", "box": [666, 372, 328, 34], "color": "182026" },
+            {
+              "t": "text",
+              "s": "ニュートラム のりかえ",
+              "font": "jp",
+              "box": [666, 372, 328, 34],
+              "color": "182026"
+            },
             { "t": "round", "box": [42, 540, 96, 96], "radius": 10, "color": "1c82c8" },
             { "t": "text", "s": "P", "font": "en", "box": [68, 558, 44, 60], "color": "ffffff" },
-            { "t": "text", "s": "ニュートラム  New Tram", "font": "jp", "box": [172, 564, 520, 50], "color": "1c242c" }
+            {
+              "t": "text",
+              "s": "ニュートラム  New Tram",
+              "font": "jp",
+              "box": [172, 564, 520, 50],
+              "color": "1c242c"
+            }
           ]
         }
       }
