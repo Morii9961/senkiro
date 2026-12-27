@@ -5,6 +5,7 @@ import {
   cabEnd,
   capacity,
   car,
+  factSource,
   mainDeck,
   SQUARE_END,
   text,

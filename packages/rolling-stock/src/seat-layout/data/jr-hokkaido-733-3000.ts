@@ -212,7 +212,7 @@ const car4Useat: CarLayout = {
   areas: [
     area('luggage-left', 'luggage', { x: 2400, y: 130, length: 1650, width: 950 }),
     area('luggage-right', 'luggage', { x: 16300, y: 1812, length: 1950, width: 950 }),
-    area('wheelchair-space', 'wheelchair-space', { x: 14730, y: 130, length: 1150, width: 980 }),
+    area('wheelchair-space', 'wheelchair-space', { x: 15800, y: 130, length: 1200, width: 980 }),
   ],
   aisles: [aisle(2350, 18450, 1140, 612)],
   capacity: capacity(43, 72, [JRH, ITRENI, WIKI]),
