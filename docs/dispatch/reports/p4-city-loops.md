@@ -64,3 +64,9 @@ YES。本报告以及 packages/city-3d-compiler 下 README.md、src/cli.ts、src
 - 旧 pre.log 和 ortho.log 已到横滨 done。关东旧缓存第 63 块偏移 530362393 解压失败，东京关系未完成。inspect.py 与标准库重名导致首次 repair.py 退出 1，已改名 check-pbf.py。下列任务保留，先查进程与日志，不重复开。
 - 大阪会话 81546，& "$ev/build27.ps1" -cities osaka-loop-line -dest $packs，484 块，停点时取 DEM，查 osaka-loop-line.log、.err、peaks.log 和 .verify。东京会话 24062 按序 python -X utf8 "$ev/repair.py" 只重取末块（repair2.log），node --max-old-space-size=1450 "$ev/osm.mjs" tokyo-yamanote-loop（tokyo-retry.log），node --experimental-transform-types "$ev/check-raw.mjs" tokyo-yamanote-loop（tokyo-plane.log），均成功才同上 build27.ps1 编东京。均未确认最终退出码。
 - 续工按主控树 INBOX 23:15，可在本分支先登记，双向各自 relation 均 forward，closedLoop 为真，不填 tailM，不改提取工具。build27.ps1 已加 FIX1 锁检查及 grow 规则。仍需 M2/M3 最终出包与连续性、M4、M5 和总验收。不合并。
+
+## 9. 12 月 27 日 15:50 第四次停点 PAUSED_QUOTA（90%）
+
+以本节为准。基线 e1bf871b。大阪 compile 0，peaks.log 提交 / 工作集 1450864640 / 1429696512 字节。osaka-loop-line.verify 记 ok，484 块、1936 文件、98098 建筑、868 接缝最大 0 m，verify 退出码需重取。按 23:15 先登记大阪，使用原 extract-rail-alignment.mjs --job packages/world-3d-runtime/scripts/jobs/osaka-loop-line.json --osm-json "$ev/osaka-loop-line.osm.json" 退出 0，两条 relation 均 forward、单一链。原地形坡度包络在首尾有 2.89 / 7 m 差异，新增 node packages/world-3d-motion/scripts/close-rail-loop.mjs osaka-loop-line 续接同一坡度包络并去重停车位。高度为地形驱动，非实测。精确重复首尾点默认闭合，显式 closed 优先。运动包 test --maxWorkers=2 66/66 通过，Biome 首轮 1（块语句等，见 close-biome.log）。下一步修格式、核实双向三维、补登记测试及 index。core 旧测试仍会拒绝登记，未到汇合条件。
+
+东京旧 1 MiB 重取超时。retry-small.py 按 128 KiB 修复末块，保留 old63.bin，osm.mjs 与 check-raw.mjs 顺序退出 0。tokyo-plane.log 双向 30 站、零重叠、最大步长 0.010754 rad 以下。未启动东京编译，先单独读锁，再按 §5 执行 & "$ev/build27.ps1" -cities tokyo-yamanote-loop -dest $packs（先更新脚本锁判断到任意 timing run）。无后台任务。M4/M5 和正式验收未运行。所有证据仍在原 $ev。

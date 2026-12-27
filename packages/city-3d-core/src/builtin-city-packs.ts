@@ -7,6 +7,7 @@
 import { type CityPackConfig, parseCityPackConfig } from './city-pack-config.ts';
 import kyotoStationShijo from './city-packs/kyoto-station-shijo.json' with { type: 'json' };
 import nagoyaMeiekiSakae from './city-packs/nagoya-meieki-sakae.json' with { type: 'json' };
+import osakaLoopLine from './city-packs/osaka-loop-line.json' with { type: 'json' };
 import osakaNamba from './city-packs/osaka-namba.json' with { type: 'json' };
 import osakaUmedaLoop from './city-packs/osaka-umeda-loop.json' with { type: 'json' };
 import sapporoChuo from './city-packs/sapporo-chuo.json' with { type: 'json' };
@@ -21,6 +22,7 @@ const RAW_BUILTIN_CITY_PACKS: readonly unknown[] = [
   yokohamaMinatomirai,
   nagoyaMeiekiSakae,
   osakaNamba,
+  osakaLoopLine,
 ];
 
 let parsed: readonly CityPackConfig[] | null = null;
