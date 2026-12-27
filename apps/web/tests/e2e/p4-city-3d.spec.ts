@@ -101,11 +101,17 @@ test('travels from Tokyo through three cities and back to the exact map', async 
       expect((await snapshot(page)).viewMode).toBe('platform_walk');
     }
     if (train) {
-      // Cars beside the eye at full detail, the far end of the train coarser.
+      // Cars beside the eye at full detail, the far end of the train coarser. The cars start at the
+      // middle level and change one by one, so the small files of the far end are there first.
       await expect
-        .poll(async () => new Set((await snapshot(page)).trainLevels).size)
-        .toBeGreaterThan(1);
-      expect((await snapshot(page)).trainLevels).toContain('near');
+        .poll(
+          async () => {
+            const levels = new Set((await snapshot(page)).trainLevels);
+            return levels.has('near') && levels.size > 1;
+          },
+          { timeout: 45_000 },
+        )
+        .toBe(true);
     } else {
       expect(now.trainLevels).toBeNull();
     }
