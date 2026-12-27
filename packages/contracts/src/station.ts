@@ -193,6 +193,21 @@ export interface StationRouteStep {
   connection: ConnectionConfidence;
 }
 
+/**
+ * Why a route enters a third company's paid area. None of them says that a passenger must do so in
+ * reality, or which ticket is needed.
+ *
+ * - `drawn_on_operator_plan`: a plan draws this way from gate to gate (see `drawnWay`).
+ * - `only_way_in_model`: the model knows no other way in this mode. It does not record every way
+ *   outside the station, so nothing follows about whether one exists.
+ * - `only_confirmed_way`: on the confirmed alternative of a `step_free` route only. Another way is
+ *   in the model, but no source confirms that all of it is step-free.
+ */
+export type StationPaidAreaReason =
+  | 'drawn_on_operator_plan'
+  | 'only_way_in_model'
+  | 'only_confirmed_way';
+
 /** A paid area on the way that belongs to neither end's company. */
 export interface StationRouteViaPaidArea {
   /** Index of the step whose gate enters the area. */
@@ -200,10 +215,9 @@ export interface StationRouteViaPaidArea {
   fareZone: FareZone;
   /** Companies running the area; empty when the dataset does not say. */
   operatorIds: SkId<'operator'>[];
-  /**
-   * Present when an operator's plan draws this way from gate to gate (`paidAreaWays`). Absent = the
-   * model merely knows no other way. Neither says which ticket is needed.
-   */
+  /** Engines always state it; absent only in results stored before it existed. */
+  reason?: StationPaidAreaReason;
+  /** The plan behind `drawn_on_operator_plan`, from the dataset's `paidAreaWays`. */
   drawnWay?: SourcedFact<{ gateIds: SkId<'link'>[] }>;
 }
 

@@ -497,7 +497,8 @@ describe('Ikebukuro Station', () => {
           expect(via.map(({ fareZone }) => fareZone).toSorted(), label).toEqual(
             [...third].toSorted(),
           );
-          for (const { fareZone, drawnWay } of via) {
+          for (const { fareZone, reason, drawnWay } of via) {
+            expect(reason, label).toBe('drawn_on_operator_plan');
             expect(drawnWay?.sourceIds, label).toEqual([
               fareZone === 'paid:seibu' ? seibuMap.id : tobuMap.id,
             ]);

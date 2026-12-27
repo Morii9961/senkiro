@@ -5,8 +5,8 @@
  * compared lexicographically (Lab C, generalised to the contract's place/link graph):
  *
  *   1. fewest paid areas of a company at neither end. Such an area is entered only when nothing
- *      else connects, and the result names it, with the operator's plan where the dataset records
- *      one that draws the way (`paidAreaWays`): no source says which ticket allows it;
+ *      else connects, however far round, and the result names it with the reason: an operator's
+ *      plan draws the way (`paidAreaWays`), or the model merely knows no other;
  *   2. fewest gate passes      — never leave a paid area and come back in;
  *   3. fewest floors changed   — a lift past three floors counts three;
  *   4. fewest boardings        — consecutive stairs / escalator / lift links of one kind are
@@ -31,6 +31,7 @@ import {
   isPaidFareZone,
   type SkId,
   type StationLinkKind,
+  type StationPaidAreaReason,
   type StationRouteFound,
   type StationRouteMode,
   type StationRouteNotFound,
@@ -353,6 +354,8 @@ function assemble(
   origin: SkId<'place'>,
   path: readonly GraphEdge[],
   home: HomeOperators,
+  /** Why the route enters a foreign area that no plan draws a way through. */
+  undrawn: StationPaidAreaReason,
 ): StationRouteFound {
   const steps: StationRouteStep[] = path.map((edge, index) => ({
     index,
@@ -379,7 +382,7 @@ function assemble(
   for (const edge of path) {
     levelChanges += edge.floorSpan;
   }
-  const viaPaidAreas = path.flatMap((edge, stepIndex) => {
+  const viaPaidAreas = path.flatMap((edge, stepIndex): StationRouteViaPaidArea[] => {
     const zone = graph.nodes.get(edge.to)?.zone;
     if (zone === undefined || !entersForeignArea(graph, edge, home)) {
       return [];
@@ -390,7 +393,7 @@ function assemble(
         stepIndex,
         fareZone: zone,
         operatorIds: [...(graph.paidAreaOperators.get(zone) ?? [])],
-        ...(drawn ? { drawnWay: drawn } : {}),
+        ...(drawn ? { reason: 'drawn_on_operator_plan', drawnWay: drawn } : { reason: undrawn }),
       },
     ];
   });
@@ -450,7 +453,12 @@ export function routesFrom(
     return tree;
   };
   const homeFor = (target: SkId<'place'>) => new Set([...originOperators, ...operatorsAt(target)]);
-  const routeIn = (tree: Tree, target: SkId<'place'>, home: HomeOperators) => {
+  const routeIn = (
+    tree: Tree,
+    target: SkId<'place'>,
+    home: HomeOperators,
+    undrawn: StationPaidAreaReason = 'only_way_in_model',
+  ) => {
     const key = tree.bestState.get(target);
     if (key === undefined) {
       return null;
@@ -465,7 +473,7 @@ export function routesFrom(
       at = step.from;
     }
     path.reverse();
-    return assemble(graph, mode, origin, path, home);
+    return assemble(graph, mode, origin, path, home, undrawn);
   };
   let reachable: ReadonlySet<SkId<'place'>> | undefined;
   return {
@@ -488,7 +496,8 @@ export function routesFrom(
         return null;
       }
       const home = homeFor(target);
-      return routeIn(treeFor(home, true), target, home);
+      // Other ways exist here, so an area on this one is not «the only way in the model».
+      return routeIn(treeFor(home, true), target, home, 'only_confirmed_way');
     },
   };
 }

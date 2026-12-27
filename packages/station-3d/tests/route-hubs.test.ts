@@ -1,5 +1,12 @@
 /** One routing rule for all hubs, checked on the published datasets. */
-import type { SkId, StationHubDataset, StationRouteMode } from '@senkiro/contracts';
+import type {
+  FareZone,
+  SkId,
+  StationHubDataset,
+  StationLink,
+  StationPlace,
+  StationRouteMode,
+} from '@senkiro/contracts';
 import { describe, expect, it } from 'vitest';
 import {
   hakataHubDataset,
@@ -113,4 +120,123 @@ describe('half-level steps, ramps and moving walkways', () => {
     );
     expect(down).toMatchObject({ levelChanges: 1, unconfirmedStepFreeCount: 1 });
   });
+});
+
+/**
+ * The hub with one more way between two places: a chain of step-free lifts up and down, in and out of
+ * `zones`. It is longer than anything real, so only the rule on foreign areas can choose it.
+ */
+function withDetour(
+  data: StationHubDataset,
+  from: string,
+  to: string,
+  zones: readonly FareZone[],
+): StationHubDataset {
+  const hub = data.places[0]?.id.split(':')[2];
+  const find = (slug: string) => {
+    const found = data.places.find(({ id }) => id === `sk:place:${hub}:${slug}`);
+    if (!found) {
+      throw new Error(slug);
+    }
+    return found;
+  };
+  const start = find(from);
+  const end = find(to);
+  const ordinal = (place: StationPlace) =>
+    data.levels.find(({ id }) => id === place.levelId)?.ordinal ?? Number.NaN;
+  const other = data.levels.find(({ ordinal: value }) => value !== ordinal(start));
+  const sample = data.links[0];
+  if (!other || !sample) {
+    throw new Error('A hub needs two floors and a link');
+  }
+  const chain: StationPlace[] = [start];
+  for (const [index, fareZone] of zones.entries()) {
+    // Two stops per zone, one on each floor: a lift between them, a gate or a walk to the next.
+    const levels = index % 2 === 0 ? [start.levelId, other.id] : [other.id, start.levelId];
+    for (const [stop, levelId] of levels.entries()) {
+      chain.push({
+        ...end,
+        id: `sk:place:${hub}:test-detour-${index}-${stop}`,
+        kind: 'concourse',
+        levelId,
+        fareZone,
+      });
+    }
+  }
+  chain.push(end);
+  const links = chain.slice(1).map((place, index): StationLink => {
+    const before = chain[index] ?? start;
+    const { gateKind: _gate, ways: _ways, declaredSpan: _span, ...rest } = sample;
+    const gate = before.fareZone !== place.fareZone;
+    return {
+      ...rest,
+      id: `sk:link:${hub}:test-detour-${index}`,
+      kind: gate ? 'gate' : ordinal(before) === ordinal(place) ? 'passage' : 'elevator',
+      ...(gate ? { gateKind: 'ticket' as const } : {}),
+      fromPlaceId: before.id,
+      toPlaceId: place.id,
+      direction: 'both',
+      connection: 'verified',
+      stepFree: true,
+      hasSteps: false,
+    };
+  });
+  return {
+    ...data,
+    places: [...data.places, ...chain.slice(1, -1)],
+    links: [...data.links, ...links],
+  };
+}
+
+describe('another company’s paid area comes last', () => {
+  const street = Array.from({ length: 8 }, () => 'unpaid' as const);
+
+  it.each(['standard', 'step_free'] as const)(
+    'Shinjuku, JR South to East Exit, %s: only for want of a street in the model',
+    (mode) => {
+      const ends = ['jr-south-exit', 'jr-east-exit'] as const;
+      const borrowed = route(shinjukuHubDataset, ...ends, mode);
+      expect(borrowed.viaPaidAreas?.map(({ reason }) => reason)).toEqual(['only_way_in_model']);
+      expect(borrowed.viaPaidAreas?.[0]).not.toHaveProperty('drawnWay');
+      const round = route(withDetour(shinjukuHubDataset, ...ends, street), ...ends, mode);
+      expect(round).not.toHaveProperty('viaPaidAreas');
+      expect(round.steps.length).toBeGreaterThan(borrowed.steps.length);
+      expect(round.levelChanges).toBeGreaterThan(borrowed.levelChanges);
+    },
+  );
+
+  it.each([
+    ['east-exit-central', 'paid:seibu'],
+    ['east-exit-south', 'paid:seibu'],
+    ['west-exit-south', 'paid:tobu'],
+  ] as const)(
+    'Ikebukuro, JR to %s without steps: a drawn way, yet still the last choice',
+    (exit, zone) => {
+      const from = 'jr-east-platform-1-2';
+      const borrowed = route(ikebukuroHubDataset, from, exit, 'step_free');
+      expect(borrowed.viaPaidAreas).toMatchObject([
+        {
+          fareZone: zone,
+          reason: 'drawn_on_operator_plan',
+          drawnWay: { sourceIds: [expect.any(String)] },
+        },
+      ]);
+      // In and out of JR East's own area: more gates, more floors and more steps, but no third company.
+      const jr = 'paid:jr-east';
+      const detour = withDetour(ikebukuroHubDataset, from, exit, [
+        'unpaid',
+        jr,
+        'unpaid',
+        jr,
+        'unpaid',
+        jr,
+        'unpaid',
+      ]);
+      const round = route(detour, from, exit, 'step_free');
+      expect(round).not.toHaveProperty('viaPaidAreas');
+      expect(round.gatePasses).toBeGreaterThan(borrowed.gatePasses);
+      expect(round.levelChanges).toBeGreaterThan(borrowed.levelChanges);
+      expect(round.steps.length).toBeGreaterThan(borrowed.steps.length);
+    },
+  );
 });
