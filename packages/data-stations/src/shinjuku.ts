@@ -3,6 +3,7 @@ import type { StationHubDataset } from '@senkiro/contracts';
 
 import { shinjukuLinks } from './shinjuku-links.ts';
 import { shinjukuPlaces } from './shinjuku-places.ts';
+import { shinjukuStreets } from './shinjuku-streets.ts';
 
 export const shinjukuHubDataset: StationHubDataset = {
   complex: {
@@ -1847,6 +1848,7 @@ export const shinjukuHubDataset: StationHubDataset = {
       elevationNote:
         'Schematic. Floor heights were not measured; only the vertical order is taken from the source.',
     },
+    ...shinjukuStreets.levels,
   ],
   externalLinks: [
     {
@@ -2579,6 +2581,7 @@ export const shinjukuHubDataset: StationHubDataset = {
       attributionText: '出典：国土数値情報（鉄道データ N02-24）（国土交通省）を加工して作成',
       notes: 'N02-24_Station.geojson supplies the station and hub reference coordinates.',
     },
+    ...shinjukuStreets.sources,
   ],
   disclaimer: {
     ja: '駅構内は模式図です。形状・階高・距離は実測値ではありません。通行や段差の最新情報は各事業者で確認してください。',
@@ -2587,8 +2590,8 @@ export const shinjukuHubDataset: StationHubDataset = {
     zh: '站内示意模型，形状、楼层高度和距离均为非实测数据。最新的通行和无台阶信息请向运营方确认。',
   },
   planNorth: 'x-',
-  places: shinjukuPlaces,
-  links: shinjukuLinks,
+  places: [...shinjukuPlaces, ...shinjukuStreets.places],
+  links: [...shinjukuLinks, ...shinjukuStreets.links],
 };
 
 export const shinjukuHub = { dataset: shinjukuHubDataset, planNorth: 'x-' } as const;

@@ -5,7 +5,7 @@
   "integration_branch": "integration/phase-4",
   "integration_worktree": "E:/SENKIRO/worktrees/integration-phase-4",
   "fork": "38ba910",
-  "updated_at": "2026-12-27T21:08:45+08:00",
+  "updated_at": "2026-12-27T21:22:31+08:00",
   "units": [
     {
       "id": "P4-W0-S1",
@@ -427,7 +427,7 @@
         "apps/web/tests/{rail-3d,world-3d}/**"
       ],
       "status": "in_progress",
-      "note": "其余 170 条用例全过；3D 组还差走廊往返 4 条，等处理器不再限频后重跑",
+      "note": "走廊往返超时已查明是机器慢；市电恢复后正在独占机器跑 3D 组",
       "lane": "claude",
       "launch": "95061a0",
       "session": "local_39dd0901-c55c-4aac-a2f1-b1a3cb78bcce"
@@ -681,9 +681,9 @@
       "id": "P4-S5-C2",
       "wave": "P4-W3",
       "title": "N700S",
-      "executor": "Gemini 4 Neon + Codex GPT-6.3 Astra",
+      "executor": "Gemini 4 Neon + Codex GPT-6.3 Astra + Claude Opus 5.6",
       "effort": "xhigh",
-      "trailer": "Co-authored-by: Codex <267193182+codex@users.noreply.github.com>",
+      "trailer": "Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
       "branch": "cx/p4-n700s",
       "worktree": "E:/Workteree/SENKIRO/cx-n700s",
       "brief": "docs/dispatch/phase-4/s5-e-codex-heavy.md",
@@ -698,9 +698,9 @@
         "packages/rail-3d-assets/src/manifests/p4-fleet-cx.ts"
       ],
       "status": "in_progress",
-      "note": "车头曲面工具已合入；普通车 2 与无障碍车 11 审计过，待整编出图",
+      "note": "J27 十六辆已出包，待逐图对照与分级；转 Claude 接手，12-28 开工",
       "launch": "974c6d3",
-      "lane": "codex"
+      "lane": "claude"
     },
     {
       "id": "P4-S5-C3",
@@ -1041,12 +1041,12 @@
       "id": "P4-S5-E1",
       "wave": "P4-W5",
       "title": "E5 与 H5",
-      "executor": "Claude Opus 5.6",
+      "executor": "Codex GPT-6.3 Astra",
       "effort": "xhigh",
-      "trailer": "Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
-      "branch": "claude/p4-e5-h5",
-      "worktree": "E:/Workteree/SENKIRO/p4-e5-h5",
-      "brief": "docs/dispatch/phase-4/s5-e-codex-heavy.md",
+      "trailer": "Co-authored-by: Codex <267193182+codex@users.noreply.github.com>",
+      "branch": "cx/p4-e5-h5",
+      "worktree": "E:/Workteree/SENKIRO/cx-e5-h5",
+      "brief": "docs/dispatch/phase-4/astra-e5-h5.md",
       "report": "docs/dispatch/reports/p4-fleet-e5-h5.md",
       "depends_on": [
         "P4-S5-C2"
@@ -1055,8 +1055,8 @@
         "packages/rail-3d-assets/blender-src/p4-fleet/e5-h5/**"
       ],
       "status": "planned",
-      "lane": "claude",
-      "note": "车头曲面工具已合入，前置满足，等开工"
+      "lane": "codex",
+      "note": "单线程长任务，12-28 01:44 起两个窗口"
     },
     {
       "id": "P4-S5-E2",
@@ -1136,9 +1136,9 @@
       "id": "P4-S6-I",
       "wave": "P4-W6",
       "title": "编译器分块流式化，两条全环",
-      "executor": "Codex GPT-6.3 Astra",
+      "executor": "Codex GPT-6.3 Astra + Claude Opus 5.6",
       "effort": "high",
-      "trailer": "Co-authored-by: Codex <267193182+codex@users.noreply.github.com>",
+      "trailer": "Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
       "branch": "cx/p4-city-loops",
       "worktree": "E:/Workteree/SENKIRO/cx-city-loops",
       "brief": "docs/dispatch/phase-4/codex-compute.md",
@@ -1152,17 +1152,17 @@
         "packages/world-3d-motion/**"
       ],
       "status": "in_progress",
-      "lane": "codex",
-      "note": "分块编译已合入，京都与梅田逐字节一致；大阪全环已编出，山手线未编",
+      "lane": "claude",
+      "note": "横滨水面与大阪全环已编出，待验收；山手线未编。转 Claude 接手",
       "launch": "8b2f3a6"
     },
     {
       "id": "P4-S9",
       "wave": "P4-W6",
       "title": "真实时刻表进路线搜索",
-      "executor": "Codex GPT-6.3 Astra",
+      "executor": "Codex GPT-6.3 Astra + Claude Opus 5.6",
       "effort": "high",
-      "trailer": "Co-authored-by: Codex <267193182+codex@users.noreply.github.com>",
+      "trailer": "Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
       "branch": "cx/p4-timetables",
       "worktree": "E:/Workteree/SENKIRO/cx-timetables",
       "brief": "docs/dispatch/phase-4/codex-compute.md",
@@ -1176,8 +1176,8 @@
         "packages/contracts/src/{service,resource-pack}.ts"
       ],
       "status": "in_progress",
-      "lane": "codex",
-      "note": "四家公开数据已转换并抽查；补同线不同停站的重叠段",
+      "lane": "claude",
+      "note": "四家时刻表已转换并抽查，剩同步总线后复测。转 Claude 接手",
       "launch": "8b2f3a6"
     },
     {
@@ -1280,11 +1280,13 @@
         "packages/contracts/src/station*.ts",
         "packages/data-stations/src/**"
       ],
-      "status": "in_progress",
+      "status": "merged",
       "lane": "claude",
-      "note": "新宿站外连接已做完，20 条只走电梯的换乘有了路线；待走廊用例对照后合入",
+      "note": "新宿一般路线借道由 10,742 对降到 0；西口施工变更待录入",
       "launch": "23310c7",
-      "session": "local_889f2538-9a9e-46d5-88e4-9062d258fb77"
+      "session": "local_889f2538-9a9e-46d5-88e4-9062d258fb77",
+      "head": "f9dc39c",
+      "merge": "823eed3"
     },
     {
       "id": "P4-S8",
