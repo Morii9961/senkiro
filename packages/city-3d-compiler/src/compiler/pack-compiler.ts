@@ -30,14 +30,11 @@ import {
   type PackTile,
   parsePackManifest,
 } from '../pack-manifest.ts';
-import {
-  compileBuildingTile,
-  isInTile,
-  type ProjectedBuilding,
-  projectBuildings,
-} from './building-compiler.ts';
+import { BuildingBuckets } from './building-buckets.ts';
+import { compileBuildingTile, isInTile } from './building-compiler.ts';
 import { type CheckpointStore, fingerprintOf, saveTile, takeOverTile } from './checkpoint.ts';
 import {
+  type CompileContext,
   type CompileLogger,
   createCompileContext,
   planeRectToLonLatBox,
@@ -93,6 +90,7 @@ export interface CompilePackOptions {
   readonly concurrency?: number;
   /** Lets an interrupted compile continue with the tiles it had finished. */
   readonly checkpoints?: CheckpointStore;
+  readonly scratchDir?: string;
 }
 
 export interface CompilePackResult {
@@ -119,16 +117,16 @@ function neighbourRing(tiles: readonly TileIndex[]): TileIndex[] {
  * A tile without any elevation is accepted as open water only if nothing is built there; a pack
  * without any elevation at all means the DEM sources are wrong.
  */
-function assertPlausibleTerrain(
+async function assertPlausibleTerrain(
   terrain: readonly CompiledTerrainTile[],
-  buildings: readonly ProjectedBuilding[],
-): void {
+  buckets: BuildingBuckets,
+): Promise<void> {
   const empty = terrain.filter((t) => t.stats.noData === t.stats.samples);
   if (empty.length === terrain.length) {
     throw new Error('No GSI DEM source has any data for any tile of the pack.');
   }
   for (const { tile } of empty) {
-    const count = buildings.filter((b) => isInTile(b, tile)).length;
+    const count = (await buckets.read(tile)).filter((b) => isInTile(b, tile)).length;
     if (count > 0) {
       throw new Error(
         `Tile ${tile.tx}_${tile.ty}: no GSI DEM source has any data under its ${count} buildings; refusing to write a flat placeholder terrain.`,
@@ -144,12 +142,28 @@ export async function compileCityPack(options: CompilePackOptions): Promise<Comp
     log,
     concurrency: options.concurrency ?? 6,
   });
+  const tiles = selectPackTiles(ctx, options.scope);
+  log(`${options.config.cityId}: ${tiles.length} tiles in EPSG:${ctx.epsg}`);
+
+  const buckets = await BuildingBuckets.create(tiles, options.scratchDir);
+  try {
+    return await compileTiles(options, ctx, tiles, buckets, started);
+  } finally {
+    await buckets.close();
+  }
+}
+
+async function compileTiles(
+  options: CompilePackOptions,
+  ctx: CompileContext,
+  tiles: TileIndex[],
+  buckets: BuildingBuckets,
+  started: number,
+): Promise<CompilePackResult> {
+  const log = ctx.log;
   const config = options.config;
   const orthoOpts = options.ortho ?? DEFAULT_ORTHO_OPTIONS;
   const giOpts = options.gi ?? DEFAULT_GI_OPTIONS;
-  const tiles = selectPackTiles(ctx, options.scope);
-  log(`${config.cityId}: ${tiles.length} tiles in EPSG:${ctx.epsg}`);
-
   const guard = new DatasetHeightGuard();
   const area = unionRects(tiles.map((t) => tilePlaneRect(t)));
   const grow = (m: number) => ({
@@ -172,9 +186,12 @@ export async function compileCityPack(options: CompilePackOptions): Promise<Comp
   log('PLATEAU: buildings');
   const plateau = new PlateauSource(ctx, guard, options.geoid ?? null);
   const plateauBox = planeRectToLonLatBox(ctx.frame, grow(200));
-  const buildings = projectBuildings(ctx, await plateau.loadBuildings(plateauBox));
-  log(`PLATEAU: ${buildings.length} buildings projected`);
-  assertPlausibleTerrain([...terrainTiles.values()], buildings);
+  let buildingCount = 0;
+  for await (const batch of plateau.buildingBatches(plateauBox)) {
+    buildingCount += await buckets.add(ctx, batch);
+  }
+  log(`PLATEAU: ${buildingCount} buildings projected`);
+  await assertPlausibleTerrain([...terrainTiles.values()], buckets);
   const scenePoints: ScenePoint[] = [];
   const furnitureNotInstanced: Record<string, number> = {};
   const pointBox = planeRectToLonLatBox(ctx.frame, grow(10));
@@ -280,6 +297,7 @@ export async function compileCityPack(options: CompilePackOptions): Promise<Comp
         log(`${key}: compiling again (${earlier.reason})`);
       }
     }
+    const buildings = await buckets.read(tile);
     const bldg = compileBuildingTile(tile, buildings, field);
     const street = scene.compileTile(tile, field);
     const attributionIds = [

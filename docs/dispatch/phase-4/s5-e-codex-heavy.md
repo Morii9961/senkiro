@@ -9,10 +9,10 @@
 |---|---|---|---|---|
 | **P4-S5-C2** | N700S（16 辆），接手 `974c6d3` | `n700s/` | `cx/p4-n700s` | `docs/dispatch/reports/p4-fleet-n700s.md` |
 | **P4-S5-E3** | E235-1000 的转向架与车底设备，做成可复用部件 | `common/` 新文件、`underframe.py`、`e235-1000/` | `cx/p4-running-gear` | `docs/dispatch/reports/p4-running-gear.md` |
-| **P4-S5-E1**（转 Claude） | E5 与 H5（10 辆） | `e5-h5/` | `claude/p4-e5-h5-*` | `docs/dispatch/reports/p4-fleet-e5-h5.md` |
+| **P4-S5-E1**（单线程） | E5 与 H5（各 10 辆） | `e5-h5/` | `cx/p4-e5-h5` | `docs/dispatch/reports/p4-fleet-e5-h5.md` |
 | **P4-S5-E2**（转 Claude） | 近铁 80000「ひのとり」、小田急 70000 GSE | `kintetsu-80000/`、`odakyu-70000/` | `claude/p4-panorama-*` | `docs/dispatch/reports/p4-fleet-panorama.md` |
 
-**2026-12-27 起 E1、E2 归 Claude 线**：模型 Opus 5.6 · XHigh，署名行 `Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>`；自己检查后 `--no-ff` 合入 `integration/phase-4`，不推送，用 `SendMessage` 向 Claude 主控汇报。上面的模型、署名、节奏只对 C2、E3 有效。
+**2026-12-27 21:20 起**：E1 由 Codex 的 Astra 单线程做，以[新派单书](astra-e5-h5.md)为准；C2 与 E2 归 Claude 线，模型 Opus 5.6 · XHigh，署名行 `Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>`，自己检查后 `--no-ff` 合入 `integration/phase-4`，不推送，用 `SendMessage` 向 Claude 主控汇报。E3 已收工。上面的模型、署名、节奏只说明旧提交的来历。
 
 **顺序**：先开 C2 与 E3，两单互不相干。C2 的车头曲面工具定型后开 E1、E2。C2 的车头是第一优先。这四单轮不到显卡或内存时，做[计算与数据六单](codex-compute.md)。
 
@@ -67,7 +67,7 @@ E235-1000 外观清点剩下的两项（对照表 `E:\Workteree\SENKIRO-evidence
 
 ## 4. P4-S5-E1 · E5 与 H5
 
-> 归 Claude 线。等 C2 的车头曲面工具合入总线后开工。清单写进新文件 `packages/rail-3d-assets/src/manifests/p4-fleet-e5-h5.ts`。
+> 本节由[新派单书](astra-e5-h5.md)取代。
 
 - 一套车体与车头，E5 和 H5 用配色与内装参数区分，差别见补充资料 §7.1。侧面的列车图案属于标识，不画。
 - 转向架复用 C2 的高速台车参数，尺寸按 E5 的来源。

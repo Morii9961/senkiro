@@ -6,20 +6,20 @@
 
 | 主控 | 负责 | 单号 | 集成分支与工作树 |
 |---|---|---|---|
-| **Claude**（P4-Coord，总汇合） | 六城实景接线、225 系与 E259、E233-3000、全景车头、E5/H5、站内寻路、神户与函馆、网页端（含车型图鉴）、修补、总集成线、看板与指令盘、Phase 4 收官 | `P4-FIX1`、`P4-S6-B`、`P4-S5-C3`、`P4-S5-F`、`P4-S5-H`、`P4-S8`、`P4-S5-E1`、`P4-S5-E2`、`P4-S11`、`P4-S6-H`、`P4-EXIT` | `integration/phase-4`<br>`E:\SENKIRO\worktrees\integration-phase-4` |
+| **Claude**（P4-Coord，总汇合） | 六城实景接线、225 系与 E259、E233-3000、全景车头、N700S、全环城市编译、时刻表、站内寻路、神户与函馆、网页端（含车型图鉴）、修补、总集成线、看板与指令盘、Phase 4 收官 | `P4-FIX1`、`P4-S6-B`、`P4-S5-C3`、`P4-S5-F`、`P4-S5-H`、`P4-S8`、`P4-S5-E2`、`P4-S5-C2`、`P4-S6-I`、`P4-S9`、`P4-S11`、`P4-S6-H`、`P4-EXIT` | `integration/phase-4`<br>`E:\SENKIRO\worktrees\integration-phase-4` |
 | **Gemini**（P4-GM-Coord） | 16 款车批产，其余 21 款席位图 | `P4-S5-D1`、`P4-S5-D2`、`P4-S5-D3`、`P4-S5-G` | `integration/phase-4-gemini`<br>`E:\SENKIRO\worktrees\integration-phase-4-gemini` |
-| **Codex**（P4-CX-Coord，GPT-6.3 Astra）<br>**做完这四单就收线，不再派新单**（Morii，2026-12-27） | N700S 车头、走行装置；全环城市编译、时刻表 | 车模 `P4-S5-C2`、`P4-S5-E3`；计算 `P4-S6-I`、`P4-S9` | `integration/phase-4-codex`<br>`E:\SENKIRO\worktrees\integration-phase-4-codex` |
+| **Codex**（GPT-6.3 Astra，不设主控）<br>**只做单线程长任务，一次一单**（Morii，2026-12-27） | E5/H5 | `P4-S5-E1` | `cx/p4-e5-h5`，直接推送这条分支，由 Claude 主控复核汇合<br>`E:\Workteree\SENKIRO\cx-e5-h5` |
 
 车系归属，一款车只属于一条线：
 
 | 线 | 车系 |
 |---|---|
-| Claude | 225 系 100 番台、E259；近铁 80000、小田急 70000、E5/H5（2026-12-27 从 Codex 转来） |
+| Claude | 225 系 100 番台、E259；近铁 80000、小田急 70000；N700S（2026-12-27 从 Codex 转来） |
 | Gemini D1 | 323、Y500、315、东京地铁 17000、18000、东急 2020 |
 | Claude S5-H | E233-3000（2026-12-26 18:25 从 D1 转来） |
 | Gemini D2 | 阪急 2300（含 9300 的 PRiVACE 车 2359）、京阪 8000、阪神 1000、281、名铁 2000 |
 | Gemini D3 | E353、大阪地铁 400、丸之内 2000、733-3000、函馆 9600 |
-| Codex | N700S；另做 E235-1000 的转向架与车底设备 |
+| Codex | E5/H5（2026-12-27 21:20 转回）；E235-1000 的转向架与车底设备已收工 |
 
 ## 2. 每个主控都全权自托管
 
@@ -80,6 +80,7 @@
 - 设好 `SENKIRO_PACKS_DIR=E:\Workteree\SENKIRO-packs`，在 `packages/rail-3d-assets` 里直接跑 `npx vitest run`。经 `turbo` 或根目录 `pnpm test` 跑时读不到这个变量，GLB 用例会全部**跳过**，不能算通过。
 - 改到 `apps/web`、`station-3d` 或 `world-3d-*` 的，跑 Chromium **全部** e2e，不能只跑相关的几条。
 - 车模：`audit.py`、`gltf-validator` 0 错 0 警；四角度审片图对照实拍逐条写「实拍 / 模型 / 结论」。
+- 车模汇合前必须交一张**实车与模型并排的拼图**：正面、四分之三、侧面、灯组、客室各一对，左实车、右模型，机位尽量一致。轮廓、面罩形状、下裙、灯组、车窗形状有一眼能看出的差别就不算完成。只有模型图的不验收。
 - 没跑的写「未运行」，看不出来的写「未核实」，不写「全绿」。
 
 ## 7. 汇报格式
@@ -103,9 +104,9 @@
 
    | 主控 | 用 Blender | 不用 Blender |
    |---|---|---|
-   | Claude | S5-H、E2 → E1 | S6-B、S8、S11 → S6-H → EXIT |
+   | Claude | S5-H、E2、C2 | S6-B、S8、S9、S6-I → S6-H → EXIT |
    | Gemini | D1、D2、D3 | S5-G |
-   | Codex（做完收线） | C2、E3 | S6-I、S9 |
+   | Codex（单线程） | E1 | — |
 
 2. **额度窗口用尽不等于收工**。5 小时窗口用到约 90% 时，让各会话提交并写好 `STATUS.md`；窗口一重置就在原会话续工，不等第二天。应用有定时或自动化工具的，给自己排一次续工；没有的，在 `STATUS.md` 第一行写明几点重置，由 Morii 叫一声。
 3. **省额度**：主控用中档推理，施工会话只在自由曲面和难算法上用最高档。同时开的会话数按剩余额度定。
