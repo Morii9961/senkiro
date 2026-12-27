@@ -32,9 +32,12 @@ export const INSIDE = /^(?:saloon_(?!lcd_)|tsurikawa|luggage_(?:racks|storage)|t
 
 /** Outer skin with everything that sits flush in it. */
 export const SKIN =
-  /^(?:body_(?:shell|decals)|side_glazing|deck_(?:shell|glazing)|door_[LR]\d_[ab]|door_headers_and_sills|cab_(?:front|chin|fender)\w*|roof_covers|sign_\w+)$/;
+  /^(?:body_(?:shell|decals)|side_glazing|deck_(?:shell|glazing)|door_[LR]\d_[ab]|door_headers_and_sills|cab_(?:front|chin|fender)\w*|roof_covers|sign_\w+|\w+_side_trim|pocket_glazing|door_frieze_caps)$/;
 
 const UNDERLAY_SINK_M = 0.005;
+
+/** Paint that lies on the sheet of a door instead of taking its place. */
+export const DOOR_PAINT = /^mat_v3_(?:stripe_\w+|yellow)$/;
 
 /**
  * How far a layer sinks into the car because another one lies only 0.4 to 1.5 mm above it: the
@@ -49,7 +52,7 @@ export function sinkM(source: string, material: string, striped: boolean): numbe
   if (material === 'mat_v3_alloy') {
     return UNDERLAY_SINK_M * (striped ? 2 : 1);
   }
-  return striped && /^mat_v3_(?:brushed|dull)$/.test(material) ? UNDERLAY_SINK_M : 0;
+  return striped && /^mat_v3_(?:brushed|dull|red)$/.test(material) ? UNDERLAY_SINK_M : 0;
 }
 
 /**
