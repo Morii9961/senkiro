@@ -9,13 +9,12 @@ import { StationExplorer } from '@senkiro/station-3d';
 import { use, useCallback, useEffect, useState } from 'react';
 import { useAppSearch, useUpdateSearch } from '../../app/hooks.ts';
 import {
-  buildHubWorldSearchPatch,
   getHubWorldBridge,
   isHubPlaceEligibleForWorld,
   resolveHubWorldBridgeTarget,
 } from '../../features/rail-3d/coverage.ts';
 import { useRail3dStore } from '../../features/rail-3d/rail-3d-store.ts';
-import { captureAtlasReturnSnapshot } from '../../features/rail-3d/return-snapshot.ts';
+import { enterWorldFromHub } from '../../features/rail-3d/return-snapshot.ts';
 import { loadHubDataset, type TrackedPromise } from '../../slots/adapters/station-explorer.tsx';
 import type { StationExplorerSlotProps } from '../../slots/slots.tsx';
 
@@ -66,14 +65,9 @@ function HubStationExplorerBridge({
   const onEnterPlatform3d = useCallback(
     (placeId: string) => {
       const target = resolveHubWorldBridgeTarget(hub, placeId);
-      if (target === null) {
-        return;
+      if (target !== null) {
+        enterWorldFromHub(target, search, update);
       }
-      if (useRail3dStore.getState().returnSnapshot === null) {
-        captureAtlasReturnSnapshot(search);
-      }
-      useRail3dStore.getState().setStationFullscreenActive(false);
-      update(buildHubWorldSearchPatch(target));
     },
     [hub, search, update],
   );

@@ -30,18 +30,18 @@ describe('riddenSegments', () => {
       { segmentId: 'a-b', direction: 'forward' },
       { segmentId: 'a-b', direction: 'unknown' },
     ];
-    expect(riddenSegments(rows, segments, anchors)).toEqual([
+    expect(riddenSegments(rows, segments, anchors, YAMANOTE)).toEqual([
       { fromAnchorId: 'a', toAnchorId: 'b', rides: 3 },
       { fromAnchorId: 'b', toAnchorId: 'a', rides: 1 },
     ]);
   });
 
   it('invents nothing for no rides, another line, another area or an unknown segment', () => {
-    expect(riddenSegments([], segments, anchors)).toEqual([]);
+    expect(riddenSegments([], segments, anchors, YAMANOTE)).toEqual([]);
     const rows = ['b-c', 'b-out', 'missing'].map((segmentId) => ({
       segmentId,
       direction: 'forward',
     }));
-    expect(riddenSegments(rows, segments, anchors)).toEqual([]);
+    expect(riddenSegments(rows, segments, anchors, YAMANOTE)).toEqual([]);
   });
 });

@@ -105,9 +105,9 @@ describe('a whole city with its railway', () => {
     const open = (c: typeof head) =>
       (c?.doorDx.value ?? []).filter((d) => Math.abs(d) > 0.5).length;
     expect([open(head), open(tail)]).toEqual([8, 8]);
-    expect(head?.headLights.every((m) => m.emissiveIntensity > 0)).toBe(true);
-    expect(tail?.tailLights.every((m) => m.emissiveIntensity > 0)).toBe(true);
-    expect(head?.tailLights.every((m) => m.emissiveIntensity === 0)).toBe(true);
+    expect(head?.skin.headLights.every((m) => m.emissiveIntensity > 0)).toBe(true);
+    expect(tail?.skin.tailLights.every((m) => m.emissiveIntensity > 0)).toBe(true);
+    expect(head?.skin.tailLights.every((m) => m.emissiveIntensity === 0)).toBe(true);
   });
 
   it('runs to the next station with closed doors and opens there again', () => {

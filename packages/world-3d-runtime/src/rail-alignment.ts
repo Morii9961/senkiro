@@ -200,6 +200,11 @@ export interface RailAlignment {
   };
   readonly tracks: readonly AlignmentTrack[];
   readonly platforms: readonly AlignmentPlatform[];
+  /**
+   * Stations above ground whose platforms are roofed over by a hall. The eye adapts to the hall
+   * there, as it does under the street, not to the sunlit city outside.
+   */
+  readonly stationHalls?: readonly string[];
   /** Optional station nameplate & exit/transfer wayfinding data keyed by anchorId. */
   readonly stationSignage?: Readonly<Record<string, StationPlatformSignage>>;
 }
