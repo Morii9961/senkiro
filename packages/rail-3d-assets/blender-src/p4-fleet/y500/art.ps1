@@ -11,15 +11,15 @@ $ink='18202c'; $paper='ffffff'; $navy='1f3d8f'; $royal='1646b8'; $yellow='ebd248
 # Default LED & LCD frames from displays.json
 Save-DefaultFrames
 
-# Headlamp LED pod texture (4 columns x 2 rows cool white LED array inside dark bezel, per Y507/Y502 photos)
-New-Canvas 512 256 '0f1318'
+# Headlamp LED pod texture (compact 3x2 cool-white LED cluster on dark smoked glass, per Y507/Y502 photos)
+New-Canvas 256 256 '10141a'
 foreach($row in 0..1){
-    foreach($col in 0..3){
-        $cx = 64 + $col * 128
-        $cy = 72 + $row * 112
-        Add-Disc $cx $cy 92 'd4e0f2'
-        Add-Disc $cx $cy 72 'f6faff'
-        Add-Disc $cx $cy 46 'ffffff'
+    foreach($col in 0..2){
+        $cx = 52 + $col * 76
+        $cy = 82 + $row * 92
+        Add-Disc $cx $cy 62 'ccd9ee'
+        Add-Disc $cx $cy 48 'f4f9ff'
+        Add-Disc $cx $cy 30 'ffffff'
     }
 }
 Save-Art 'head'
@@ -104,9 +104,9 @@ foreach($k in 0..3){
     Save-Art "ad$($k+1)"
 }
 
-# Ordinary seat moquette: berry-magenta / plum-rose woven jacquard (verified in interior_b.jpg)
-New-Canvas 1024 1024 '7e3456'
-$mtones='783052','8a3a60','6e2a4a','944268','7c3254','823658'
+# Ordinary seat moquette: luminous berry-magenta woven jacquard (matched to interior_b.jpg)
+New-Canvas 1024 1024 '8d3360'
+$mtones='882f5b','9a3c6b','7c2952','a44474','8d3460','923764'
 foreach($r in 0..31){
     $x=0
     while($x -lt 1024){
@@ -116,7 +116,7 @@ foreach($r in 0..31){
         $x+=$w
     }
 }
-$pen=[Drawing.Pen]::new([Drawing.ColorTranslator]::FromHtml('#a8587c'),3)
+$pen=[Drawing.Pen]::new([Drawing.ColorTranslator]::FromHtml('#ba628c'),3)
 foreach($r in 0..7){
     foreach($c in 0..7){
         $cx=$c*128+64; $cy=$r*128+64
@@ -124,7 +124,7 @@ foreach($r in 0..7){
     }
 }
 $pen.Dispose()
-foreach($i in 0..255){Add-Block 0 ($i*4) 1024 1 '5d223e'}
+foreach($i in 0..255){Add-Block 0 ($i*4) 1024 1 '6c2246'}
 Save-Art 'moquette'
 
 # Priority seat moquette: medium blue woven jacquard (fleet-east.md §4.2)
@@ -151,7 +151,7 @@ foreach($i in 0..255){Add-Block 0 ($i*4) 1024 1 '1d3c6c'}
 Save-Art 'moquette_priority'
 
 # Seat cushion pads & cab seat fabric
-foreach($v in @('pad','823658','914064','6f2c4a'),@('pad_blue','2c5698','3864ac','22457a'),@('cab_fabric','243a60','2c4673','1c2e4d')){
+foreach($v in @('pad','913662','a34473','7d2b53'),@('pad_blue','2c5698','3864ac','22457a'),@('cab_fabric','243a60','2c4673','1c2e4d')){
     New-Canvas 512 512 $v[1]
     foreach($i in 0..9000){Add-Block $rng.Next(0,512) $rng.Next(0,512) 3 2 $v[2+$i%2]}
     Save-Art $v[0]

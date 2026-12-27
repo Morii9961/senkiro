@@ -41,7 +41,7 @@ def _remove_obj(name):
 
 
 def _headlamps(f):
-    """Two rounded-pill 4x2 cool-white LED headlamp pods in upper outer corners of the black mask."""
+    """Two compact rounded-oval 3x2 cool-white LED headlamp pods tucked inside the upper glossy black mask corners."""
     plan, m = f.plan, f.m
     hd = f.n["headlamps"]
     w, h = hd["w"], hd["h"]
@@ -51,14 +51,12 @@ def _headlamps(f):
         x, z, nx, nz = plan.at(u)
         right = V((nz, 0, -nx))
         nrm = V((nx, 0, nz))
-        c = V((x + nx * .0035, hd["y"], z + nz * .0035))
-        # Flush dark bezel housing that never shadows grazing sightlines
-        bezel_pts = [c + right * a + UP_V * e + nrm * .002 for a, e in outline(w + .024, h + .024, .022, 6)]
+        c = V((x + nx * .004, hd["y"], z + nz * .004))
+        bezel_pts = [c + right * a + UP_V * e + nrm * .002 for a, e in outline(w + .022, h + .022, .034, 6)]
         back_pts = [p - nrm * .014 for p in bezel_pts]
         m.join("lamp_case", back_pts, bezel_pts)
-        # 4x2 LED pod panel pushed close behind anti-reflective cover glass for crisp 3/4 readability
-        b.panel("head", c + nrm * .0055, right, UP_V, w, h)
-        f.glass.panel("lamp_cover", c + nrm * .0085, right, UP_V, w + .008, h + .008)
+        b.panel("head", c + nrm * .0058, right, UP_V, w, h)
+        f.glass.panel("lamp_cover", c + nrm * .0088, right, UP_V, w + .010, h + .010)
         b.emit("light_head_" + side)
 
 
@@ -183,10 +181,11 @@ def _face(car, f):
     # Finer step keeps curved FRP surface tight against tail-lamp housing with zero shard bleed
     fill(m, "front_blue", plan, outer_sheet, [mask_poly, *tl_holes], step=.038, lift=0.0)
 
-    # Subtle lower cheek crease line just above tail lamps
+    # Subtle lower cheek crease line just above tail lamps + dark indigo lower bumper lip wrapping beneath nose
     for s in BOTH:
-        u_a, u_b = (plan.u(0.60), edge) if s > 0 else (-edge, -plan.u(0.60))
-        m.rod("front_navy", V(plan.place(u_a, 1.49, .0015)), V(plan.place(u_b, 1.515, .0015)), .0045, 6)
+        u_a, u_b = (plan.u(0.66), edge) if s > 0 else (-edge, -plan.u(0.66))
+        m.rod("front_navy", V(plan.place(u_a, 1.49, .0015)), V(plan.place(u_b, 1.49, .0015)), .0045, 6)
+    fill(m, "front_navy", plan, [(-edge, foot), (edge, foot), (edge, foot + .095), (-edge, foot + .095)], step=.05, lift=.0015)
 
     # Edge-to-edge flush navy + white->gold yellow waist band
     _waist_bands(plan, m, edge)
@@ -316,40 +315,66 @@ def _wipers(f):
 
 
 def _skirt_and_coupler(f):
-    """Swept royal blue chevron prow skirt tucked cleanly under FRP mask (no protruding shelf/blocks)."""
+    """One-piece swept royal-blue chevron cowcatcher skirt (connected lower beam beneath coupler,
+    compact trapezoidal notch, dark recessed under-chin shadow lip) matching Y507/Y502 photos."""
     k, m = f.n["skirt"], f.m
     x0, y0, y1 = k["x"], k["y0"], k["y1"]
     hw, nhw = k["halfW"], k["notchHalfW"]
+    y_bridge = 0.44  # continuous royal-blue lower chin bar beneath coupler!
 
     def apron_x(z):
-        return x0 - k["sweep"] * (abs(z) ** 1.65)
+        return x0 - k["sweep"] * ((abs(z) / hw) ** 1.55)
 
+    def bot_y(z):
+        # Gently bevels up toward the outer corners (matches quarter_y507.jpg / quarter_y502.jpg)
+        t = max(0.0, (abs(z) - 0.68) / max(1e-6, hw - 0.68))
+        return y0 + 0.11 * (t ** 1.4)
+
+    # 1) Continuous lower full-width royal-blue beam bridging beneath the coupler (-hw..+hw)
+    zs_all = [-hw + 2 * hw * i / 20 for i in range(21)]
+    b_lo = [(apron_x(z) - .06, bot_y(z), z) for z in zs_all]
+    b_mid = [(apron_x(z) + .02, y_bridge, z) for z in zs_all]
+    b_lo_b = [(p[0] - .036, p[1], p[2]) for p in b_lo]
+    b_mid_b = [(p[0] - .036, p[1], p[2]) for p in b_mid]
+    m.strip("front_skirt", b_mid, b_lo)
+    m.strip("graphite", b_lo_b, b_mid_b)
+    m.strip("front_skirt", b_mid_b, b_mid)
+    m.strip("front_skirt", b_lo, b_lo_b)
+
+    # 2) Upper flanking cheek wings framing a compact trapezoidal coupler notch
     for s in BOTH:
-        zs = [nhw + (hw - nhw) * i / 10 for i in range(11)]
-        # Angled swept prow: bottom raked backward relative to top, tucked cleanly beneath mask foot
-        r0 = [(apron_x(z) - .14, y0, s * z) for z in zs]
-        r1 = [(apron_x(z) - .02, y1, s * z) for z in zs]
-        r0b = [(p[0] - .032, p[1], p[2]) for p in r0]
-        r1b = [(p[0] - .032, p[1], p[2]) for p in r1]
+        zs_top = [nhw + .07 + (hw - (nhw + .07)) * i / 8 for i in range(9)]
+        zs_bot = [nhw + (hw - nhw) * i / 8 for i in range(9)]
+        r0 = [(apron_x(z) + .02, y_bridge, s * z) for z in zs_bot]
+        r1 = [(apron_x(z) - .03, y1, s * z) for z in zs_top]
+        r0b = [(p[0] - .036, p[1], p[2]) for p in r0]
+        r1b = [(p[0] - .036, p[1], p[2]) for p in r1]
         m.strip("front_skirt", *((r0, r1) if s < 0 else (r1, r0)))
         m.strip("graphite", *((r1b, r0b) if s < 0 else (r0b, r1b)))
-        # Side return wing curving cleanly back behind curved mask cheek
-        xe = apron_x(hw) - .02
-        wing = [(xe - d, y) for d, y in ((.12, y0), (.52, y0 + .06), (.56, y1), (0, y1))]
-        m.solid("front_skirt", *[[(x, y, s * (hw - t)) for x, y in wing] for t in ((0, .030) if s > 0 else (.030, 0))])
-        # Subtle recessed step slot INSIDE skirt thickness (flush/dark, never protruding outward)
-        hz = (nhw + hw) * .56
-        m.box("graphite", apron_x(hz) - .095, y0 + .27, s * hz, .016, .12, .20, .003)
-    # Recessed dark backing behind coupler notch + tucked-under chin (no overhanging horizontal shelf!)
-    m.box("graphite", x0 - .28, .66, 0, .08, .54, 2 * nhw + .10, .01)
-    m.box("front_blue", x0 - .26, 1.02, 0, .28, .05, 2.24, .012)
-    # Brake hoses flanking coupler
-    for s in BOTH:
-        m.tube("rubber", [(x0 - .14, .88, s * .28), (x0 - .06, .62, s * .30), (x0 - .10, .46, s * .22)], .015, 8)
-        m.box("cast", x0 - .10, .45, s * .22, .04, .04, .04, .006)
+        # Inner trapezoidal cheek return walls inside coupler notch
+        m.strip("front_skirt",
+                *(([(r0[0][0] - .036, r0[0][1], r0[0][2]), (r1[0][0] - .036, r1[0][1], r1[0][2])],
+                   [r0[0], r1[0]]) if s > 0 else
+                  ([r0[0], r1[0]],
+                   [(r0[0][0] - .036, r0[0][1], r0[0][2]), (r1[0][0] - .036, r1[0][1], r1[0][2])])))
+        # Swept side return wing wrapping back toward front bogie
+        xe_top = apron_x(hw) - .03
+        xe_bot = apron_x(hw) - .06
+        yb_e = bot_y(hw)
+        wing = [(xe_bot, yb_e), (xe_bot - .44, yb_e + .07), (xe_top - .50, y1), (xe_top, y1)]
+        m.solid("front_skirt", *[[(x, y, s * (hw - t)) for x, y in wing] for t in ((0, .036) if s > 0 else (.036, 0))])
+        # Subtle recessed horizontal shadow crease near bottom beam (zero protruding blocks!)
+        m.box("front_navy", apron_x(hw * .50) - .016, y_bridge - .06, s * hw * .50, .012, .055, .28, .003)
+
+    # Dark recessed backing inside coupler notch & recessed under-chin shadow gap below FRP nose (y=0.88..1.04)
+    m.box("graphite", x0 - .30, (y_bridge + y1) * .5, 0, .08, y1 - y_bridge + .06, 2 * nhw + .18, .01)
+    m.box("graphite", x0 - .22, 0.96, 0, .28, 0.16, 2.26, .012)
     # Tight-lock Shibata coupler (face = +10.20 m -> 20.20 m coupling length!)
     c = f.n["coupler"]
     cx, cy = c["face"], c["y"]
+    for s in BOTH:
+        m.tube("rubber", [(x0 - .14, .82, s * .25), (x0 - .06, .62, s * .27), (x0 - .10, .48, s * .20)], .014, 8)
+        m.box("cast", x0 - .10, .47, s * .20, .036, .036, .036, .005)
     m.rod("cast", (cx - .65, cy, 0), (cx - .14, cy, 0), .078, 22)
     m.box("graphite", cx - .12, cy, 0, .20, .27, .25, .03, 4)
     m.box("cast", cx - .14, cy - .21, 0, .18, .12, .24, .02, 3)
