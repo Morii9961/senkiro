@@ -66,9 +66,36 @@ A21 通过 `bogies.sideFrame` 选择有下沉梁心、宽轴箱上盖、轴臂�
 | 第二窗口 trace.py | 0 | 与 f9ee2d5 比较 13 件默认路径，传给 Batch 及圆角函数的调用和参数完全相同。通过记录器检查，未运行 Blender 几何生成，不能代替 GLB 严格回归 |
 | 第二窗口 Blender 启动检查、后台 12 次采样 | 70、71 | 提交余量不足，未启动。见 resource.log |
 
-**PAUSED_QUOTA** · 第三窗口 21:23，按主控指令保存。合入后的 6af7840 首版五件 build、audit、40 采样 GPU review 14 张、validator、unchanged.py、gap.py 均退出 0。validator 五件 0 错 0 警，非走行部分 Draco 及纹理不变。顶点实测 4、5 号车双侧箱轮静态间隙各 50.01 和 50.10 mm。期间资源前检 70 后重试成功。首版审片在 plates，已看 14 张。正侧 82 梁遮轮，80 先头车后端改两级箱体，83 见风缸弯管与密排螺栓。83–85 背侧旧箱线头露出，已改 9、10 号车背面箱体，dimensions-final.log 参数检查和 Biome 格式化退出 0。
+### 3.1 终验与出包
 
-已启动两批，先看 runs.log。95898 重建阪急（已 0）、E233-0 后跑 compare_all.py，查 hankyu.log、e233.log、strict.log。99354 重建 mid 和 mid-pantograph 后运行 validator、40 采样复拍 82–85、88–89，查 repair.log、validator.log、recheck.log 和 recheck 目录，脚本 finally 放锁。未确认两批最终退出码。下一窗口先收结果和检查复拍，再跑 audit、unchanged.py、确认 13 件 strict 和 filecmp、出包更新清单、根检查与包测试，补逐图对照，未完成验收。
+12 月 27 日证据在 `E:\Workteree\SENKIRO-evidence\2026-12-27\P4-S5-E3\`。包 `E:\Workteree\SENKIRO-packs\p4-fleet\jr-east-e235-1000\2026.12.27-1\` 含 pack-index.json，源 8699ee3，清单 6e5651c。
+
+- 12 月 26 日五件 build、audit、14 张 GPU review、间隙回读各 0。4、5 号车两侧分别为 50.01、50.10 mm。资源前检曾退出 70，释放后重试。9、10 号车背侧线端穿出，换新面板，参数检查、两件重建和六张复拍各 0。
+- 终版 audit.py、unchanged.py、gltf-validator、pack.py、Biome format 各 0。五件均 0 错 0 警，旧纹理和非目标网格 Draco 数据一致。pnpm check 0，28/28。pnpm build 0，28/28。包目录 npx vitest run --maxWorkers=2 --reporter=verbose 退出 0，13 文件 183/183，新包用例未跳过。
+- 12 月 26 日 strict.log 两系列构建均 0。阪急 lead、lead-rear、mid、mid-siv、mid-pantograph 和 E233 lead、lead-rear、mid、mid-pantograph、mid-pantograph-spare、mid-toilet、green-4 逐件 strict 0、filecmp True。E233 green-5 对历史包 strict 0、filecmp False，整批判失败。
+- 12 月 27 日从原包提交 718b815 的 common 和 e233-0 取源码，与当前源码在同机 Blender 5.3.1 用相同固定 PNG 各重建 green-5，均 0。两次复建与上轮施工产物三者逐字节一致，filecmp 0、strict 0。历史包 24,018,600 字节、541310 三角、39 节点、40 材质、15 张 PNG 全相同。唯一差异为 saloon_ceiling 第四个 primitive 的 mat_v3_alloy。decoded.log 解码 0，位置、法线、UV、索引完全相同，102144 个切线分量仅下标 86225 相差 0.00048840046。原基线独立重现，具体成因未核实。补充旧车双审计遇 FIX1 timing 锁，前检 72 未启动。历史包仍只 12/13 字节相同。
+
+### 3.2 40 采样审片
+
+12 月 26 日 plates，82–85、88–89 取 recheck。来源见 §2.1。
+
+| 图 | 实拍 | 模型 | 结论 |
+|---|---|---|---|
+|01|白灯在外|幕两侧白灯|相符|
+|02|蓝框下接黑裙板|黑裙板接深色台车|相符|
+|03|先头后端为箱体|高低箱|背侧细节未核实|
+|05|侧图可见天线|圆盘与细柱|俯视未核实|
+|80|车端大小箱|已去圆筒|类型相符|
+|81|多宽度箱和浅色盖|分段盖板|铭牌省略|
+|82|厚梁遮轮|梁端宽、轮缘暗|相符|
+|83|圆头缸及密排螺栓|弯管、双带、周边螺栓|数量未核实|
+|84|小缸和竖格栅|分离布置|背侧线头已消除|
+|85|两个浅箱|一对浅色横带箱|相符|
+|86|斜裙旁暗轮|车端大箱留隙|静态相符|
+|87|端部低设备|低吊箱和小箱|管路简化|
+|88|斜视台车偏暗|可辨轴箱、减振筒|纵深未核实|
+|89|无同机位实拍|低位见轴臂和连杆|未核实|
+
 
 ## 4. 协调
 
@@ -101,17 +128,17 @@ $PSNativeCommandUseErrorActionPreference=$true
 py -3.12 "$e\fixed_inputs.py" $packs $e
 foreach($s in 'e235-1000','hankyu-9300','e233-0'){
   if(!(Test-Path "$e\fixed-$s")){throw "Missing reference textures for $s"}
-  & "$e\blender.ps1" $s build "build-$s"
+  & "E:\Workteree\SENKIRO-evidence\2026-12-27\P4-S5-E3\blender.ps1" $s build "build-$s"
   if($LASTEXITCODE){throw "build $s $LASTEXITCODE"}
 }
-& "$e\blender.ps1" e235-1000 audit audit
+& "E:\Workteree\SENKIRO-evidence\2026-12-27\P4-S5-E3\blender.ps1" e235-1000 audit audit
 if($LASTEXITCODE){throw "audit $LASTEXITCODE"}
-& "$e\blender.ps1" e235-1000 review plates @('--only','01-front','02-quarter','03-side','05-roof','8')
+& "E:\Workteree\SENKIRO-evidence\2026-12-27\P4-S5-E3\blender.ps1" e235-1000 review plates @('--only','01-front','02-quarter','03-side','05-roof','8')
 if($LASTEXITCODE){throw "review $LASTEXITCODE"}
 py -3.12 "$e\compare_all.py" $packs $g "$b\common\compare.py"
 node "$e\validation\validate.cjs" "$g\e235-1000"
 # 复核图像、源码提交和版本号。保留已有版本。
-$v='2026.12.26-2'
+$v='2026.12.27-1'
 if(Test-Path "$packs\p4-fleet\jr-east-e235-1000\$v"){throw 'Choose a new version for a rebuild'}
 $sha=git log -1 --format=%H -- "$b\common" "$b\e235-1000"
 py -3.12 "$b\common\pack.py" --series "$b\e235-1000" --glb "$g\e235-1000" --out "$packs\p4-fleet" --version $v --commit $sha --manifest "$a\src\manifests\p4-fleet.ts"
