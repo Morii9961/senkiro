@@ -14,6 +14,7 @@ import {
   useState,
 } from 'react';
 import { fill, type SeatLayoutMessages } from './messages.ts';
+import { moreMarks, useOverflow } from './overflow.ts';
 import { seatPosition } from './plan.ts';
 import { SeatGlyph } from './SeatGlyph.tsx';
 import styles from './SeatLayoutViewer.module.css';
@@ -380,8 +381,9 @@ function TrainStrip({ formation, messages, say, carNo, onChange }: TrainStripPro
       box.scrollLeft = chosen.offsetLeft - (box.clientWidth - chosen.offsetWidth) / 2;
     }
   }, [carNo]);
+  const more = useOverflow(strip);
   return (
-    <div className={styles.train} ref={strip}>
+    <div className={styles.train} ref={strip} {...moreMarks(more)}>
       <div role="radiogroup" aria-label={messages.trainLabel} className={styles.trainCars}>
         {cars.map((entry, index) => {
           const always = entry.designations.filter((item) => item.condition === null);

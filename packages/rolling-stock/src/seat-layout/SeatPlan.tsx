@@ -1,5 +1,6 @@
 import { type KeyboardEvent, useId, useMemo, useRef, useState } from 'react';
 import type { SeatLayoutMessages } from './messages.ts';
+import { moreMarks, useOverflow } from './overflow.ts';
 import {
   bodyPath,
   labelWidth,
@@ -345,38 +346,52 @@ export interface SeatPlanProps {
   onSelect: (seatId: string) => void;
 }
 
-/** Plan of one car at a fixed minimum scale; narrow screens scroll it sideways. */
+/** Plan of one car at a fixed minimum scale; where it is wider than the page it scrolls sideways. */
 export function SeatPlan(props: SeatPlanProps) {
   const { layout, messages, label } = props;
   const hatchId = `${useId()}-priority`;
   const levels = useMemo(() => planLevels(layout), [layout]);
+  const scroller = useRef<HTMLDivElement>(null);
+  const more = useOverflow(scroller);
   return (
-    <div className={styles.scroller} data-slot="seat-plan-scroller">
-      <svg className={styles.definitions} aria-hidden="true" focusable="false">
-        <defs>
-          <SeatHatch id={hatchId} />
-        </defs>
-      </svg>
-      {levels.map((decks) => {
-        const deckName = messages.decks[decks.at(-1) ?? 'main'];
-        return (
-          <div key={decks.join()} className={styles.level}>
-            {levels.length > 1 && <p className={styles.levelName}>{deckName}</p>}
-            <Level
-              layout={layout}
-              decks={decks}
-              messages={messages}
-              label={levels.length > 1 ? `${label} · ${deckName}` : label}
-              hintId={props.hintId}
-              hatchId={hatchId}
-              selectedId={props.selectedId}
-              describeSeat={props.describeSeat}
-              onSelect={props.onSelect}
-            />
-          </div>
-        );
-      })}
-    </div>
+    <>
+      <div
+        ref={scroller}
+        className={styles.scroller}
+        data-slot="seat-plan-scroller"
+        {...moreMarks(more)}
+      >
+        <svg className={styles.definitions} aria-hidden="true" focusable="false">
+          <defs>
+            <SeatHatch id={hatchId} />
+          </defs>
+        </svg>
+        {levels.map((decks) => {
+          const deckName = messages.decks[decks.at(-1) ?? 'main'];
+          return (
+            <div key={decks.join()} className={styles.level}>
+              {levels.length > 1 && <p className={styles.levelName}>{deckName}</p>}
+              <Level
+                layout={layout}
+                decks={decks}
+                messages={messages}
+                label={levels.length > 1 ? `${label} · ${deckName}` : label}
+                hintId={props.hintId}
+                hatchId={hatchId}
+                selectedId={props.selectedId}
+                describeSeat={props.describeSeat}
+                onSelect={props.onSelect}
+              />
+            </div>
+          );
+        })}
+      </div>
+      {more.start || more.end ? (
+        <p className={styles.hint} data-slot="seat-plan-more">
+          {messages.scrollHint}
+        </p>
+      ) : null}
+    </>
   );
 }
 
