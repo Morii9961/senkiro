@@ -59,22 +59,11 @@ const STATEMENTS: Readonly<Record<string, readonly [Basis, zh: string, ja: strin
     '轴距 2.1 米、车轮直径 0.86 米：沿用 E235 系，与侧面图相符。',
     '軸距2.1 m、車輪径0.86 m：E235系の値を流用。側面図とは一致します。',
   ],
-  'Saloon fittings: scaled on straight-on photographs with the 1.30 m door opening.': [
-    'measured',
-    '客室设备：以车门开口 1.30 米为基准，在正对拍摄的照片上量出。',
-    '客室の設備：ドア開口1.30 mを基準に、正対した写真から算出。',
-  ],
   'Car 2 (mid-pantograph-spare, モハE233-24) folded spare PS33D: folded height 3.945 m from Wikipedia (ja), base/pad/arrester placed symmetrically on the front end facing the same direction as the main pantograph; roof ventBox omitted.':
     [
       'assumed',
       '2 号车收起的备用受电弓：折叠高 3.945 米取自日文维基百科；底座与避雷器的位置按主受电弓对称摆放，车顶通风箱没有画。',
       '2号車の予備パンタグラフ：折りたたみ高さ3.945 mはウィキペディア日本語版による。台座と避雷器は主パンタグラフに合わせて対称に配置し、屋根上の通風器は省略。',
-    ],
-  'Car 12 (lead-rear, クハE232-24) underfloor: line-symmetric (L/R swapped, tank and cable-tray Z negated) relative to car 1 (クハE233-24) to preserve compass-side CP/tank placement when turned 180 degrees; individual orthographic box positions for クハE232-24 were not separately measured.':
-    [
-      'assumed',
-      '12 号车的车底设备：由 1 号车左右对调得出，没有逐个量过。',
-      '12号車の床下機器：1号車の配置を左右入れ替えたもので、個別には測っていません。',
     ],
   // Hankyu 9300
   'Front outline between the published width, height and sweep-back; glass, lamp, wiper and skirt positions: scaled on photographs, about 20 mm per reading.':
@@ -322,6 +311,48 @@ const STATEMENTS: Readonly<Record<string, readonly [Basis, zh: string, ja: strin
       'omitted',
       '前窗与侧面没有画 JR 标志，也没有画大阪环状线的标志。',
       '前面窓と側面のJRマーク、大阪環状線のロゴは描いていません。',
+    ],
+  // E233-0, from pack 2026.12.27-2
+  'Car 9 (サハE233-24) uses the model of car 3; its own underfloor boxes differ.': [
+    'assumed',
+    '9 号车借用 3 号车的车模，实车的车底设备箱不同。',
+    '9号車は3号車のモデルを使っています。実車の床下機器箱は異なります。',
+  ],
+  'Saloon fittings: scaled on straight-on photographs with the 1.30 m door opening; end screens, strap rails and crossbars on the priority-seat photograph (525 px/m), about 20 mm per reading.':
+    [
+      'measured',
+      '客室设备：以门洞宽 1.30 米为基准，在正对拍摄的照片上量出；座席端屏风、吊环杆与横杆取自优先席照片，误差约 20 毫米。',
+      '客室の設備：ドア開口幅1.30 mを基準に正面からの写真で算出。袖仕切り、つり手棒、横棒は優先席の写真により、誤差約20 mm。',
+    ],
+  'Crossbar at the middle of each seven-seat section: about 0.3 m off the middle on the photograph, direction not readable, set at the middle.':
+    [
+      'assumed',
+      '七人座中段的吊环横杆：照片上偏离正中约 0.3 米，看不出偏向哪一侧，车模放在正中。',
+      '7人掛け中央のつり手横棒：写真では中央から約0.3 mずれていますが、向きが読み取れないため中央に置いています。',
+    ],
+  'Head lamps: round lens with 19 beads as on sets T34 and T4; no front photograph of set T24 was found.':
+    [
+      'assumed',
+      '前照灯：按 T34、T4 编成做成 19 粒的圆形灯，没有找到 T24 编成的正面照片。',
+      '前照灯：T34・T4編成と同じ19粒の丸形。T24編成の正面写真は見つかっていません。',
+    ],
+  'Bumper corner boxes, skirt, coupler and hose notches: read on photographs of sets T1, T31 and T71 and on the side scans of T24.':
+    [
+      'measured',
+      '车头下部的角箱、下裙、车钩与软管缺口：照 T1、T31、T71 编成的照片和 T24 的侧面图量出。',
+      '前面下部の箱、スカート、連結器、ホース用の切り欠き：T1・T31・T71編成の写真とT24の側面図による。',
+    ],
+  'Heights of the underfloor boxes: side scans of both sides, corrected for the camera height with bodies of known height, about 20 mm.':
+    [
+      'measured',
+      '车底设备箱的高度：在两侧的侧面图上量出，已修正相机高度，误差约 20 毫米。',
+      '床下機器箱の高さ：両側の側面図から測定し、カメラの高さを補正。誤差約20 mm。',
+    ],
+  'Car 12 (lead-rear, クハE232-24) underfloor: mirrored from car 1; only the skirt, its hose notch and the end markings were read on its own scan.':
+    [
+      'assumed',
+      '12 号车的车底由 1 号车镜像得到，只有下裙、软管缺口和车端标记照它自己的侧面图。',
+      '12号車の床下は1号車を反転したもので、スカート、ホース用の切り欠き、車端の標記だけを自車の側面図で確認しています。',
     ],
   // E353
   'Wheelbase (2.10 m) and wheel diameter (0.86 m): no published value found for DT81/TR265; scaled on RailFile S102 side elevations (+/- 0.03 m) and consistent with standard JR East narrow-gauge bogies.':

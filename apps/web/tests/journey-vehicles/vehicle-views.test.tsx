@@ -61,7 +61,7 @@ const car = (no: number) =>
 /** The packs whose statements were all translated, with the version that was read. */
 const TRANSLATED: Readonly<Record<string, string>> = {
   'jr-east-e235-1000': '2026.12.27-1',
-  'jr-east-e233-0': '2026.12.25-1',
+  'jr-east-e233-0': '2026.12.27-2',
   'hankyu-9300': '2026.12.27-3',
   'jr-west-225-100': '2026.12.26-1',
   'jr-east-e259': '2026.12.26-1',
@@ -194,9 +194,8 @@ describe('Phase 4 vehicle views', () => {
       // The E233-3000 pack also has the 5 cars that are coupled on, numbered 11 to 15.
       const cars = train.cars.slice(0, formation?.cars.length);
       expect(formation?.cars.map((c) => c.carNo)).toEqual(cars.map((c) => c.no));
-      // Seat map and car models name cars 3 and 6 to 8 of the E233-3000 differently, and the
-      // running numbers of the 323 come from several sets.
-      if (!/e233-3000|323/.test(id)) {
+      // The running numbers of the 323 come from several sets.
+      if (!id.endsWith('jr-west-323')) {
         // 8551 is one of 8550形.
         const forms = formation?.cars.some((c) => c.modelCode?.endsWith('形'));
         const own = (number: string) =>
