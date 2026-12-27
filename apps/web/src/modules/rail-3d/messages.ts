@@ -1,4 +1,4 @@
-import type { Locale } from '@senkiro/contracts';
+import type { AppRegion, Locale } from '@senkiro/contracts';
 import type { SixViewMode } from '@senkiro/world-3d-runtime';
 
 export interface World3dMessages {
@@ -29,6 +29,8 @@ export interface World3dMessages {
   readonly footprints: string;
   readonly footprintsNone: string;
   readonly footprintsUnavailable: string;
+  /** The line is on neither regional map, so no ride on it can have been saved. */
+  readonly footprintsUnsupported: string;
   readonly footprintsCount: string;
   readonly board: {
     readonly track: string;
@@ -43,13 +45,29 @@ export interface World3dMessages {
     readonly doorsClosed: string;
   };
   readonly enterStation: string;
+  /** Way to the station plan while the world itself cannot be shown. */
+  readonly openGuide: string;
   readonly noStation: string;
+  /** Shown instead of the running data where the trains of the line are not modelled. */
+  readonly noTrain: string;
+  readonly cities: {
+    readonly open: string;
+    readonly title: string;
+    readonly regions: Record<AppRegion, string>;
+    readonly everywhere: string;
+    readonly here: string;
+    readonly platforms: Record<'elevated' | 'underground', string>;
+    readonly stationOnly: string;
+    readonly missing: string;
+  };
   readonly stairPrompt: string;
   readonly stairAction: string;
   readonly drawer: {
     readonly title: string;
     readonly honestyTitle: string;
     readonly honesty: readonly string[];
+    /** Added for a line whose platforms are below the street. */
+    readonly underground: readonly string[];
     readonly dataTitle: string;
     readonly assetsTitle: string;
     readonly assets: readonly string[];
@@ -58,7 +76,7 @@ export interface World3dMessages {
 
 export const WORLD_3D_MESSAGES: Record<Locale, World3dMessages> = {
   'zh-CN': {
-    title: '新宿 ⇄ 涩谷 · 1:1 实景',
+    title: '{route} · 1:1 实景',
     demo: '演示运行，非实际时刻',
     loading: {
       materials: '正在载入材质与天空',
@@ -104,6 +122,7 @@ export const WORLD_3D_MESSAGES: Record<Locale, World3dMessages> = {
     footprints: '我的足迹',
     footprintsNone: '本机没有这段线路的乘车记录',
     footprintsUnavailable: '无法读取本机记录',
+    footprintsUnsupported: '这条线路暂不支持乘车记录',
     footprintsCount: '已点亮 {n} 段',
     board: {
       track: '{n} 站台',
@@ -117,8 +136,20 @@ export const WORLD_3D_MESSAGES: Record<Locale, World3dMessages> = {
       doorsOpen: '开启',
       doorsClosed: '关闭',
     },
-    enterStation: '进入新宿站内 3D',
+    enterStation: '进入{station}站内 3D',
+    openGuide: '打开{platform}的站内导览',
     noStation: '{station}站目前没有站内 3D',
+    noTrain: '本线列车（{series}）的模型尚未制作，目前只能参观车站。',
+    cities: {
+      open: '切换城市',
+      title: '选择城市',
+      regions: { kansai: '关西', kanto: '关东' },
+      everywhere: '全部城市',
+      here: '当前',
+      platforms: { elevated: '高架站台', underground: '地下站台' },
+      stationOnly: '列车模型尚未制作',
+      missing: '缺少这座城市的 3D 数据包，暂时无法进入',
+    },
     stairPrompt: '靠近{station}站内通道 · 步入楼梯口或按 E 进入站内 3D',
     stairAction: '进入站内 3D',
     drawer: {
@@ -133,6 +164,10 @@ export const WORLD_3D_MESSAGES: Record<Locale, World3dMessages> = {
         '夜间路灯位置部分取自 OpenStreetMap，其余路面灯光是代表性示意。',
         '列车运行与发车牌均为演示，不提供实际时刻，也不显示票价。',
       ],
+      underground: [
+        '地下站台的平面位置取自 OpenStreetMap；深度、天花高度和线路断面是推算的，并非实测。',
+        '地下站台的柱子、墙面、灯具和导视牌参照该公司车站的照片，数量与间距是代表性的。',
+      ],
       dataTitle: '地理数据',
       assetsTitle: '材质与模型',
       assets: [
@@ -143,7 +178,7 @@ export const WORLD_3D_MESSAGES: Record<Locale, World3dMessages> = {
     },
   },
   ja: {
-    title: '新宿 ⇄ 渋谷 · 実寸の街',
+    title: '{route} · 実寸の街',
     demo: '実演運転・実際の時刻ではありません',
     loading: {
       materials: '素材と空を読み込んでいます',
@@ -189,6 +224,7 @@ export const WORLD_3D_MESSAGES: Record<Locale, World3dMessages> = {
     footprints: '自分の足跡',
     footprintsNone: 'この区間の乗車記録はこの端末にありません',
     footprintsUnavailable: '端末の記録を読み込めません',
+    footprintsUnsupported: 'この路線は乗車記録に未対応です',
     footprintsCount: '{n} 区間を点灯',
     board: {
       track: '{n} 番線',
@@ -202,8 +238,20 @@ export const WORLD_3D_MESSAGES: Record<Locale, World3dMessages> = {
       doorsOpen: '開',
       doorsClosed: '閉',
     },
-    enterStation: '新宿駅の構内 3D へ',
+    enterStation: '{station}駅の構内 3D へ',
+    openGuide: '{platform}の構内案内を開く',
     noStation: '{station}駅の構内 3D はまだありません',
+    noTrain: 'この路線の車両（{series}）は未制作です。現在は駅のみご覧いただけます。',
+    cities: {
+      open: '都市を切り替え',
+      title: '都市を選ぶ',
+      regions: { kansai: '関西', kanto: '関東' },
+      everywhere: 'すべての都市',
+      here: '表示中',
+      platforms: { elevated: '高架ホーム', underground: '地下ホーム' },
+      stationOnly: '車両は未制作',
+      missing: 'この都市の 3D データがないため開けません',
+    },
     stairPrompt: '{station}駅構内への階段付近 · 階段に入るか E キーで構内 3D へ',
     stairAction: '構内 3D へ',
     drawer: {
@@ -218,6 +266,10 @@ export const WORLD_3D_MESSAGES: Record<Locale, World3dMessages> = {
         '夜の街灯は一部が OpenStreetMap の位置で、残りの路面の明かりは代表的な表現です。',
         '列車の運転と発車標は実演です。実際の時刻や運賃は表示しません。',
       ],
+      underground: [
+        '地下ホームの平面位置は OpenStreetMap によります。深さ、天井の高さ、トンネル断面は推定で、実測ではありません。',
+        '地下ホームの柱、壁、照明、案内サインは各社の駅の写真をもとにしています。数と間隔は代表的なものです。',
+      ],
       dataTitle: '地理データ',
       assetsTitle: '素材とモデル',
       assets: [
@@ -228,7 +280,7 @@ export const WORLD_3D_MESSAGES: Record<Locale, World3dMessages> = {
     },
   },
   en: {
-    title: 'Shinjuku ⇄ Shibuya · full scale',
+    title: '{route} · full scale',
     demo: 'Demonstration run, not a real timetable',
     loading: {
       materials: 'Loading materials and sky',
@@ -282,6 +334,7 @@ export const WORLD_3D_MESSAGES: Record<Locale, World3dMessages> = {
     footprints: 'My footprint',
     footprintsNone: 'No rides on this stretch are saved on this device',
     footprintsUnavailable: 'Saved rides cannot be read',
+    footprintsUnsupported: 'Rides on this line cannot be saved yet',
     footprintsCount: '{n} stretches lit',
     board: {
       track: 'Track {n}',
@@ -295,8 +348,21 @@ export const WORLD_3D_MESSAGES: Record<Locale, World3dMessages> = {
       doorsOpen: 'Open',
       doorsClosed: 'Closed',
     },
-    enterStation: 'Enter Shinjuku station in 3D',
+    enterStation: 'Enter {station} station in 3D',
+    openGuide: 'Open the station guide at {platform}',
     noStation: '{station} has no in-station 3D yet',
+    noTrain:
+      'The trains of this line ({series}) are not modelled yet. Only the stations can be visited.',
+    cities: {
+      open: 'Change city',
+      title: 'Choose a city',
+      regions: { kansai: 'Kansai', kanto: 'Kanto' },
+      everywhere: 'All cities',
+      here: 'Shown now',
+      platforms: { elevated: 'Elevated platforms', underground: 'Underground platforms' },
+      stationOnly: 'trains not modelled yet',
+      missing: 'The 3D data of this city is not installed, so it cannot be opened',
+    },
     stairPrompt:
       'Near {station} concourse stairs · Step into the stairwell or press E for in-station 3D',
     stairAction: 'Enter 3D',
@@ -311,6 +377,10 @@ export const WORLD_3D_MESSAGES: Record<Locale, World3dMessages> = {
         'Façade materials, windows and room lights are inferred from building use, not from real tenants.',
         'Some street lamps at night stand where OpenStreetMap maps them; the other light on the streets is representative.',
         'Train running and departure boards are a demonstration. No real times or fares are shown.',
+      ],
+      underground: [
+        'Underground platforms are placed from OpenStreetMap. Their depth, ceiling height and tunnel section are derived, not surveyed.',
+        'Columns, walls, lamps and signs below ground follow photographs of that operator’s stations. Their number and spacing are representative.',
       ],
       dataTitle: 'Geographic data',
       assetsTitle: 'Materials and models',

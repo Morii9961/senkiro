@@ -1,7 +1,8 @@
 // node preview/world-shots.mjs <outDir> <alignment> <hub> [shot ...]
 //   shot  name=ex,ey,ez,tx,ty,tz[,fov]   metres from the middle of the platform: along, up, right
 //         name=mode:<six view mode>      name=inspect:<subject>
-// SENKIRO_HOUR sets the clock, SENKIRO_SIZE the viewport (1600x900).
+//         name=car:<n>:ex,ey,ez,tx,ty,tz[,fov]   the same in the axes of that car's model
+// SENKIRO_HOUR sets the clock, SENKIRO_SIZE the viewport (1600x900), SENKIRO_QUERY adds to the URL.
 import { existsSync, mkdirSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { resolve } from 'node:path';
@@ -41,9 +42,16 @@ try {
       problems.push(m.text()),
   );
   page.on('response', (r) => r.status() >= 400 && problems.push(`${r.status()} ${r.url()}`));
+  await page.addInitScript(() => {
+    new PerformanceObserver((list) => {
+      for (const e of list.getEntries()) {
+        window.longestTask = Math.max(window.longestTask ?? 0, e.duration);
+      }
+    }).observe({ type: 'longtask', buffered: true });
+  });
   const start = Date.now();
   await page.goto(
-    `http://127.0.0.1:${port}/world.html?alignment=${alignment}&hub=${hub}&hour=${process.env.SENKIRO_HOUR ?? 12}`,
+    `http://127.0.0.1:${port}/world.html?alignment=${alignment}&hub=${hub}&hour=${process.env.SENKIRO_HOUR ?? 12}&${process.env.SENKIRO_QUERY ?? ''}`,
   );
   await Promise.race([
     broken,
@@ -57,6 +65,11 @@ try {
   if (failed) {
     throw new Error(failed);
   }
+  const { gap, heapMb } = await page.evaluate(() => ({
+    gap: window.longestTask ?? 0,
+    heapMb: performance.memory.usedJSHeapSize / 2 ** 20,
+  }));
+  say(`longest task ${gap.toFixed(0)} ms, heap ${heapMb.toFixed(0)} MB`);
   say(`ready in ${((Date.now() - start) / 1000).toFixed(1)} s`);
   for (const shot of shots) {
     const at = shot.indexOf('=');
@@ -64,7 +77,7 @@ try {
     const ok = await page.evaluate(
       ([hubId, spec]) => {
         const world = window.world;
-        const [kind, value] = spec.split(':');
+        const [kind, value, place] = spec.split(':');
         world.inspect(null);
         if (kind === 'mode') {
           world.setViewMode(value);
@@ -73,6 +86,10 @@ try {
         if (kind === 'inspect') {
           world.inspect(value, hubId);
           return true;
+        }
+        if (kind === 'car') {
+          const n = place.split(',').map(Number);
+          return world.holdInCar(Number(value), n.slice(0, 3), n.slice(3, 6), n[6]);
         }
         const n = spec.split(',').map(Number);
         return world.holdAt(hubId, n.slice(0, 3), n.slice(3, 6), n[6]);

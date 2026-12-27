@@ -477,6 +477,27 @@ describe('JR East double-deck Green series (E235-1000, E233-0, E233-3000)', () =
     expect(e233_3000.formations[0]?.cars).toHaveLength(10);
     expect(e233_3000.formations[1]?.cars).toHaveLength(5);
   });
+
+  it('names the car types of the E233-3000 sets that have a toilet in car 6', () => {
+    const codes = bookOf('sk:vehicle:jp:jr-east-e233-3000').formations.map((f) =>
+      f.cars.map((c) => c.modelCode),
+    );
+    expect(codes).toEqual([
+      [
+        'クハE232-3000',
+        'モハE232-3400',
+        'モハE233-3000',
+        'サロE232-3000',
+        'サロE233-3000',
+        'モハE232-3800',
+        'モハE233-3400',
+        'モハE232-3000',
+        'モハE233-3200',
+        'クハE233-3000',
+      ],
+      ['クハE232-3500', 'モハE232-3600', 'モハE233-3600', 'サハE233-3000', 'クハE233-3500'],
+    ]);
+  });
 });
 
 describe('JR East E259 & E353', () => {

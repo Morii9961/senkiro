@@ -5,13 +5,14 @@
  * `@senkiro/rail-3d-core`, and `@senkiro/data-tokyo-3d` so the 2D Atlas entry chunk stays
  * well under the 200 KiB gzip budget.
  */
-import type {
-  AppHub,
-  AppRegion,
-  CorridorCoverageEntry,
-  Locale,
-  RailSceneCamera,
-  SkId,
+import {
+  type AppHub,
+  type AppRegion,
+  type CorridorCoverageEntry,
+  HUB_REGION,
+  type Locale,
+  type RailSceneCamera,
+  type SkId,
 } from '@senkiro/contracts';
 import type { SearchPatch } from '../../app/search.ts';
 import {
@@ -19,12 +20,14 @@ import {
   SHINJUKU_PLATFORM_13_14_ID,
   TOKYO_CORE_SANDBOX_CORRIDOR_ID,
 } from './coverage-ids.ts';
+import { getWorldCorridor, WORLD_LINK_REGION } from './world-corridors.ts';
 
 export { SHIN_OKUBO_STATION_ID, SHINJUKU_PLATFORM_13_14_ID, TOKYO_CORE_SANDBOX_CORRIDOR_ID };
 
 export const SHIN_OKUBO_SHINJUKU_CORRIDOR_ID = 'shin-okubo-to-shinjuku-yamanote-inner';
 export const SHIN_OKUBO_SHINJUKU_SCENE_VERSION = '1.0.0';
-export const TOKYO_CORE_SANDBOX_SCENE_VERSION = '2.0.0';
+export const TOKYO_CORE_SANDBOX_SCENE_VERSION =
+  getWorldCorridor(TOKYO_CORE_SANDBOX_CORRIDOR_ID)?.sceneVersion ?? '';
 export const SHINJUKU_STATION_ID: SkId<'station'> = 'sk:station:kanto:jr-east-shinjuku';
 export const SHINJUKU_COMPLEX_ID: SkId<'complex'> = 'sk:complex:kanto:shinjuku';
 export const SHINJUKU_1F_LEVEL_ID: SkId<'level'> = 'sk:level:shinjuku:jr-east-shinjuku-1f';
@@ -176,6 +179,8 @@ export const TOKYO_SANDBOX_HUBS: readonly TokyoSandboxHubMeta[] = Object.freeze(
 
 export interface HubWorldBridgePlace {
   readonly placeId: SkId<'place'>;
+  /** The same platform in the 3D world: a station anchor of the corridor. */
+  readonly anchorId: string;
   readonly label: Readonly<Record<Locale, string>>;
   /** Camera preset passed when jumping from this place into the 3D world (omit for default). */
   readonly camera?: RailSceneCamera;
@@ -185,7 +190,8 @@ export interface HubWorldBridgePlace {
 
 export interface HubWorldBridgeEntry {
   readonly hub: AppHub;
-  readonly region: AppRegion;
+  /** `null` for a city on neither regional map: the map stays where it is. */
+  readonly region: AppRegion | null;
   readonly corridor: string;
   readonly sceneVersion: string;
   /** Fallback place ID for the fullscreen header button when no eligible place is selected. */
@@ -207,9 +213,44 @@ export type HubWorldBridgeTarget =
       readonly exit: VerifiedShinjukuStreetExit;
     };
 
+/** A hub whose platforms, but no street exits, are matched with the 3D world. */
+function platformBridge(
+  hub: AppHub,
+  corridor: string,
+  places: readonly (readonly [
+    place: string,
+    anchorId: string,
+    zh: string,
+    ja: string,
+    en: string,
+  ])[],
+): HubWorldBridgeEntry {
+  const platforms = places.map(([place, anchorId, zh, ja, en]) => ({
+    placeId: `sk:place:${hub}:${place}` as SkId<'place'>,
+    anchorId,
+    label: { 'zh-CN': zh, ja, en },
+    camera: 'platform_side' as const,
+  }));
+  const [first] = platforms;
+  const world = getWorldCorridor(corridor);
+  if (!first || !world) {
+    throw new Error(`The bridge of ${hub} names no platform or an unknown corridor.`);
+  }
+  return Object.freeze({
+    hub,
+    region: HUB_REGION[hub],
+    corridor,
+    sceneVersion: world.sceneVersion,
+    defaultPlatformPlaceId: first.placeId,
+    platforms,
+    exits: [],
+    excludedPlaceIds: new Set<string>(),
+  });
+}
+
 /**
  * Single data-driven registry of hub ↔ 3D real-world platform/exit bridges.
- * Adding a new hub in P4-S6-B requires only an entry here and its key in
+ * Adding a new hub requires only an entry here and its key in
  * `HUB_WORLD_BRIDGE_TRACK_PLACES` (`coverage-ids.ts`). Unlisted hubs stay completely silent.
  */
 export const HUB_WORLD_BRIDGES: Readonly<Partial<Record<AppHub, HubWorldBridgeEntry>>> =
@@ -223,6 +264,7 @@ export const HUB_WORLD_BRIDGES: Readonly<Partial<Record<AppHub, HubWorldBridgeEn
       platforms: Object.freeze([
         Object.freeze({
           placeId: SHINJUKU_PLATFORM_13_14_ID,
+          anchorId: 'shinjuku',
           label: Object.freeze({
             'zh-CN': 'JR 13·14 号站台',
             ja: 'JR 13・14 番線ホーム',
@@ -235,7 +277,87 @@ export const HUB_WORLD_BRIDGES: Readonly<Partial<Record<AppHub, HubWorldBridgeEn
       exits: VERIFIED_SHINJUKU_STREET_EXITS,
       excludedPlaceIds: EXCLUDED_SHINJUKU_UNDERGROUND_MALLS,
     }),
+    shibuya: platformBridge('shibuya', TOKYO_CORE_SANDBOX_CORRIDOR_ID, [
+      ['jr-east-platform-1-2', 'shibuya', 'JR 1·2 号站台', 'JR 1・2番線', 'JR Platforms 1·2'],
+    ]),
+    yokohama: platformBridge('yokohama', 'yokohama-minatomirai', [
+      [
+        'tokyu-minatomirai-platform-1-2',
+        'yokohama-minatomirai-line',
+        '东急东横线・港未来线 1·2 号站台',
+        '東急東横線・みなとみらい線 1・2番線',
+        'Tokyu Toyoko Line / Minatomirai Line Platforms 1·2',
+      ],
+    ]),
+    umeda: platformBridge('umeda', 'osaka-umeda-loop', [
+      ['jr-1-2', 'osaka', 'JR 1·2 号站台', 'JR 1・2番のりば', 'JR Platforms 1·2'],
+    ]),
+    namba: platformBridge('namba', 'osaka-namba', [
+      [
+        'sennichimae-platform-1-2',
+        'namba',
+        '千日前线 1·2 号站台',
+        '千日前線 1・2番のりば',
+        'Sennichimae Line Platforms 1·2',
+      ],
+    ]),
+    kyoto: platformBridge('kyoto', 'kyoto-station-shijo', [
+      [
+        'subway-platform',
+        'kyoto-subway',
+        '乌丸线 1·2 号站台',
+        '烏丸線 1・2番のりば',
+        'Karasuma Line Platforms 1·2',
+      ],
+    ]),
+    nagoya: platformBridge('nagoya', 'nagoya-meieki-sakae', [
+      [
+        'subway-higashiyama-platform-1-2',
+        'nagoya-subway',
+        '地铁东山线 1·2 号站台',
+        '地下鉄東山線 1・2番のりば',
+        'Higashiyama Line Platforms 1·2',
+      ],
+    ]),
+    sapporo: platformBridge('sapporo', 'sapporo-chuo', [
+      [
+        'subway-sapporo-namboku-platform-1-2',
+        'sapporo-subway',
+        '札幌 南北线 1·2 号站台',
+        'さっぽろ 南北線 1・2番のりば',
+        'Sapporo, Namboku Line Platforms 1·2',
+      ],
+      [
+        'subway-odori-namboku-platform-1',
+        'odori',
+        '大通 南北线 1 号站台',
+        '大通 南北線 1番のりば',
+        'Odori, Namboku Line Platform 1',
+      ],
+      [
+        'subway-odori-namboku-platform-2',
+        'odori',
+        '大通 南北线 2 号站台',
+        '大通 南北線 2番のりば',
+        'Odori, Namboku Line Platform 2',
+      ],
+    ]),
   });
+
+/** The in-station platform that belongs to a station of a 3D corridor, or `null` without one. */
+export function findStationPlatform(
+  corridor: string,
+  anchorId: string | null | undefined,
+): { readonly bridge: HubWorldBridgeEntry; readonly place: HubWorldBridgePlace } | null {
+  for (const bridge of Object.values(HUB_WORLD_BRIDGES)) {
+    const place =
+      bridge.corridor === corridor && bridge.platforms.find((p) => p.anchorId === anchorId);
+    if (place) {
+      return { bridge, place };
+    }
+  }
+  return null;
+}
 
 /** Look up the 3D real-world bridge entry for a hub, or `null` if none is published. */
 export function getHubWorldBridge(hub: AppHub | undefined): HubWorldBridgeEntry | null {
@@ -286,7 +408,7 @@ export function isHubPlaceEligibleForWorld(
 /** Build the URL search patch that enters the 3D real-world view for a resolved bridge target. */
 export function buildHubWorldSearchPatch(target: HubWorldBridgeTarget): SearchPatch {
   return {
-    region: target.bridge.region,
+    region: WORLD_LINK_REGION,
     module: 'atlas',
     corridor: target.bridge.corridor,
     sceneVersion: target.bridge.sceneVersion,

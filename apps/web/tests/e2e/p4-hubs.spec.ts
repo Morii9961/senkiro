@@ -134,7 +134,7 @@ test('a way the model lacks streets for says so, and the plan marks steps within
   page,
 }) => {
   await page.goto(
-    '/?hub=shinjuku&hubFrom=sk:place:shinjuku:jr-east-shinjuku-1-2&hubTo=sk:place:shinjuku:seibu-north-exit',
+    '/?hub=shibuya&hubFrom=sk:place:shibuya:jr-east-platform-1-2&hubTo=sk:place:shibuya:tokyo-metro-hikarie-lobby',
   );
   await expect(page.locator('[data-route-via-paid-area="only_way_in_model"]')).toContainText(
     '不代表现实中必须进站',
