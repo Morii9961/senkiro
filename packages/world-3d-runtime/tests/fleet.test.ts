@@ -167,9 +167,9 @@ describe.each(FLEET_SERIES)('%s', (series) => {
         }
       }
       levels?.dispose();
-      // Up to eleven cars at three levels: seconds on a busy machine.
+      // Up to eleven cars at three levels: about 3 s on a quiet machine, twice that beside a render.
     },
-    60_000,
+    30_000,
   );
 });
 
