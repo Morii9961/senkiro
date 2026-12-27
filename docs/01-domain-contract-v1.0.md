@@ -385,6 +385,7 @@ export interface AppSearchParams {
 ### 10.5 运行日历与时刻表包（P4-S9）
 
 - `ServiceGraph.calendars?` 按 `Trip.calendarId` 引用。ISO 运行日按周一至周日的七个布尔值或 `dayType`（由调用方提供当地节假日分类）判定。停运优先于加开，再看起讫日（含两端）与常规规则。仅临时开行用全假周表加 `addedDates`。缺日历时返回未知，旧包可继续传入解析函数。
+- `StopTime.publishedTime?` 保留未区分到发的单一公布时刻（神户），此时到发字段仍为 null，不推算停站时长。
 - `StopTime` 沿用 00–47 小时，25:07 仍归原运行日。资源包 `kind` 新增 `timetable`，路径为 `timetables/<运营社>/<版本>/`，索引与校验规则沿用 §10.4。
 
 ## 11. 站内图的可选增补（`DOMAIN_CONTRACT_VERSION` 保持 `'1.3'`）

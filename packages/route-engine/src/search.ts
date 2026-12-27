@@ -33,6 +33,7 @@ export interface Arrival {
 }
 
 interface ActiveRun {
+  blockedSections?: Set<number>;
   headway: Headway | null;
   requiresSurcharge: boolean;
 }
@@ -64,10 +65,11 @@ export function activeRuns(network: RouteNetwork, query: RouteQuery, minute: num
   const date = query.time.date;
   const day = dayTypeOf(date);
   const exactPatterns = new Set<number>();
-  // Different importers may use different pattern IDs for the same directed service.
-  const covered = new Map<SkId<'line'>, Set<string>>();
-  function section(stops: readonly SkId<'station'>[]) {
-    return stops.join('/');
+  // Match the shared part of two directed patterns even if one is a short turn
+  // or skips stops. Never block the reverse direction or an uncovered extension.
+  const covered = new Map<SkId<'line'>, Set<number>>();
+  function pair(a: number, b: number) {
+    return a * network.stationIndex.size + b;
   }
   const enabled = new Map<number, ActiveRun>();
   const calendar = new Map<string, boolean>();
@@ -105,24 +107,47 @@ export function activeRuns(network: RouteNetwork, query: RouteQuery, minute: num
         calendar.set(id, runsToday);
         if (runsToday) {
           if (!exactPatterns.has(run.pattern)) {
+            const first = network.runOffsets[index] ?? 0;
+            const end = network.runOffsets[index + 1] ?? 0;
             for (const line of pattern.railLineIds) {
-              const sequences = covered.get(line) ?? new Set<string>();
-              sequences.add(section(pattern.stopStationIds));
-              covered.set(line, sequences);
+              const pairs = covered.get(line) ?? new Set<number>();
+              for (let i = first; i < end; i++) {
+                if (!Number.isFinite(network.departures[i])) {
+                  continue;
+                }
+                for (let j = i + 1; j < end; j++) {
+                  if (Number.isFinite(network.arrivals[j])) {
+                    pairs.add(pair(network.stopStations[i] ?? -1, network.stopStations[j] ?? -1));
+                  }
+                }
+              }
+              covered.set(line, pairs);
             }
           }
           exactPatterns.add(run.pattern);
           enabled.set(index, { headway: null, requiresSurcharge });
         }
       } else if (!exactPatterns.has(run.pattern) && validOn(run.frequency, date)) {
-        if (
-          pattern.railLineIds.some((line) =>
-            covered.get(line)?.has(section(pattern.stopStationIds)),
-          )
-        ) {
-          continue;
+        const blockedSections = new Set<number>();
+        for (const line of pattern.railLineIds) {
+          const pairs = covered.get(line);
+          if (!pairs?.size) {
+            continue;
+          }
+          const end = network.runOffsets[index + 1] ?? 0;
+          for (let i = network.runOffsets[index] ?? 0; i < end; i++) {
+            for (let j = end - 1; j > i; j--) {
+              if (pairs.has(pair(network.stopStations[i] ?? -1, network.stopStations[j] ?? -1))) {
+                for (let k = i + 1; k <= j; k++) {
+                  blockedSections.add(k);
+                }
+                break;
+              }
+            }
+          }
         }
         enabled.set(index, {
+          blockedSections,
           headway: headwayAt(run.frequency.headways, day, minute),
           requiresSurcharge,
         });
@@ -288,7 +313,11 @@ export function searchRoutes(
             let isExtra = false;
 
             for (let stop = at + direction; stop !== limit; stop += direction) {
-              const section = network.rideSections[direction === 1 ? stop : stop + 1];
+              const sectionIndex = direction === 1 ? stop : stop + 1;
+              if (active.blockedSections?.has(sectionIndex)) {
+                break;
+              }
+              const section = network.rideSections[sectionIndex];
               if (section?.hasTrack) {
                 rodeTrack = true;
               }

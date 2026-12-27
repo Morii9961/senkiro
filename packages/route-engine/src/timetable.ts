@@ -1,5 +1,6 @@
 /// <reference lib="dom" />
 import {
+  type AppRegion,
   assertResourcePackFiles,
   findResourcePackFile,
   isServiceTime,
@@ -154,7 +155,11 @@ export function timetableSearch(data: Timetable) {
 }
 
 /** Only explicit arrival/departure pairs enter RAPTOR. Single-event tables remain searchable above. */
-export function timetableGraph(data: Timetable): ServiceGraph {
+export function timetableGraph(data: Timetable, region?: AppRegion): ServiceGraph {
+  const expected = data.operator === 'kobe' ? 'kansai' : data.operator === 'toei' ? 'kanto' : null;
+  if (!expected || (region !== undefined && region !== expected)) {
+    return { servicePatterns: [], trips: [], stopTimes: [], throughServices: [] };
+  }
   const graph: ServiceGraph = {
     calendars: data.calendars.map((c) => ({
       ...c,
@@ -173,7 +178,7 @@ export function timetableGraph(data: Timetable): ServiceGraph {
     sourceIds: [`sk:source:jp:timetable-${data.operator}`, 'sk:source:jp:mlit-ksj-n02-25'],
   };
   for (const t of data.trips) {
-    if (!t.stops.some((s) => s[1]) || !t.stops.some((s) => s[2])) {
+    if (data.operator !== 'kobe' && (!t.stops.some((s) => s[1]) || !t.stops.some((s) => s[2]))) {
       continue;
     }
     const stopStationIds = t.stops.map((s) => s[0]);
@@ -210,7 +215,10 @@ export function timetableGraph(data: Timetable): ServiceGraph {
       calendarId: t.calendarId,
       schedulePrecision: 'timetable',
     });
-    for (const [sequence, [stationId, arrivalTime, departureTime]] of t.stops.entries()) {
+    for (const [
+      sequence,
+      [stationId, arrivalTime, departureTime, publishedTime],
+    ] of t.stops.entries()) {
       graph.stopTimes.push({
         ...base,
         id: `sk:stoptime:${scope}:${graph.stopTimes.length}`,
@@ -219,6 +227,7 @@ export function timetableGraph(data: Timetable): ServiceGraph {
         sequence,
         arrivalTime,
         departureTime,
+        ...(publishedTime ? { publishedTime } : {}),
         platformNumber: null,
       });
     }

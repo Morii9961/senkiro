@@ -1,6 +1,6 @@
 # Dispatch Report — P4-S9
 
-- **Status** PAUSED_QUOTA，主控要求 90% 前提交，12 月 27 日下午同步基线 5e09b9df。
+- **Status** BLOCKED（验收中的跨单 LOD 清单版本不符），同步基线 5e09b9df。
 - **Branch** cx/p4-timetables
 - **Base Commit** 8b2f3a65015bf5e6653e68268f92e92c254a1176
 - **Head Commit** 本报告所在提交，M1 为 d5df4c3861a4dcb27d9e776f871e6b80c743e5d8
@@ -14,7 +14,7 @@ YES。仅 contracts 的 service、resource-pack 及测试，domain-core 的 serv
 
 - M1 已提交。2026-12-26 逐项核对四家，许可、署名、17 份下载地址及 SHA-256 在 [sources.json](../../../packages/data-japan/timetables/sources.json)。都营按 ODPT FAQ 改编署名，神户交通局直连 403，检索到交通局原文 CC BY 2.1 JP 并从[市目录](https://catalog.city.kobe.lg.jp/dataset/3541-5-2-2-2-f6a28b58cd4c8777-6741f3e3e026f2c8)下载。名古屋取各线目录最新文件。福冈资料页直接链接 CC BY 2.1 JP，旧规约地址 TLS 失败。两条福冈下载属同一家。京都需表单，札幌旧版、函馆和密钥来源未接。
 - M2 出包。仓外证据目录 `E:\Workteree\SENKIRO-evidence\2026-12-26\P4-S9` 含原始文件及四个 *.timetable.json 中间件。都营 5600 趟 122258 站次，神户 1150 趟 15424 站次，福冈 2640 趟 37622 站次。stops 为站名、到、发，神户第四格为未区分到发的原表时刻。名古屋 388 张方向日别表 63584 次发车，仅能按站、方向、日别查发车，不能确认同车、到达或区间行程。原始金山站四张表重复，逐字段相同后保留 alsoFrom，实包为 384 张、62660 次。四包位于 SENKIRO-packs/timetables/{toei,kobe,nagoya,fukuoka}/2026.12.26-1，每包索引同名副本在 data-japan/timetables。按运营者、线名和站名唯一映射，新宿区分大江户线和新宿线。
-- M3 已接 readTimetable、timetableSearch、timetableGraph 与 planRoute 的内置日历。直达查询支持无轨道图地区，神户仅提供单点时刻，福冈缺到达时保持 null。只有有明确到发的班次转为 ServiceGraph。Worker 仍默认关西，未做 Web 接线。
+- M3 已接 readTimetable、timetableSearch、timetableGraph 与 planRoute 的内置日历。直达查询支持无轨道图地区，神户仅提供单点时刻，福冈缺到达时保持 null。区域图范围见晚间补验。Worker 仍默认关西，未做 Web 接线。
 - 2026-12-26 核实[神户](https://www.city.kobe.lg.jp/z/shichoshitsu/newyearholidays2026.html)、[福冈](https://subway.city.fukuoka.lg.jp/topics/detail.php?id=2392) 12/30–1/3 假日，福冈跨年增发日除外。[名古屋](https://www.kotsu.city.nagoya.jp/rp/bussubtic/TRP0002665.htm) 12/29–1/3 排除。福冈[空港](https://subway.city.fukuoka.lg.jp/topics/detail.php?id=2280)及[七隈](https://subway.city.fukuoka.lg.jp/topics/detail.php?id=2365)改点 3/14、11/21，七隈每向 181/151/150 趟。无截止日不保证长期有效，名古屋三条旧线起日 null。
 - M4 实包直达/站表查询预热 20 次后 200 次，P50/P95 毫秒依次为都营 0.324/0.468、神户 0.421/0.637、福冈 0.633/1.215、名古屋 0.111/0.180。未计加载与换乘。
 
@@ -57,8 +57,8 @@ node packages/route-engine/scripts/audit-timetables.mjs 退出 0。关东实图�
 ### 12 月 27 日下午补验
 
 - 同步后 `pnpm --filter @senkiro/web test` exit 0（45 文件 429 项，web.log，jsdom 的 scrollTo 有提示）。含 route-planner 切到关东清空端点测试，未实机核对提示文字。未改 Web 或 Worker 的关西限制，不扩大 AppRegion。
-- `pnpm --filter @senkiro/route-engine test --maxWorkers=2` exit 0（50 项，route3.log）。12:03 可乘、12:04 无车，同线同序列不同 ID 的估算不能顶替。不同停站序列的交叠区间尚未覆盖。
-- 四个改动文件 Biome exit 0。实包 bench-timetables.mjs exit 0，已断言名古屋仅发车、特殊日缺数据。此前根 check/build/GLB 结果属于上午版本。下一步核对交叠区间、区域图转换范围，重跑最终验收。
+- `pnpm --filter @senkiro/route-engine test --maxWorkers=2` exit 0（50 项，route3.log）。12:03 可乘、12:04 无车，同线同序列不同 ID 的估算不能顶替。不同停站序列见晚间补验。
+- 四个改动文件 Biome exit 0。实包 bench-timetables.mjs exit 0，已断言名古屋仅发车、特殊日缺数据。此前根 check/build/GLB 结果属于上午版本。晚间已续验。
 
 ### Claude 接线说明
 
@@ -80,3 +80,10 @@ const result = search(originStationId, '2026-12-28', '24:22', destinationStation
 |DEPARTURES_ONLY|仅展示 boards 的方向、发车时刻、图例。即使指定目的地也不承诺列车到达。|
 |NO_ROUTE|该运行日所查方向或站表在指定时刻后无剩余记录。|
 |MISSING_DATA|提示所选日期、站点或区间缺可核实资料，不判断停运。|
+
+### 12 月 27 日晚间最终补验
+
+- 续自 cc585737。主控树 INBOX 止于 10:12，从 integration/phase-4 读取 16:05 答复。未改 AppRegion。传入 `timetableGraph(data, region)`，只准都营 kanto、神户 kansai，错区、福冈与名古屋返回空图。神户 1150 趟共 15424 站次保留 publishedTime，未推测到发或物理轨道，现有 RAPTOR 不能用它推算换乘，直达走 timetableSearch。
+- 同线不同停站序列按当天有班次的有向站对屏蔽中间估算区段。覆盖区间不再回退，反向与末端延伸仍可估算。保守限制是区间内快车跳过的小站也不会再出该段估算。route-engine 51/51 exit 0，final-route.log。
+- 20:49 重测替代下午耗时。audit-timetables.mjs 和 bench-timetables.mjs 均 exit 0，final-mixed.json 和 final-bench.log。混搜 P50/P95 为 85.482/187.838 ms。直达或站表依次为都营 0.384/2.644、神户 0.520/2.975、福冈 0.671/6.234、名古屋 0.117/0.419 ms。与其他任务并行，未隔离机器负载。
+- 在 rail-3d-assets 设 SENKIRO_PACKS_DIR 后 npx vitest run 首次 exit 1（缺 @gltf-transform/core），冻结安装 exit 0，重跑 exit 1，264/265 无跳过。唯一失败 p4-fleet-lod.test.ts:244，E235-1000 分级清单来源 2026.12.26-1，车模 2026.12.27-1。见 final-glb2.log。分级清单在本单写区外，需主控同步对应清单后重测。

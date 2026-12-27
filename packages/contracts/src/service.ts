@@ -71,6 +71,8 @@ export interface StopTime extends BaseEntity<'stoptime'> {
   stationId: SkId<'station'>;
   sequence: number;
   /** `HH:MM[:SS]`; hours may exceed 23 for after-midnight service (e.g. `24:35`). */
+  /** Single published event when the operator does not distinguish arrival and departure. */
+  publishedTime?: string;
   arrivalTime: string | null;
   departureTime: string | null;
   platformNumber: string | null;

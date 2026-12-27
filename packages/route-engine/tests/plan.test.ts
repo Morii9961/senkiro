@@ -323,6 +323,35 @@ describe('timetable RAPTOR', () => {
     expect(depart('12:04').status).toBe('NO_ROUTE');
   });
 
+  it('blocks only the overlapping forward section after the last scheduled train', () => {
+    const input = inputWithTrip();
+    input.resolveServiceDay = () => true;
+    input.trackGraph.stations.push(station('b'), station('e'));
+    const rail = line('rail', ['a', 'b', 'd', 'e']);
+    input.trackGraph.lines = [rail];
+    input.trackGraph.segments = [
+      segment(rail, 'a', 'b'),
+      segment(rail, 'b', 'd'),
+      segment(rail, 'd', 'e'),
+    ];
+    const local = pattern('longer', ['a', 'b', 'd', 'e']);
+    const reverse = pattern('reverse', ['d', 'b', 'a']);
+    add(input, local, frequency(local, [0, 2, 4, 6]));
+    add(input, reverse, frequency(reverse, [0, 2, 4]));
+    const network = buildRouteNetwork(input);
+    const afterLast = (from: string, to: string) =>
+      planRoute(
+        network,
+        query(from, to, {
+          time: { kind: 'depart_at', date: '2026-11-30', time: '12:04' },
+          maxTransfers: 0,
+        }),
+      );
+    expect(afterLast('a', 'd').status).toBe('NO_ROUTE');
+    expect(afterLast('d', 'e').status).toBe('OK');
+    expect(afterLast('d', 'a').status).toBe('OK');
+  });
+
   it.each([undefined, false, null])('uses frequency when the resolver gives %s', (resolution) => {
     const input = inputWithTrip();
     if (resolution !== undefined) {

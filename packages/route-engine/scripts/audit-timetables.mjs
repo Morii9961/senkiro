@@ -23,6 +23,20 @@ async function load(op) {
 }
 const toei = await load('toei');
 const kobe = await load('kobe');
+const kansai = timetableGraph(kobe, 'kansai');
+assert.equal(kansai.trips.length, 1150);
+assert.equal(
+  kansai.stopTimes.filter((s) => s.publishedTime && !s.arrivalTime && !s.departureTime).length,
+  15424,
+);
+assert.equal(timetableGraph(toei, 'kansai').trips.length, 0);
+assert.equal(timetableGraph(kobe, 'kanto').trips.length, 0);
+for (const op of ['nagoya', 'fukuoka']) {
+  const data = await load(op);
+  for (const region of ['kanto', 'kansai']) {
+    assert.equal(timetableGraph(data, region).trips.length, 0);
+  }
+}
 const date = '2026-12-28';
 function station(pack, name) {
   const ids = Object.keys(pack.stations).filter((id) => pack.stations[id] === name);
