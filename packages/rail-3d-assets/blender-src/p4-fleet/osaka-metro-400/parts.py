@@ -269,8 +269,11 @@ def _third_rail_collector(car):
         # Merge directly into bogie_rear / bogie_front so the collector shoe rotates with the
         # bogie on curves while keeping bogie children identical to near across far LODs (rules.ts).
         shoe = m.emit(f"_shoe_tmp_{b_idx}", (bx, 0, 0))
-        if shoe.data.uv_layers and parent.data.uv_layers:
-            shoe.data.uv_layers[0].name = parent.data.uv_layers[0].name
+        if shoe.data.uv_layers:
+            if not parent.data.uv_layers:
+                parent.data.uv_layers.new(name=shoe.data.uv_layers[0].name)
+            else:
+                shoe.data.uv_layers[0].name = parent.data.uv_layers[0].name
         bpy.ops.object.select_all(action="DESELECT")
         shoe.select_set(True)
         parent.select_set(True)
