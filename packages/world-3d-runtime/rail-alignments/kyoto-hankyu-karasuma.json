@@ -290,7 +290,7 @@
         },
         "fleetPack": {
           "series": "hankyu-9300",
-          "version": "2026.12.25-1"
+          "version": "2026.12.27-3"
         },
         "rollingStock": {
           "ja": "9300系",
@@ -630,7 +630,7 @@
         },
         "fleetPack": {
           "series": "hankyu-9300",
-          "version": "2026.12.25-1"
+          "version": "2026.12.27-3"
         },
         "rollingStock": {
           "ja": "9300系",

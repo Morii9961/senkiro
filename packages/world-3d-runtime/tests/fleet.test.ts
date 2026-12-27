@@ -28,9 +28,9 @@ const { fleetDocument } = (await import(
 
 /** The packs that alignments name; a newer one of the same series needs a look at its photos. */
 const VERSIONS: Readonly<Record<string, string>> = {
-  'hankyu-9300': '2026.12.25-1',
+  'hankyu-9300': '2026.12.27-3',
   'jr-east-e233-0': '2026.12.25-1',
-  'jr-east-e235-1000': '2026.12.26-1',
+  'jr-east-e235-1000': '2026.12.27-1',
 };
 const KEYS = 'abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
 const within = ([x, y, w, h]: PixelRect, [sw, sh]: readonly [number, number]) =>

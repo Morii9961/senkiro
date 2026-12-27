@@ -1,5 +1,6 @@
 /** Every corridor outside Tokyo, built from the real packs; skipped where they are not installed. */
 import { readdirSync } from 'node:fs';
+import { p4FleetLod } from '@senkiro/rail-3d-assets/p4-fleet-lod';
 import { GpuResourceRegistry, isZeroGpuResourceCounts } from '@senkiro/world-3d-renderer';
 import * as THREE from 'three';
 import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest';
@@ -29,6 +30,17 @@ describe('corridors outside Tokyo', () => {
   it('are seven, in six cities', () => {
     expect(corridors).toHaveLength(7);
     expect(new Set(corridors.map(([, a]) => a.cityId)).size).toBe(6);
+  });
+
+  // Needs no packs. With another version the train still runs, but only with its originals.
+  it('name the version of a train that its levels of detail were made from', () => {
+    const trains = corridors.flatMap(([id, a]) =>
+      a.tracks.flatMap(({ service }) => (service.fleetPack ? [{ id, ...service.fleetPack }] : [])),
+    );
+    expect(trains.length).toBeGreaterThan(0);
+    for (const { id, series, version } of trains) {
+      expect(version, `${id}: ${series}`).toBe(p4FleetLod[series]?.sourceVersion);
+    }
   });
 });
 
