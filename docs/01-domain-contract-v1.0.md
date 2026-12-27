@@ -381,3 +381,21 @@ export interface AppSearchParams {
 - **路径**：只允许由字母、数字、`.`、`_`、`-` 组成的相对路径段，段尾不能是点；忽略大小写后不得重复。
 - **SHA-256** 为 64 位小写十六进制，`builtFrom.commit` 为 40 位提交号。
 - **`assertResourcePackFiles`** 比较实际读到的字节数与 SHA-256。文件缺失或不符时抛错，调用方不得静默换成别的内容。
+
+## 11. 站内图的可选增补（`DOMAIN_CONTRACT_VERSION` 保持 `'1.3'`）
+
+以下都是**可选**字段，旧数据包不改也能通过校验。权威定义在 `packages/contracts/src/station.ts`。
+
+### 11.1 `P4-S11`（2026-12-27）
+
+- **`StationHubDataset.paidAreaWays?: SourcedFact<StationPaidAreaWay>[]`**：官方图从检票口到检票口连续画出、供其他公司乘客借道的付费区走法，也就是「不穿过第三家公司付费区」已确认的例外。`StationPaidAreaWay` 是 `{ fareZone, gateIds }`，`gateIds` 至少两道，都必须是该付费区的检票口。目前池袋（西武、东武）和品川（JR 东日本）共三条。
+- **`StationRouteViaPaidArea.reason?: StationPaidAreaReason`**：为什么借道。`'drawn_on_operator_plan'` 是官方图画出；`'only_way_in_model'` 是模型里没有别的路，模型没有收录全部站外道路，不代表现实中必须进站；`'only_confirmed_way'` 只用于「已核实走法」，表示另有不借道的路但含未核实段。寻路器总会填写。
+- **`StationRouteViaPaidArea.drawnWay?: SourcedFact<{ gateIds }>`**：路线从上述检票口进、从另一道出时，附上那张图的来源与说明，只与 `'drawn_on_operator_plan'` 同时出现。两个字段都不说明需要什么车票。
+- 寻路规则不变：先比较「不借道第三家」，只有别的路都走不通时才借道，并写进 `viaPaidAreas`。
+
+### 11.2 `P4-S6-F` 已实施、当时没有登记的字段（2026-12-24，`360f35e`）
+
+- **`StationLink.ways?: PassageWay[]`**：`passage` 用什么方式克服高差，取 `'ramp' | 'moving_walkway' | 'steps' | 'escalator' | 'elevator'`，有几种列几种。两端同层时表示半层高差；只有坡道和动く歩道可以连接两层。坡度没有来源时，`stepFree` 写 `null`，「只走电梯」把它计入未核实段。
+- **`StationRouteFound.viaPaidAreas?: StationRouteViaPaidArea[]`**：路线进入的第三家付费区，含步骤序号、付费区和运营公司。
+- **`StationPlace.sharedStationIds?`**：共用这个地点的其他车站实体。
+- **`PlatformTrack.terminus?`** 与 **`PlatformTrack.sameTrackAs?`**：单条番线的尽头；与它是同一条股道的其他番号，两边必须互相写明。

@@ -3,6 +3,7 @@ import { existsSync, readFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { Document, NodeIO } from '@gltf-transform/core';
+import { KHRMaterialsSpecular, type Specular } from '@gltf-transform/extensions';
 import { describe, expect, it } from 'vitest';
 import { p4Fleet } from '../src/manifests/p4-fleet.ts';
 import {
@@ -53,12 +54,13 @@ describe('fleet LOD choice', () => {
     expect(fleetLodPath({ series: 'none', version: '2026.01.01-1' }, 'mid', 'mid')).toBeNull();
     for (const [series, lod] of Object.entries(p4FleetLod)) {
       const pack = { series, version: lod.sourceVersion };
+      const car = Object.values(p4Fleet[series]?.cars ?? {})[0]?.file.replace(/\.glb$/, '') ?? '';
       expect(fleetLodPath(pack, 'none', 'far')).toBeNull();
-      expect(fleetLodPath({ series, version: '2000.01.01-1' }, 'mid', 'mid')).toBeNull();
-      expect(fleetLodPath(pack, 'mid', 'near')).toBe(
-        `p4-fleet/${series}/${lod.sourceVersion}/mid.glb`,
+      expect(fleetLodPath({ series, version: '2000.01.01-1' }, car, 'mid')).toBeNull();
+      expect(fleetLodPath(pack, car, 'near')).toBe(
+        `p4-fleet/${series}/${lod.sourceVersion}/${car}.glb`,
       );
-      expect(fleetLodPath(pack, 'mid', 'far')).toBe(`${lod.packId}/${lod.version}/mid.far.glb`);
+      expect(fleetLodPath(pack, car, 'far')).toBe(`${lod.packId}/${lod.version}/${car}.far.glb`);
     }
   });
 });
@@ -203,6 +205,25 @@ describe('fleet LOD tool', () => {
     expect(Math.max(...above)).toBeLessThan(-0.0015);
   });
 
+  it('keeps the dulled highlight that holds a black window band black', async () => {
+    const doc = await readGlb(await toyCar());
+    const dull = doc.createExtension(KHRMaterialsSpecular).createSpecular().setSpecularFactor(0.16);
+    doc
+      .getRoot()
+      .listMaterials()
+      .find((m) => m.getName() === 'mat_v3_brushed')
+      ?.setExtension('KHR_materials_specular', dull);
+    const source = await new NodeIO().registerExtensions([KHRMaterialsSpecular]).writeBinary(doc);
+    for (const level of ['mid', 'far'] as const) {
+      const less = (await readGlb(await makeLevel(source, level)))
+        .getRoot()
+        .listMaterials()
+        .find((m) => m.getName() === 'mat_v3_brushed')
+        ?.getExtension<Specular>('KHR_materials_specular');
+      expect(less?.getSpecularFactor(), level).toBeCloseTo(0.16);
+    }
+  });
+
   it('makes the same bytes from the same bytes', async () => {
     const source = await toyCar();
     for (const level of ['mid', 'far'] as const) {
@@ -232,8 +253,8 @@ describe('fleet LOD packs', () => {
         expect(car.far.textureBytes, key).toBeLessThan(4e6);
       }
       expect(lod.droppedNodes.mid.filter((n) => CONTRACT_NODES.test(n))).toEqual([]);
-      expect(fleetLodHasNode(name, 'near', 'tsurikawa')).toBe(true);
-      expect(fleetLodHasNode(name, 'mid', 'tsurikawa')).toBe(false);
+      expect(fleetLodHasNode(name, 'near', 'saloon_fittings')).toBe(true);
+      expect(fleetLodHasNode(name, 'mid', 'saloon_fittings')).toBe(false);
       expect(fleetLodHasNode(name, 'far', 'bogie_front')).toBe(true);
     });
 
