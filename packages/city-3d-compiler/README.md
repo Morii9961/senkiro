@@ -99,3 +99,13 @@ Near tiles load everything, the middle ring drops GI, the far ring keeps terrain
 `onTileReleased` must dispose the GPU resources of the named parts. A missing manifest makes `open`
 reject; a 404, wrong size, CRC mismatch, decode failure or foreign tile reaches `onError` as a
 `CityTileStreamError` with a specific `code`. Nothing is ever drawn in place of a failed tile.
+
+### Building scratch space
+
+The CLI spools each projected CityGML file into temporary per-tile fragments under
+`--cache-dir`. Choose an external disk with room for the cache and these fragments.
+Each tile reads its mesh owners and the buildings intersecting its 128 m GI apron in
+source order. The temporary directory is unique to the run and removed on success or
+exception. After a hard kill, only remove a `buildings-*` directory known to belong to
+that stopped process. Checkpoints remain separate. Library callers can set
+`scratchDir` independently (defaults to the OS temporary directory).
