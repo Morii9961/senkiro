@@ -61,7 +61,7 @@
 | W6 | [P4-S10](codex-compute.md) | 全国 JR 营业公里：只做来源核对，没有可用来源，不录数据 | Sonnet 5.6 · High | S1、S3 |
 | W6 | [P4-S5-F](codex-compute.md) | 车模细节分级与显存控制 | Opus 5.6 · High | S5-C、S5-A-R1 |
 | W6 | [P4-S11](codex-compute.md) | 站内寻路：付费区规则、坡道与动く歩道 | Codex GPT-6.3 Astra · High | FIX1 |
-| W6 | P4-S8 | 车型图鉴页接入新车模与展示台 | Opus 5.6 · High | S6-B |
+| W6 | [P4-S8](s8-vehicle-gallery.md) | 车型图鉴页接入新车模与展示台 | Opus 5.6 · High | S5-C；合入前要等 FIX1、S6-B |
 | W6 | P4-EXIT | 全国制霸统计、全栈联调与 Exit Gate 4 | Opus 5.6 · XHigh | 其余全部 |
 
 **并发不设上限**（Morii，2026-12-22）；三主控共用一台机器，实际并发按[并行规则](lanes/README.md) §5 的内存与显卡约束。前置已满足的单立即开工；没有派单书链接的单，由主控在前置落定后补写。
@@ -462,7 +462,7 @@ P4-S5-C3 收工（`a3ceb94`、`16c1f5f`、`dd7cad5`）、P4-S5-F 四款分级（
 
 | 主控 | 单号 | 状态 |
 |---|---|---|
-| Claude | P4-FIX1、P4-S6-B、P4-S5-F、P4-S5-H → P4-S8 → P4-EXIT | 前两单 2026-12-26 13:32 已开工；后两单 18:40 开工（[启动提示词](claude-start-prompts.md)）；S8 等 FIX1 合入、S6-B 装好车模加载后写派单书；S9 合入后另开一单，把真实时刻表接进网页（都营、神户进路线页，福冈、名古屋从站点页查站表，不扩大 `AppRegion`） |
+| Claude | P4-FIX1、P4-S6-B、P4-S5-F、P4-S5-H → P4-S8 → P4-EXIT | 前两单 2026-12-26 13:32 已开工；后两单 18:40 开工（[启动提示词](claude-start-prompts.md)）；[S8](s8-vehicle-gallery.md) 12-27 上午开工，展示台与详情页先做，合入前等 FIX1 与 S6-B；S9 合入后另开一单，把真实时刻表接进网页（都营、神户进路线页，福冈、名古屋从站点页查站表，不扩大 `AppRegion`） |
 | Gemini | P4-S5-D1、D2、D3 与 P4-S5-G 并行 | 提示词见 [lanes/gemini](lanes/gemini/START-PROMPT.md) |
 | Codex | 车模：P4-S5-C2、E3 → E1 → E2；计算：P4-S6-I、S9 → S11 → S6-H | C2、E3 已提交源码，等出图；提示词见 [lanes/codex](lanes/codex/START-PROMPT.md)；12-27 收工时在 `STATUS.md` 汇报一次 |
 

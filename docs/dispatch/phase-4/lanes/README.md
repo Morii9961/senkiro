@@ -48,7 +48,7 @@
 | `…/p4-fleet/common/` **新文件** | 都可以加；取名前先看另两条线有没有同名文件 |
 | `packages/rail-3d-assets/src/manifests/p4-fleet.ts` | Claude。另两条线各写自己的清单文件（Gemini 用 `p4-fleet-d1.ts`、`-d2.ts`、`-d3.ts`，Codex 用 `p4-fleet-cx.ts`），在 `p4-fleet.ts` 里只加导入与展开各一行；Codex 另可改 `jr-east-e235-1000` 一段 |
 | `packages/rail-3d-assets/tests/p4-fleet-{spec,glb}.test.ts` | 只有 `P4-S5-C3`。别的单要加检查，新建 `p4-fleet-<车系>.test.ts` |
-| `packages/rolling-stock/src/seat-layout/**`、`packages/rolling-stock/tests/seat-layout-*`、`packages/rolling-stock/src/catalog.ts`（只加条目）与 `tests/archive-inventory.test.ts` 的总数 | Gemini 的 `P4-S5-G` |
+| `packages/rolling-stock/src/seat-layout/**`、`packages/rolling-stock/tests/seat-layout-*`、`packages/rolling-stock/src/catalog.ts`（只加条目）与 `tests/archive-inventory.test.ts` 的总数 | Gemini 的 `P4-S5-G`；目录里 E235-1000、E233-0、E233-3000、E259 四条由 Claude 的 `P4-S8` 加，两边各加各的，合入时总数重算 |
 | `apps/web/src/assets/fonts/**` | Claude。别的线缺字写进 `STATUS.md`，汇合时统一生成 |
 | `packages/rail-3d-assets/tools/fleet-lod/**`、`src/manifests/p4-fleet-lod.ts` | Claude 的 `P4-S5-F` |
 | `docs/dispatch/phase-4/lanes/<本线>/STATUS.md`、本线各单的报告与派单书 | 本线主控与施工会话 |
