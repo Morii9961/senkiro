@@ -38,7 +38,7 @@
 | W3 | [P4-S6-B](s6-b-city-tiles.md) | 重点城市实景接入：瓦片、地下站台、列车与案内板 | M1 Gemini 4 Neon，其后 Opus 5.6 · XHigh | S6-B1、S6-E、S7 |
 | W3 | [P4-S6-F](s6-f-hubs-wiring.md) | 横滨、名古屋、札幌、难波、三宫、东京、博多、品川、池袋、涩谷接入网页，站内 3D 与实景站台互跳 | Opus 5.6 · High | S6-A、D1–D3、G1–G4、3D V3 合流 |
 | W3 | [P4-S6-E](s6-e-underground-platform.md) | 日本地下站台通用高精套件 | Opus 5.6 · High | S5-A、3D V3 合流 |
-| W3 | [P4-S5-C2](s5-e-codex-heavy.md) | N700S | Codex GPT-6.3 Astra · XHigh | S5-C、S5-A-R1、W0-R4 首次合入 |
+| W3 | [P4-S5-C2](s5-e-codex-heavy.md) | N700S | Codex GPT-6.3 Astra → Opus 5.6 · XHigh | S5-C、S5-A-R1、W0-R4 首次合入 |
 | W3 | [P4-S5-C3](s5-c2-c3-fleet-batch-2.md) | 225 系 100 番台、E259 | Opus 5.6 · High | S5-C、S5-A-R1、W0-R4 首次合入 |
 | W3 | [P4-S7](s7-station-systems.md) | 各社风格的三段式站台案内板与动态设施 | Opus 5.6 · High | 3D V3 合流 |
 | W4 | [P4-S6-G1](s6-g-hubs.md) | 博多站内 3D | Opus 5.6 · High | S6-D1、W0-R6 |
@@ -51,12 +51,12 @@
 | W5 | [P4-S5-D1](s5-d-fleet-batch-3.md) | 323、Y500、315、17000、18000、东急 2020 | Gemini 4 Neon · High | W0-R7 |
 | W5 | [P4-S5-D2](s5-d-fleet-batch-3.md) | 阪急 2300、京阪 8000、阪神 1000、281、名铁 2000 | Gemini 4 Neon · High | W0-R7 |
 | W5 | [P4-S5-D3](s5-d-fleet-batch-3.md) | E353、大阪地铁 400、丸之内 2000、733-3000、函馆 9600 | Gemini 4 Neon · High | W0-R7 |
-| W5 | [P4-S5-E1](s5-e-codex-heavy.md) | E5 与 H5 | Opus 5.6 · XHigh | S5-C2 的车头 |
+| W5 | [P4-S5-E1](astra-e5-h5.md) | E5 与 H5 | Codex GPT-6.3 Astra · XHigh | S5-C2 的车头 |
 | W5 | [P4-S5-E2](s5-e-codex-heavy.md) | 近铁 80000 与小田急 70000 | Opus 5.6 · XHigh | W0-R7 |
 | W5 | [P4-S5-E3](s5-e-codex-heavy.md) | 通勤车转向架与车底设备部件 | Codex GPT-6.3 Astra · High | S5-A-R1 |
 | W5 | [P4-S5-G](s5-g-seat-layouts.md) | 其余 21 款车的席位图 | Gemini 4 Neon · High | S5-B |
-| W6 | [P4-S6-I](codex-compute.md) | 编译器分块流式化，大阪环状线与山手线全环 | Codex GPT-6.3 Astra · High | S6-B1 |
-| W6 | [P4-S9](codex-compute.md) | 真实时刻表进路线搜索 | Codex GPT-6.3 Astra · High | S1 |
+| W6 | [P4-S6-I](codex-compute.md) | 编译器分块流式化，大阪环状线与山手线全环 | Codex GPT-6.3 Astra → Opus 5.6 · High | S6-B1 |
+| W6 | [P4-S9](codex-compute.md) | 真实时刻表进路线搜索 | Codex GPT-6.3 Astra → Opus 5.6 · High | S1 |
 | W6 | [P4-S5-H](s5-h-e233-3000.md) | E233 系 3000 番台 | Opus 5.6 · High | S5-C、W0-R7 |
 | W6 | [P4-S10](codex-compute.md) | 全国 JR 营业公里：只做来源核对，没有可用来源，不录数据 | Sonnet 5.6 · High | S1、S3 |
 | W6 | [P4-S5-F](codex-compute.md) | 车模细节分级与显存控制 | Opus 5.6 · High | S5-C、S5-A-R1 |
@@ -247,6 +247,7 @@
 | P4-S5-F 323、阪急 2300 与 9300、E353、京阪 8000 的分级包重出 | `29dc79c` | `44fec5a` | 施工会话 |
 | P4-S5-F 225 系 100 番台的分级包重出（车门色带） | `6bea930` | `48c9c42` | 施工会话 |
 | P4-S11 新宿站外连接 | `f9dc39c` | `823eed3` | 施工会话 |
+| Codex 线收工交接（只有状态文档） | `d7cf857` | `d4c228d` | 主控 |
 
 后三单由主控在 `7365498` 上复核（2026-12-23 04:41）：28 个提交署名逐笔合规，没有瓦片、模型或图片进 Git；Biome 退出 0（1,307 个文件）；`turbo run typecheck test build` 退出 0，81 个任务全部取自施工会话刚跑完的缓存，共 2,752 条测试通过、22 条跳过；设了 `SENKIRO_PACKS_DIR` 的车模包测试实跑 14 条全过；网页入口包 602.42 kB，没有变大。
 
@@ -504,12 +505,14 @@ P4-S11 第二件（`823eed3`）由主控核对署名、23 个改动文件与报�
 
 **2026-12-27 下午复工**：13:18 又断过一次电，电脑 15:40 意外关机后重启，没有丢文件。重启后处理器时常被限频：测速 6–10 秒（正常 3 秒以内），而总占用只有两三成；Windows 与电源方案都没有设上限，请 Morii 看机械革命控制台的性能模式。测速回到 3 秒以内之前，不跑 3D 组、不测帧时，超时类失败不算数。P4-S6-B 中午那轮 3D 组 40 条过了 33 条，重跑后还剩 5 条：其中 1 条是用例没跟上 M3 的提示改动，已改；走廊往返 4 条是 90 秒总时限用完，要在机器正常时与总线对照再下结论。Codex 线 15:00 重置后做到约 15:50 用完额度，20:25 接续。Gemini 线排了 16:22 接续，电脑重启后可能失效。
 
+**2026-12-27 21:20 Codex 线改制**（Morii）：5 小时额度太小，GPT-6.3 Astra 撑不起多条线，以后只给它单线程的长任务，一次一单。C2、S6-I、S9 全部由 Claude 线接手，[接手提示词](claude-start-prompts.md)已写好；Astra 从 12-28 01:44 起用两个窗口专做 [E5/H5](astra-e5-h5.md)。当晚凌晨 Claude 与 Gemini 都不续工，Claude 的夜间定时任务已暂停。
+
 **下一步**
 
 | 主控 | 单号 | 状态 |
 |---|---|---|
-| Claude | P4-S6-B、P4-S8、P4-S5-E2、P4-S11、P4-S5-R3 → P4-S5-E1、P4-S6-H → P4-EXIT | S6-B 等机器恢复后跑安静段；[S8](s8-vehicle-gallery.md) 合入前等 S6-B；E1 前置已满足，[启动提示词](claude-start-prompts.md)已写好，等 Morii 发话就开；S6-H 还要等 S6-I 的水面处理（神户、函馆都靠海）；S9 合入后另开一单，把真实时刻表接进网页（都营、神户进路线页，福冈、名古屋从站点页查站表，不扩大 `AppRegion`） |
+| Claude | P4-S6-B、P4-S8、P4-S5-E2、P4-S5-R3；接手 P4-S9、P4-S6-I、P4-S5-C2 → P4-S6-H → P4-EXIT | S6-B 已在跑安静段；[S8](s8-vehicle-gallery.md) 合入前等 S6-B；接手三单按 S9、S6-I、C2 的顺序开，12-28 白天开工；S6-H 等 S6-I 的水面处理（神户、函馆都靠海）；S9 合入后另开一单，把真实时刻表接进网页（都营、神户进路线页，福冈、名古屋从站点页查站表，不扩大 `AppRegion`） |
 | Gemini | P4-S5-D1、D2、D3 | S5-G 已收工。D1 做 Y500，D2 做京阪 8000，D3 收尾 E353；提示词见 [lanes/gemini](lanes/gemini/START-PROMPT.md) |
-| Codex | 只剩 P4-S5-C2、S6-I、S9，做完收线，不再派新单（Morii，2026-12-27） | E3 已收工；曲面工具与分块编译已进总线；提示词见 [lanes/codex](lanes/codex/START-PROMPT.md) |
+| Codex | P4-S5-E1（E5/H5），单线程 | [派单书](astra-e5-h5.md)，提示词见 [lanes/codex](lanes/codex/START-PROMPT.md)；做完再派下一单 |
 
 **等 Morii 决定**：是否注册 ODPT 与 G 空間情報センター 账号；是否安装 Docker 以验收同步后端。
