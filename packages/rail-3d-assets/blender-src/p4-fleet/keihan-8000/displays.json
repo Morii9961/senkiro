@@ -1,0 +1,471 @@
+{
+  "format": "senkiro-train-displays/1",
+  "series": "keihan-8000",
+  "about": "Screen contents of the Keihan 8000 series (set 8001F, 8 cars including double-decker 8801 and Premium Car 8551). All default frames belong to one real weekday train.",
+  "train": {
+    "number": "1205号",
+    "timetableCode": "B1205A",
+    "type": "特急",
+    "typeEn": "Limited Exp.",
+    "destination": "淀屋橋",
+    "destinationEn": "Yodoyabashi",
+    "destinationNumber": "KH01",
+    "line": "京阪本線",
+    "day": "平日",
+    "station": "祇園四条",
+    "stationEn": "Gion-Shijo",
+    "stationNumber": "KH39",
+    "next": "七条",
+    "nextEn": "Shichijo",
+    "nextNumber": "KH37",
+    "time": "12:30",
+    "source": ["timetable-json", "timetable-pdf"],
+    "note": "Weekday southbound Keihan Main Line Limited Express B1205A operated by 8000 series (Demachiyanagi 12:25 -> Sanjo 12:28 -> Gion-Shijo 12:30 -> Shichijo 12:32 -> Tambabashi 12:39 -> Chushojima 12:41 -> Kuzuha 12:52 -> Hirakatashi 12:58 -> Kyobashi 13:12 -> Temmabashi 13:15 -> Kitahama 13:17 -> Yodoyabashi; arrival at Yodoyabashi is unpublished in the Premium Car JSON). Reserved train number 1205号 is inferred from B0809A matching 0809号 in the official PDF."
+  },
+  "sources": {
+    "timetable-json": {
+      "url": "https://www.keihan.co.jp/traffic/premiumcar/js/data/timetable-down-weekday-aug2026.json",
+      "author": "Keihan Electric Railway",
+      "licence": "all rights reserved; facts only",
+      "date": "2026-12-27",
+      "shows": "Weekday southbound B1205A assigned to train type 8000: Demachiyanagi 12:25, Sanjo 12:28, Gion-Shijo 12:30, Shichijo 12:32, ..., Kitahama 13:17."
+    },
+    "timetable-pdf": {
+      "url": "https://www.keihan.co.jp/traffic/premiumcar/pdf/20260918a.pdf",
+      "author": "Keihan Electric Railway",
+      "licence": "all rights reserved; facts only",
+      "date": "2026-12-27",
+      "shows": "Corresponds ressya_bangou B0809A to Limited Express 0809号."
+    },
+    "front-8051": {
+      "url": "https://commons.wikimedia.org/wiki/File:Keihan_Series8000-8051.jpg",
+      "author": "MaedaAkihiko",
+      "licence": "CC0",
+      "date": "2026-07-25",
+      "shows": "Front of car 8051: left sign magenta 特急 / Limited Exp., right sign black 淀屋橋 / Yodoyabashi, white LED top headlights, lower rectangular tail bezels."
+    },
+    "quarter-8057": {
+      "url": "https://commons.wikimedia.org/wiki/File:Keihan_8000_series_at_Noe_Station_2019-11-16_(49904232016).jpg",
+      "author": "Cheng-en Cheng",
+      "licence": "CC BY-SA 2.0",
+      "date": "2019-11-16",
+      "shows": "Front of 8057 running Limited Express for Yodoyabashi with full-colour LED signs and lit headlights."
+    },
+    "side-led-8109": {
+      "url": "https://commons.wikimedia.org/wiki/File:Keihan_Series8000-8109_Outside-LED.jpg",
+      "author": "MaedaAkihiko",
+      "licence": "CC0",
+      "date": "2025-06-16",
+      "shows": "Full-colour dot-matrix side LED housing on car 8109 showing orange 臨時特急 / boxed 大阪 / 中之島."
+    },
+    "lcd-8505": {
+      "url": "https://commons.wikimedia.org/wiki/File:Keihan_Series8000-8505_Inside_LCD.jpg",
+      "author": "MaedaAkihiko",
+      "licence": "CC0",
+      "date": "2026-07-19",
+      "shows": "Ordinary car end small LCD: magenta 特急, car number, blue header 淀屋橋 よどやばし ゆき, lower stop line."
+    },
+    "lcd-premium": {
+      "url": "https://commons.wikimedia.org/wiki/File:Keihan_Premium_Car_Passenger_information_display.jpg",
+      "author": "Hahifuheho",
+      "licence": "CC0",
+      "date": "2017-09-09",
+      "shows": "Premium Car over-door LCD: magenta 特急 | 淀屋橋 ゆき | 6号車, blue banner KH39 まもなく 祇園四条 です, 8-to-1 car diagram highlighting car 6."
+    },
+    "rf-8001f": {
+      "url": "https://railfile.jp/keihan/formation/2024/04/8001f.html",
+      "author": "RailFile",
+      "licence": "observation only",
+      "date": "2026-12-27",
+      "shows": "Side elevation of all eight cars including flush side LED position above windows on ordinary cars, DD end window, and Premium Car."
+    }
+  },
+  "fonts": {
+    "jp": ["BIZ UDPGothic", "bold"],
+    "jpr": ["BIZ UDPGothic", "regular"],
+    "en": ["Arial", "bold"],
+    "enr": ["Arial", "regular"],
+    "sym": ["Arial", "bold"]
+  },
+  "inks": {
+    "w": "f6f7ff",
+    "o": "ff9422",
+    "y": "ffe15c",
+    "p": "f080b8"
+  },
+  "notPhotographed": [
+    "Ordinary car regular 特急 (Limited Exp.) full-colour side LED frame: only 臨時特急 (8109) and 洛楽 rollsign/film were photographed on Commons; default frame is synthesized from front-8051 colours and side-led-8109 dot matrix geometry.",
+    "Premium Car car 6 exterior full-colour side LED showing reserved number 1205号: layout follows the photographed description in fleet-west.md §2.8.2 without reproducing commercial logos.",
+    "Ordinary car end LCD page at Gion-Shijo KH39: composed on the exact layout of lcd-8505 (photographed approaching Yodoyabashi).",
+    "LED/LCD dwell times and page rotation sequences (English frames marked null).",
+    "Tail lamps lit photo of Keihan 8000 on Wikimedia Commons: lower rectangular bezels measured from front-8051 and quarter-8057, lit red colour follows Japanese rail convention when rear=true."
+  ],
+  "screens": {
+    "frontType": {
+      "nodes": ["sign_type_front"],
+      "material": "front_type",
+      "kind": "led",
+      "dots": [96, 32],
+      "dotPx": 11,
+      "margin": [2, 2],
+      "counted": "Fitted into the measured front upper LED window (0.56 x 0.195 m, 2.87:1) matching 100x36 with margin [2,2] (2.78:1, error ~3% for black bezel margin). Magenta-red ground and white 特急 / Limited Exp. measured from front-8051.",
+      "default": "limited-exp",
+      "rotation": ["limited-exp"],
+      "frames": {
+        "limited-exp": {
+          "content": {
+            "type": "特急",
+            "typeEn": "Limited Exp."
+          },
+          "seconds": null,
+          "source": ["front-8051", "quarter-8057"],
+          "zones": [{ "rect": [0, 0, 96, 32], "color": "c81858" }],
+          "text": [
+            { "s": "特急", "font": "jp", "box": [12, 2, 72, 19], "ink": "w" },
+            { "s": "Limited Exp.", "font": "en", "box": [14, 23, 68, 7], "ink": "w" }
+          ]
+        }
+      }
+    },
+    "frontDestination": {
+      "nodes": ["sign_dest_front"],
+      "material": "front_dest",
+      "kind": "led",
+      "dots": [112, 32],
+      "dotPx": 10,
+      "margin": [2, 2],
+      "counted": "Measured from front-8051 right-side front upper LED window (0.64 x 0.195 m, 3.28:1; 116x36 including margin = 3.22:1, error 1.8%). Black background with white 淀屋橋 / Yodoyabashi.",
+      "default": "yodoyabashi",
+      "rotation": ["yodoyabashi"],
+      "frames": {
+        "yodoyabashi": {
+          "content": {
+            "destination": "淀屋橋",
+            "destinationEn": "Yodoyabashi"
+          },
+          "seconds": null,
+          "source": ["front-8051", "quarter-8057"],
+          "zones": [],
+          "text": [
+            { "s": "淀屋橋", "font": "jp", "box": [12, 2, 88, 19], "ink": "w" },
+            { "s": "Yodoyabashi", "font": "enr", "box": [10, 22, 92, 8], "ink": "w" }
+          ]
+        }
+      }
+    },
+    "sideDestination": {
+      "nodes": ["sign_dest_side_L", "sign_dest_side_R"],
+      "material": "side_dest",
+      "kind": "led",
+      "dots": [128, 32],
+      "dotPx": 9,
+      "margin": [0, 0],
+      "counted": "Lit field of side_led_8109 measured 1082x265 px (4.083:1); RailFile ordinary car bezel 0.74x0.185 m (4.000:1) matches 128x32 square dots (4.000:1, 0.00% error).",
+      "default": "yodoyabashi",
+      "rotation": ["yodoyabashi"],
+      "frames": {
+        "yodoyabashi": {
+          "content": {
+            "type": "特急",
+            "typeEn": "Limited Exp.",
+            "destination": "淀屋橋",
+            "destinationEn": "Yodoyabashi"
+          },
+          "seconds": null,
+          "source": ["front-8051", "side-led-8109", "rf-8001f"],
+          "zones": [{ "rect": [0, 0, 48, 32], "color": "c81858" }],
+          "text": [
+            { "s": "特急", "font": "jp", "box": [4, 4, 40, 16], "ink": "w" },
+            { "s": "Ltd. Exp.", "font": "enr", "box": [3, 22, 42, 8], "ink": "w" },
+            { "s": "淀屋橋", "font": "jp", "box": [54, 4, 68, 17], "ink": "w" },
+            { "s": "Yodoyabashi", "font": "enr", "box": [51, 22, 75, 8], "ink": "w" }
+          ]
+        }
+      }
+    },
+    "premiumSideLed": {
+      "nodes": ["sign_dest_side_L", "sign_dest_side_R"],
+      "material": "side_led",
+      "kind": "led",
+      "dots": [160, 40],
+      "dotPx": 8,
+      "margin": [0, 0],
+      "counted": "Matches Car 6 Premium Car side LED window 0.64x0.16 m (4.000:1) using 160x40 square dots (4.000:1, 0.00% error) for crisp two-line display described in fleet-west.md §2.8.2.",
+      "default": "reserved-1205",
+      "rotation": ["reserved-1205"],
+      "frames": {
+        "reserved-1205": {
+          "content": {
+            "type": "特急",
+            "typeEn": "Limited Exp.",
+            "destination": "淀屋橋",
+            "destinationEn": "Yodoyabashi"
+          },
+          "seconds": null,
+          "source": ["timetable-json", "timetable-pdf", "rf-8001f"],
+          "zones": [{ "rect": [0, 0, 52, 20], "color": "c81858" }],
+          "text": [
+            { "s": "特急", "font": "jp", "box": [6, 2, 40, 16], "ink": "w" },
+            { "s": "淀屋橋", "font": "jp", "box": [60, 2, 92, 16], "ink": "w" },
+            { "s": "1205号", "font": "jp", "box": [4, 23, 52, 14], "ink": "o" },
+            { "s": "指定席", "font": "jp", "box": [64, 23, 48, 14], "ink": "o" },
+            { "s": "12:30", "font": "en", "box": [120, 24, 36, 12], "ink": "y" }
+          ]
+        }
+      }
+    },
+    "doorLcd": {
+      "nodes": ["saloon_lcd_door"],
+      "material": "lcd_info",
+      "kind": "lcd",
+      "canvas": [1024, 600],
+      "default": "ordinary-yodoyabashi",
+      "rotation": ["ordinary-yodoyabashi"],
+      "frames": {
+        "ordinary-yodoyabashi": {
+          "content": {
+            "type": "特急",
+            "destination": "淀屋橋"
+          },
+          "seconds": null,
+          "source": ["lcd-8505", "timetable-json"],
+          "note": "Layout follows lcd-8505 (small end LCD mounted beside wood panel on ordinary cars).",
+          "elements": [
+            { "t": "rect", "box": [0, 0, 1024, 600], "color": "eef3f9" },
+            { "t": "rect", "box": [0, 0, 1024, 80], "color": "173e8f" },
+            { "t": "round", "box": [24, 14, 184, 52], "radius": 6, "color": "c81858" },
+            { "t": "text", "s": "特急", "font": "jp", "box": [60, 20, 112, 40], "color": "ffffff" },
+            {
+              "t": "text",
+              "s": "3号車",
+              "font": "jp",
+              "box": [836, 22, 152, 36],
+              "color": "ffffff"
+            },
+            { "t": "rect", "box": [0, 80, 1024, 170], "color": "1f5cb8" },
+            {
+              "t": "text",
+              "s": "淀屋橋",
+              "font": "jp",
+              "box": [210, 108, 430, 114],
+              "color": "ffffff"
+            },
+            {
+              "t": "text",
+              "s": "よどやばし ゆき",
+              "font": "jpr",
+              "box": [666, 170, 260, 40],
+              "color": "e6efff"
+            },
+            { "t": "rect", "box": [72, 396, 880, 26], "color": "d41a55" },
+            { "t": "disc", "at": [172, 409], "d": 44, "color": "ffffff" },
+            { "t": "disc", "at": [172, 409], "d": 28, "color": "d41a55" },
+            { "t": "disc", "at": [492, 409], "d": 40, "color": "ffffff" },
+            { "t": "disc", "at": [492, 409], "d": 24, "color": "1f5cb8" },
+            { "t": "disc", "at": [812, 409], "d": 40, "color": "ffffff" },
+            { "t": "disc", "at": [812, 409], "d": 24, "color": "1f5cb8" },
+            {
+              "t": "text",
+              "s": "祇園四条",
+              "font": "jp",
+              "box": [110, 314, 146, 46],
+              "color": "17212c"
+            },
+            {
+              "t": "text",
+              "s": "京橋",
+              "font": "jp",
+              "box": [448, 314, 96, 46],
+              "color": "17212c"
+            },
+            {
+              "t": "text",
+              "s": "淀屋橋",
+              "font": "jp",
+              "box": [746, 314, 134, 46],
+              "color": "17212c"
+            },
+            {
+              "t": "text",
+              "s": "KH39",
+              "font": "en",
+              "box": [134, 456, 78, 28],
+              "color": "3c4c60"
+            },
+            {
+              "t": "text",
+              "s": "KH04",
+              "font": "en",
+              "box": [454, 456, 78, 28],
+              "color": "3c4c60"
+            },
+            {
+              "t": "text",
+              "s": "KH01",
+              "font": "en",
+              "box": [774, 456, 78, 28],
+              "color": "3c4c60"
+            },
+            {
+              "t": "text",
+              "s": "12:30",
+              "font": "en",
+              "box": [442, 520, 140, 44],
+              "color": "1b3054"
+            }
+          ]
+        }
+      }
+    },
+    "premiumDoorLcd": {
+      "nodes": ["saloon_lcd_door"],
+      "material": "lcd_premium",
+      "kind": "lcd",
+      "canvas": [1280, 720],
+      "default": "gion-shijo",
+      "rotation": ["gion-shijo"],
+      "frames": {
+        "gion-shijo": {
+          "content": {
+            "type": "特急",
+            "destination": "淀屋橋",
+            "next": "七条",
+            "station": "祇園四条",
+            "stationNumber": "KH39",
+            "time": "12:30"
+          },
+          "seconds": null,
+          "source": ["lcd-premium", "timetable-json"],
+          "note": "Matches lcd_premium_2 layout (8-to-1 car diagram highlighting car 6 in red, commercial operator logo omitted).",
+          "elements": [
+            { "t": "rect", "box": [0, 0, 1280, 720], "color": "f2f5f9" },
+            { "t": "rect", "box": [0, 0, 1280, 74], "color": "173368" },
+            { "t": "rect", "box": [0, 0, 340, 74], "color": "c81858" },
+            {
+              "t": "text",
+              "s": "特急",
+              "font": "jp",
+              "box": [110, 12, 120, 50],
+              "color": "ffffff"
+            },
+            {
+              "t": "text",
+              "s": "淀屋橋 ゆき",
+              "font": "jp",
+              "box": [420, 16, 300, 42],
+              "color": "ffffff"
+            },
+            {
+              "t": "text",
+              "s": "6号車",
+              "font": "jp",
+              "box": [970, 16, 126, 42],
+              "color": "ffffff"
+            },
+            {
+              "t": "text",
+              "s": "12:30",
+              "font": "en",
+              "box": [1124, 20, 126, 34],
+              "color": "e6efff"
+            },
+            { "t": "rect", "box": [0, 74, 1280, 214], "color": "1e4da8" },
+            { "t": "round", "box": [72, 108, 128, 76], "radius": 8, "color": "e8ecf4" },
+            {
+              "t": "text",
+              "s": "KH39",
+              "font": "en",
+              "box": [84, 126, 104, 40],
+              "color": "173368"
+            },
+            {
+              "t": "text",
+              "s": "停車中",
+              "font": "jp",
+              "box": [72, 204, 132, 42],
+              "color": "ffffff"
+            },
+            {
+              "t": "text",
+              "s": "祇園四条",
+              "font": "jp",
+              "box": [256, 118, 620, 138],
+              "color": "ffffff"
+            },
+            {
+              "t": "text",
+              "s": "ぎおんしじょう",
+              "font": "jpr",
+              "box": [910, 126, 260, 36],
+              "color": "dbe8ff"
+            },
+            {
+              "t": "text",
+              "s": "次は 七条",
+              "font": "jp",
+              "box": [914, 198, 240, 44],
+              "color": "ffe374"
+            },
+            { "t": "rect", "box": [150, 370, 980, 148], "color": "e1e6ee" },
+            { "t": "pict", "s": "stairs", "box": [332, 412, 64] },
+            { "t": "pict", "s": "elevator", "box": [556, 412, 64] },
+            { "t": "pict", "s": "stairs", "box": [784, 412, 64] },
+            { "t": "round", "box": [24, 396, 122, 92], "radius": 8, "color": "222831" },
+            {
+              "t": "text",
+              "s": "大阪方面",
+              "font": "jp",
+              "box": [34, 412, 102, 28],
+              "color": "ffffff"
+            },
+            {
+              "t": "text",
+              "s": "for Osaka",
+              "font": "enr",
+              "box": [34, 452, 102, 22],
+              "color": "d0d8e4"
+            },
+            { "t": "round", "box": [1134, 396, 122, 92], "radius": 8, "color": "4a443b" },
+            {
+              "t": "text",
+              "s": "京都方面",
+              "font": "jp",
+              "box": [1144, 412, 102, 28],
+              "color": "ffffff"
+            },
+            {
+              "t": "text",
+              "s": "for Kyoto",
+              "font": "enr",
+              "box": [1144, 452, 102, 22],
+              "color": "d0d8e4"
+            },
+            { "t": "round", "box": [190, 560, 100, 62], "radius": 6, "color": "3c62ad" },
+            { "t": "text", "s": "8", "font": "en", "box": [224, 574, 32, 34], "color": "ffffff" },
+            { "t": "round", "box": [306, 560, 100, 62], "radius": 6, "color": "3c62ad" },
+            { "t": "text", "s": "7", "font": "en", "box": [340, 574, 32, 34], "color": "ffffff" },
+            { "t": "round", "box": [422, 552, 100, 74], "radius": 6, "color": "c81858" },
+            { "t": "text", "s": "6", "font": "en", "box": [456, 572, 32, 36], "color": "ffffff" },
+            { "t": "round", "box": [538, 560, 100, 62], "radius": 6, "color": "3c62ad" },
+            { "t": "text", "s": "5", "font": "en", "box": [572, 574, 32, 34], "color": "ffffff" },
+            { "t": "round", "box": [654, 560, 100, 62], "radius": 6, "color": "3c62ad" },
+            { "t": "text", "s": "4", "font": "en", "box": [688, 574, 32, 34], "color": "ffffff" },
+            { "t": "round", "box": [770, 560, 100, 62], "radius": 6, "color": "3c62ad" },
+            { "t": "text", "s": "3", "font": "en", "box": [804, 574, 32, 34], "color": "ffffff" },
+            { "t": "round", "box": [886, 560, 100, 62], "radius": 6, "color": "3c62ad" },
+            { "t": "text", "s": "2", "font": "en", "box": [920, 574, 32, 34], "color": "ffffff" },
+            { "t": "round", "box": [1002, 560, 100, 62], "radius": 6, "color": "3c62ad" },
+            { "t": "text", "s": "1", "font": "en", "box": [1036, 574, 32, 34], "color": "ffffff" },
+            {
+              "t": "text",
+              "s": "指定席  Reserved Car",
+              "font": "jp",
+              "box": [430, 648, 420, 38],
+              "color": "222831"
+            }
+          ]
+        }
+      }
+    }
+  }
+}
