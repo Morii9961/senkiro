@@ -370,17 +370,65 @@
             { "t": "rect", "box": [0, 0, 1280, 244], "color": "171b1e" },
             { "t": "round", "box": [24, 24, 86, 86], "radius": 8, "color": "e0362a" },
             { "t": "text", "s": "O", "font": "en", "box": [44, 38, 46, 58], "color": "ffffff" },
-            { "t": "text", "s": "普通", "font": "jp", "box": [124, 34, 150, 66], "color": "ffffff" },
-            { "t": "text", "s": "大阪環状線", "font": "jp", "box": [28, 126, 232, 42], "color": "f0f2f4" },
-            { "t": "text", "s": "京橋・鶴橋 方面", "font": "jpm", "box": [28, 178, 236, 36], "color": "d5d9dd" },
-            { "t": "text", "s": "ただいま", "font": "jp", "box": [376, 40, 150, 42], "color": "e6eaed" },
+            {
+              "t": "text",
+              "s": "普通",
+              "font": "jp",
+              "box": [124, 34, 150, 66],
+              "color": "ffffff"
+            },
+            {
+              "t": "text",
+              "s": "大阪環状線",
+              "font": "jp",
+              "box": [28, 126, 232, 42],
+              "color": "f0f2f4"
+            },
+            {
+              "t": "text",
+              "s": "京橋・鶴橋 方面",
+              "font": "jpm",
+              "box": [28, 178, 236, 36],
+              "color": "d5d9dd"
+            },
+            {
+              "t": "text",
+              "s": "ただいま",
+              "font": "jp",
+              "box": [376, 40, 150, 42],
+              "color": "e6eaed"
+            },
             { "t": "round", "box": [540, 34, 108, 108], "radius": 10, "color": "e0362a" },
             { "t": "text", "s": "O", "font": "en", "box": [572, 46, 44, 38], "color": "ffffff" },
             { "t": "text", "s": "11", "font": "en", "box": [562, 86, 64, 46], "color": "ffffff" },
-            { "t": "text", "s": "大  阪", "font": "jp", "box": [674, 36, 320, 122], "color": "ffffff" },
-            { "t": "text", "s": "つぎは 天満（O10）", "font": "jpm", "box": [676, 178, 300, 38], "color": "cfd5da" },
-            { "t": "text", "s": "1号車", "font": "jp", "box": [1110, 30, 136, 52], "color": "f4f6f8" },
-            { "t": "text", "s": "12:19", "font": "en", "box": [1112, 106, 132, 42], "color": "d8dee4" },
+            {
+              "t": "text",
+              "s": "大  阪",
+              "font": "jp",
+              "box": [674, 36, 320, 122],
+              "color": "ffffff"
+            },
+            {
+              "t": "text",
+              "s": "つぎは 天満（O10）",
+              "font": "jpm",
+              "box": [676, 178, 300, 38],
+              "color": "cfd5da"
+            },
+            {
+              "t": "text",
+              "s": "1号車",
+              "font": "jp",
+              "box": [1110, 30, 136, 52],
+              "color": "f4f6f8"
+            },
+            {
+              "t": "text",
+              "s": "12:19",
+              "font": "en",
+              "box": [1112, 106, 132, 42],
+              "color": "d8dee4"
+            },
             { "t": "rect", "box": [0, 244, 1280, 10], "color": "e0362a" },
             { "t": "rect", "box": [84, 438, 1112, 54], "color": "202840" },
             { "t": "rect", "box": [84, 438, 224, 54], "color": "d62828" },
@@ -392,19 +440,67 @@
             { "t": "disc", "at": [724, 465], "d": 46, "color": "ffffff" },
             { "t": "disc", "at": [908, 465], "d": 46, "color": "ffffff" },
             { "t": "disc", "at": [1092, 465], "d": 46, "color": "ffffff" },
-            { "t": "text", "s": "大阪", "font": "jp", "box": [126, 536, 96, 44], "color": "14181e" },
-            { "t": "text", "s": "天満", "font": "jp", "box": [308, 536, 96, 44], "color": "14181e" },
-            { "t": "text", "s": "桜ノ宮", "font": "jp", "box": [474, 536, 132, 44], "color": "14181e" },
-            { "t": "text", "s": "京橋", "font": "jp", "box": [676, 536, 96, 44], "color": "14181e" },
-            { "t": "text", "s": "大阪城公園", "font": "jp", "box": [820, 536, 176, 40], "color": "14181e" },
-            { "t": "text", "s": "森ノ宮", "font": "jp", "box": [1028, 536, 128, 44], "color": "14181e" },
+            {
+              "t": "text",
+              "s": "大阪",
+              "font": "jp",
+              "box": [126, 536, 96, 44],
+              "color": "14181e"
+            },
+            {
+              "t": "text",
+              "s": "天満",
+              "font": "jp",
+              "box": [308, 536, 96, 44],
+              "color": "14181e"
+            },
+            {
+              "t": "text",
+              "s": "桜ノ宮",
+              "font": "jp",
+              "box": [474, 536, 132, 44],
+              "color": "14181e"
+            },
+            {
+              "t": "text",
+              "s": "京橋",
+              "font": "jp",
+              "box": [676, 536, 96, 44],
+              "color": "14181e"
+            },
+            {
+              "t": "text",
+              "s": "大阪城公園",
+              "font": "jp",
+              "box": [820, 536, 176, 40],
+              "color": "14181e"
+            },
+            {
+              "t": "text",
+              "s": "森ノ宮",
+              "font": "jp",
+              "box": [1028, 536, 128, 44],
+              "color": "14181e"
+            },
             { "t": "text", "s": "O10", "font": "en", "box": [326, 366, 60, 28], "color": "c92a2a" },
             { "t": "text", "s": "O09", "font": "en", "box": [510, 366, 60, 28], "color": "c92a2a" },
             { "t": "text", "s": "O08", "font": "en", "box": [694, 366, 60, 28], "color": "c92a2a" },
             { "t": "text", "s": "O07", "font": "en", "box": [878, 366, 60, 28], "color": "c92a2a" },
-            { "t": "text", "s": "O06", "font": "en", "box": [1062, 366, 60, 28], "color": "c92a2a" },
+            {
+              "t": "text",
+              "s": "O06",
+              "font": "en",
+              "box": [1062, 366, 60, 28],
+              "color": "c92a2a"
+            },
             { "t": "rect", "box": [36, 622, 1208, 72], "color": "d4d8de", "radius": 8 },
-            { "t": "text", "s": "所要時間目安：天満 約3分 ・ 京橋 約7分 ・ 鶴橋 約16分 ・ 天王寺 約22分", "font": "jpm", "box": [64, 642, 1080, 32], "color": "222830" }
+            {
+              "t": "text",
+              "s": "所要時間目安：天満 約3分 ・ 京橋 約7分 ・ 鶴橋 約16分 ・ 天王寺 約22分",
+              "font": "jpm",
+              "box": [64, 642, 1080, 32],
+              "color": "222830"
+            }
           ]
         },
         "platform": {
@@ -421,14 +517,44 @@
             { "t": "rect", "box": [0, 0, 1280, 244], "color": "171b1e" },
             { "t": "round", "box": [24, 24, 86, 86], "radius": 8, "color": "e0362a" },
             { "t": "text", "s": "O", "font": "en", "box": [44, 38, 46, 58], "color": "ffffff" },
-            { "t": "text", "s": "普通", "font": "jp", "box": [124, 34, 150, 66], "color": "ffffff" },
-            { "t": "text", "s": "大阪環状線", "font": "jp", "box": [28, 126, 232, 42], "color": "f0f2f4" },
-            { "t": "text", "s": "つぎは", "font": "jp", "box": [376, 40, 132, 42], "color": "e6eaed" },
+            {
+              "t": "text",
+              "s": "普通",
+              "font": "jp",
+              "box": [124, 34, 150, 66],
+              "color": "ffffff"
+            },
+            {
+              "t": "text",
+              "s": "大阪環状線",
+              "font": "jp",
+              "box": [28, 126, 232, 42],
+              "color": "f0f2f4"
+            },
+            {
+              "t": "text",
+              "s": "つぎは",
+              "font": "jp",
+              "box": [376, 40, 132, 42],
+              "color": "e6eaed"
+            },
             { "t": "round", "box": [540, 34, 108, 108], "radius": 10, "color": "e0362a" },
             { "t": "text", "s": "O", "font": "en", "box": [572, 46, 44, 38], "color": "ffffff" },
             { "t": "text", "s": "10", "font": "en", "box": [562, 86, 64, 46], "color": "ffffff" },
-            { "t": "text", "s": "天  満", "font": "jp", "box": [674, 36, 320, 122], "color": "ffffff" },
-            { "t": "text", "s": "1号車", "font": "jp", "box": [1110, 30, 136, 52], "color": "f4f6f8" },
+            {
+              "t": "text",
+              "s": "天  満",
+              "font": "jp",
+              "box": [674, 36, 320, 122],
+              "color": "ffffff"
+            },
+            {
+              "t": "text",
+              "s": "1号車",
+              "font": "jp",
+              "box": [1110, 30, 136, 52],
+              "color": "f4f6f8"
+            },
             { "t": "rect", "box": [0, 244, 1280, 10], "color": "e0362a" },
             { "t": "rect", "box": [60, 310, 1160, 140], "color": "6e7e93", "radius": 8 },
             { "t": "pict", "s": "stairs", "box": [440, 336, 86] },
@@ -450,8 +576,20 @@
             { "t": "rect", "box": [1056, 490, 112, 68], "color": "bc1716", "radius": 6 },
             { "t": "text", "s": "1", "font": "en", "box": [1096, 504, 32, 40], "color": "ffffff" },
             { "t": "rect", "box": [0, 608, 1280, 112], "color": "cfd2da" },
-            { "t": "text", "s": "のりかえ Transfer", "font": "jp", "box": [64, 636, 360, 44], "color": "1c222a" },
-            { "t": "text", "s": "堺筋線  Sakaisuji Line", "font": "jpm", "box": [480, 636, 520, 44], "color": "7a4218" }
+            {
+              "t": "text",
+              "s": "のりかえ Transfer",
+              "font": "jp",
+              "box": [64, 636, 360, 44],
+              "color": "1c222a"
+            },
+            {
+              "t": "text",
+              "s": "堺筋線  Sakaisuji Line",
+              "font": "jpm",
+              "box": [480, 636, 520, 44],
+              "color": "7a4218"
+            }
           ]
         }
       }
@@ -496,11 +634,41 @@
             { "t": "rect", "box": [0, 0, 1280, 168], "color": "171b1e" },
             { "t": "round", "box": [24, 24, 72, 72], "radius": 8, "color": "e0362a" },
             { "t": "text", "s": "O", "font": "en", "box": [41, 35, 38, 48], "color": "ffffff" },
-            { "t": "text", "s": "普通", "font": "jp", "box": [112, 30, 124, 58], "color": "ffffff" },
-            { "t": "text", "s": "大阪環状線", "font": "jp", "box": [24, 108, 188, 36], "color": "e6eaee" },
-            { "t": "text", "s": "ただいま  O11 大阪", "font": "jp", "box": [320, 44, 520, 72], "color": "ffffff" },
-            { "t": "text", "s": "つぎは 天満", "font": "jpm", "box": [852, 56, 212, 46], "color": "d6dce2" },
-            { "t": "text", "s": "1号車", "font": "jp", "box": [1118, 46, 128, 52], "color": "f4f6f8" },
+            {
+              "t": "text",
+              "s": "普通",
+              "font": "jp",
+              "box": [112, 30, 124, 58],
+              "color": "ffffff"
+            },
+            {
+              "t": "text",
+              "s": "大阪環状線",
+              "font": "jp",
+              "box": [24, 108, 188, 36],
+              "color": "e6eaee"
+            },
+            {
+              "t": "text",
+              "s": "ただいま  O11 大阪",
+              "font": "jp",
+              "box": [320, 44, 520, 72],
+              "color": "ffffff"
+            },
+            {
+              "t": "text",
+              "s": "つぎは 天満",
+              "font": "jpm",
+              "box": [852, 56, 212, 46],
+              "color": "d6dce2"
+            },
+            {
+              "t": "text",
+              "s": "1号車",
+              "font": "jp",
+              "box": [1118, 46, 128, 52],
+              "color": "f4f6f8"
+            },
             { "t": "round", "box": [250, 250, 780, 360], "radius": 180, "color": "d62828" },
             { "t": "round", "box": [286, 286, 708, 288], "radius": 144, "color": "d8dce2" },
             { "t": "rect", "box": [92, 424, 176, 28], "color": "1b3f8b" },
@@ -511,12 +679,48 @@
             { "t": "disc", "at": [996, 496], "d": 32, "color": "ffffff" },
             { "t": "disc", "at": [640, 592], "d": 32, "color": "ffffff" },
             { "t": "disc", "at": [268, 438], "d": 36, "color": "ffffff" },
-            { "t": "text", "s": "大阪", "font": "jp", "box": [596, 198, 88, 38], "color": "14181e" },
-            { "t": "text", "s": "天満", "font": "jp", "box": [770, 200, 80, 34], "color": "14181e" },
-            { "t": "text", "s": "京橋", "font": "jp", "box": [1030, 346, 84, 36], "color": "14181e" },
-            { "t": "text", "s": "鶴橋", "font": "jp", "box": [1030, 478, 84, 36], "color": "14181e" },
-            { "t": "text", "s": "天王寺", "font": "jp", "box": [584, 628, 112, 38], "color": "14181e" },
-            { "t": "text", "s": "西九条", "font": "jp", "box": [92, 372, 116, 36], "color": "14181e" },
+            {
+              "t": "text",
+              "s": "大阪",
+              "font": "jp",
+              "box": [596, 198, 88, 38],
+              "color": "14181e"
+            },
+            {
+              "t": "text",
+              "s": "天満",
+              "font": "jp",
+              "box": [770, 200, 80, 34],
+              "color": "14181e"
+            },
+            {
+              "t": "text",
+              "s": "京橋",
+              "font": "jp",
+              "box": [1030, 346, 84, 36],
+              "color": "14181e"
+            },
+            {
+              "t": "text",
+              "s": "鶴橋",
+              "font": "jp",
+              "box": [1030, 478, 84, 36],
+              "color": "14181e"
+            },
+            {
+              "t": "text",
+              "s": "天王寺",
+              "font": "jp",
+              "box": [584, 628, 112, 38],
+              "color": "14181e"
+            },
+            {
+              "t": "text",
+              "s": "西九条",
+              "font": "jp",
+              "box": [92, 372, 116, 36],
+              "color": "14181e"
+            },
             { "t": "text", "s": "桜島", "font": "jp", "box": [56, 468, 80, 32], "color": "1b3f8b" }
           ]
         }
