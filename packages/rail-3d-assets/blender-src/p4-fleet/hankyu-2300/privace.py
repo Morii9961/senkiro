@@ -14,7 +14,7 @@ Features built here without modifying common/:
 """
 
 import bpy
-from kit import BOTH, SIDES, UP, Batch, rounded
+from kit import BOTH, SIDES, UP, Batch, plain, rounded
 
 FLOOR = 1.150
 WALL = 1.268
