@@ -26,6 +26,7 @@ import {
 } from './geometry.ts';
 import { decodePng, encodePng, mean, type Picture, type PictureKind, shrink } from './png.ts';
 import {
+  DOOR_PAINT,
   INSIDE,
   LABELS_OUTSIDE,
   type LevelRule,
@@ -33,6 +34,7 @@ import {
   RULES,
   SIGNAL_MATERIALS,
   SKIN,
+  STICKERS,
   sinkM,
 } from './rules.ts';
 
@@ -136,7 +138,7 @@ interface Part {
   readonly source: string;
   readonly node: Node;
   readonly material: Material;
-  /** Whether stripes lie on the same node. */
+  /** Whether paint of doors lies on the same node. */
   readonly striped: boolean;
   /** In the axes of `node`. */
   readonly soup: Soup;
@@ -165,7 +167,7 @@ export async function makeLevel(source: Uint8Array, level: LodLevel): Promise<Ui
       .filter((m) => m?.getName() === 'mat_v3_labels'),
   );
   for (const m of root.listMaterials()) {
-    reducePictures(m, rule, stickers.has(m) ? 'mat_v3_decals' : m.getName());
+    reducePictures(m, rule, stickers.has(m) ? STICKERS : m.getName());
   }
 
   const parts: Part[] = [];
@@ -177,7 +179,7 @@ export async function makeLevel(source: Uint8Array, level: LodLevel): Promise<Ui
     }
     const own = rule.keep.test(name);
     const primitives = node.getMesh()?.listPrimitives() ?? [];
-    const striped = primitives.some((p) => /_stripe_/.test(p.getMaterial()?.getName() ?? ''));
+    const striped = primitives.some((p) => DOOR_PAINT.test(p.getMaterial()?.getName() ?? ''));
     for (const p of primitives) {
       const material = p.getMaterial();
       if (!material) {

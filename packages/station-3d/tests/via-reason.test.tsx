@@ -6,8 +6,8 @@ import { afterEach, describe, expect, it } from 'vitest';
 import {
   hakataHubDataset,
   ikebukuroHubDataset,
+  shibuyaHubDataset,
   shinagawaHubDataset,
-  shinjukuHubDataset,
 } from '../../data-stations/src/index.ts';
 import { viaPaidAreaNotice } from '../src/i18n.ts';
 import { StationExplorer } from '../src/ui/StationExplorer.tsx';
@@ -73,9 +73,9 @@ describe('why a route borrows a paid area', () => {
 
   it('does not say a way must be taken where the model only lacks the streets', () => {
     const { notices } = show(
-      shinjukuHubDataset,
-      'sk:place:shinjuku:jr-east-shinjuku-1-2',
-      'sk:place:shinjuku:seibu-north-exit',
+      shibuyaHubDataset,
+      'sk:place:shibuya:jr-east-platform-1-2',
+      'sk:place:shibuya:tokyo-metro-hikarie-lobby',
     );
     expect(notices().map((item) => item.dataset.routeViaPaidArea)).toEqual(['only_way_in_model']);
     expect(notices()[0]?.textContent).toContain('模型没有收录站外道路，不代表现实中必须进站');
