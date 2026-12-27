@@ -17,9 +17,9 @@ foreach($row in 0..1){
     foreach($col in 0..3){
         $cx = 64 + $col * 128
         $cy = 72 + $row * 112
-        Add-Disc $cx $cy 88 'cdd8ea'
-        Add-Disc $cx $cy 68 'f4f9ff'
-        Add-Disc $cx $cy 42 'ffffff'
+        Add-Disc $cx $cy 92 'd4e0f2'
+        Add-Disc $cx $cy 72 'f6faff'
+        Add-Disc $cx $cy 46 'ffffff'
     }
 }
 Save-Art 'head'
@@ -52,7 +52,7 @@ Add-Disc 256 256 30 'c8cfd8'
 Write-Centered 'km/h' 196 320 120 26 'b8c4d0'
 Save-Art 'speed'
 
-# Center cab LCD monitor (train type, 8-car door status, yellow platform-door indicator)
+# Center cab LCD monitor (train type, 8-car door status, platform-door indicator)
 New-Canvas 1280 720 '171c24'
 Add-Round 48 36 280 96 10 '144ec8'
 Write-Centered '各停' 48 54 280 54 'ffffff'
@@ -116,7 +116,6 @@ foreach($r in 0..31){
         $x+=$w
     }
 }
-# Subtle woven diagonal scarf diamond motif
 $pen=[Drawing.Pen]::new([Drawing.ColorTranslator]::FromHtml('#a8587c'),3)
 foreach($r in 0..7){
     foreach($c in 0..7){
@@ -181,9 +180,20 @@ Add-Block 0 768 1024 256 $paper
 Add-Block 312 768 400 256 'd6302a'
 Write-Centered 'SOS' 312 778 400 120 $paper; Write-Centered '非常通報装置' 312 924 400 56 $paper
 
-# Door inner vertical yellow warning edge strip [1024, 1536, 32, 512] (2021+ update in lcd_dual.jpg)
+# Door inner vertical yellow warning edge strip [1024, 1536, 32, 512] (2021+ update in lcd_dual.jpg: pure yellow)
 Add-Block 1024 1536 32 512 'f2cb20'
-foreach($y in 1546,1786){Add-Block 1024 $y 32 10 'd6302a'}
+
+# Door-header circular 19-hole speaker dot grille [1280, 1536, 256, 256] (matches lcd_dual.jpg cream-white fairing)
+Add-Block 1280 1536 256 256 'e7e8ec'
+Add-Disc 1408 1664 16 '2b3038'
+foreach($k in 0..5){
+    $ang = $k * [math]::PI / 3
+    Add-Disc (1408 + [math]::Cos($ang)*38) (1664 + [math]::Sin($ang)*38) 14 '2b3038'
+}
+foreach($k in 0..11){
+    $ang = $k * [math]::PI / 6
+    Add-Disc (1408 + [math]::Cos($ang)*76) (1664 + [math]::Sin($ang)*76) 13 '2b3038'
+}
 
 # End-wall plates (cars 1..8) [1024, 192*i, 1024, 192]
 $codes='クハY512','デハY542','デハY552','サハY562','サハY572','デハY582','デハY592','クハY502'
@@ -237,77 +247,129 @@ Write-Centered '弱冷房車' 684 28 360 56 '1c222a'
 Write-Centered 'Y512' 672 172 384 96 'f2f6fa'
 Write-Centered 'Y502' 672 332 384 96 'f2f6fa'
 
-# Pink-bordered white capsule "8 CARS" windscreen sticker [672, 480, 512, 160]
-Add-Round 684 492 488 136 68 'e88ca8'
-Add-Round 698 506 460 108 54 'ffffff'
-Write-Centered '8 CARS' 698 518 460 72 '181c24'
+# Pink-bordered white capsule "8 CARS" windscreen sticker (bold large 8 on left, per quarter_y502.jpg) [672, 480, 512, 160]
+Add-Round 676 484 504 152 76 'd8467a'
+Add-Round 696 504 464 112 56 'ffffff'
+Write-Centered '8' 728 492 130 106 '10141a'
+Write-Centered 'CARS' 838 530 280 56 '10141a'
 
-# Blue vertical wheelchair bar + white-outlined blue wheelchair icon [1216, 0, 256, 768] (clear of 8 CARS!)
-Add-Block 1216 0 256 768 '1a4ab8'
-Add-Round 1236 64 216 216 14 'ffffff'
-Add-Round 1248 76 192 192 10 '1a4ab8'
-Add-Wheelchair 1256 84 176 'ffffff' '1a4ab8'
+# Blue vertical wheelchair bar with uniform white outer border on all 4 sides [1216, 0, 256, 768]
+Add-Block 1216 0 256 768 'f4f8fc'
+Add-Block 1228 12 232 744 '1a4ab8'
+Add-Round 1242 64 204 204 14 'ffffff'
+Add-Round 1254 76 180 180 10 '1a4ab8'
+Add-Wheelchair 1262 84 164 'ffffff' '1a4ab8'
+
+# Front waist horizontal gradient strip (white/cream near center -> warm gold at right cheek) [1504, 0, 512, 128]
+$cbF = [Drawing.Drawing2D.ColorBlend]::new(4)
+$cbF.Colors = @(
+    [Drawing.ColorTranslator]::FromHtml('#f2f5f2'),
+    [Drawing.ColorTranslator]::FromHtml('#f6f0bc'),
+    [Drawing.ColorTranslator]::FromHtml('#f5e070'),
+    [Drawing.ColorTranslator]::FromHtml('#efd040')
+)
+$cbF.Positions = [float[]]@(0.0, 0.34, 0.72, 1.0)
+$brF = [Drawing.Drawing2D.LinearGradientBrush]::new([Drawing.RectangleF]::new(1500,0,520,128),[Drawing.Color]::White,[Drawing.Color]::Yellow,0)
+$brF.InterpolationColors = $cbF
+$g.FillRectangle($brF,1504,0,512,128)
+$brF.Dispose()
 
 # ---- Diagonal blue-to-yellow wave livery panels (NO M corporate emblem!) ----
-# Shared gradient helper: blue top (#2244a4) -> sky-blue (#3868c8) -> pale silver-blue (#d6e4f2) -> warm yellow (#efd84e)
+# Y coordinates map 1024 -> body y=3.33 m (below unbroken indigo shoulder!), 2048 -> y=1.04 m (sill).
 function Add-WaveGradientRect($rx,$ry,$rw,$rh){
-    $cb = [Drawing.Drawing2D.ColorBlend]::new(4)
+    $cb = [Drawing.Drawing2D.ColorBlend]::new(5)
     $cb.Colors = @(
-        [Drawing.ColorTranslator]::FromHtml('#213f9c'),
-        [Drawing.ColorTranslator]::FromHtml('#3460c4'),
-        [Drawing.ColorTranslator]::FromHtml('#e0e6ea'),
-        [Drawing.ColorTranslator]::FromHtml('#eed446')
+        [Drawing.ColorTranslator]::FromHtml('#1d3d9e'),
+        [Drawing.ColorTranslator]::FromHtml('#2e58c2'),
+        [Drawing.ColorTranslator]::FromHtml('#6f96db'),
+        [Drawing.ColorTranslator]::FromHtml('#e4e8ec'),
+        [Drawing.ColorTranslator]::FromHtml('#efd444')
     )
-    $cb.Positions = [float[]]@(0.0, 0.44, 0.72, 1.0)
+    $cb.Positions = [float[]]@(0.0, 0.36, 0.56, 0.74, 1.0)
     $br = [Drawing.Drawing2D.LinearGradientBrush]::new([Drawing.RectangleF]::new($rx-4,$ry-4,$rw+8,$rh+8),[Drawing.Color]::Blue,[Drawing.Color]::Yellow,90)
     $br.InterpolationColors = $cb
     $g.FillRectangle($br,[float]($rx-4),[float]($ry-4),[float]($rw+8),[float]($rh+8))
     $br.Dispose()
 }
 
-# Panel A: Cab-end sweeping diagonal wave [0, 1024, 1024, 1024]
-# Maps X from cab front (left edge u=0) toward mid-body (right edge u=1), Y from roof shoulder (v=0) to sill (v=1).
+# Helper for a gracefully curved sweeping wave ribbon (leaning '/' in texture: top_x > bottom_x, clean rounded tip)
+function Add-WaveRibbon($path,$tx0,$tx1,$ty,$bx0,$bx1,$by){
+    $bw = ($bx1 - $bx0)
+    $lobe = $by - $bw * 0.45
+    $sub = [Drawing.Drawing2D.GraphicsPath]::new()
+    $sub.AddLine([Drawing.PointF]::new($tx0,$ty), [Drawing.PointF]::new($tx1,$ty))
+    $sub.AddBezier(
+        [Drawing.PointF]::new($tx1,$ty),
+        [Drawing.PointF]::new($tx1 - ($tx1-$bx1)*0.22 + 24, $ty + ($lobe-$ty)*0.40),
+        [Drawing.PointF]::new($bx1 + 14, $ty + ($lobe-$ty)*0.75),
+        [Drawing.PointF]::new($bx1,$lobe)
+    )
+    $sub.AddBezier(
+        [Drawing.PointF]::new($bx1,$lobe),
+        [Drawing.PointF]::new($bx1 - $bw*0.04, $by + 8),
+        [Drawing.PointF]::new($bx0 + $bw*0.18, $by + 12),
+        [Drawing.PointF]::new($bx0,$lobe - 6)
+    )
+    $sub.AddBezier(
+        [Drawing.PointF]::new($bx0,$lobe - 6),
+        [Drawing.PointF]::new($bx0 + ($tx0-$bx0)*0.24 + 12, $ty + ($lobe-$ty)*0.68),
+        [Drawing.PointF]::new($tx0 - ($tx0-$bx0)*0.16 + 18, $ty + ($lobe-$ty)*0.30),
+        [Drawing.PointF]::new($tx0,$ty)
+    )
+    $sub.CloseFigure()
+    $path.AddPath($sub,$false)
+    $sub.Dispose()
+}
+
+# Panel A [0, 1024, 1024, 1024]: Cab-end sweeping multi-stroke wave (0 = cab front, 1024 = mid-body)
 $clipA = [Drawing.Drawing2D.GraphicsPath]::new()
-# Main swept base wedge behind cab + 2 bold angled diagonal wave ribbons leaning forward-up (NOT forming an M badge)
-$clipA.AddPolygon([Drawing.PointF[]]@(
-    [Drawing.PointF]::new(0,1024),
-    [Drawing.PointF]::new(660,1024),
-    [Drawing.PointF]::new(450,2048),
-    [Drawing.PointF]::new(0,2048)
-))
-$clipA.AddPolygon([Drawing.PointF[]]@(
-    [Drawing.PointF]::new(690,1024),
-    [Drawing.PointF]::new(850,1024),
-    [Drawing.PointF]::new(630,2048),
-    [Drawing.PointF]::new(480,2048)
-))
-$clipA.AddPolygon([Drawing.PointF[]]@(
-    [Drawing.PointF]::new(880,1024),
-    [Drawing.PointF]::new(995,1024),
-    [Drawing.PointF]::new(775,2048),
-    [Drawing.PointF]::new(665,2048)
-))
+$clipA.AddLine([Drawing.PointF]::new(0,1024), [Drawing.PointF]::new(380,1024))
+$clipA.AddBezier(
+    [Drawing.PointF]::new(380,1024),
+    [Drawing.PointF]::new(340,1360),
+    [Drawing.PointF]::new(260,1700),
+    [Drawing.PointF]::new(235,2048)
+)
+$clipA.AddLine([Drawing.PointF]::new(235,2048), [Drawing.PointF]::new(0,2048))
+$clipA.CloseFigure()
+Add-WaveRibbon $clipA 425 600 1024 285 445 2010
+Add-WaveRibbon $clipA 645 785 1024 495 625 1920
+Add-WaveRibbon $clipA 830 935 1110 675 775 1785
 $g.SetClip($clipA)
 Add-WaveGradientRect 0 1024 1024 1024
 $g.ResetClip(); $clipA.Dispose()
 
-# Panel B: Gangway-end diagonal wave [1024, 1024, 1024, 1024]
-# Maps X from mid-body (left edge u=0) toward gangway end (right edge u=1), leaning / with ZERO clipping kink at x=1024.
-$clipB = [Drawing.Drawing2D.GraphicsPath]::new()
-$clipB.AddPolygon([Drawing.PointF[]]@(
-    [Drawing.PointF]::new(1580,1024),
-    [Drawing.PointF]::new(2048,1024),
-    [Drawing.PointF]::new(2048,2048),
-    [Drawing.PointF]::new(1240,2048)
-))
-$clipB.AddPolygon([Drawing.PointF[]]@(
-    [Drawing.PointF]::new(1380,1024),
-    [Drawing.PointF]::new(1535,1024),
-    [Drawing.PointF]::new(1195,2048),
-    [Drawing.PointF]::new(1040,2048)
-))
-$g.SetClip($clipB)
-Add-WaveGradientRect 1024 1024 1024 1024
-$g.ResetClip(); $clipB.Dispose()
+# Panel B_R [1024, 1024, 512, 1024]: Right-hand gangway end (1024 = Door 4 side, 1536 = gangway edge), sweeping curved '/' wave
+$clipBR = [Drawing.Drawing2D.GraphicsPath]::new()
+$clipBR.AddLine([Drawing.PointF]::new(1260,1024), [Drawing.PointF]::new(1536,1024))
+$clipBR.AddLine([Drawing.PointF]::new(1536,1024), [Drawing.PointF]::new(1536,2048))
+$clipBR.AddLine([Drawing.PointF]::new(1536,2048), [Drawing.PointF]::new(1110,2048))
+$clipBR.AddBezier(
+    [Drawing.PointF]::new(1110,2048),
+    [Drawing.PointF]::new(1135,1710),
+    [Drawing.PointF]::new(1200,1330),
+    [Drawing.PointF]::new(1260,1024)
+)
+$clipBR.CloseFigure()
+Add-WaveRibbon $clipBR 1120 1215 1024 1028 1075 1800
+$g.SetClip($clipBR)
+Add-WaveGradientRect 1024 1024 512 1024
+$g.ResetClip(); $clipBR.Dispose()
+
+# Panel B_L [1536, 1024, 512, 1024]: Left-hand gangway end (1536 = gangway edge, 2048 = Door 1 side), SAME curved '/' wave
+$clipBL = [Drawing.Drawing2D.GraphicsPath]::new()
+$clipBL.AddLine([Drawing.PointF]::new(1536,1024), [Drawing.PointF]::new(1905,1024))
+$clipBL.AddBezier(
+    [Drawing.PointF]::new(1905,1024),
+    [Drawing.PointF]::new(1855,1340),
+    [Drawing.PointF]::new(1765,1710),
+    [Drawing.PointF]::new(1715,2048)
+)
+$clipBL.AddLine([Drawing.PointF]::new(1715,2048), [Drawing.PointF]::new(1536,2048))
+$clipBL.CloseFigure()
+Add-WaveRibbon $clipBL 1948 2030 1100 1790 1860 1810
+$g.SetClip($clipBL)
+Add-WaveGradientRect 1536 1024 512 1024
+$g.ResetClip(); $clipBL.Dispose()
 
 Save-Art 'decals'

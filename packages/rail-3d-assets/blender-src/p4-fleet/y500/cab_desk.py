@@ -45,16 +45,16 @@ def _seat(x=8.68, z=-.56):
 
 def _controller(x, y, z):
     m = Batch()
-    m.box("rubber", x, y + .05, z, .048, .12, .052, .012, 3, .38)
-    m.rod("rubber", (x - .042, y + .135, z - .076), (x - .042, y + .135, z + .076), .023, 20)
+    m.box("graphite", x, y + .05, z, .048, .12, .052, .012, 3, .38)
+    m.rod("graphite", (x - .042, y + .135, z - .076), (x - .042, y + .135, z + .076), .023, 20)
     for a, b in ((.076, .092), (-.092, -.076)):
         m.rod("inox", (x - .042, y + .135, z + a), (x - .042, y + .135, z + b), .021, 18)
     m.emit("cab_master_controller", (x, y, z), axis="Z")
     r = Batch()
     q = (x + .16, y + .015, z - .06)
-    r.box("rubber", q[0], q[1] + .004, q[2], .062, .003, .02)
+    r.box("graphite", q[0], q[1] + .004, q[2], .062, .003, .02)
     r.rod("inox", q, (q[0] - .010, q[1] + .070, q[2]), .008, 12)
-    r.lathe("rubber", (q[0] - .010, q[1] + .060, q[2]), (0, 1, 0), [(0, .008), (.008, .018), (.022, .022), (.036, .018), (.044, .006)], 18)
+    r.lathe("graphite", (q[0] - .010, q[1] + .060, q[2]), (0, 1, 0), [(0, .008), (.008, .018), (.022, .022), (.036, .018), (.044, .006)], 18)
     r.emit("cab_reverser", q, axis="Z")
 
 
@@ -65,9 +65,11 @@ def _desk(spec):
     plan = [(front, -1.24), (front, 1.24), (9.02 + dx, 1.24), (9.02 + dx, .12),
             (9.10 + dx, -.06), (9.10 + dx, -.92), (8.96 + dx, -1.02), (8.96 + dx, -1.24)]
     m.solid("desk_console", *[[(a, y, z) for a, z in plan] for y in (top - .06, top)])
-    m.box("rubber", 9.06 + dx, top - .065, -.50, .08, .12, .76, .032, 4)
+    m.box("graphite", 9.06 + dx, top - .065, -.50, .08, .12, .76, .004, 2)
     sec = ((fx, top), (fx + .155, top + .335), (fx + .09, top + .36), (fx + .09, top + .38), (fx + .38, top + .36), (fx + .40, top))
     m.solid("desk_console", *[[(a, b, z) for a, b in sec] for z in (-1.04, .02)])
+    # Subtle binnacle brow framing gauges cleanly
+    m.box("bezel", fx + .12, top + .385, -.52, .12, .022, 1.06, .006, 2)
     _screen(m, "left", "monitor", fx, top, -.88, .24, .15, up=.18)
     p8 = _lift(fx, top, -.68, 0, .26)
     m.plate(p8 + NORMAL * .005, (0, 0, 1), .10, .05, [0, 0, 256, 128], up=(sin(LEAN), cos(LEAN), 0), k="labels")
@@ -79,8 +81,10 @@ def _desk(spec):
     m.box("frit", 9.08 + dx, top + .002, -.88, .24, .006, .15, .003)
     _controller(9.08 + dx, top - .01, -.88)
     m.box("frit", 9.10 + dx, top + .002, -.30, .24, .006, .15, .003)
-    m.box("rubber", 9.10 + dx, top + .046, -.30, .042, .10, .046, .010, 3, .30)
-    m.rod("rubber", (9.07 + dx, top + .120, -.36), (9.07 + dx, top + .120, -.24), .020, 18)
+    m.box("graphite", 9.10 + dx, top + .046, -.30, .042, .10, .046, .010, 3, .30)
+    m.rod("graphite", (9.07 + dx, top + .120, -.36), (9.07 + dx, top + .120, -.24), .020, 18)
+    m.rod("inox", (9.07 + dx, top + .120, -.376), (9.07 + dx, top + .120, -.36), .019, 16)
+    m.rod("inox", (9.07 + dx, top + .120, -.24), (9.07 + dx, top + .120, -.224), .019, 16)
     m.box("cabwall", 9.30 + dx, 1.48, .62, .50, .72, 1.18, .012, 3)
     m.box("inox", 9.52 + dx, 1.50, -.52, .014, .76, .96, .004)
     m.box("inox", 9.34 + dx, 1.16, -.52, .40, .05, .96, .008)
