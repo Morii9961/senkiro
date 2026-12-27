@@ -1,0 +1,508 @@
+"""Hanshin 1000 series (6-car basic formation, flagship set 1202F).
+
+Default livery: Re Vermilion (2025 livery, glossy crimson-vermilion full cab collar + doors + headers).
+Switchable livery: set env HANSHIN_LIVERY=orange (Vivace Orange brow/apron/doors/headers, bare stainless cab collar).
+
+Measured from RailFile.jp 1211F east/west 60.0 px/m side elevations and Wikimedia Commons photos
+(1202F, 1205F, 1608, 1212, 1256, 1254, Tsuruhashi tail, Kintetsu-Nara side LED, cab, saloon).
+NO Hanshin corporate logos, HANSHIN wordmarks, heart badges, SDGs wraps, or Tigers plaques are reproduced.
+"""
+import os
+
+import bogie_ss171
+import bpy
+import cab_desk
+from kit import BOTH, SIDES, UP, Batch, V, cos, outline, pi, plain, rounded, sin
+from roof import camber
+from surface import Plan, box, fill, frame, loop, mirrored, offset, ring
+
+UP_V = V(UP)
+HALF_W = 1.375  # 2.750 m published body width
+
+
+def _livery(car):
+    return os.environ.get("HANSHIN_LIVERY", car.get("livery", "vermilion")).strip().lower()
+
+
+def _apply_livery_override(car):
+    """Switch accent_paint and cab_collar materials cleanly when HANSHIN_LIVERY=orange."""
+    liv = _livery(car)
+    if liv != "orange":
+        return
+    # Vivace Orange: warm golden orange on brow, apron strips, doors, and above-door headers.
+    if "mat_v3_accent_paint" in bpy.data.materials:
+        mat = bpy.data.materials["mat_v3_accent_paint"]
+        bs = mat.node_tree.nodes.get("Principled BSDF").inputs
+        # sRGB #de6e24 -> linear
+        c = [((v / 255 + 0.055) / 1.055) ** 2.4 for v in bytes.fromhex("de6e24")]
+        bs["Base Color"].default_value = (*c, 1.0)
+        bs["Metallic"].default_value = 0.08
+        bs["Roughness"].default_value = 0.28
+        bs["Coat Weight"].default_value = 0.92
+        bs["Coat Roughness"].default_value = 0.06
+    # On Vivace Orange trains, outer cab pillars, cab side cheeks, and crew door are bare satin stainless!
+    if "mat_v3_cab_collar" in bpy.data.materials:
+        mat = bpy.data.materials["mat_v3_cab_collar"]
+        bs = mat.node_tree.nodes.get("Principled BSDF").inputs
+        c = [((v / 255 + 0.055) / 1.055) ** 2.4 for v in bytes.fromhex("9aa0a6")]
+        bs["Base Color"].default_value = (*c, 1.0)
+        bs["Metallic"].default_value = 0.86
+        bs["Roughness"].default_value = 0.36
+        bs["Coat Weight"].default_value = 0.0
+
+
+def _build_front(car):
+    n = car["nose"]
+    plan = Plan(n["plan"])
+    m, glass, fit = Batch(), Batch(), Batch()
+    edge = plan.length
+    foot = n["foot"]
+    top_brow = n["browTop"]
+    split_y = n["browSplitY"]
+    apron_top = n["apronTop"]
+    gw = n["door"]["half"]
+    # Outer vertical cab pillars use cab_collar (Re Vermilion = red, Vivace Orange = satin stainless).
+    pillar_u = plan.u(n["maskHalf"])
+
+    door_hole = loop([
+        (-gw, n["door"]["y0"], 0.03),
+        (gw, n["door"]["y0"], 0.03),
+        (gw, n["door"]["y1"], 0.04),
+        (-gw, n["door"]["y1"], 0.04),
+    ], n=6)
+
+    # Central forehead headlight recessed pill bezel (2 circular LED pods side-by-side)
+    hl = n["headlight"]
+    hl_hole = loop([
+        (-hl["w"] / 2, hl["y"] - hl["h"] / 2, hl["r"]),
+        (hl["w"] / 2, hl["y"] - hl["h"] / 2, hl["r"]),
+        (hl["w"] / 2, hl["y"] + hl["h"] / 2, hl["r"]),
+        (-hl["w"] / 2, hl["y"] + hl["h"] / 2, hl["r"]),
+    ], n=8)
+
+    # Lower 7-cell passing/marker & tail light pill bar holes
+    ln = n["lamps"]
+    u_li, u_lo = plan.u(ln["zIn"]), plan.u(ln["zOut"])
+    lamp_base = loop([
+        (u_li, ln["y"] - ln["h"] / 2, ln["r"]),
+        (u_lo, ln["y"] - ln["h"] / 2, ln["r"]),
+        (u_lo, ln["y"] + ln["h"] / 2, ln["r"]),
+        (u_li, ln["y"] + ln["h"] / 2, ln["r"]),
+    ], n=6)
+    lamp_holes = [lamp_base, mirrored(lamp_base)]
+
+    # Left & right tall flush windscreen glass units (upper LED + lower cab view in one rounded frame)
+    w_holes = []
+    for s in BOTH:
+        w = n["window"]
+        wp = loop([
+            (plan.u(w["zIn"]), w["y0"], 0.045),
+            (plan.u(w["zOut"]), w["y0"], 0.065),
+            (plan.u(w["zOut"]), w["y1"], 0.14),
+            (plan.u(w["zIn"]), w["y1"], 0.055),
+        ], n=8)
+        w_holes.append(wp if s > 0 else mirrored(wp))
+
+    # 1) Curved forehead brow (ALWAYS accent_paint: Re Vermilion or Vivace Orange!)
+    brow_poly = [(-edge, split_y), (edge, split_y), (edge, top_brow), (-edge, top_brow)]
+    fill(m, "accent_paint", plan, brow_poly, [hl_hole], step=0.05, lift=0.001)
+
+    # 2) Outer vertical cab corner pillars (cab_collar: red in Re Vermilion, satin stainless in Vivace Orange!)
+    for s in BOTH:
+        side_p = [(pillar_u, apron_top), (edge, apron_top), (edge, split_y), (pillar_u, split_y)]
+        fill(m, "cab_collar", plan, side_p if s > 0 else mirrored(side_p), step=0.05, lift=0.0)
+        # Wrap vertical rear edge slightly inward to seal cleanly against the side wall collar at x=9.09
+        xe, ze, _, _ = plan.at(s * edge)
+        m.box("cab_collar", xe - 0.015, (apron_top + split_y) / 2, ze - s * 0.005, 0.03, split_y - apron_top, 0.010)
+
+    # 3) Glossy black windscreen mask spanning between outer pillars (punched for door, windscreens, lamps)
+    mask_poly = [(-pillar_u, apron_top), (pillar_u, apron_top), (pillar_u, split_y), (-pillar_u, split_y)]
+    fill(m, "front_mask", plan, mask_poly, [door_hole, *w_holes, *lamp_holes], step=0.05, lift=0.002)
+
+    # 4) Lower left/right apron strips (ALWAYS accent_paint flanking central gangway door!)
+    for s in BOTH:
+        ap = [(gw, foot), (edge, foot), (edge, apron_top), (gw, apron_top)]
+        fill(m, "accent_paint", plan, ap if s > 0 else mirrored(ap), step=0.05, lift=0.002)
+        xe, ze, _, _ = plan.at(s * edge)
+        m.box("accent_paint", xe - 0.015, (foot + apron_top) / 2, ze - s * 0.005, 0.03, apron_top - foot, 0.010)
+    # Close dark sill band directly below central gangway door (between left/right aprons)
+    fill(m, "front_mask", plan, [(-gw, foot), (gw, foot), (gw, apron_top), (-gw, apron_top)], step=0.05, lift=0.002)
+    # Close bottom lip under front mask
+    us = [plan.length * i / 36 for i in range(-36, 37)]
+    m.strip("accent_paint", ring(plan, [(u, foot) for u in us], 0.002), ring(plan, [(u, foot) for u in us], -0.055))
+
+    # 5) Windscreen glazing + flush black frit dividers separating upper LED bays from clear lower panes
+    for s, wp in zip(BOTH, w_holes):
+        frame(m, "rubber", plan, wp, 0.018, 0.007, -0.004)
+        fill(glass, "cab_glass", plan, offset(wp, -0.014), step=0.05, lift=-0.004)
+        m.join("rubber", ring(plan, offset(wp, -0.016), -0.010), ring(plan, offset(wp, -0.012), 0.001))
+        # Upper black frit surround band around the LED signs (y = 2.84..3.22)
+        w = n["window"]
+        bar = [(plan.u(w["zIn"]) + 0.01, 2.845), (plan.u(w["zOut"]) - 0.01, 2.845), (plan.u(w["zOut"]) - 0.01, 2.875), (plan.u(w["zIn"]) + 0.01, 2.875)]
+        fill(m, "lamp_case", plan, bar if s > 0 else mirrored(bar), step=0.06, lift=-0.002)
+
+    # 6) Central bare-metallic-framed gangway door
+    _gangway_door(m, glass, fit, plan, door_hole, n["door"])
+
+    # 7) Roof brow fairing curving seamlessly from front top brow (y=3.73) back into mid roof (y=3.67 at x=8.70)
+    rear = n["roofEnd"]
+    zs = [HALF_W * i / 18 for i in range(-18, 19)]
+    front_row, mid_row, rear_row = [], [], []
+    for z in zs:
+        t = abs(z) / HALF_W
+        xf, zf, _, _ = plan.at(plan.u(z))
+        # Curved forehead brow slope matching published 3.73 m front roof vs 3.67 m mid roof
+        yf = top_brow - 0.16 * (t ** 2.6)
+        yr = camber(car, z)
+        front_row.append((xf, yf, zf))
+        mid_row.append(((xf + rear) / 2 + 0.04 * (1 - t * t), (yf + yr) / 2 + 0.035 * (1 - t * t), zf))
+        rear_row.append((rear, yr, zf))
+    m.strip("accent_paint", mid_row, front_row)
+    m.strip("accent_paint", rear_row, mid_row)
+    # Close seam undersides cleanly (front edge lip facing +X/-Y)
+    m.strip("front_mask", front_row, [(x - 0.02, y - 0.012, z) for x, y, z in front_row])
+
+    # 8) Top forehead pill headlight bezel (2 circular LED pods side-by-side)
+    lights = {}
+    back_hl = -0.040
+    m.join("lamp_case", ring(plan, offset(hl_hole, -0.014), back_hl), ring(plan, hl_hole, 0.004))
+    fill(m, "lamp_case", plan, offset(hl_hole, -0.014), step=0.03, lift=back_hl)
+    frame(m, "lamp_case", plan, hl_hole, 0.014, 0.008, back_hl)
+    fill(glass, "lamp_cover", plan, offset(hl_hole, -0.006), step=0.03, lift=0.007)
+    for s in BOTH:
+        pod_u = plan.u(hl["podZ"]) * s
+        x0, z0, nx, nz = plan.at(pod_u)
+        c = V((x0 - nx * 0.032, hl["y"], z0 - nz * 0.032))
+        axis = (nx, 0, nz)
+        pr = hl["podR"]
+        m.lathe("inox", c, axis, [(0, pr + 0.006), (0.018, pr + 0.006), (0.020, pr - 0.002), (0.008, pr - 0.006)], 28)
+        m.lathe("lamp_reflector", c + V(axis) * 0.004, axis, [(0, pr - 0.005), (0.002, pr - 0.005)], 24)
+        hb = lights.setdefault(s, {}).setdefault("head", Batch())
+        # Left half of head.png (u=0.25) = crisp cool-white LED headlight
+        right_v = V((-nz, 0, nx))
+        dies = [(0.0, 0.0)] + [(pr * 0.46 * cos(i * pi / 3), pr * 0.46 * sin(i * pi / 3)) for i in range(6)]
+        for du, dv in dies:
+            p = c + V(axis) * 0.011 + right_v * du + UP_V * dv
+            sf = len(hb.faces)
+            hb.lathe("head", p, axis, [(0, pr * 0.19), (0.006, pr * 0.17), (0.010, pr * 0.10)], 12)
+            for fi in range(sf, len(hb.faces)):
+                idx, _ = hb.attrs[fi]
+                hb.attrs[fi] = (idx, [(0.25, 0.5) for _ in hb.faces[fi]])
+
+    # 9) Lower 7-cell horizontal marker/passing & red tail lamp pill bar
+    for s in BOTH:
+        on = lambda pts, s=s: pts if s > 0 else mirrored(pts)
+        back_l = -0.028
+        m.join("lamp_case", ring(plan, on(offset(lamp_base, -0.008)), back_l), ring(plan, on(lamp_base), 0.003))
+        fill(m, "lamp_case", plan, on(offset(lamp_base, -0.008)), step=0.03, lift=back_l)
+        frame(m, "inox", plan, on(lamp_base), 0.009, 0.007, back_l)
+        fill(glass, "lamp_cover", plan, on(offset(lamp_base, -0.005)), step=0.03, lift=0.004)
+        hb = lights[s]["head"]
+        tb = lights[s].setdefault("tail", Batch())
+        # 7 LED cells horizontally separated by 6 vertical ribs (dual-function: amber passing front / red tail rear!)
+        cell_w = (ln["zOut"] - ln["zIn"] - 0.036) / 7.0
+        for ci in range(7):
+            zc = s * (ln["zIn"] + 0.018 + (ci + 0.5) * cell_w)
+            uc = plan.u(zc)
+            # Thin dark vertical cell divider rib
+            if ci > 0:
+                zr = s * (ln["zIn"] + 0.018 + ci * cell_w)
+                x0, z0, nx, nz = plan.at(plan.u(zr))
+                m.box("lamp_case", x0 - nx * 0.010, ln["y"], z0 - nz * 0.010, 0.012, ln["h"] - 0.016, 0.005)
+            x0, z0, nx, nz = plan.at(uc)
+            p = V((x0 - nx * 0.014, ln["y"], z0 - nz * 0.014))
+            axis = (nx, 0, nz)
+            # Dual-function cell: stacked amber passing strip (upper) & red tail strip (lower) so neither occludes the other!
+            sf = len(hb.faces)
+            hb.lathe("head", p + UP_V * 0.020 + V(axis) * 0.003, axis, [(0, cell_w * 0.25), (0.005, cell_w * 0.21)], 10)
+            for fi in range(sf, len(hb.faces)):
+                idx, _ = hb.attrs[fi]
+                hb.attrs[fi] = (idx, [(0.75, 0.5) for _ in hb.faces[fi]])
+            tb.lathe("tail", p - UP_V * 0.020 + V(axis) * 0.003, axis, [(0, cell_w * 0.25), (0.005, cell_w * 0.21)], 10)
+
+    # 10) Front LED displays: Left (viewer's left = +Z) Train Type, Right (viewer's right = -Z) Destination
+    for key, node_name, mat in (
+        ("typeSign", "sign_type_front", "front_type"),
+        ("destSign", "sign_dest_front", "front_dest"),
+    ):
+        d = n[key]
+        b = Batch()
+        u = plan.u(d["z"])
+        x, z, nx, nz = plan.at(u)
+        right_v = V((nz, 0, -nx))  # viewer's right when facing the nose
+        c = V((x + nx * d.get("lift", 0.004), d["y"], z + nz * d.get("lift", 0.004)))
+        nrm = V((nx, 0, nz))
+        b.panel("lamp_case", c + nrm * 0.001, right_v, UP_V, d["w"] + 0.032, d["h"] + 0.028)
+        b.panel(mat, c + nrm * 0.004, right_v, UP_V, d["w"], d["h"])
+        b.emit(node_name)
+
+    # 11) Wipers (3 total: driver left +Z pantograph, center gangway single, right -Z single)
+    for item in n["wipers"]:
+        w = Batch()
+        pz, py = item["pivot"]
+        tz, ty = item["tip"]
+        def pt(z, y, lift):
+            return V(plan.place(plan.u(z), y, lift))
+        base = pt(pz, py, 0.004)
+        top_p = pt(pz, py, 0.038)
+        tip = pt(tz, ty, 0.032)
+        w.rod("rubber", base, top_p, 0.016, 14)
+        w.rod("frit", top_p, tip, 0.007, 10)
+        if item.get("twin"):
+            p2 = pt(pz + item["twin"], py - 0.005, 0.035)
+            w.rod("frit", p2, tip, 0.006, 8)
+        bl = item["blade"]
+        w.rod("rubber", pt(tz + bl[0] * 0.5, ty - bl[1] * 0.5, 0.022), pt(tz - bl[0] * 0.5, ty + bl[1] * 0.5, 0.022), 0.008, 10)
+        w.box("cast", tip.x, tip.y, tip.z, 0.014, 0.020, 0.020, 0.004)
+        w.emit("cab_wiper_" + item["name"], tuple(base))
+
+    # 12) Split silver-grey skirt plates + Shibata tight-lock coupler + dual stacked electrical boxes
+    _skirt_and_coupler(n, m)
+
+    # 13) White car number decal below viewer's left (+Z) windscreen (NO heart badge, NO Tigers/SDGs marks!)
+    num = n["number"]
+    u = plan.u(num["z"])
+    x, z, nx, nz = plan.at(u)
+    fit.plate((x + nx * 0.005, num["y"], z + nz * 0.005), (nz, 0, -nx), num["w"], num["h"], num["rect"], k="decals")
+
+    m.emit("cab_front_assembly")
+    glass.emit("cab_windscreen")
+    fit.emit("cab_front_fittings")
+    for s, side in SIDES:
+        lights[s]["head"].emit("light_head_" + side)
+        lights[s]["tail"].emit("light_tail_" + side)
+
+
+def _gangway_door(m, glass, fit, plan, opening, d):
+    back = -0.008
+    leaf = offset(opening, -0.008)
+    win = loop([
+        (-d["winW"] / 2, d["winY0"], 0.055),
+        (d["winW"] / 2, d["winY0"], 0.055),
+        (d["winW"] / 2, d["winY1"], 0.055),
+        (-d["winW"] / 2, d["winY1"], 0.055),
+    ], n=6)
+    # Bare metallic silver surround around gangway door (true on BOTH Re Vermilion & Vivace Orange!)
+    frame(m, "dull", plan, opening, 0.026, 0.009, -0.012)
+    fill(m, "rubber", plan, opening, [offset(win, -0.02)], 0.07, -0.016)
+    fill(m, "front_mask", plan, leaf, [offset(win, -0.006)], 0.055, back)
+    frame(m, "rubber", plan, win, 0.020, 0.008, back - 0.002)
+    fill(glass, "cab_glass", plan, offset(win, -0.018), step=0.055, lift=back - 0.006)
+    # Hinges on viewer's right edge (-Z)
+    for y in (1.42, 2.28):
+        box(fit, "inox", plan, -d["half"] + 0.018, y, 0.018, 0.095, back, back + 0.012, 0.003)
+    # Arched silver folding step plate at bottom center of door
+    xp = plan.at(0)[0]
+    fit.box("inox", xp + 0.024, d["y0"] + 0.04, 0, 0.06, 0.022, 2 * d["half"] - 0.14, 0.005)
+    fit.box("inox", xp + 0.010, d["y0"] + 0.10, 0, 0.016, 0.11, 2 * d["half"] - 0.24, 0.008, 3)
+
+
+def _skirt_and_coupler(n, m):
+    k = n["skirt"]
+    x0, y0, y1 = k["x"], k["y0"], k["y1"]
+    hw, nhw = k["halfW"], k["notchHalfW"]
+
+    def apron_x(z):
+        return x0 - k["sweep"] * (abs(z) ** 2.1)
+
+    for s in BOTH:
+        # Split left/right sheet-metal obstacle deflector plates leaving central coupler notch open
+        zs = [nhw + (hw - nhw) * i / 8 for i in range(9)]
+        r0 = [(apron_x(z), y0, s * z) for z in zs]
+        r1 = [(apron_x(z), y1, s * z) for z in zs]
+        r0b = [(p[0] - 0.024, p[1], p[2]) for p in r0]
+        r1b = [(p[0] - 0.024, p[1], p[2]) for p in r1]
+        m.strip("skirt", *((r0, r1) if s < 0 else (r1, r0)))
+        m.strip("graphite", *((r1b, r0b) if s < 0 else (r0b, r1b)))
+        # Side return wing curving back toward front bogie
+        xe = apron_x(hw)
+        wing = [(xe - d, y) for d, y in ((0, y0), (0.48, y0 + 0.06), (0.56, y1), (0, y1))]
+        m.solid("skirt", *[[(x, y, s * (hw - t)) for x, y in wing] for t in ((0, 0.022) if s > 0 else (0.022, 0))])
+        # Inner edge cap facing coupler notch
+        xi = apron_x(nhw)
+        m.box("skirt", xi - 0.012, (y0 + y1) / 2, s * nhw, 0.028, y1 - y0, 0.016)
+    # Bumper ledge joining curved nose to skirt
+    m.box("graphite", x0 - 0.16, 0.99, 0, 0.30, 0.055, 2.66, 0.010)
+    m.box("graphite", x0 - 0.24, 0.72, 0, 0.08, 0.50, 2 * nhw + 0.12, 0.010)
+
+    # Tight-lock automatic coupler + two stacked black rectangular electrical coupler blocks below
+    c = n["coupler"]
+    cx, cy = c["face"], c["y"]
+    m.rod("cast", (cx - 0.62, cy, 0), (cx - 0.14, cy, 0), 0.072, 20)
+    m.box("graphite", cx - 0.12, cy, 0, 0.19, 0.24, 0.24, 0.028, 4)
+    face = [(-0.13, 0.14), (-0.09, 0.17), (0.09, 0.17), (0.13, 0.14), (0.13, -0.14), (-0.13, -0.14)]
+    m.solid("graphite", *[[(u, cy + b, a) for a, b in face] for u in (cx - 0.036, cx - 0.006)])
+    m.lathe("cast", (cx - 0.010, cy, 0.052), (1, 0, 0), [(0, 0.064), (0.014, 0.056), (0.028, 0.034)], 22)
+    # Two stacked black rectangular electrical coupler blocks underneath coupler head
+    for dy in (-0.19, -0.32):
+        m.box("rubber", cx - 0.11, cy + dy, 0, 0.17, 0.11, 0.23, 0.014, 3)
+        for dz in (-0.065, 0.0, 0.065):
+            m.rod("alloy", (cx - 0.025, cy + dy, dz), (cx - 0.012, cy + dy, dz), 0.010, 8)
+    for s in BOTH:
+        m.tube("rubber", [(x0 - 0.12, 0.86, s * 0.30), (x0 - 0.04, 0.62, s * 0.32), (x0 - 0.08, 0.45, s * 0.24)], 0.015, 8)
+
+
+def _door_headers_and_stripes(car):
+    """Above-door painted header blocks + 7 horizontal white dashes on door-flanking piers (BOTH liveries!)."""
+    m = Batch()
+    for s in BOTH:
+        # Rectangular above-door header panels (y=3.04..3.485 m, matching doorway width 1.30 m)
+        for dx in car["doors"]["x"]:
+            m.box("accent_paint", dx, 3.262, s * (HALF_W + 0.0014), 1.30, 0.445, 0.0028)
+        # 7 horizontal white dashes (6 bare-stainless gaps) spanning window height (y=1.93..2.92 m)
+        # Strictly on door-flanking piers (x0, x1) supplied in car["whitePiers"].
+        for x0, x1 in car.get("whitePiers", []):
+            cx, w = (x0 + x1) / 2.0, x1 - x0
+            for i in range(7):
+                # 7 equal bars + 6 equal gaps spanning 0.99 m: bar = 0.078 m, gap = 0.074 m
+                yy = 1.93 + 0.039 + i * 0.152
+                m.box("stripe_white", cx, yy, s * (HALF_W + 0.0012), w, 0.078, 0.0020)
+    m.emit("body_livery_trim")
+
+
+def _interior_door_leds(car):
+    """Single narrow dark unlit 1-line LED box above every passenger door inside (saloon_door.jpg)."""
+    m = Batch()
+    for s in BOTH:
+        for dx in car["doors"]["x"]:
+            # Centered directly above doorway lintel facing saloon interior
+            m.box("bezel", dx, 3.045, s * 1.242, 0.62, 0.076, 0.028, 0.006, 2)
+            m.box("door_led_off", dx, 3.045, s * 1.226, 0.56, 0.044, 0.004, 0.001)
+    m.emit("saloon_door_led_boxes")
+
+
+def _hvac_cu703a(node, cx):
+    """CU703A low-profile rounded-arch roof HVAC pod (2 per car, top at y = 4.060 m)."""
+    m = Batch()
+    hl, hw, base, top = 1.55, 0.88, 3.55, 4.06
+    n = 16
+
+    def sec(w, high, k=2.8):
+        out = []
+        for i in range(n + 1):
+            t = pi * i / n
+            c, q = cos(t), sin(t)
+            out.append((base + (high - base) * abs(q) ** (2 / k), -w * (abs(c) ** (2 / k)) * (1 if c > 0 else -1)))
+        return [(base - 0.06, -w), *out, (base - 0.06, w)]
+
+    rows = [
+        [(cx - hl, y, z) for y, z in sec(hw * 0.90, base + (top - base) * 0.78, 2.4)],
+        [(cx - hl + 0.18, y, z) for y, z in sec(hw, top, 2.9)],
+        [(cx + hl - 0.18, y, z) for y, z in sec(hw, top, 2.9)],
+        [(cx + hl, y, z) for y, z in sec(hw * 0.90, base + (top - base) * 0.78, 2.4)],
+    ]
+    for a, b in zip(rows, rows[1:]):
+        m.strip("hvac", a, b)
+    m.face("hvac", rows[0][::-1])
+    m.face("hvac", rows[-1])
+    # Darker metallic lower collar with 3 rectangular louvered side grilles
+    for s in BOTH:
+        m.box("alloy", cx, base + 0.07, s * (hw + 0.002), hl * 1.92, 0.13, 0.010, 0.002)
+        for dx in (-0.86, 0.0, 0.86):
+            u = cx + dx
+            m.box("graphite", u, base + 0.24, s * (hw + 0.005), 0.72, 0.20, 0.008, 0.002)
+            for row in range(4):
+                m.box("hvac", u, base + 0.17 + row * 0.045, s * (hw + 0.010), 0.68, 0.016, 0.008, 0.002)
+    # Two top condenser exhaust grilles
+    for dx in (-0.72, 0.72):
+        m.rod("graphite", (cx + dx, top + 0.001, 0), (cx + dx, top + 0.008, 0), 0.30, 28)
+        for i in range(7):
+            dz = (i - 3) * 0.068
+            wline = max(0.05, (0.30 ** 2 - dz * dz) ** 0.5)
+            m.box("hvac", cx + dx, top + 0.011, dz, 2 * wline, 0.006, 0.012)
+    m.emit(node, (cx, base, 0))
+
+
+def _round_white_straps(car):
+    """Round white plastic handstraps on grey straps (verified on saloon_seat.jpg & saloon_door.jpg)."""
+    m = Batch()
+    for item in car.get("roundStraps", []):
+        a, b, z, y, count = item["from"], item["to"], item["z"], item["y"], item["count"]
+        drop = item.get("drop", 0.21)
+        for s in ((-1, 1) if item.get("side") is None else ((-1,) if item["side"] == "L" else (1,))):
+            m.rod("inox", (a, y, s * z), (b, y, s * z), 0.014, 14)
+            n_br = max(2, round((b - a) / 1.4))
+            for i in range(n_br + 1):
+                u = a + 0.04 + (b - a - 0.08) * i / n_br
+                m.tube("inox", rounded([(u, y, s * z), (u, y + 0.16, s * z), (u, 3.31, s * (z + 0.04))], 0.04, 4), 0.010, 8)
+            for i in range(count):
+                u = a + (b - a) * (i + 0.5) / count
+                h = y - drop
+                m.box("strap_belt", u, (y + h) / 2, s * z, 0.025, drop, 0.006, 0.002)
+                m.box("rubber", u, y, s * z, 0.030, 0.038, 0.038, 0.009, 2)
+                r = 0.058
+                pts = [(u + r * cos(k * pi / 12), h - r + r * sin(k * pi / 12), s * z) for k in range(25)]
+                m.tube("strap", pts, 0.010, 10)
+    for item in car.get("roundCrossStraps", []):
+        x, y, half, count = item["x"], item["y"], item["half"], item["count"]
+        m.rod("inox", (x, y, -half), (x, y, half), 0.013, 12)
+        for s in BOTH:
+            m.tube("inox", rounded([(x, y, s * half), (x, y + 0.12, s * half), (x, 3.27, s * (half - 0.04))], 0.04, 4), 0.010, 8)
+        for i in range(count):
+            z = -half + 2 * half * (i + 0.5) / count
+            h = y - 0.19
+            m.box("strap_belt", x, (y + h) / 2, z, 0.006, 0.19, 0.025, 0.002)
+            r = 0.056
+            pts = [(x, h - r + r * sin(k * pi / 12), z + r * cos(k * pi / 12)) for k in range(25)]
+            m.tube("strap", pts, 0.010, 10)
+    if m.faces:
+        m.emit("tsurikawa")
+
+
+def _cab_crew_window_frame(car):
+    """Add narrow cab crew-door drop window recess & steel grab rails flush on cab_collar."""
+    if not car.get("nose"):
+        return
+    m = Batch()
+    cd = car["crewDoor"]
+    # Vertical flush panel seam immediately ahead of narrow window (separates bare steel body vs Re Vermilion collar!)
+    seam_x = cd.get("seamX", 7.68)
+    for s in BOTH:
+        m.box("rubber", seam_x, 2.26, s * (HALF_W + 0.0012), 0.010, 2.52, 0.003)
+    m.emit("cab_collar_seams")
+
+
+def _roof_details(car):
+    """Small speaker grille next to side LED (observed in side_led_nara.jpg) and cab radio antenna."""
+    m = Batch()
+    for item in car.get("sideSpeakers", []):
+        for s in BOTH:
+            m.box("seam", item["x"], item["y"], s * (HALF_W + 0.001), 0.14, 0.14, 0.003, 0.002)
+            for i in range(4):
+                m.box("graphite", item["x"], item["y"] - 0.045 + i * 0.03, s * (HALF_W + 0.003), 0.10, 0.008, 0.002)
+    if m.faces:
+        m.emit("body_speakers")
+
+
+def _panto_hv_links(car):
+    """Link damper rod cleanly to single-arm lower arm and add insulator mounting pad."""
+    p = car.get("pantograph")
+    if not p:
+        return
+    m = Batch()
+    sgn = -1.0 if p.get("turn") else 1.0
+    px = p["pivot"]
+    kx, ky = p["knee"]
+    y_frame = p.get("frame", 3.79)
+    tip_x = px + 0.84
+    t = (tip_x - px) / max(1e-6, kx - px)
+    arm_y = (y_frame + 0.04) + t * (ky - (y_frame + 0.04))
+    m.rod("cast", (sgn * tip_x, y_frame + 0.16, sgn * (-0.05)), (sgn * tip_x, arm_y, 0.0), 0.018, 12)
+    m.rod("cast", (sgn * tip_x, arm_y, -0.042), (sgn * tip_x, arm_y, 0.042), 0.025, 12)
+    m.emit("roof_panto_links")
+
+
+def build(car):
+    bogie_ss171.replace(car)
+    _door_headers_and_stripes(car)
+    _interior_door_leds(car)
+    for item in car.get("roofUnits", []):
+        _hvac_cu703a(item["node"], item["x"])
+    _round_white_straps(car)
+    _roof_details(car)
+    _panto_hv_links(car)
+    if car.get("nose"):
+        _build_front(car)
+        _cab_crew_window_frame(car)
+        cab_desk.build(car)
+    _apply_livery_override(car)
