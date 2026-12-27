@@ -73,8 +73,8 @@
     "Window openings (end 1.04 m, between-door 0.86 / 2.10 / 0.86 m with 0.12 m stainless mullions, Y = 1.94..2.99 m, corner R = 0.095 m): homography-rectified upper wall of Moha 322-5 at 100 px/m, +/- 0.03 m.",
     "Side waist stripes (orange pinstripe 1.67..1.73 m, dark espresso band 1.73..1.80 m, door-flanking orange or women-only magenta blocks 1.93..2.95 m): Moha 322-5 & Moha 322-7 homography, +/- 0.03 m.",
     "Side LED sign (160x32 square pitch measured by FFT on side_led_1.jpg: p_x=7.65-7.73 px, p_y=7.66-7.82 px; cutout 1284x260 px W/H=4.94, bezel 1299x276 px W/H=4.71): modelled at 0.96x0.192 m (5.00:1) inside 1.01x0.218 m bezel above Bay 2 large pane (X=+3.55 m, Y=3.255 m).",
-    "Front geometry (upright front_ls01.jpg, hx=1027.5 px/m from 2.95 m width, vy=1123.6 px/m from 3.68 m height; 8.9% yaw/pit-angle delta noted): orange arch, dark slate-grey central mask, 3-band curved waist, gangway door (0.66 m W), 4 wipers, skirt (0.11..1.01 m) and coupler notch (1.22 m W).",
-    "Lamp cluster (zoomed crops of LS01/LS02/LS20/LS21): almond black housing (|z|=0.65..1.18 m, y=1.43..1.71 m), outboard red prismatic tail lens, middle 7-LED cool-white pod (dia 0.104 m), inner 7-LED warm-amber pod (dia 0.100 m).",
+    "Front geometry (reworked with common/section_loft.py from upright front_ls01.jpg & quarter_ls21.jpg): C2 compound-curved metallic silver shell with tangent-flat center z=0 (max X=9.8200 m -> 19.5700 m), wide rounded slate-grey mask (z<=1.345 m), single cosine-blend orange perimeter arc & lower brown+orange waist pinstripes, ~11.5-deg tilted flush almond 3-unit teardrop lamps with full crimson tail lens, uncoated brushed stainless wrap-around skirt (0.16..0.96 m, notchHalfW 0.59 m).",
+    "Lamp cluster (zoomed crops of LS01/LS02/LS20/LS21): ~11.5-deg tilted flush almond black housing with thin silver rim on the curved silver cheek (z=0.62..1.16 m, y=1.57..1.68 m), full rounded crimson prismatic tail lens, middle 7-LED cool-white pod (dia 0.088 m), inner lower 7-LED warm-amber pod (dia 0.084 m).",
     "Front signs (front_ls01.jpg W/H ~1.53): type sign above gangway door (0.66x0.44 m) and destination sign inside right windscreen (-Z driver side, 0.56x0.37 m), modelled as 96x64 LED (1.50:1) to keep kanji/macron strokes crisp; exact dot count unconfirmed.",
     "Roof layout (oblique LS08/LS13/LS20 + side Moha 323-503/323-4): 2x WAU708B HVAC units per car centered at +/-3.1 m (4.10 m long); raised WPS28E pantographs at lower-car-number end with knee outward towards car 1; contact height 5.15 m estimated, folded spare <= 4.085 m.",
     "Underfloor boxes (side Moha 322-5/323-4 homography): representative cabinet layout; no underside photograph found. Bogies (WDT63C/WTR246H-I): 0.5M (front motored, rear trailer), yaw dampers omitted per Wikipedia/JR West journal.",
@@ -102,18 +102,18 @@
     },
     "front_mask": {
       "paint": true,
-      "color": "30363e",
-      "metallic": 0.16,
-      "roughness": 0.32,
-      "clearcoat": 0.88,
-      "clearcoatRoughness": 0.08
+      "color": "383d44",
+      "metallic": 0.22,
+      "roughness": 0.28,
+      "clearcoat": 0.9,
+      "clearcoatRoughness": 0.07
     },
     "front_silver": {
       "paint": true,
-      "color": "c4bdb6",
-      "metallic": 0.52,
-      "roughness": 0.26,
-      "clearcoat": 0.9,
+      "color": "b4b0ab",
+      "metallic": 0.72,
+      "roughness": 0.25,
+      "clearcoat": 0.92,
       "clearcoatRoughness": 0.06
     },
     "front_brown": {
@@ -160,14 +160,19 @@
       "roughness": 0.4
     },
     "handrail_orange": {
-      "color": "e06c14",
-      "metallic": 0.02,
-      "roughness": 0.32
+      "color": "ebc026",
+      "metallic": 0.04,
+      "roughness": 0.3
     },
     "strap_orange": {
-      "color": "df6918",
+      "color": "e4a628",
       "metallic": 0.02,
-      "roughness": 0.36
+      "roughness": 0.34
+    },
+    "strap_collar": {
+      "color": "246c3e",
+      "metallic": 0.02,
+      "roughness": 0.44
     },
     "strap_belt": {
       "color": "d4cfc4",
@@ -209,9 +214,9 @@
       "texture": true
     },
     "tail": {
-      "color": "8e1014",
-      "metallic": 0.1,
-      "roughness": 0.16
+      "color": "a81018",
+      "metallic": 0.12,
+      "roughness": 0.12
     },
     "roof": {
       "color": "9fa6ab",
@@ -856,7 +861,7 @@
             "to": 9.14,
             "panes": [{ "x": 8.81, "w": 0.42, "y": 2.46, "h": 0.9, "r": 0.06 }]
           },
-          { "from": 9.14, "to": 9.4, "finish": "orange", "beads": "none", "panes": [] }
+          { "from": 9.14, "to": 9.4, "beads": "none", "panes": [] }
         ],
         "R": "L"
       },
@@ -899,50 +904,50 @@
           "y1": 3.48
         },
         "lamps": {
-          "zIn": 0.65,
-          "zOut": 1.18,
-          "yIn": 1.5,
-          "yOut": 1.61,
-          "halfH": 0.135,
-          "midPod": [0.89, 1.56, 0.049],
-          "innerPod": [0.755, 1.52, 0.047]
+          "zIn": 0.62,
+          "zOut": 1.16,
+          "yIn": 1.57,
+          "yOut": 1.68,
+          "halfH": 0.105,
+          "midPod": [0.875, 1.622, 0.044],
+          "innerPod": [0.745, 1.595, 0.042]
         },
-        "typeSign": { "z": 0.0, "y": 3.25, "w": 0.66, "h": 0.44, "lift": 0.004 },
-        "destSign": { "z": -0.86, "y": 3.22, "w": 0.56, "h": 0.37, "lift": -0.018 },
+        "typeSign": { "z": 0.0, "y": 3.24, "w": 0.62, "h": 0.41, "lift": 0.004 },
+        "destSign": { "z": -0.81, "y": 3.14, "w": 0.48, "h": 0.32, "lift": -0.016 },
         "wipers": [
           {
             "name": "left",
-            "pivot": [0.94, 2.08],
-            "tip": [0.64, 2.66],
+            "pivot": [0.94, 2.15],
+            "tip": [0.64, 2.7],
             "twin": -0.04,
-            "blade": [0.02, 0.54]
+            "blade": [0.02, 0.5]
           },
-          { "name": "center", "pivot": [0.3, 2.94], "tip": [0.18, 2.66], "blade": [0.02, 0.24] },
+          { "name": "center", "pivot": [0.28, 2.94], "tip": [0.16, 2.66], "blade": [0.02, 0.24] },
           {
             "name": "right_aux",
-            "pivot": [-0.64, 2.06],
-            "tip": [-0.57, 2.65],
-            "blade": [0.02, 0.48]
+            "pivot": [-0.64, 2.14],
+            "tip": [-0.57, 2.68],
+            "blade": [0.02, 0.46]
           },
           {
             "name": "right",
-            "pivot": [-0.88, 2.06],
-            "tip": [-0.64, 2.66],
+            "pivot": [-0.88, 2.14],
+            "tip": [-0.64, 2.7],
             "twin": -0.04,
-            "blade": [0.02, 0.48]
+            "blade": [0.02, 0.46]
           }
         ],
         "skirt": {
-          "x": 9.81,
-          "y0": 0.11,
-          "y1": 1.01,
-          "halfW": 1.38,
-          "notchHalfW": 0.61,
-          "notchTop": 0.45,
+          "x": 9.79,
+          "y0": 0.16,
+          "y1": 0.96,
+          "halfW": 1.425,
+          "notchHalfW": 0.59,
+          "notchTop": 0.9,
           "sweep": 0.09
         },
         "coupler": { "face": 10.0, "y": 0.77 },
-        "decals": [{ "z": 1.06, "y": 2.34, "w": 0.22, "h": 0.085, "rect": [1024, 864, 512, 192] }]
+        "decals": [{ "z": 1.1, "y": 2.34, "w": 0.22, "h": 0.085, "rect": [1024, 864, 512, 192] }]
       },
       "cab": {
         "front": 9.52,
@@ -1046,8 +1051,8 @@
       "group": "leadCar",
       "nose": {
         "decals": [
-          { "z": 1.06, "y": 2.34, "w": 0.22, "h": 0.085, "rect": [1024, 864, 512, 192] },
-          { "z": -1.06, "y": 2.34, "w": 0.3, "h": 0.062, "rect": [1024, 1088, 768, 128] }
+          { "z": 1.1, "y": 2.34, "w": 0.22, "h": 0.085, "rect": [1024, 864, 512, 192] },
+          { "z": -1.1, "y": 2.34, "w": 0.3, "h": 0.062, "rect": [1024, 1088, 768, 128] }
         ]
       },
       "decals": [
@@ -1455,8 +1460,8 @@
       "group": "leadCar",
       "nose": {
         "decals": [
-          { "z": 1.06, "y": 2.34, "w": 0.22, "h": 0.085, "rect": [1024, 864, 512, 192] },
-          { "z": -1.06, "y": 2.34, "w": 0.3, "h": 0.062, "rect": [1024, 1248, 768, 128] }
+          { "z": 1.1, "y": 2.34, "w": 0.22, "h": 0.085, "rect": [1024, 864, 512, 192] },
+          { "z": -1.1, "y": 2.34, "w": 0.3, "h": 0.062, "rect": [1024, 1248, 768, 128] }
         ]
       },
       "pantograph": {
