@@ -5,6 +5,7 @@ import {
   Mesh,
   type Object3D,
   PerspectiveCamera,
+  Raycaster,
   Scene,
   Vector3,
   WebGLRenderer,
@@ -32,7 +33,7 @@ import {
   PackLoadError,
   releaseModel,
 } from './load.ts';
-import { PhotoStudio, type Studio, type StudioQuality } from './studio.ts';
+import { type Inside, PhotoStudio, type Studio, type StudioQuality } from './studio.ts';
 import type {
   ExteriorAngle,
   InteriorSpot,
@@ -49,6 +50,7 @@ const TURN_STEP = MathUtils.degToRad(9);
 const WALK_STEP_M = 0.8;
 const ZOOM_STEP = 1.18;
 const INTERIOR_FOV = [28, 80] as const;
+const UP = new Vector3(0, 1, 0);
 
 /** What the stage needs from the outside; tests put stand-ins here. */
 export interface PackStageParts {
@@ -189,6 +191,7 @@ export class PackStageController {
     if (this.spots().length === 0) {
       this.setView('exterior');
     }
+    this.lightView();
     this.frameView();
     this.publish(IDLE);
     void this.load(car, original, this.loading.signal);
@@ -212,7 +215,7 @@ export class PackStageController {
     this.spotId = null;
     this.motion = null;
     this.drag = null;
-    this.studio?.setView(view);
+    this.lightView();
     this.clearGlass();
     if (this.orbit) {
       this.orbit.enabled = view === 'exterior';
@@ -234,6 +237,7 @@ export class PackStageController {
 
   setSpot(id: string): void {
     this.spotId = id;
+    this.lightView();
     this.frameView();
     this.invalidate();
   }
@@ -411,7 +415,7 @@ export class PackStageController {
       this.triangles = countTriangles(arrived);
       this.scene.add(arrived);
       this.clearGlass();
-      this.studio?.refreshShadow();
+      this.lightView();
       this.publish({ phase: level, download: null, failure: null });
       this.invalidate();
       return true;
@@ -459,6 +463,40 @@ export class PackStageController {
       await breathe();
     }
     signal.throwIfAborted();
+  }
+
+  /** Tells the studio which room to light: the lamps go under the ceiling above the eye. */
+  private lightView(): void {
+    const spot = this.spot();
+    if (this.view === 'exterior' || !spot) {
+      this.studio?.setView(this.view, null);
+      return;
+    }
+    const [eyeX, eyeY] = spot.eye;
+    const inside: Inside = {
+      eyeX,
+      ceilingY: this.ceilingAbove(spot) ?? eyeY + 0.6,
+      lamp: this.car?.lampColor ?? '#ffffff',
+    };
+    this.studio?.setView(this.view, inside);
+  }
+
+  /** Beside the middle, clear of ducts; the median, since posters hang and hatches are open. */
+  private ceilingAbove({ eye, walkX }: InteriorSpot): number | null {
+    if (!this.model) {
+      return null;
+    }
+    const [from, to] = walkX ?? [eye[0], eye[0]];
+    const found: number[] = [];
+    this.model.updateMatrixWorld(true);
+    for (const part of [0.1, 0.3, 0.5, 0.7, 0.9]) {
+      const start = new Vector3(from + (to - from) * part, eye[1], 0.36);
+      const hit = new Raycaster(start, UP, 0, 1.4).intersectObject(this.model, true)[0];
+      if (hit) {
+        found.push(hit.point.y);
+      }
+    }
+    return found.sort((a, b) => a - b)[Math.floor(found.length / 2)] ?? null;
   }
 
   /** The panes are made dark to be looked at from outside; from a seat one looks through them. */

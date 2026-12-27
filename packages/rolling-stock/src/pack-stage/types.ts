@@ -39,6 +39,8 @@ export interface PackStageCar {
   readonly bogieCentersM: readonly number[];
   readonly saloon: readonly InteriorSpot[];
   readonly cab: InteriorSpot | null;
+  /** Colour of the lamps in the saloon; white when left out. */
+  readonly lampColor?: string;
 }
 
 export type PackStageView = 'exterior' | 'saloon' | 'cab';

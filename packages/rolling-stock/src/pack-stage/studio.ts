@@ -9,24 +9,27 @@ import {
   Mesh,
   MeshBasicMaterial,
   MeshStandardMaterial,
-  NeutralToneMapping,
   PCFShadowMap,
   type PerspectiveCamera,
   PlaneGeometry,
   PMREMGenerator,
+  RectAreaLight,
   Scene,
-  type ShaderMaterial,
+  ShaderMaterial,
   ShadowMaterial,
+  SphereGeometry,
   Vector2,
   type WebGLRenderer,
   WebGLRenderTarget,
 } from 'three';
+import { RectAreaLightUniformsLib } from 'three/addons/lights/RectAreaLightUniformsLib.js';
 import { Reflector } from 'three/addons/objects/Reflector.js';
 import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
 import { GTAOPass } from 'three/addons/postprocessing/GTAOPass.js';
 import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
 import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
 import type { CarShape } from './camera.ts';
+import { reviewToneMapping } from './tone.ts';
 import type { PackStageView } from './types.ts';
 
 /** `full` adds the mirror image on the floor, which draws the car a second time. */
@@ -37,27 +40,67 @@ const FLOOR_Y = -0.015;
 const LOOK = {
   light: {
     floor: '#dedbd0',
-    contact: '#6f6c64',
+    contact: '#35322d',
     rail: '#8e9196',
     groove: '#4b4c4d',
-    shadow: 0.26,
-    mirror: 0.55,
-    key: 2.6,
-    rim: 1.2,
-    environment: 0.95,
+    shadow: 0.34,
+    mirror: 0.3,
+    exposure: 1,
+    environment: 0.75,
+    key: 1.5,
+    above: 0.9,
+    side: 26,
+    roof: 16,
+    sky: '#f4f4f0',
+    ground: '#b9b5a9',
+    outside: 1.6,
   },
   dark: {
     floor: '#1a1d23',
-    contact: '#050608',
+    contact: '#030304',
     rail: '#747a84',
     groove: '#08090b',
-    shadow: 0.5,
-    mirror: 0.8,
-    key: 1.7,
-    rim: 3.4,
-    environment: 0.8,
+    shadow: 0.6,
+    mirror: 0.5,
+    exposure: 1,
+    environment: 0.6,
+    key: 0.9,
+    above: 0.5,
+    side: 20,
+    roof: 30,
+    sky: '#2b313c',
+    ground: '#101217',
+    outside: 0.5,
   },
 } as const;
+
+/** What one sees through the windows from inside: a plain sky, a floor and the line between. */
+const OUTSIDE_SHADER = {
+  uniforms: {
+    sky: { value: new Color() },
+    ground: { value: new Color() },
+    light: { value: 1 },
+  },
+  vertexShader: /* glsl */ `
+    varying vec3 vWay;
+    void main() {
+      vWay = position;
+      gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+    }`,
+  fragmentShader: /* glsl */ `
+    uniform vec3 sky;
+    uniform vec3 ground;
+    uniform float light;
+    varying vec3 vWay;
+    void main() {
+      float up = normalize(vWay).y;
+      vec3 above = mix(sky * 0.82, sky, smoothstep(0.0, 0.35, up));
+      vec3 below = mix(ground, ground * 0.7, smoothstep(0.0, -0.5, up));
+      gl_FragColor = vec4(light * mix(below, above, smoothstep(-0.035, 0.02, up)), 1.0);
+      #include <tonemapping_fragment>
+      #include <colorspace_fragment>
+    }`,
+};
 
 const FLOOR_SHADER = {
   name: 'PackStageFloor',
@@ -93,7 +136,7 @@ const FLOOR_SHADER = {
       float away = length(max(d, 0.0));
       float under = min(max(d.x, d.y), 0.0);
       vec3 base = mix(color, contactColor,
-        0.85 * exp(-away * 2.6) * smoothstep(0.35, -0.9, under + away * 0.4));
+        0.94 * exp(-away * 2.2) * smoothstep(0.3, -0.7, under + away * 0.3));
 
       vec2 uv = vMirror.xy / vMirror.w;
       vec4 seen = vec4(0.0);
@@ -170,26 +213,25 @@ function studioRoom(theme: AppTheme): Scene {
   ]);
 }
 
-/** Rows of ceiling lamps, windows at both sides, a floor that gives little back. */
+/** What the walls of a saloon give back. The lamps themselves are real lights, see `apply`. */
 function saloonRoom(): Scene {
-  return room([20, 2.4, 2.8], 0.5, [
-    { size: [19.8, 0.02, 2.7], at: [0, 1.17, 0], light: 0.9 },
-    { size: [19.8, 0.04, 0.3], at: [0, 1.13, 0.62], light: 9, tint: '#fffdf8' },
-    { size: [19.8, 0.04, 0.3], at: [0, 1.13, -0.62], light: 9, tint: '#fffdf8' },
-    { size: [17, 0.8, 0.02], at: [0, 0.25, 1.38], light: 1.1, tint: '#f4f7ff' },
-    { size: [17, 0.8, 0.02], at: [0, 0.25, -1.38], light: 1.1, tint: '#f4f7ff' },
-    { size: [19.8, 0.02, 2.7], at: [0, -1.17, 0], light: 0.8, tint: '#efece6' },
+  return room([20, 2.4, 2.8], 0.42, [
+    { size: [19.8, 0.02, 2.7], at: [0, 1.17, 0], light: 0.5 },
+    { size: [19.8, 0.04, 0.24], at: [0, 1.13, 0.62], light: 6 },
+    { size: [19.8, 0.04, 0.24], at: [0, 1.13, -0.62], light: 6 },
+    { size: [17, 0.8, 0.02], at: [0, 0.25, 1.38], light: 0.8, tint: '#f4f7ff' },
+    { size: [17, 0.8, 0.02], at: [0, 0.25, -1.38], light: 0.8, tint: '#f4f7ff' },
+    { size: [19.8, 0.02, 2.7], at: [0, -1.17, 0], light: 0.22, tint: '#efece6' },
   ]);
 }
 
 /** Daylight comes in through the windscreen and the side windows, the ceiling is dim. */
 function cabRoom(): Scene {
-  return room([3, 2.4, 2.8], 0.55, [
-    { size: [0.02, 1.1, 2.4], at: [1.48, 0.45, 0], light: 3.2, tint: '#f6f8ff' },
-    { size: [1.2, 0.8, 0.02], at: [0.4, 0.3, 1.38], light: 2.2, tint: '#f6f8ff' },
-    { size: [1.2, 0.8, 0.02], at: [0.4, 0.3, -1.38], light: 2.2, tint: '#f6f8ff' },
-    { size: [0.7, 0.03, 0.4], at: [-0.4, 1.17, 0], light: 3 },
-    { size: [2.9, 0.02, 2.7], at: [0, -1.17, 0], light: 0.35 },
+  return room([3, 2.4, 2.8], 0.3, [
+    { size: [0.02, 1.1, 2.4], at: [1.48, 0.45, 0], light: 2.4, tint: '#f6f8ff' },
+    { size: [1.2, 0.8, 0.02], at: [0.4, 0.3, 1.38], light: 1.4, tint: '#f6f8ff' },
+    { size: [1.2, 0.8, 0.02], at: [0.4, 0.3, -1.38], light: 1.4, tint: '#f6f8ff' },
+    { size: [2.9, 0.02, 2.7], at: [0, -1.17, 0], light: 0.12 },
   ]);
 }
 
@@ -202,10 +244,18 @@ function emptyRoom(scene: Scene): void {
   });
 }
 
+/** The room the eye stands in. */
+export interface Inside {
+  readonly eyeX: number;
+  /** Underside of the ceiling: the lamps hang here, and nothing above them throws a shadow. */
+  readonly ceilingY: number;
+  readonly lamp: string;
+}
+
 export interface Studio {
   setCar(car: CarShape): void;
   setTheme(theme: AppTheme): void;
-  setView(view: PackStageView): void;
+  setView(view: PackStageView, inside: Inside | null): void;
   /** Call when what stands on the stage has changed. */
   refreshShadow(): void;
   resize(width: number, height: number): void;
@@ -215,8 +265,17 @@ export interface Studio {
 
 /** Light, floor and rails around one car. The backdrop itself is the page behind the canvas. */
 export class PhotoStudio implements Studio {
+  /**
+   * The same four lights serve every view: another number of them would mean new shaders, and a
+   * pause, at each change. Two throw shadows, two are long strips that model the surfaces.
+   */
   private readonly key = new DirectionalLight('#fffaf4', 1);
-  private readonly rim = new DirectionalLight('#dfe9ff', 1);
+  private readonly above = new DirectionalLight('#ffffff', 1);
+  private readonly strips = [new RectAreaLight(), new RectAreaLight()] as const;
+  private readonly outside = new Mesh(
+    new SphereGeometry(80, 48, 32),
+    new ShaderMaterial({ ...OUTSIDE_SHADER, side: BackSide, depthWrite: false }),
+  );
   private readonly floorGeometry = new PlaneGeometry(1, 1);
   private readonly floor: Reflector;
   private readonly shadowCatcher: Mesh<PlaneGeometry, ShadowMaterial>;
@@ -226,31 +285,37 @@ export class PhotoStudio implements Studio {
   private readonly grooveMaterial = new MeshStandardMaterial({ metalness: 0, roughness: 1 });
   private readonly pmrem: PMREMGenerator;
   private readonly rooms = new Map<string, WebGLRenderTarget>();
-  private inside: { readonly composer: EffectComposer; readonly shade: GTAOPass } | null = null;
+  private corners: { readonly composer: EffectComposer; readonly shade: GTAOPass } | null = null;
   private size = { width: 1, height: 1 };
   private theme: AppTheme = 'light';
   private view: PackStageView = 'exterior';
+  private inside: Inside | null = null;
+  private car: CarShape | null = null;
 
   constructor(
     private readonly renderer: WebGLRenderer,
     private readonly scene: Scene,
     private readonly quality: StudioQuality,
   ) {
-    renderer.toneMapping = NeutralToneMapping;
+    renderer.toneMapping = reviewToneMapping();
+    RectAreaLightUniformsLib.init();
     renderer.setClearColor(0x000000, 0);
     renderer.shadowMap.enabled = true;
     renderer.shadowMap.type = PCFShadowMap;
     renderer.shadowMap.autoUpdate = false;
     this.pmrem = new PMREMGenerator(renderer);
 
-    this.key.position.set(9, 17, 13);
-    this.key.castShadow = true;
-    const size = quality === 'full' ? 4096 : 2048;
-    this.key.shadow.mapSize.set(size, size);
-    this.key.shadow.bias = -0.0004;
-    this.key.shadow.normalBias = 0.02;
-    this.key.shadow.radius = 5;
-    this.rim.position.set(-9, 9, -14);
+    const fine = quality === 'full' ? 4096 : 2048;
+    for (const [light, height] of [
+      [this.key, fine / 2],
+      [this.above, fine / 4],
+    ] as const) {
+      light.castShadow = true;
+      light.shadow.mapSize.set(fine, height);
+      light.shadow.bias = -0.0004;
+      light.shadow.normalBias = 0.02;
+    }
+    this.outside.renderOrder = -3;
 
     this.floor = new Reflector(this.floorGeometry, {
       shader: FLOOR_SHADER,
@@ -280,8 +345,10 @@ export class PhotoStudio implements Studio {
     scene.add(
       this.key,
       this.key.target,
-      this.rim,
-      this.rim.target,
+      this.above,
+      this.above.target,
+      ...this.strips,
+      this.outside,
       this.floor,
       this.shadowCatcher,
       this.track,
@@ -297,14 +364,7 @@ export class PhotoStudio implements Studio {
     const halfLength = car.lengthM / 2;
     const uniforms = this.floorMaterial.uniforms;
     uniforms.halfCar?.value.set(halfLength - 0.4, car.widthM / 2 - 0.25);
-    const shadow = this.key.shadow.camera;
-    shadow.left = -halfLength - 3;
-    shadow.right = halfLength + 3;
-    shadow.top = 8;
-    shadow.bottom = -8;
-    shadow.near = 1;
-    shadow.far = 50;
-    shadow.updateProjectionMatrix();
+    this.car = car;
     this.track.clear();
     const length = car.lengthM + 14;
     for (const side of [-1, 1]) {
@@ -317,7 +377,7 @@ export class PhotoStudio implements Studio {
       rail.receiveShadow = true;
       this.track.add(rail, groove);
     }
-    this.refreshShadow();
+    this.apply();
   }
 
   setTheme(theme: AppTheme): void {
@@ -325,8 +385,9 @@ export class PhotoStudio implements Studio {
     this.apply();
   }
 
-  setView(view: PackStageView): void {
+  setView(view: PackStageView, inside: Inside | null): void {
     this.view = view;
+    this.inside = inside;
     this.apply();
   }
 
@@ -337,7 +398,7 @@ export class PhotoStudio implements Studio {
   resize(width: number, height: number): void {
     this.size = { width, height };
     if (this.quality === 'full') {
-      this.inside?.composer.setSize(width, height);
+      this.corners?.composer.setSize(width, height);
       const ratio = this.renderer.getPixelRatio() * 0.6;
       this.floor
         .getRenderTarget()
@@ -350,9 +411,9 @@ export class PhotoStudio implements Studio {
       this.renderer.render(this.scene, camera);
       return;
     }
-    this.inside ??= this.corners(camera);
-    this.inside.shade.updateGtaoMaterial({ radius: this.view === 'cab' ? 0.18 : 0.3 });
-    this.inside.composer.render();
+    this.corners ??= this.darkCorners(camera);
+    this.corners.shade.updateGtaoMaterial({ radius: this.view === 'cab' ? 0.22 : 0.4 });
+    this.corners.composer.render();
   }
 
   dispose(): void {
@@ -360,10 +421,10 @@ export class PhotoStudio implements Studio {
       target.dispose();
     }
     this.rooms.clear();
-    if (this.inside) {
-      this.inside.shade.dispose();
-      this.inside.composer.dispose();
-      this.inside = null;
+    if (this.corners) {
+      this.corners.shade.dispose();
+      this.corners.composer.dispose();
+      this.corners = null;
     }
     this.pmrem.dispose();
     this.floor.dispose();
@@ -373,12 +434,15 @@ export class PhotoStudio implements Studio {
     this.railMaterial.dispose();
     this.grooveMaterial.dispose();
     this.key.shadow.dispose();
+    this.above.shadow.dispose();
+    this.outside.geometry.dispose();
+    this.outside.material.dispose();
     this.scene.environment = null;
     this.scene.clear();
   }
 
   /** Darkens corners and the space under seats, which a lamp-lit room lives on. */
-  private corners(camera: PerspectiveCamera): NonNullable<PhotoStudio['inside']> {
+  private darkCorners(camera: PerspectiveCamera): NonNullable<PhotoStudio['corners']> {
     const { width, height } = this.size;
     const picture = new WebGLRenderTarget(width, height, { type: HalfFloatType, samples: 4 });
     const composer = new EffectComposer(this.renderer, picture);
@@ -395,7 +459,7 @@ export class PhotoStudio implements Studio {
       rings: 2,
       samples: 24,
     });
-    shade.blendIntensity = 0.75;
+    shade.blendIntensity = 1;
     composer.addPass(new RenderPass(this.scene, camera));
     composer.addPass(shade);
     composer.addPass(new OutputPass());
@@ -418,15 +482,8 @@ export class PhotoStudio implements Studio {
     const look = LOOK[this.theme];
     const outside = this.view === 'exterior';
     this.scene.environment = this.environment(
-      outside ? this.theme : this.view === 'saloon' ? 'saloon' : 'cab',
+      this.view === 'exterior' ? this.theme : this.view,
     ).texture;
-    this.scene.environmentIntensity = outside
-      ? look.environment
-      : this.view === 'saloon'
-        ? 0.82
-        : 0.95;
-    this.key.intensity = outside ? look.key : this.view === 'saloon' ? 1 : 0;
-    this.rim.intensity = outside ? look.rim : 0;
     this.shadowCatcher.material.opacity = look.shadow;
     this.railMaterial.color.set(look.rail);
     this.grooveMaterial.color.set(look.groove);
@@ -438,5 +495,112 @@ export class PhotoStudio implements Studio {
     }
     // Seen from inside, the floor is a strip below the windows: not worth a second drawing.
     this.floor.visible = outside;
+    this.shadowCatcher.visible = outside;
+    this.outside.visible = !outside;
+    const { sky, ground, light } = this.outside.material.uniforms;
+    sky?.value.set(look.sky);
+    ground?.value.set(look.ground);
+    if (light) {
+      light.value = look.outside;
+    }
+    if (outside) {
+      this.lightExterior();
+    } else if (this.view === 'saloon') {
+      this.lightSaloon();
+    } else {
+      this.lightCab();
+    }
+    this.refreshShadow();
   }
+
+  /** A long strip along the side, one behind the roof, and a soft light that grounds the car. */
+  private lightExterior(): void {
+    const look = LOOK[this.theme];
+    const half = (this.car?.lengthM ?? 20) / 2;
+    this.renderer.toneMappingExposure = look.exposure;
+    this.scene.environmentIntensity = look.environment;
+    aim(this.key, look.key, [9, 17, 13], [0, 0, 0], [half + 3, 8], 1, 50);
+    aim(this.above, look.above, [0, 20, 0.5], [0, 0, 0], [half + 3, 5], 1, 30);
+    this.key.color.set('#fffaf4');
+    this.above.color.set('#ffffff');
+    const [side, roof] = this.strips;
+    strip(side, look.side, '#fff4e4', [half * 3.2, 0.7], [0, 5.4, 9], [0, 1.9, 0]);
+    strip(roof, look.roof, '#dbe7ff', [half * 3, 1.2], [0, 7, -7.5], [0, 2.8, 0]);
+  }
+
+  /** Two rows of lamps under the ceiling. Only what hangs or stands below them throws shadows. */
+  private lightSaloon(): void {
+    const { ceilingY = 3.3, lamp = '#ffffff' } = this.inside ?? {};
+    const half = (this.car?.lengthM ?? 20) / 2;
+    const y = ceilingY - 0.05;
+    this.renderer.toneMappingExposure = 1;
+    this.scene.environmentIntensity = 0.42;
+    for (const [light, z] of [
+      [this.key, 0.55],
+      [this.above, -0.55],
+    ] as const) {
+      light.color.set(lamp);
+      aim(light, 0.75, [0, y, z], [0, y - 2.4, -z * 0.5], [half, 1.7], 0.02, 3.4);
+    }
+    for (const [index, light] of this.strips.entries()) {
+      const z = index === 0 ? 0.6 : -0.6;
+      strip(light, 5, lamp, [half * 1.8, 0.22], [0, y, z], [0, y - 1, z * 0.9]);
+    }
+  }
+
+  /** Day through the windscreen, with the shadow of the pillars, and a weak lamp above. */
+  private lightCab(): void {
+    const { eyeX = 8, ceilingY = 3.3, lamp = '#ffffff' } = this.inside ?? {};
+    this.renderer.toneMappingExposure = 1;
+    this.scene.environmentIntensity = 0.55;
+    this.key.color.set('#fff6ea');
+    this.above.color.set(lamp);
+    aim(this.key, 1.6, [eyeX + 7, ceilingY + 3.2, 3.4], [eyeX, 2, -0.2], [3, 3], 1, 16);
+    aim(this.above, 0.35, [eyeX, ceilingY - 0.05, 0], [eyeX, 1, 0], [2.2, 1.6], 0.02, 3.2);
+    const [front, top] = this.strips;
+    strip(front, 2.2, '#eef4ff', [2.4, 1], [eyeX + 2.4, 3, 0], [eyeX, 2, 0]);
+    strip(top, 2, lamp, [0.8, 0.3], [eyeX - 0.2, ceilingY - 0.04, 0], [eyeX - 0.2, 1, 0]);
+  }
+}
+
+type At = readonly [x: number, y: number, z: number];
+
+/** Points a parallel light and fits its shadow to `half` metres along and across the car. */
+function aim(
+  light: DirectionalLight,
+  intensity: number,
+  from: At,
+  to: At,
+  half: readonly [along: number, across: number],
+  near: number,
+  far: number,
+): void {
+  light.intensity = intensity;
+  light.position.set(...from);
+  light.target.position.set(...to);
+  const camera = light.shadow.camera;
+  // Looking straight down, "up" is the side of the car, so the long edge of the map runs along it.
+  camera.up.set(0, 0, from[1] > to[1] ? -1 : 1);
+  [camera.left, camera.right, camera.bottom, camera.top] = [-half[0], half[0], -half[1], half[1]];
+  camera.near = near;
+  camera.far = far;
+  camera.updateProjectionMatrix();
+}
+
+function strip(
+  light: RectAreaLight,
+  intensity: number,
+  color: string,
+  size: readonly [width: number, height: number],
+  from: At,
+  to: At,
+): void {
+  light.intensity = intensity;
+  light.color.set(color);
+  [light.width, light.height] = size;
+  light.position.set(...from);
+  // The width runs level; for a strip that shines straight down, along the car.
+  const falls = Math.hypot(from[0] - to[0], from[2] - to[2]) < 0.5;
+  light.up.set(0, falls ? 0 : 1, falls ? 1 : 0);
+  light.lookAt(...to);
 }

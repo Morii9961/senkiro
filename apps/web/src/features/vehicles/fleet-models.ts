@@ -33,6 +33,8 @@ export interface FleetTrain {
   readonly pack: string;
   readonly set: Text;
   readonly gaugeM: number;
+  /** Colour of the saloon lamps, where they are not white. */
+  readonly lampColor?: string;
   readonly ends: readonly [left: Text, right: Text];
   /** In the order they are coupled, from the left end. */
   readonly cars: readonly FleetCar[];
@@ -219,6 +221,7 @@ export const FLEET_TRAINS: Readonly<Record<string, FleetTrain>> = {
       'Set 9304 in its original 8-car transverse-seat formation',
     ),
     gaugeM: 1.435,
+    lampColor: '#ffe8cb',
     ends: [
       say('大阪梅田', '大阪梅田', 'Osaka-umeda'),
       say('京都河原町', '京都河原町', 'Kyoto-kawaramachi'),
@@ -384,6 +387,7 @@ export function stageCar(
     bogieCentersM: model.bogieCentersM,
     saloon: inside?.saloon ?? [],
     cab: inside?.cab ?? null,
+    ...(train.lampColor ? { lampColor: train.lampColor } : {}),
   };
   known.set(cacheKey, made);
   return made;
