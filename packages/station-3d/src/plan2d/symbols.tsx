@@ -1,9 +1,18 @@
-export const ACCESS_KINDS = ['stairs', 'escalator', 'elevator', 'ramp', 'moving_walkway'] as const;
+export const ACCESS_KINDS = [
+  'stairs',
+  'steps',
+  'escalator',
+  'elevator',
+  'ramp',
+  'moving_walkway',
+] as const;
 export type AccessKind = (typeof ACCESS_KINDS)[number] | 'entrance' | 'landing';
 
 export function AccessSymbol({ kind }: { kind: AccessKind }) {
   const outline = {
     stairs: 'M1 10h3V7h3V4h3V1',
+    // A few steps within one floor: a single riser, unlike the flight of `stairs`.
+    steps: 'M1 9h5V4h5',
     escalator: 'M1 10h2l6-8h2M1 8h1l6-8h3',
     elevator: 'M1 1h10v10H1z',
     ramp: 'M1 10h10V4z',

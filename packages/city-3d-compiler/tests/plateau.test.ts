@@ -10,6 +10,7 @@ import {
   unprojectFromJprcs,
 } from '@senkiro/city-3d-core';
 import { describe, expect, it, vi } from 'vitest';
+import { BuildingBuckets } from '../src/compiler/building-buckets.ts';
 import {
   compileBuildingTile,
   inferFacadeClass,
@@ -485,4 +486,38 @@ describe('CityPackConfig-driven loading', () => {
     );
     expect(source.provenance[0]?.entries.every((e) => /^[0-9a-f]{8}$/.test(e.crc32))).toBe(true);
   });
+});
+
+it('spools ordered, lossless mesh fragments including GI neighbours and cut buildings', async () => {
+  const ctx = createCompileContext(config, new MemoryFetcher());
+  const east = { tx: tile.tx + 1, ty: tile.ty };
+  const buckets = await BuildingBuckets.create([tile, east]);
+  try {
+    const batch = (spec: Partial<BoxSpec>) =>
+      parseBuildings(wrap(buildingXml(ll, box(spec)))).map((b) => ({
+        ...b,
+        attributionId: 'src',
+        datum: 'orthometric_tp' as const,
+      }));
+    const inputs = [
+      batch({ id: 'bldg_owner', courtyard: true }),
+      batch({ id: 'bldg_apron', e: centre.e + 190 }),
+      batch({ id: 'bldg_cut', w: 900 }),
+      batch({ id: 'bldg_far', e: centre.e + 1000 }),
+    ];
+    for (const input of inputs) {
+      await buckets.add(ctx, input);
+    }
+    const all = projectBuildings(ctx, inputs.flat());
+    for (const at of [tile, east]) {
+      const local = await buckets.read(at);
+      expect(local.map((b) => b.source.gmlId)).toEqual(['bldg_owner', 'bldg_apron', 'bldg_cut']);
+      expect(local.map((b) => b.polygons)).toEqual(all.slice(0, 3).map((b) => b.polygons));
+      expect(compileBuildingTile(at, local, field).mesh).toEqual(
+        compileBuildingTile(at, all, field).mesh,
+      );
+    }
+  } finally {
+    await buckets.close();
+  }
 });
