@@ -148,20 +148,6 @@ for($i=0;$i -lt $cNums.Count;$i++){
 }
 Write-Ink '406-01' 'en' @(1616,22,352,116) 'f6f8fa'
 
-# Fine perforated louvered pedestal texture for car 4 (408) single cross seats (matches inside_cross_408-07.jpg)
-New-Canvas 512 256 'd6dade'
-for($row=0;$row -lt 10;$row++){
-    $ry=26+$row*20
-    $ox=$(if($row%2){8}else{0})
-    for($col=0;$col -lt 18;$col++){
-        $rx=20+$col*26+$ox
-        if($rx+16 -lt 496){ Add-Round $rx $ry 16 6 2 '262c32' }
-    }
-}
-Add-Block 0 0 512 10 'e4e8ec'
-Add-Block 0 246 512 10 'c2c8ce'
-Save-Art 'pedestal_vent'
-
 # Row 1: door & side pictograms
 # [0, 192, 256, 256] White wheelchair icon on transparent bg (for blue door leaf)
 Add-Wheelchair 24 216 208 'f6f8fa' 'clear'
@@ -201,3 +187,17 @@ Add-Poly @(884,492,940,596,828,596) 'f2c814'
 Write-Ink '!' 'en' @(874,526,20,54) '181c20'
 
 Save-Art 'decals'
+
+# Fine perforated louvered pedestal texture for car 4 (408) single cross seats (matches inside_cross_408-07.jpg)
+New-Canvas 512 256 'd6dade'
+for($row=0;$row -lt 10;$row++){
+    $ry=26+$row*20
+    $ox=$(if($row%2){8}else{0})
+    for($col=0;$col -lt 18;$col++){
+        $rx=20+$col*26+$ox
+        if($rx+16 -lt 496){ Add-Round $rx $ry 16 6 2 '262c32' }
+    }
+}
+Add-Block 0 0 512 10 'e4e8ec'
+Add-Block 0 246 512 10 'c2c8ce'
+Save-Art 'pedestal_vent'

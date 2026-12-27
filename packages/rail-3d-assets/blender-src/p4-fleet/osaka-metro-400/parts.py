@@ -90,35 +90,33 @@ def _recolor_doors_and_bands(car):
                     bands.box(mat_key, px, (SKIRT_Y + EAVE_Y) / 2, s * 1.3992, 0.065, EAVE_Y - SKIRT_Y, 0.0036)
                     bands.box("sash", dx + d * 0.716, (SKIRT_Y + EAVE_Y) / 2, s * 1.4002, 0.0035, EAVE_Y - SKIRT_Y, 0.0018)
                     if mat_key != "door_green":
-                        bands.box(mat_key, dx + d * 0.653, 2.05, s * 1.384, 0.004, 1.86, 0.026)
+                        bands.box(mat_key, dx + d * 0.653, 2.05, s * 1.387, 0.004, 1.86, 0.024)
                 if mat_key != "door_green":
-                    bands.box(mat_key, dx, 2.980, s * 1.386, 1.320, 0.014, 0.032)
+                    bands.box(mat_key, dx, 2.980, s * 1.388, 1.320, 0.014, 0.026)
                     for d in BOTH:
                         r_c = 0.065
                         arc = [(dx + d * (0.65 - r_c + r_c * sin(t)), 2.98 - r_c + r_c * cos(t))
                                for t in (i * pi / 16 for i in range(9))]
                         pts_c = [(dx + d * 0.655, 2.985)] + arc[::-1]
-                        bands.solid(mat_key, *[[(a, b, s * e) for a, b in pts_c] for e in (1.370, 1.399)])
+                        bands.solid(mat_key, *[[(a, b, s * e) for a, b in pts_c] for e in (1.374, 1.399)])
                 bands.box(mat_key, dx, 3.13, s * 1.3992, 1.43, 0.30, 0.0036)
                 bands.box(mat_key, dx, 1.0225, s * 1.3992, 1.43, 0.195, 0.0036)
                 bands.box("chrome", dx, 1.116, s * 1.396, 1.30, 0.024, 0.010)
-                # Wrap painted colour band boldly OVER the roof shoulder bevel & slightly onto roof arch!
-                # Offset +0.004 m outward along bevel normal so silver_roof eaveSkin NEVER bleeds through!
-                p_bev = [
-                    (dx - 0.715, EAVE_Y + 0.001, s * 1.404),
-                    (dx + 0.715, EAVE_Y + 0.001, s * 1.404),
-                    (dx + 0.715, BEVEL_TOP_Y + 0.004, s * (BEVEL_Z - 0.002)),
-                    (dx - 0.715, BEVEL_TOP_Y + 0.004, s * (BEVEL_Z - 0.002)),
+                # Wrap painted colour band boldly OVER the true inset bevel & onto roof arch!
+                # Cross-section measured from cross.glb body_shell (kit.inset shifts z=1.128 -> 1.1156!)
+                wrap_prof = [
+                    (3.2760, 1.4010),
+                    (3.2810, 1.4024),
+                    (3.6320, 1.1180),
+                    (3.6455, 1.0580),
+                    (3.6572, 0.9875),
+                    (3.6682, 0.9168),
+                    (3.6788, 0.8460),
                 ]
-                bands.face(mat_key, p_bev if s > 0 else p_bev[::-1])
-                # Slight lip continuing onto flat roof camber (matches front_406-18f.jpg!)
-                p_top = [
-                    (dx - 0.715, BEVEL_TOP_Y + 0.004, s * (BEVEL_Z - 0.002)),
-                    (dx + 0.715, BEVEL_TOP_Y + 0.004, s * (BEVEL_Z - 0.002)),
-                    (dx + 0.715, BEVEL_TOP_Y + 0.028, s * 0.88),
-                    (dx - 0.715, BEVEL_TOP_Y + 0.028, s * 0.88),
-                ]
-                bands.face(mat_key, p_top if s > 0 else p_top[::-1])
+                for (y0, z0), (y1, z1) in zip(wrap_prof[:-1], wrap_prof[1:]):
+                    a0, b0 = (dx - 0.715, y0, s * z0), (dx + 0.715, y0, s * z0)
+                    a1, b1 = (dx - 0.715, y1, s * z1), (dx + 0.715, y1, s * z1)
+                    bands.face(mat_key, [a0, b0, b1, a1] if s > 0 else [b0, a0, a1, b1])
 
                 # Weld door leaf pictograms directly into door_{side}{n}_{a|b} so they slide WITH the door!
                 icon_kind = door_icons.get(str(idx))
@@ -295,11 +293,11 @@ def _nose_and_lamps(car):
         # Smooth rounded octagon transition from carbody (x=8.45) forward to front cowl (x=9.08)
         body_ring = _arched_oct(x_body, SKIRT_Y, BEVEL_TOP_Y, HALF_W, 0.36, 0.36, r=0.14, n=5, arch=0.105)
         outer_front = _arched_oct(x_tip - 0.012, 0.98, 3.63, 1.395, 0.66, 0.68, r=0.20, n=5, arch=0.10)
-        # Inner ring of satin-silver cheek bezel meeting the FLUSH emerald green ring!
-        green_out = _arched_oct(x_tip, 1.15, 3.47, 1.24, 0.64, 0.65, r=0.18, n=5, arch=0.05)
-        green_in = _arched_oct(x_tip, 1.205, 3.415, 1.185, 0.61, 0.62, r=0.17, n=5, arch=0.045)
-        mask_x = x_tip - 0.008  # 9.0898
-        mask_ring = _arched_oct(mask_x, 1.21, 3.41, 1.18, 0.605, 0.615, r=0.17, n=5, arch=0.045)
+        # Inner ring of satin-silver cheek bezel giving 0.245 m wide chamfers for flush corner lamp pods!
+        green_out = _arched_oct(x_tip, 1.18, 3.44, 1.21, 0.64, 0.65, r=0.18, n=5, arch=0.05)
+        green_in = _arched_oct(x_tip, 1.23, 3.39, 1.16, 0.61, 0.62, r=0.17, n=5, arch=0.045)
+        mask_x = x_tip - 0.008  # 9.0858
+        mask_ring = _arched_oct(mask_x, 1.235, 3.385, 1.155, 0.605, 0.615, r=0.17, n=5, arch=0.045)
 
         m.join("silver_body", body_ring, outer_front)
         m.join("silver_body", outer_front, green_out)
@@ -308,25 +306,25 @@ def _nose_and_lamps(car):
         m.join("mask_black", green_in, mask_ring)
 
         # Gloss-black inner face framing the tall, wide chamfered split windscreen!
-        # Compact lower glossy-black chin (y=1.21..1.80) for white 406-01
+        # Compact lower glossy-black chin (y=1.23..1.80) for white 406-01
         apron = [
-            (mask_x, 1.20, -0.59), (mask_x, 1.20, +0.59),
-            (mask_x, 1.80, +1.18), (mask_x, 1.80, -1.18),
+            (mask_x, 1.22, -0.57), (mask_x, 1.22, +0.57),
+            (mask_x, 1.80, +1.15), (mask_x, 1.80, -1.15),
         ]
         m.face("mask_black", apron)
-        # Narrow uniform glossy-black vertical side cheeks hugging the inner green ring (1.06..1.185)
+        # Narrow uniform glossy-black vertical side cheeks hugging the inner green ring (1.04..1.16)
         for s in BOTH:
-            cheek = [(mask_x, 1.80, s * 1.06), (mask_x, 1.80, s * 1.185),
-                     (mask_x, 2.86, s * 1.185), (mask_x, 2.86, s * 1.06)]
+            cheek = [(mask_x, 1.80, s * 1.04), (mask_x, 1.80, s * 1.16),
+                     (mask_x, 2.84, s * 1.16), (mask_x, 2.84, s * 1.04)]
             m.face("mask_black", cheek if s > 0 else cheek[::-1])
-            # Upper corner black chamfer border tightly hugging windscreen top chamfer (10 cm uniform!)
-            tri = [(mask_x, 2.86, s * 1.06), (mask_x, 2.86, s * 1.185),
-                   (mask_x, 3.42, s * 0.62), (mask_x, 3.34, s * 0.56)]
+            # Upper corner black chamfer border tightly hugging windscreen top chamfer
+            tri = [(mask_x, 2.84, s * 1.04), (mask_x, 2.84, s * 1.16),
+                   (mask_x, 3.39, s * 0.60), (mask_x, 3.32, s * 0.54)]
             m.face("mask_black", tri if s > 0 else tri[::-1])
-        # Slim upper glossy-black brow strip above windscreen (3.32..3.45)
+        # Slim upper glossy-black brow strip above windscreen (3.30..3.42)
         brow = [
-            (mask_x, 3.32, -0.60), (mask_x, 3.32, +0.60),
-            (mask_x, 3.45, +0.58), (mask_x, 3.45, -0.58),
+            (mask_x, 3.30, -0.58), (mask_x, 3.30, +0.58),
+            (mask_x, 3.42, +0.56), (mask_x, 3.42, -0.56),
         ]
         m.face("mask_black", brow)
 
@@ -335,103 +333,116 @@ def _nose_and_lamps(car):
         for s in BOTH:
             pts_w = [
                 (win_x, 1.80, s * 0.025),
-                (win_x, 1.80, s * 1.06),
-                (win_x, 2.86, s * 1.06),
-                (win_x, 3.34, s * 0.58),
-                (win_x, 3.34, s * 0.025),
+                (win_x, 1.80, s * 1.04),
+                (win_x, 2.84, s * 1.04),
+                (win_x, 3.32, s * 0.56),
+                (win_x, 3.32, s * 0.025),
             ]
             glass.face("cab_glass", pts_w if s > 0 else pts_w[::-1])
         # Slim central black vertical mullion & crisp lower sill molding
-        m.box("sash", win_x + 0.004, 2.57, 0.0, 0.016, 1.56, 0.044, 0.006)
-        m.box("sash", win_x + 0.003, 1.795, 0.0, 0.014, 0.028, 2.14, 0.004)
+        m.box("sash", win_x + 0.004, 2.56, 0.0, 0.016, 1.54, 0.044, 0.006)
+        m.box("sash", win_x + 0.003, 1.795, 0.0, 0.014, 0.028, 2.10, 0.004)
 
-        # Single crisp inward-leaning wiper arm per pane ('/' left, '\' right — ZERO crossing X sticks!)
+        # Compact realistic single wipers resting low across the windscreen (matching 406-18f.jpg!)
         for s, name in ((-1, "cab_wiper_left"), (1, "cab_wiper_right")):
             wp = Batch()
-            wp.rod("sash", (win_x + 0.008, 1.83, s * 0.44), (win_x + 0.022, 1.83, s * 0.44), 0.018, 10)
-            wp.tube("rubber", [(win_x + 0.020, 1.83, s * 0.44), (win_x + 0.016, 2.60, s * 0.14)], 0.010, 8)
-            wp.tube("rubber", [(win_x + 0.017, 2.12, s * 0.33), (win_x + 0.015, 2.66, s * 0.12)], 0.013, 8)
+            wp.rod("sash", (win_x + 0.008, 1.825, s * 0.44), (win_x + 0.018, 1.825, s * 0.44), 0.016, 10)
+            wp.tube("rubber", [(win_x + 0.016, 1.825, s * 0.44), (win_x + 0.014, 2.34, s * 0.25)], 0.009, 8)
+            wp.tube("rubber", [(win_x + 0.014, 1.98, s * 0.39), (win_x + 0.013, 2.39, s * 0.23)], 0.012, 8)
             wp.emit(name)
 
         # Front destination LED (96x32) flush behind upper-right windscreen header (viewer's right = -Z)
-        sign.box("frit", win_x - 0.010, 3.04, -0.44, 0.012, 0.20, 0.56, 0.006)
-        sign.panel("front_dest", (win_x - 0.002, 3.04, -0.44), (0, 0, -1), UP, 0.52, 0.173)
+        sign.box("frit", win_x - 0.010, 3.03, -0.42, 0.012, 0.20, 0.56, 0.006)
+        sign.panel("front_dest", (win_x - 0.002, 3.03, -0.42), (0, 0, -1), UP, 0.52, 0.173)
 
         # Crisp compact white front car number 406-01 on lower-left glossy-black chin (viewer's left = +Z)
         front_decals.plate((mask_x + 0.004, 1.54, 0.42), (0, 0, -1), 0.34, 0.13,
                            [1600, 0, 384, 160], k="decals")
 
-        # 4 Large deep rounded-diamond recessed corner lamp pods on the broad ~45° silver chamfers!
-        # Positioned squarely in the wide corner chamfers outside the glowing green ring (front_406-18f.jpg)
-        for s_y, y_c in ((-1, 1.29), (1, 3.31)):
+        # 4 sleek rounded-capsule corner lamp pods seated FLUSH inside the 0.245 m wide ~45° silver chamfers!
+        # Zero overhang past outer silver bezel, zero touch onto emerald green ring!
+        for s_y, y_c in ((-1, 1.410), (1, 3.225)):
             for s_z in BOTH:
-                z_c = s_z * 1.07
+                z_c = s_z * 0.985
                 hb = head_l if s_z < 0 else head_r
                 tb = tail_l if s_z < 0 else tail_r
                 ang_dir = V((0, s_y, s_z)).normalized()
                 diag = V((0, -s_y, s_z)).normalized()
-                px = x_tip - 0.004
-                # Generous rounded-diamond bezel pocket (0.48 m long x 0.24 m deep along chamfer!)
-                raw_d = [
-                    V((px, y_c, z_c)) + diag * 0.24 + ang_dir * 0.00,
-                    V((px, y_c, z_c)) + diag * 0.00 + ang_dir * 0.125,
-                    V((px, y_c, z_c)) - diag * 0.24 + ang_dir * 0.00,
-                    V((px, y_c, z_c)) + diag * 0.00 - ang_dir * 0.125,
+                px = x_tip - 0.005
+                # Rounded-corner stadium/capsule bezel pocket (0.36 m long x 0.17 m wide)
+                raw_pts = [
+                    V((px, y_c, z_c)) + diag * 0.18 + ang_dir * 0.085,
+                    V((px, y_c, z_c)) - diag * 0.18 + ang_dir * 0.085,
+                    V((px, y_c, z_c)) - diag * 0.18 - ang_dir * 0.085,
+                    V((px, y_c, z_c)) + diag * 0.18 - ang_dir * 0.085,
                 ]
-                m.face("sash", raw_d if (s_y * s_z < 0) else raw_d[::-1])
-                # Raised metallic rim frame edge around pocket
-                ring_in = [p + (V((px, y_c, z_c)) - p) * 0.12 + V((0.003, 0, 0)) for p in raw_d]
-                m.join("mask_black", raw_d, ring_in)
-                m.face("mask_black", ring_in if (s_y * s_z < 0) else ring_in[::-1])
-                # Outer row: 4 bold white circular LED projectors
+                loc = [((p - V((px, y_c, z_c))).dot(diag), (p - V((px, y_c, z_c))).dot(ang_dir), 0.0) for p in raw_pts]
+                ext = [loc[-1], *loc, loc[0]]
+                cap_2d = rounded(ext, 0.055, 5)[1:-1]
+                # Map back onto flat chamfer bezel face at x = px + 0.001
+                ring_out = [V((px + 0.001, y_c, z_c)) + diag * p.x + ang_dir * p.y for p in cap_2d]
+                ring_in = [V((px + 0.003, y_c, z_c)) + diag * (p.x * 0.88) + ang_dir * (p.y * 0.85) for p in cap_2d]
+                cw = (s_y * s_z > 0)
+                m.join("sash", ring_out, ring_in)
+                m.face("mask_black", ring_in if cw else ring_in[::-1])
+                # Outer row: 4 crisp white circular LED projectors
                 for i in range(4):
-                    t = (i - 1.5) * 0.070
-                    pos = V((px + 0.004, y_c, z_c)) + diag * t + ang_dir * 0.056
-                    m.rod("bogie", (pos.x - 0.008, pos.y, pos.z), (pos.x + 0.002, pos.y, pos.z), 0.028, 16)
-                    hb.panel("head", (pos.x + 0.005, pos.y, pos.z), (0, 0, -1), UP, 0.044, 0.044)
+                    t = (i - 1.5) * 0.056
+                    pos = V((px + 0.005, y_c, z_c)) + diag * t + ang_dir * 0.042
+                    m.rod("bogie", (pos.x - 0.006, pos.y, pos.z), (pos.x + 0.002, pos.y, pos.z), 0.022, 14)
+                    hb.panel("head", (pos.x + 0.004, pos.y, pos.z), (0, 0, -1), UP, 0.036, 0.036)
                 # Middle row: 3 staggered white circular LED projectors
                 for i in range(3):
-                    t = (i - 1.0) * 0.070
-                    pos = V((px + 0.004, y_c, z_c)) + diag * t + ang_dir * 0.006
-                    m.rod("bogie", (pos.x - 0.008, pos.y, pos.z), (pos.x + 0.002, pos.y, pos.z), 0.028, 16)
-                    hb.panel("head", (pos.x + 0.005, pos.y, pos.z), (0, 0, -1), UP, 0.044, 0.044)
+                    t = (i - 1.0) * 0.056
+                    pos = V((px + 0.005, y_c, z_c)) + diag * t + ang_dir * 0.002
+                    m.rod("bogie", (pos.x - 0.006, pos.y, pos.z), (pos.x + 0.002, pos.y, pos.z), 0.022, 14)
+                    hb.panel("head", (pos.x + 0.004, pos.y, pos.z), (0, 0, -1), UP, 0.036, 0.036)
                 # Inner row: 4 circular dark/red tail-lamp optics
                 for i in range(4):
-                    t = (i - 1.5) * 0.062
-                    pos = V((px + 0.004, y_c, z_c)) + diag * t - ang_dir * 0.048
-                    tb.rod("tail", (pos.x - 0.006, pos.y, pos.z), (pos.x + 0.006, pos.y, pos.z), 0.021, 14)
+                    t = (i - 1.5) * 0.050
+                    pos = V((px + 0.005, y_c, z_c)) + diag * t - ang_dir * 0.038
+                    tb.rod("tail", (pos.x - 0.005, pos.y, pos.z), (pos.x + 0.005, pos.y, pos.z), 0.017, 12)
 
-        # Tall, wide black-framed cab corner quarter window right behind front bezel (front_406-18f.jpg!)
+        # Flush cab corner quarter window conforming seamlessly to nose side taper (x=8.46..8.72)!
         for s in BOTH:
-            m.box("sash", 8.64, 2.22, s * 1.396, 0.34, 1.80, 0.016, 0.03, 3)
-            glass.box("cab_glass", 8.64, 2.22, s * 1.392, 0.28, 1.72, 0.008)
+            q_back = [(8.46, 1.32, s * 1.4005), (8.46, 3.06, s * 1.4005)]
+            q_front = [(8.72, 1.48, s * 1.3975), (8.72, 2.94, s * 1.3975)]
+            f_out = [q_back[0], q_front[0], q_front[1], q_back[1]]
+            m.face("sash", f_out if s > 0 else f_out[::-1])
+            g_back = [(8.49, 1.36, s * 1.4018), (8.49, 3.02, s * 1.4018)]
+            g_front = [(8.69, 1.51, s * 1.3990), (8.69, 2.91, s * 1.3990)]
+            g_out = [g_back[0], g_front[0], g_front[1], g_back[1]]
+            glass.face("cab_glass", g_out if s > 0 else g_out[::-1])
 
-        # Sleek tapered trapezoidal white corner deflector fins tucked flush under lower corners!
+        # Integrated tapered white corner deflectors tucked cleanly inside the sloping lower chamfer!
         for s in BOTH:
-            fin_out = [
-                (8.98, 1.04, s * 1.36), (8.98, 1.04, s * 1.04),
-                (8.94, 0.48, s * 1.12), (8.94, 0.48, s * 1.28),
+            fin_top = [
+                (8.46, 1.22, s * 1.385), (8.88, 1.37, s * 1.290),
+                (8.88, 1.16, s * 1.070), (8.46, 1.02, s * 1.160),
             ]
-            fin_in = [(x - 0.14, y, z) for x, y, z in fin_out]
-            m.solid("deflector_white", fin_in, fin_out)
+            fin_bot = [
+                (8.58, 0.50, s * 1.340), (8.85, 0.50, s * 1.280),
+                (8.85, 0.50, s * 1.120), (8.58, 0.50, s * 1.180),
+            ]
+            m.solid("deflector_white", fin_bot, fin_top)
 
-        # Open airy under-nose bay (NO monolithic full-width slab!): crossbeam, twin rail-guards, Shibata coupler
-        m.box("under_dark", 8.58, 0.88, 0.0, 0.28, 0.16, 1.86, 0.015)
+        # Airy open under-nose bay: silver-grey crossbeam, angled rail-guard brackets, Shibata coupler & air hose
+        m.box("under_dark", 8.56, 0.88, 0.0, 0.28, 0.16, 1.92, 0.015)
+        m.box("bogie_light", 8.64, 0.72, 0.0, 0.14, 0.10, 1.48, 0.01)
         for s in BOTH:
-            # Open vertical mounting posts + twin downward rail-guard/trip pads near rail level
-            m.box("bogie", 8.68, 0.56, s * 0.72, 0.08, 0.64, 0.12, 0.01)
-            m.box("sash", 8.70, 0.26, s * 0.72, 0.16, 0.12, 0.18, 0.012)
-            # Open twin-rung cab steps behind corner deflectors
+            m.tube("bogie", [(8.58, 0.74, s * 0.62), (8.62, 0.44, s * 0.68), (8.65, 0.26, s * 0.72)], 0.028, 8)
+            m.box("sash", 8.67, 0.25, s * 0.72, 0.14, 0.09, 0.14, 0.010)
             for sy in (0.48, 0.68):
                 m.box("chrome", 8.34, sy, s * 1.16, 0.32, 0.024, 0.12, 0.004)
-        # Shibata tightlock coupler projecting clearly forward with side electrical box & lever
-        m.box("cast", 8.74, 0.64, 0.0, 0.54, 0.14, 0.18, 0.02)
-        m.box("coupler", 9.04, 0.64, 0.0, 0.26, 0.22, 0.30, 0.03, 3)
-        m.box("coupler", 9.16, 0.64, -0.07, 0.09, 0.18, 0.11, 0.02)
-        m.box("coupler", 9.14, 0.48, 0.0, 0.16, 0.09, 0.22, 0.015)
-        m.box("rubber", 9.19, 0.64, 0.0, 0.04, 0.15, 0.20, 0.012)
-        m.rod("chrome", (8.98, 0.52, -0.22), (8.98, 0.52, 0.10), 0.012, 8)
-        m.tube("rubber", [(8.68, 0.58, -0.24), (8.86, 0.38, -0.26), (9.00, 0.44, -0.18)], 0.014, 8)
+        # Shibata tightlock coupler in lighter metallic grey (matching 406-18f.jpg!)
+        m.box("cast", 8.72, 0.64, 0.0, 0.52, 0.14, 0.18, 0.02)
+        m.box("bogie_light", 9.02, 0.64, 0.0, 0.24, 0.21, 0.28, 0.03, 3)
+        m.box("bogie_light", 9.14, 0.64, -0.07, 0.09, 0.17, 0.10, 0.02)
+        m.box("coupler", 9.12, 0.48, 0.0, 0.16, 0.09, 0.22, 0.015)
+        m.box("rubber", 9.17, 0.64, 0.0, 0.04, 0.14, 0.19, 0.012)
+        m.rod("chrome", (8.96, 0.52, -0.22), (8.96, 0.52, 0.10), 0.011, 8)
+        m.tube("rubber", [(8.66, 0.58, -0.24), (8.84, 0.38, -0.26), (8.98, 0.44, -0.18)], 0.014, 8)
+        m.tube("rubber", [(8.66, 0.58, 0.22), (8.80, 0.40, 0.24), (8.94, 0.46, 0.16)], 0.012, 8)
 
         # Cab radio dome antenna seated flat on roof centerline
         m.rod("hvac", (7.10, ROOF_TOP_Y - 0.02, 0.0), (7.10, ROOF_TOP_Y + 0.12, 0.0), 0.11, 24, 0.075)

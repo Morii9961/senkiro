@@ -127,10 +127,10 @@
       "clearcoatRoughness": 0.05
     },
     "bezel_green": {
-      "color": "00d45a",
+      "color": "00a832",
       "metallic": 0.0,
-      "roughness": 0.2,
-      "emission": 1.45
+      "roughness": 0.6,
+      "emission": 1.15
     },
     "sash": {
       "color": "22262b",
@@ -562,10 +562,10 @@
         "w": 0.56,
         "y0": 1.12,
         "y1": 2.96,
-        "rails": [],
-        "railX": 0.04,
-        "railOut": 0.0,
-        "rail": "silver_body",
+        "rails": [1.38, 2.25],
+        "railX": 0.032,
+        "railOut": 0.014,
+        "rail": "chrome",
         "handle": [-0.18, 1.88],
         "sill": "alloy",
         "steps": [0.82, 0.56]
