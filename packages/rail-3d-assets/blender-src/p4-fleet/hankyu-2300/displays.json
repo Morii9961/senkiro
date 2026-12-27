@@ -116,7 +116,7 @@
           },
           "seconds": null,
           "source": ["front-2400", "quarter-2303"],
-          "zones": [{ "rect": [0, 0, 144, 64], "color": "ee1c22" }],
+          "zones": [{ "rect": [0, 0, 144, 64], "color": "c4141c" }],
           "text": [
             { "s": "特急", "font": "jp", "box": [18, 9, 108, 35], "ink": "w" },
             { "s": "Limited Exp.", "font": "en", "box": [20, 47, 104, 11], "ink": "w" }

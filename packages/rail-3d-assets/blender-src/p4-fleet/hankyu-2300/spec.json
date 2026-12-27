@@ -59,8 +59,8 @@
   ],
   "estimated": [
     "Door width 1.30 m, floor height 1.15 m, bogie centres +-6.35 m, wheelbase 2.10 m and wheel diameter 0.86 m: no published 2300 value; verified on RailFile 60.00 px/m line-scan elevations and matches Hankyu standard module.",
-    "Front sweep-back plan curve, top twin-pocket 2x4 LED headlight bezel, lower horizontal tapered marker/tail strips, car number and skirt dimensions: scaled from front_2400.jpg and quarter_2303.jpg (~20 mm per reading).",
-    "Maroon #53252a, ivory cream #e8e0cc and PRiVACE gold pinstripe #b59c6b: sampled from photographs (no official colour code).",
+    "Front sweep-back plan curve, inward-sloping windscreen lower edge, enlarged top twin-pocket 2x4 LED headlight bezel, wider lower tapered marker/tail strips, continuous U-shaped pale-grey lower skirt, wide stainless step treads, car number and cream brow: scaled from front_2400.jpg and quarter_2303.jpg (~20 mm per reading).",
+    "Deep glossy maroon #3e141f (clearcoat 1.0 / clearcoatRoughness 0.05), ivory cream #e8e0cc and PRiVACE gold pinstripe #b59c6b: sampled from sunlit photographs (no official colour code). PRiVACE interior uses pale ash-wood #b39e88, off-white #ebe7dd, olive-moss velour #3f4f22 and matte warm-walnut shells #6e5745.",
     "Contact height 5.10 m and exposed HVAC vault crest 3.845 m: measured on RailFile 2300F line-scan elevations.",
     "Driving cab desk depth and screen sizes: scaled from cab_2302.jpg and cab_partition_2302.jpg (~30 mm uncertainty).",
     "General car side LED bezel (0.88 x 0.19 m at y=3.12 m): placed flush unlit per RailFile; no legible lit photo found."
@@ -78,10 +78,10 @@
   "materials": {
     "maroon": {
       "paint": true,
-      "color": "53252a",
-      "metallic": 0.04,
-      "roughness": 0.24,
-      "clearcoat": 0.96,
+      "color": "3e141f",
+      "metallic": 0.05,
+      "roughness": 0.14,
+      "clearcoat": 1.0,
       "clearcoatRoughness": 0.05
     },
     "cream": {
@@ -142,9 +142,9 @@
       "roughness": 0.42
     },
     "skirt": {
-      "color": "b2b8ba",
+      "color": "c2c6c9",
       "metallic": 0.12,
-      "roughness": 0.48
+      "roughness": 0.42
     },
     "coupler": {
       "color": "4c4d4c",
@@ -474,15 +474,36 @@
       "metallic": 0.0,
       "roughness": 0.34
     },
-    "privace_velour": {
-      "color": "224b2c",
+    "privace_wood": {
+      "color": "b39e88",
       "metallic": 0.0,
-      "roughness": 0.96
+      "roughness": 0.52
+    },
+    "privace_shell": {
+      "color": "6e5745",
+      "metallic": 0.0,
+      "roughness": 0.5
+    },
+    "privace_white": {
+      "color": "ebe7dd",
+      "metallic": 0.0,
+      "roughness": 0.48
+    },
+    "privace_rack": {
+      "color": "aeb8ba",
+      "metallic": 0.1,
+      "roughness": 0.25,
+      "alpha": 0.52
+    },
+    "privace_velour": {
+      "color": "3f4f22",
+      "metallic": 0.0,
+      "roughness": 0.92
     },
     "floor_privace": {
-      "color": "554b44",
+      "color": "584c3d",
       "metallic": 0.0,
-      "roughness": 0.55
+      "roughness": 0.72
     },
     "carpet": {
       "color": "ffffff",
@@ -1079,27 +1100,27 @@
           "half": 0.365,
           "y0": 1.07,
           "y1": 3.03,
-          "window": [0.45, 0.78, 2.48, 0.0],
+          "window": [0.55, 0.8, 2.48, 0.0],
           "hinges": [2.8, 2.08, 1.38],
           "handle": [0.315, 1.88]
         },
         "headlight": {
-          "y": 3.29,
+          "y": 3.315,
           "w": 0.62,
-          "h": 0.21,
-          "r": 0.026,
-          "pocket": [0.145, 0.218, 0.132, 0.024],
-          "pitchX": 0.047,
-          "pitchY": 0.052,
-          "ledR": 0.017
+          "h": 0.245,
+          "r": 0.032,
+          "pocket": [0.148, 0.2, 0.144, 0.024],
+          "pitchX": 0.045,
+          "pitchY": 0.056,
+          "ledR": 0.018
         },
         "window": {
           "outline": [
-            [0.455, 1.94, 0.06],
-            [1.255, 1.94, 0.06],
+            [0.455, 1.92, 0.07],
+            [1.255, 2.05, 0.15],
             [1.255, 3.28, 0.22],
             [0.86, 3.4, 0.5],
-            [0.455, 3.42, 0.06]
+            [0.455, 3.42, 0.07]
           ],
           "frame": [0.03, 0.01],
           "clear": 2.86
@@ -1107,9 +1128,9 @@
         "cluster": {
           "z": 0.85,
           "y": 1.44,
-          "recess": [0.44, 0.095],
-          "taper": 0.022,
-          "strip": [0.34, 0.026]
+          "recess": [0.53, 0.104],
+          "taper": 0.012,
+          "strip": [0.43, 0.03]
         },
         "signs": [
           {
@@ -1132,9 +1153,9 @@
           }
         ],
         "step": {
-          "z": [0.6, 1.14],
-          "y": [1.088, 1.114],
-          "out": 0.024
+          "z": [0.5, 1.12],
+          "y": [1.072, 1.12],
+          "out": 0.082
         },
         "number": {
           "z": 0.85,
@@ -1146,16 +1167,16 @@
         "wipers": [
           {
             "name": "center",
-            "pivot": [0.01, 2.94],
-            "tip": [-0.18, 2.55],
-            "blade": [[-0.18, 2.77], [-0.19, 2.34]],
+            "pivot": [-0.14, 2.94],
+            "tip": [0.12, 2.56],
+            "blade": [[0.11, 2.78], [0.13, 2.35]],
             "out": 0.038
           },
           {
             "name": "driver",
-            "pivot": [-0.95, 1.98],
-            "tip": [-0.66, 2.38],
-            "blade": [[-0.65, 2.64], [-0.64, 2.12]],
+            "pivot": [-0.95, 2.04],
+            "tip": [-0.66, 2.42],
+            "blade": [[-0.65, 2.68], [-0.64, 2.16]],
             "out": 0.044
           }
         ],
@@ -1177,10 +1198,11 @@
           "lip": 9.1,
           "top": 0.93,
           "fold": 0.48,
+          "chinTop": 0.41,
           "bottom": 0.25,
           "outerTop": 1.24,
           "outerBottom": 1.16,
-          "inner": 0.42,
+          "inner": 0.62,
           "sweep": 0.2,
           "rear": [8.76, 8.7]
         },
@@ -3471,6 +3493,9 @@
       },
       "body": {
         "front": 9.1485,
+        "lining": {
+          "material": "privace_wood"
+        },
         "beads": {
           "main": []
         }
@@ -5007,27 +5032,27 @@
           "half": 0.365,
           "y0": 1.07,
           "y1": 3.03,
-          "window": [0.45, 0.78, 2.48, 0.0],
+          "window": [0.55, 0.8, 2.48, 0.0],
           "hinges": [2.8, 2.08, 1.38],
           "handle": [0.315, 1.88]
         },
         "headlight": {
-          "y": 3.29,
+          "y": 3.315,
           "w": 0.62,
-          "h": 0.21,
-          "r": 0.026,
-          "pocket": [0.145, 0.218, 0.132, 0.024],
-          "pitchX": 0.047,
-          "pitchY": 0.052,
-          "ledR": 0.017
+          "h": 0.245,
+          "r": 0.032,
+          "pocket": [0.148, 0.2, 0.144, 0.024],
+          "pitchX": 0.045,
+          "pitchY": 0.056,
+          "ledR": 0.018
         },
         "window": {
           "outline": [
-            [0.455, 1.94, 0.06],
-            [1.255, 1.94, 0.06],
+            [0.455, 1.92, 0.07],
+            [1.255, 2.05, 0.15],
             [1.255, 3.28, 0.22],
             [0.86, 3.4, 0.5],
-            [0.455, 3.42, 0.06]
+            [0.455, 3.42, 0.07]
           ],
           "frame": [0.03, 0.01],
           "clear": 2.86
@@ -5035,9 +5060,9 @@
         "cluster": {
           "z": 0.85,
           "y": 1.44,
-          "recess": [0.44, 0.095],
-          "taper": 0.022,
-          "strip": [0.34, 0.026]
+          "recess": [0.53, 0.104],
+          "taper": 0.012,
+          "strip": [0.43, 0.03]
         },
         "signs": [
           {
@@ -5060,9 +5085,9 @@
           }
         ],
         "step": {
-          "z": [0.6, 1.14],
-          "y": [1.088, 1.114],
-          "out": 0.024
+          "z": [0.5, 1.12],
+          "y": [1.072, 1.12],
+          "out": 0.082
         },
         "number": {
           "z": 0.85,
@@ -5074,16 +5099,16 @@
         "wipers": [
           {
             "name": "center",
-            "pivot": [0.01, 2.94],
-            "tip": [-0.18, 2.55],
-            "blade": [[-0.18, 2.77], [-0.19, 2.34]],
+            "pivot": [-0.14, 2.94],
+            "tip": [0.12, 2.56],
+            "blade": [[0.11, 2.78], [0.13, 2.35]],
             "out": 0.038
           },
           {
             "name": "driver",
-            "pivot": [-0.95, 1.98],
-            "tip": [-0.66, 2.38],
-            "blade": [[-0.65, 2.64], [-0.64, 2.12]],
+            "pivot": [-0.95, 2.04],
+            "tip": [-0.66, 2.42],
+            "blade": [[-0.65, 2.68], [-0.64, 2.16]],
             "out": 0.044
           }
         ],
@@ -5105,10 +5130,11 @@
           "lip": 9.1,
           "top": 0.93,
           "fold": 0.48,
+          "chinTop": 0.41,
           "bottom": 0.25,
           "outerTop": 1.24,
           "outerBottom": 1.16,
-          "inner": 0.42,
+          "inner": 0.62,
           "sweep": 0.2,
           "rear": [8.76, 8.7]
         },
