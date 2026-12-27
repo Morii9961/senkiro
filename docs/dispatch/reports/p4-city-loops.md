@@ -1,6 +1,6 @@
 # Dispatch Report — P4-S6-I
 
-- **Status** PAUSED_QUOTA，2026-12-26 21:23 第二次停点，共享额度 85%，主控要求保留在跑任务。
+- **Status** PAUSED_QUOTA，2026-12-27 10:04 第三次停点，共享额度 87%，主控要求保留在跑任务。
 - **Branch** cx/p4-city-loops
 - **Base Commit** 8b2f3a65015bf5e6653e68268f92e92c254a1176
 - **Head Commit** 本报告所在提交
@@ -55,3 +55,12 @@ YES。本报告以及 packages/city-3d-compiler 下 README.md、src/cli.ts、src
 2. node "$ev/pre.mjs" kyoto-station-shijo osaka-umeda-loop osaka-loop-line tokyo-yamanote-loop yokohama-minatomirai（50976）。pre.log 每城 done 才完成，前三城已完成，东京 317 个条目刚开始。<id>.entries.json 记录实际 ZIP 条目。
 3. node "$ev/ortho.mjs" 同上五城（88761），ortho.log 查 done，京都已完成，梅田在跑。两种预取均复用 cache。
 4. 逐城 node --max-old-space-size=1450 "$ev/osm.mjs" <id>（26744），依次大阪和东京。查 <id>.rail.log 及 <id>.osm.json。大阪已输出，东京未确认。已完成城市不要重跑。用 node --experimental-transform-types "$ev/check-raw.mjs" <id> 读对应快照检查。
+
+## 8. 第三次停点（覆盖 §6、§7 的状态）
+
+- [x] M1 两城 compile 和 verify 各退出 0。peaks.log 的提交 / 工作集峰值（字节）京都 1067540480 / 1041391616，梅田 824344576 / 788312064。京都 79 块 316 文件、梅田 88 块 352 文件与原索引 0 差异。另用仓外 check-pbf.py 的前半段逐文件直接比较旧包与重编包的 tiles 文件集合和内容，均 identical。后半段关东 PBF 诊断报错，不能算脚本整体通过。全环 3 GB 待验证。
+- M2 修复了运动求解。trace.mjs / trace.log（原版退出 1）显示外环 16422.9 m 附近原始相邻段长 51.1901、35.7915 m，航向 0.857929、0.858861 rad，无重复点和急折。迭代 1 的 g 为 -1.1724e-12 m，下一步舍入至端点引发二分，迭代 39 的 g 为 4.5883e-11 m。保留所有原停止条件，只有原本会抛错时才取残差最小且严格小于 1e-9 m 的解并重采样。合成直线 (0,0) 到 (20000,1) 在头车 16424 m 可复现，已加测试。
+- Biome 两个变更文件 0，pnpm --filter @senkiro/world-3d-motion test --maxWorkers=2 退出 0（66/66）。仓外 node --experimental-transform-types bits.mjs 退出 0，以 0fb7912 对照 1503 组，1299 组旧成功姿态数字逐位一致，204 组旧异常恢复。相同 Node 选项 check-raw.mjs osaka-loop-line 退出 0，redis.log 两方向每 2 m 平面 11 车检查均零相邻重叠。外环 / 内环最大航向步长 0.00970915 / 0.00922516 rad，闭合车体位置差均小于 1.1e-11 m。最终三维未验。
+- 旧 pre.log 和 ortho.log 已到横滨 done。关东旧缓存第 63 块偏移 530362393 解压失败，东京关系未完成。inspect.py 与标准库重名导致首次 repair.py 退出 1，已改名 check-pbf.py。下列任务保留，先查进程与日志，不重复开。
+- 大阪会话 81546，& "$ev/build27.ps1" -cities osaka-loop-line -dest $packs，484 块，停点时取 DEM，查 osaka-loop-line.log、.err、peaks.log 和 .verify。东京会话 24062 按序 python -X utf8 "$ev/repair.py" 只重取末块（repair2.log），node --max-old-space-size=1450 "$ev/osm.mjs" tokyo-yamanote-loop（tokyo-retry.log），node --experimental-transform-types "$ev/check-raw.mjs" tokyo-yamanote-loop（tokyo-plane.log），均成功才同上 build27.ps1 编东京。均未确认最终退出码。
+- 续工按主控树 INBOX 23:15，可在本分支先登记，双向各自 relation 均 forward，closedLoop 为真，不填 tailM，不改提取工具。build27.ps1 已加 FIX1 锁检查及 grow 规则。仍需 M2/M3 最终出包与连续性、M4、M5 和总验收。不合并。

@@ -37,6 +37,19 @@ describe('rigid 11-car bogie solve', () => {
     expect(consist.cars).toHaveLength(11);
   });
 
+  it('recovers a rounded Newton endpoint on a long straight without moving the pivot', () => {
+    const line = buildSmoothTrack([
+      { east: 0, north: 0, up: 0 },
+      { east: 20000, north: 1, up: 0 },
+    ]);
+    const cars = new ConsistKinematics(line).solveRigid(16424);
+    for (const car of cars) {
+      const p = line.sample(car.rearBogieChainageM);
+      expect(car.rearBogie.distanceTo(new Vector3(p.x, p.y, p.z))).toBe(0);
+      expect(Math.abs(car.frontBogie.distanceTo(car.rearBogie) - 13.8)).toBeLessThan(1e-9);
+    }
+  });
+
   it('holds exact bogie spacing, drawbar length and on-track bogies through tight S-curves', () => {
     for (let head = 240; head < track.lengthM - 10; head += 3.7) {
       const cars = consist.solveRigid(head);
