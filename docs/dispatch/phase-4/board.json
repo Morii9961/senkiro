@@ -5,7 +5,7 @@
   "integration_branch": "integration/phase-4",
   "integration_worktree": "E:/SENKIRO/worktrees/integration-phase-4",
   "fork": "38ba910",
-  "updated_at": "2026-12-26T23:54:06+08:00",
+  "updated_at": "2026-12-27T10:06:00+08:00",
   "units": [
     {
       "id": "P4-W0-S1",
@@ -427,7 +427,7 @@
         "apps/web/tests/{rail-3d,world-3d}/**"
       ],
       "status": "in_progress",
-      "note": "七城往返与列车已接通，正在接分级；等 FIX1 合入后跑浏览器用例",
+      "note": "分级已接入，等 FIX1 合入后跑全部浏览器用例",
       "lane": "claude",
       "launch": "95061a0",
       "session": "local_39dd0901-c55c-4aac-a2f1-b1a3cb78bcce"
@@ -905,7 +905,7 @@
       ],
       "status": "in_progress",
       "lane": "claude",
-      "note": "代码已完成，等电脑空下来重跑 3D 用例",
+      "note": "来电后重跑 3D 用例，0 失败就合入",
       "launch": "8525b5e",
       "session": "local_68c60ce4-603c-4dd1-8200-bf2680e5acb3"
     },
@@ -1219,7 +1219,7 @@
       ],
       "status": "in_progress",
       "lane": "claude",
-      "note": "头车前脸已做好，正在做其余车体",
+      "note": "十三种车体已做好，待重新导出、打包、合入",
       "launch": "9855a4c",
       "session": "local_fad6bbfa-aacd-4cb3-8eca-d2a482fb5f0d"
     },
@@ -1251,19 +1251,23 @@
       "executor": "Claude Opus 5.6",
       "effort": "high",
       "trailer": "Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
-      "branch": "claude/p4-vehicle-gallery",
-      "worktree": "E:/Workteree/SENKIRO/claude-vehicle-gallery",
-      "brief": null,
+      "branch": "claude/p4-vehicle-gallery-cb8a99",
+      "worktree": "E:/Workteree/SENKIRO/p4-vehicle-gallery-cb8a99",
+      "brief": "docs/dispatch/phase-4/s8-vehicle-gallery.md",
       "report": "docs/dispatch/reports/p4-vehicle-gallery.md",
       "depends_on": [
-        "P4-S6-B"
+        "P4-S5-C",
+        "P4-S5-C3"
       ],
       "owned_paths": [
-        "apps/web/src/features/vehicles/**"
+        "apps/web/src/features/vehicles/**",
+        "packages/rolling-stock/src/pack-stage/**"
       ],
-      "status": "planned",
+      "status": "in_progress",
       "lane": "claude",
-      "note": "等 S6-B 装好车模加载后开工"
+      "note": "先做展示台与详情页，合入前等 FIX1、S6-B",
+      "launch": "653dd85",
+      "session": "local_02cc4571-123c-48f8-9d0b-e88fbe095a3e"
     },
     {
       "id": "P4-EXIT",
