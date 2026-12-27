@@ -5,7 +5,7 @@
   "integration_branch": "integration/phase-4",
   "integration_worktree": "E:/SENKIRO/worktrees/integration-phase-4",
   "fork": "38ba910",
-  "updated_at": "2026-12-27T20:50:39+08:00",
+  "updated_at": "2026-12-27T21:04:16+08:00",
   "units": [
     {
       "id": "P4-W0-S1",
@@ -646,7 +646,7 @@
       ],
       "status": "in_progress",
       "lane": "claude",
-      "note": "车门橙带、色带高度、尾灯等逐项对照，确认不符才改",
+      "note": "三十余处已按实拍改好，正在重出分级包，随后合入",
       "launch": "ada300f",
       "session": "local_fad6bbfa-aacd-4cb3-8eca-d2a482fb5f0d"
     },
@@ -1227,11 +1227,11 @@
       ],
       "status": "merged",
       "lane": "claude",
-      "note": "八款都有分级包；323 与两款阪急要按新规则重出",
+      "note": "十款都有分级包；整列帧时与显存待机器恢复后测",
       "launch": "9855a4c",
       "session": "local_fc37c836-c4c5-4d3b-9a69-9edc38b4bea1",
-      "head": "872ef45",
-      "merge": "0ea6cf8"
+      "head": "29dc79c",
+      "merge": "44fec5a"
     },
     {
       "id": "P4-S5-H",
