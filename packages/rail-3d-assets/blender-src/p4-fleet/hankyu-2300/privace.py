@@ -209,9 +209,11 @@ def saloon_privace(car):
         door.emit("gangway_door_" + ("front" if d > 0 else "rear"), (xd, FLOOR, c_d), slideZ=-c_d)
     rect_num = car["privace"]["numberRect"]
     rect_end = car["privace"]["endNumberRect"]
+    m_decals = Batch()
     for s, _ in SIDES:
-        m_fit.plate((-s * 4.55, 1.56, s * (1.4712 - INSET)), (-s, 0, 0), 0.62, 0.145, rect_num, k="decals")
-        m_fit.plate((s * 8.38, 3.09, s * (1.4712 - INSET)), (-s, 0, 0), 0.44, 0.103, rect_end, k="decals")
+        m_decals.plate((-s * 4.55, 1.56, s * (1.4712 - INSET)), (-s, 0, 0), 0.62, 0.145, rect_num, k="decals")
+        m_decals.plate((s * 8.38, 3.09, s * (1.4712 - INSET)), (-s, 0, 0), 0.44, 0.103, rect_end, k="decals")
+    m_decals.emit("body_decals")
     m_seats.emit("saloon_seats")
     m_shell.emit("saloon_end_front")
     m_floor.emit("saloon_floor")

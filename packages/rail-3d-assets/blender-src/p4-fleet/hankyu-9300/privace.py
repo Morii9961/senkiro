@@ -306,10 +306,12 @@ def saloon_privace(car):
     # 6. Car number exterior plates (2350 or 2359) on maroon body — NO commercial PRiVACE/Hankyu logo!
     rect_num = car["privace"]["numberRect"]
     rect_end = car["privace"]["endNumberRect"]
+    m_decals = Batch()
     for s, _ in SIDES:
         # 2359 is rotated 90 deg CW inside decals.png [1940, 1060, 104, 444]; swap right/up keeping outward normal (-s,0,0)x(0,1,0)=(0,0,-s).
-        m_fit.plate((-s * 4.55, 1.56, s * (1.4712 - INSET)), (0, 1, 0), 0.145, 0.62, rect_num, up=(s, 0, 0), k="decals")
-        m_fit.plate((s * 8.38, 3.09, s * (1.4712 - INSET)), (0, 1, 0), 0.103, 0.44, rect_end, up=(s, 0, 0), k="decals")
+        m_decals.plate((-s * 4.55, 1.56, s * (1.4712 - INSET)), (0, 1, 0), 0.145, 0.62, rect_num, up=(s, 0, 0), k="decals")
+        m_decals.plate((s * 8.38, 3.09, s * (1.4712 - INSET)), (0, 1, 0), 0.103, 0.44, rect_end, up=(s, 0, 0), k="decals")
+    m_decals.emit("body_decals")
 
     m_seats.emit("saloon_seats")
     m_shell.emit("saloon_end_front")
