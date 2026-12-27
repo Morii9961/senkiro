@@ -114,9 +114,7 @@
           "seconds": null,
           "source": ["led-kaiji-35"],
           "note": "Default exterior frame matching Series_E353-LED_Kaiji-35.jpg (car 12). Kerning between 甲 and 府 is preserved as two fitted glyphs so the text reads 甲　府 visually while concatenating to 甲府.",
-          "zones": [
-            { "rect": [0, 18, 49, 14], "color": "139642" }
-          ],
+          "zones": [{ "rect": [0, 18, 49, 14], "color": "139642" }],
           "text": [
             { "s": "12", "box": [1, 1, 16, 15], "font": "en", "ink": "b" },
             { "s": "特急", "box": [19, 2, 22, 13], "font": "jp", "ink": "r" },
@@ -135,9 +133,7 @@
           },
           "seconds": null,
           "source": ["led-azusa-81"],
-          "zones": [
-            { "rect": [0, 18, 49, 14], "color": "139642" }
-          ],
+          "zones": [{ "rect": [0, 18, 49, 14], "color": "139642" }],
           "text": [
             { "s": "8", "box": [5, 1, 10, 15], "font": "en", "ink": "b" },
             { "s": "特急", "box": [19, 2, 22, 13], "font": "jp", "ink": "r" },
@@ -156,9 +152,7 @@
           },
           "seconds": null,
           "source": ["led-azusa-5"],
-          "zones": [
-            { "rect": [0, 18, 49, 14], "color": "139642" }
-          ],
+          "zones": [{ "rect": [0, 18, 49, 14], "color": "139642" }],
           "text": [
             { "s": "4", "box": [5, 1, 10, 15], "font": "en", "ink": "b" },
             { "s": "特急", "box": [19, 2, 22, 13], "font": "jp", "ink": "r" },
@@ -214,9 +208,7 @@
           "seconds": null,
           "source": ["inside-std", "timetable"],
           "note": "Layout follows the distant bulkhead full-colour two-row LED seen in inside-std (car 12 Kaiji 19); content shows Kaiji 35 (5135M) departing Shinjuku 15:30.",
-          "zones": [
-            { "rect": [0, 0, 128, 2], "color": "2c5ec4" }
-          ],
+          "zones": [{ "rect": [0, 0, 128, 2], "color": "2c5ec4" }],
           "text": [
             { "s": "特急", "box": [2, 4, 20, 11], "font": "jp", "ink": "r" },
             { "s": "かいじ35号", "box": [24, 4, 46, 11], "font": "jp", "ink": "y" },
@@ -253,9 +245,7 @@
           "seconds": null,
           "source": ["inside-std", "timetable"],
           "note": "Matching forward bulkhead two-row full-colour LED on intermediate cars.",
-          "zones": [
-            { "rect": [0, 0, 128, 2], "color": "2c5ec4" }
-          ],
+          "zones": [{ "rect": [0, 0, 128, 2], "color": "2c5ec4" }],
           "text": [
             { "s": "特急", "box": [2, 4, 20, 11], "font": "jp", "ink": "r" },
             { "s": "かいじ35号", "box": [24, 4, 46, 11], "font": "jp", "ink": "y" },
