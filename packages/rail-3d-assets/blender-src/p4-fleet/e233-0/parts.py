@@ -249,8 +249,10 @@ def bumper(car, mask, m, column):
         sheet(m, rest, s, lambda i, j: "bumper")
         lid = [[(x + dx, top_y, z) for x, z in mask.split(top_y, [b0, side_z(top_y)], [10])[:11]] for dx in (-.004, .012)]
         sheet(m, lid, s, lambda i, j: "bumper")
-        x = mask.x_at(1.02, b0 - .028)
-        m.box("seam", x - .010, (foot + top_y) / 2, -s * (b0 - .028), .006, top_y - foot, .005, .001)
+        # Joint of the corner piece, and the dark gaps at both ends of the box.
+        m.tube("seam", [(mask.x_at(y, b0 - .028) - .0135, y, -s * (b0 - .028)) for y in (foot + .002, (foot + top_y) / 2, top_y)], .0035, 6)
+        for i in (0, 10):
+            m.tube("frit", [(r[i][0] + .003, r[i][1], -s * r[i][2]) for r in inner], .0065, 6)
     m.box("frit", mask.x(lip - .06) - .008, lip - .058, 0, .012, .020, .17, .003)
 
 
@@ -497,7 +499,7 @@ def under(car, m):
     m.rod("cast", (9.59, .735, h * 1.085), (9.59, .735, h * 1.115), .018, 12)
     m.tube("cast", rounded([(9.63, .72, h * 1.07), (9.65, .625, h * 1.07), (9.65, .625, h * .95), (9.63, .72, h * .95)], .035, 6), .0065, 10)
     m.tube("rubber", spline([(9.53, .84, h * 1.01), (9.47, .74, h * 1.04), (9.43, .62, h * 1.10), (9.38, .545, h * 1.18)], 7), .022, 12)
-    m.tube("copper", rounded([(9.44, .86, h * 1.14), (9.44, .58, h * 1.14), (9.33, .56, h * 1.14), (9.10, .60, h * 1.14)], .05, 5), .016, 12)
+    m.tube("rusty", rounded([(9.44, .86, h * 1.14), (9.44, .58, h * 1.14), (9.33, .56, h * 1.14), (9.10, .60, h * 1.14)], .05, 5), .016, 12)
 
 
 def coupler(m, c):
@@ -519,15 +521,15 @@ def coupler(m, c):
         m.box("draw_plate", x - .075, y, d * .150, .150, .150, .030, .004, 3)
     m.box("rubber", x - .150, y, 0, .010, .140, .280, .001)
     # Cone on the right-hand side of the track.
-    side = [(x - .15, y + .064), (x + .055, y + .064), (x + .215, y + .022), (x + .215, y - .016), (x + .060, y - .066), (x - .15, y - .066)]
+    side = [(x - .15, y + .064), (x + .055, y + .064), (x + .215, y - .014), (x + .215, y - .046), (x + .060, y - .066), (x - .15, y - .066)]
     m.solid("draw_gear", [(u, v, .020) for u, v in side], [(u, v, .118) for u, v in side])
     thin = side[:2] + [(x + .085, y - .058), (x - .15, y - .066)]
     m.solid("draw_gear", [(u, v, .002) for u, v in thin], [(u, v, .020) for u, v in thin])
-    a, b = V((x + .055, y + .064, .069)), V((x + .215, y + .022, .069))
+    a, b = V((x + .055, y + .064, .069)), V((x + .215, y - .014, .069))
     along = (b - a).normalized()
     up = V((-along.y, along.x, 0))
     across = V((0, 0, 1))
-    for mid, size, turn in ((a + along * .070, .030, 1), (a + along * .125, .021, -1)):
+    for mid, size, turn in ((a + along * .056, .040, 1), (a + along * .128, .029, -1)):
         tri = [mid + along * (turn * size * cos(t)) + across * (1.05 * size * sin(t)) for t in (0, 2 * pi / 3, 4 * pi / 3)]
         loop = rounded([(*p,) for p in tri + tri[:1]], size * .35, 4)[:-1]
         loop = loop if turn < 0 else loop[::-1]
@@ -574,6 +576,12 @@ class LeafBatch(Batch):
             k = "gangway_leaf"
         return super().box(k, x, y, z, dx, dy, dz, *rest)
 
+    def panel(self, k, at, normal, up, w, h, *rest, **more):
+        if k == "glass_door" and h > 1.2:
+            # Broad dark sill at the foot of the leaf window.
+            super().box("frit", at[0], at[1] - h / 2 + .045, at[2], .036, .11, w + .02, .002)
+        return super().panel(k, at, normal, up, w, h, *rest, **more)
+
 
 sm.Batch = LeafBatch
 
@@ -596,16 +604,19 @@ def ring(m, at, along, item):
     m.tube(grip, tri, .0095, 8)
 
 
-def straps(car):
+def straps(m, car):
     """Rails for the straps: raised at the doors, lower along the benches, a bar across at every change of height."""
-    s = car["saloon"]["rails"]
-    m, z = Batch(), s["z"]
+    s = car["saloon"].get("rails")
+    if not s:
+        common_straps(m, car)
+        return
+    z = s["z"]
     for item in s["rows"]:
         y = item["y"]
         for d in {"L": (-1,), "R": (1,)}.get(item.get("side"), BOTH):
             m.rod("inox", (item["from"], y, d * z), (item["to"], y, d * z), .0155, 16)
             for x in item["at"]:
-                ring(m, (x, y, d * z), "x", {**s[item["ring"]], **item})
+                ring(m, (x, y, d * z), "z", {**s[item["ring"]], **item})
             for x in item.get("posts", []):
                 m.box("hanger", x, (y + 3.29) / 2 - .01, d * (z + .008), .055, 3.31 - y, .024, .008, 3)
                 m.rod("hanger", (x - .034, y, d * z), (x + .034, y, d * z), .022, 16)
@@ -618,14 +629,14 @@ def straps(car):
                 m.box("hanger", x, (bar["foot"] + 3.29) / 2 - .01, d * (z + .008), .055, 3.31 - bar["foot"], .024, .008, 3)
         for i in range(3):
             ring(m, (x, y, s["spread"] * (i - 1)), "x", {**s["high"], **bar})
-    m.emit("saloon_straps")
+
+
+common_straps, sm.straps = sm.straps, straps
 
 
 def build(car):
     if car.get("aerials"):
         aerials(car)
-    if car.get("saloon", {}).get("rails"):
-        straps(car)
     if car.get("nose"):
         front(car)
         cab.build(car)
