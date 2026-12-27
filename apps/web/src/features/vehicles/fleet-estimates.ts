@@ -36,6 +36,12 @@ const STATEMENTS: Readonly<Record<string, readonly [Basis, zh: string, ja: strin
       '车门高度，以及车窗、色带、车顶与车底设备的位置：在侧面图上量出，每次读数误差 10 至 20 毫米。',
       'ドアの高さと、窓・帯・屋根上・床下機器の位置：側面図から測定、読み取り誤差は10〜20 mm。',
     ],
+  'Profiled side frames, suspended equipment, fittings and finishes estimated from F-01 sea-side elevations, 2020-08-19. Hidden faces, traction link, bolt counts and depths are illustrative.':
+    [
+      'measured',
+      '转向架侧架、吊挂设备、零件与表面：参照 F-01 编成 2020 年 8 月 19 日的海侧侧面图。看不到的面、牵引拉杆、螺栓数量与进深只是示意。',
+      '台車の側枠、床下機器、部品と表面：F-01編成の海側側面図（2020年8月19日）を参照。見えない面、牽引リンク、ボルトの数と奥行きは目安です。',
+    ],
   // E233-0
   'Front profile, glass outline, lamp, wiper and skirt positions: scaled on front and three-quarter photographs with the 2.95 m body width and the side elevation, about 20 mm per reading.':
     [

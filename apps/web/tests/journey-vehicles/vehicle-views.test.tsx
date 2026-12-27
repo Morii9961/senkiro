@@ -95,12 +95,16 @@ describe('Phase 4 formations', () => {
     expect(train && modelledAs(train, 10)).toBeNull();
   });
 
-  it('shows a statement it does not know in English, as an assumption', () => {
+  it('states every estimate of the manifests, and in Chinese not in English', () => {
     for (const { pack: key } of Object.values(FLEET_TRAINS)) {
       const { measured, assumed, omitted } = fleetEstimates(key, 'en');
       expect([...measured, ...assumed, ...omitted].sort()).toEqual(
         [...(p4Fleet[key]?.estimated ?? [])].sort(),
       );
+    }
+    for (const { pack: key } of Object.values(FLEET_TRAINS)) {
+      const read = Object.values(fleetEstimates(key, 'zh-CN')).flat();
+      expect(read.filter((text) => p4Fleet[key]?.estimated.includes(text))).toEqual([]);
     }
     expect(fleetEstimates('jr-west-225-100', 'zh-CN').assumed.join()).toContain('0 番台的照片');
   });
@@ -111,7 +115,7 @@ describe('Phase 4 vehicle views', () => {
     show(E235);
     await waitFor(() => expect(pack()).not.toBeNull());
     expect(instead()).toBeNull();
-    expect(views()).toEqual(['exterior', 'saloon', 'cab']);
+    expect(views()).toEqual(['exterior', 'saloon', 'cab', 'seats']);
     expect(document.querySelectorAll('[data-formation-car]')).toHaveLength(11);
 
     fireEvent.click(car(3));
@@ -140,12 +144,21 @@ describe('Phase 4 vehicle views', () => {
     expect(car(1)).toHaveAttribute('aria-pressed', 'true');
   });
 
-  it('numbers the 225 cars the way its seat map does', () => {
-    const formation = getSeatLayoutBook(JR225)?.formations.find((f) => f.id === '225-100-8car');
-    const type = (number: string) => number.replace(/\d\d$/, '');
-    for (const c of fleetTrain(JR225)?.cars ?? []) {
-      const seat = formation?.cars.find((s) => s.carNo === c.no);
-      expect(type(c.number)).toBe(type(seat?.modelCode ?? ''));
+  it('numbers and turns every formation the way its seat map does', () => {
+    // モハE234-1301 is one of モハE234-1300, and サロE233-24 of サロE233.
+    const type = (number: string | null | undefined) => {
+      const [series = '', running = '0'] = (number ?? '').replace('C#', '').split('-');
+      return `${series}-${Math.floor(Number(running) / 100)}`;
+    };
+    for (const [id, train] of Object.entries(FLEET_TRAINS)) {
+      const formation = getSeatLayoutBook(id)?.formations.find(
+        (f) => f.id === train.seatFormationId,
+      );
+      expect(formation?.cars.map((c) => [c.carNo, type(c.modelCode)])).toEqual(
+        train.cars.map((c) => [c.no, type(c.number)]),
+      );
+      const first = train.ends[0].ja.split('・')[0] as string;
+      expect(formation?.ends.left?.ja).toContain(first);
     }
   });
 
@@ -156,7 +169,7 @@ describe('Phase 4 vehicle views', () => {
     act(() => stage.onState?.({ phase: 'failed', download: null, failure: 'missing' }));
     expect(instead()).not.toBeNull();
     expect(pack()).toBeNull();
-    expect(views()).toEqual([]);
+    expect(views()).toEqual(['exterior', 'seats']);
     expect(within(screen.getByRole('status')).getByText(/暂时取不到/)).toBeInTheDocument();
     expect(document.querySelector('[data-vehicle-formation]')).toBeNull();
     expect(screen.queryByRole('button', { name: '再取一次' })).toBeNull();
