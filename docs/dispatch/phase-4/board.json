@@ -5,7 +5,7 @@
   "integration_branch": "integration/phase-4",
   "integration_worktree": "E:/SENKIRO/worktrees/integration-phase-4",
   "fork": "38ba910",
-  "updated_at": "2026-12-27T10:15:00+08:00",
+  "updated_at": "2026-12-27T10:20:31+08:00",
   "units": [
     {
       "id": "P4-W0-S1",
@@ -427,7 +427,7 @@
         "apps/web/tests/{rail-3d,world-3d}/**"
       ],
       "status": "in_progress",
-      "note": "分级已接入，等 FIX1 合入后跑全部浏览器用例",
+      "note": "分级已接入，正在跑全部浏览器用例",
       "lane": "claude",
       "launch": "95061a0",
       "session": "local_39dd0901-c55c-4aac-a2f1-b1a3cb78bcce"
@@ -674,7 +674,7 @@
         "packages/rail-3d-assets/src/manifests/p4-fleet-cx.ts"
       ],
       "status": "in_progress",
-      "note": "16 辆都已导出，全编审计还差一处座椅扶手净空；车头代表图已交 Morii，接缝与门板蓝带待改",
+      "note": "车顶与鼻端法线、门板蓝带已改（b2ee2d8）；额度 15:00 重置后重审全编",
       "launch": "974c6d3",
       "lane": "codex"
     },
@@ -903,11 +903,13 @@
         "apps/web/src/assets/fonts/**",
         "apps/web/tests/e2e/**"
       ],
-      "status": "in_progress",
+      "status": "merged",
       "lane": "claude",
-      "note": "来电后重跑 3D 用例，0 失败就合入",
+      "note": "3D 组 30 条全过后合入",
       "launch": "8525b5e",
-      "session": "local_68c60ce4-603c-4dd1-8200-bf2680e5acb3"
+      "session": "local_68c60ce4-603c-4dd1-8200-bf2680e5acb3",
+      "head": "9c6657b",
+      "merge": "23310c7"
     },
     {
       "id": "P4-S6-H",
@@ -1039,8 +1041,8 @@
       "executor": "Claude Opus 5.6",
       "effort": "xhigh",
       "trailer": "Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
-      "branch": "claude/p4-panorama",
-      "worktree": "E:/Workteree/SENKIRO/p4-panorama",
+      "branch": "claude/p4-panorama-20856b",
+      "worktree": "E:/Workteree/SENKIRO/p4-panorama-20856b",
       "brief": "docs/dispatch/phase-4/s5-e-codex-heavy.md",
       "report": "docs/dispatch/reports/p4-fleet-panorama.md",
       "depends_on": [
@@ -1050,9 +1052,11 @@
         "packages/rail-3d-assets/blender-src/p4-fleet/kintetsu-80000/**",
         "packages/rail-3d-assets/blender-src/p4-fleet/odakyu-70000/**"
       ],
-      "status": "planned",
+      "status": "in_progress",
       "lane": "claude",
-      "note": "从 Codex 转来；先做近铁 80000"
+      "note": "从 Codex 转来；先做近铁 80000",
+      "launch": "23310c7",
+      "session": "local_31503e64-3be3-485d-9ff0-0dda3160f30b"
     },
     {
       "id": "P4-S5-E3",
@@ -1193,11 +1197,13 @@
         "packages/rail-3d-assets/tools/fleet-lod/**",
         "packages/rail-3d-assets/src/manifests/p4-fleet-lod.ts"
       ],
-      "status": "in_progress",
+      "status": "merged",
       "lane": "claude",
-      "note": "四款已合入 174a679，正在补 E259 的分级包",
+      "note": "五款分级包都已合入",
       "launch": "9855a4c",
-      "session": "local_fc37c836-c4c5-4d3b-9a69-9edc38b4bea1"
+      "session": "local_fc37c836-c4c5-4d3b-9a69-9edc38b4bea1",
+      "head": "8e9ac6a",
+      "merge": "e2b9fd3"
     },
     {
       "id": "P4-S5-H",
@@ -1231,8 +1237,8 @@
       "executor": "Claude Opus 5.6",
       "effort": "high",
       "trailer": "Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
-      "branch": "claude/p4-hub-router",
-      "worktree": "E:/Workteree/SENKIRO/p4-hub-router",
+      "branch": "claude/p4-hub-router-3b96fd",
+      "worktree": "E:/Workteree/SENKIRO/p4-hub-router-3b96fd",
       "brief": "docs/dispatch/phase-4/codex-compute.md",
       "report": "docs/dispatch/reports/p4-hub-router.md",
       "depends_on": [
@@ -1242,9 +1248,11 @@
         "packages/station-3d/src/{graph,route}/**",
         "packages/contracts/src/station*.ts"
       ],
-      "status": "planned",
+      "status": "in_progress",
       "lane": "claude",
-      "note": "从 Codex 转来；合入前等 FIX1"
+      "note": "从 Codex 转来；先存十三座枢纽的改动前基线",
+      "launch": "23310c7",
+      "session": "local_889f2538-9a9e-46d5-88e4-9062d258fb77"
     },
     {
       "id": "P4-S8",
@@ -1267,7 +1275,7 @@
       ],
       "status": "in_progress",
       "lane": "claude",
-      "note": "先做展示台与详情页，合入前等 FIX1、S6-B",
+      "note": "先做展示台与详情页，合入前等 S6-B",
       "launch": "653dd85",
       "session": "local_02cc4571-123c-48f8-9d0b-e88fbe095a3e"
     },
