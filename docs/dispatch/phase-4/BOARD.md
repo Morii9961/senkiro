@@ -2,7 +2,7 @@
 
 > 由 `render-board.mjs` 从 `board.json` 生成，不要手改本文件。
 
-更新时间：2026-12-27 16:13 · 集成线：`integration/phase-4` · 主控：P4-Coord (Claude Opus 5.6)
+更新时间：2026-12-27 16:23 · 集成线：`integration/phase-4` · 主控：P4-Coord (Claude Opus 5.6)
 
 共 50 单：等前置 3 · 进行中 11 · 已合入 36
 
@@ -75,7 +75,7 @@
 | [P4-S5-D3](s5-d-fleet-batch-3.md) | E353、大阪地铁 400、丸之内 2000、733、函馆 9600 | Gemini | Gemini 4 Neon · High | `gm/p4-d3-e353` | P4-W0-R7 | 进行中 | E353 已出图，在收尾 |
 | [P4-S5-E1](s5-e-codex-heavy.md) | E5 与 H5 | Claude | Opus 5.6 · XHigh | `claude/p4-e5-h5` | P4-S5-C2 | 等前置 | 车头曲面工具已合入，前置满足，等开工 |
 | [P4-S5-E2](s5-e-codex-heavy.md) | 近铁 80000 与小田急 70000 | Claude | Opus 5.6 · XHigh | `claude/p4-panorama-20856b` | P4-W0-R7 | 进行中 | 近铁 80000 车头已解出，在做外观 |
-| [P4-S5-E3](s5-e-codex-heavy.md) | 通勤车转向架与车底设备部件 | Codex | Codex GPT-6.3 Astra · High | `cx/p4-running-gear` | P4-S5-A-R1 | 已合入 `67352ac` | E235-1000 换新包 2026.12.27-1，分级包重出中 |
+| [P4-S5-E3](s5-e-codex-heavy.md) | 通勤车转向架与车底设备部件 | Codex | Codex GPT-6.3 Astra · High | `cx/p4-running-gear` | P4-S5-A-R1 | 已合入 `67352ac` | E235-1000 换新包 2026.12.27-1，分级包已重出 |
 | [P4-S5-G](s5-g-seat-layouts.md) | 其余 21 款车的席位图 | Gemini | Gemini 4 Neon · High | `gm/p4-seat-layouts` | P4-S5-B | 已合入 `2d4ec46` | 席位图共 28 款，目录 32 条 |
 
 ## W6 · 计算、数据与出口
@@ -85,7 +85,7 @@
 | [P4-S6-I](codex-compute.md) | 编译器分块流式化，两条全环 | Codex | Codex GPT-6.3 Astra · High | `cx/p4-city-loops` | P4-S6-B1 | 进行中 | 分块编译已合入，京都与梅田逐字节一致；大阪全环已编出，山手线未编 |
 | [P4-S9](codex-compute.md) | 真实时刻表进路线搜索 | Codex | Codex GPT-6.3 Astra · High | `cx/p4-timetables` | P4-S1 | 进行中 | 四家公开数据已转换并抽查；补同线不同停站的重叠段 |
 | [P4-S10](codex-compute.md) | 全国 JR 营业公里 | Claude | Sonnet 5.6 · High | `claude/p4-operating-km-6cd3f6` | P4-S1、P4-S3 | 已合入 `3bc399f` | 没有现行且可再分发的站间营业公里，不录数据 |
-| [P4-S5-F](codex-compute.md) | 车模细节分级与显存控制 | Claude | Opus 5.6 · High | `claude/p4-fleet-lod-0db41d` | P4-S5-C、P4-S5-A-R1 | 已合入 `e2b9fd3` | 五款分级包都已合入 |
+| [P4-S5-F](codex-compute.md) | 车模细节分级与显存控制 | Claude | Opus 5.6 · High | `claude/p4-fleet-lod-0db41d` | P4-S5-C、P4-S5-A-R1 | 已合入 `0ea6cf8` | 八款都有分级包；323 与两款阪急要按新规则重出 |
 | [P4-S5-H](s5-h-e233-3000.md) | E233 系 3000 番台 | Claude | Opus 5.6 · High | `claude/p4-fleet-e233-3000-b2d400` | P4-S5-C、P4-W0-R7 | 已合入 `ada300f` | 十五辆编组、十三件车体 |
 | [P4-S11](codex-compute.md) | 站内寻路：付费区规则与坡道 | Claude | Opus 5.6 · High | `claude/p4-hub-router-3b96fd` | P4-FIX1 | 进行中 | 寻路与界面说明已合入；在补新宿的站外连接 |
 | [P4-S8](s8-vehicle-gallery.md) | 车型图鉴页接入新车模与展示台 | Claude | Opus 5.6 · High | `claude/p4-vehicle-gallery-cb8a99` | P4-S5-C、P4-S5-C3 | 进行中 | 布光已改完，在出五款车对照图；合入前等 S6-B |

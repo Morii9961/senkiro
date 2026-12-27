@@ -5,7 +5,7 @@
   "integration_branch": "integration/phase-4",
   "integration_worktree": "E:/SENKIRO/worktrees/integration-phase-4",
   "fork": "38ba910",
-  "updated_at": "2026-12-27T16:13:47+08:00",
+  "updated_at": "2026-12-27T16:23:58+08:00",
   "units": [
     {
       "id": "P4-W0-S1",
@@ -1103,7 +1103,7 @@
       ],
       "status": "merged",
       "lane": "codex",
-      "note": "E235-1000 换新包 2026.12.27-1，分级包重出中",
+      "note": "E235-1000 换新包 2026.12.27-1，分级包已重出",
       "launch": "f9ee2d5",
       "head": "60a486d",
       "merge": "67352ac"
@@ -1227,11 +1227,11 @@
       ],
       "status": "merged",
       "lane": "claude",
-      "note": "五款分级包都已合入",
+      "note": "八款都有分级包；323 与两款阪急要按新规则重出",
       "launch": "9855a4c",
       "session": "local_fc37c836-c4c5-4d3b-9a69-9edc38b4bea1",
-      "head": "8e9ac6a",
-      "merge": "e2b9fd3"
+      "head": "872ef45",
+      "merge": "0ea6cf8"
     },
     {
       "id": "P4-S5-H",
