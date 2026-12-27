@@ -30,9 +30,14 @@
     "Front profile, glass outline, lamp, wiper and skirt positions: scaled on front and three-quarter photographs with the 2.95 m body width and the side elevation, about 20 mm per reading.",
     "Inward lean of the lower body side (78 mm at the sill): read on the front photographs.",
     "Wheelbase 2.1 m and wheel 0.86 m: carried over from E235, agree with the side elevation.",
-    "Saloon fittings: scaled on straight-on photographs with the 1.30 m door opening.",
     "Car 2 (mid-pantograph-spare, モハE233-24) folded spare PS33D: folded height 3.945 m from Wikipedia (ja), base/pad/arrester placed symmetrically on the front end facing the same direction as the main pantograph; roof ventBox omitted.",
-    "Car 12 (lead-rear, クハE232-24) underfloor: line-symmetric (L/R swapped, tank and cable-tray Z negated) relative to car 1 (クハE233-24) to preserve compass-side CP/tank placement when turned 180 degrees; individual orthographic box positions for クハE232-24 were not separately measured."
+    "Saloon fittings: scaled on straight-on photographs with the 1.30 m door opening; end screens, strap rails and crossbars on the priority-seat photograph (525 px/m), about 20 mm per reading.",
+    "Crossbar at the middle of each seven-seat section: about 0.3 m off the middle on the photograph, direction not readable, set at the middle.",
+    "Head lamps: round lens with 19 beads as on sets T34 and T4; no front photograph of set T24 was found.",
+    "Bumper corner boxes, skirt, coupler and hose notches: read on photographs of sets T1, T31 and T71 and on the side scans of T24.",
+    "Heights of the underfloor boxes: side scans of both sides, corrected for the camera height with bodies of known height, about 20 mm.",
+    "Car 12 (lead-rear, クハE232-24) underfloor: mirrored from car 1; only the skirt, its hose notch and the end markings were read on its own scan.",
+    "Car 9 (サハE233-24) uses the model of car 3; its own underfloor boxes differ."
   ],
   "attributions": [
     {
