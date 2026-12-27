@@ -1,4 +1,4 @@
-import type { StationLevel } from '@senkiro/contracts';
+import type { StationHubDataset, StationLevel } from '@senkiro/contracts';
 import { names, type Point, platformNames, track } from '../hub-kit/hub-builder.ts';
 import { mainConcourse } from './jr-east.ts';
 import { takanawaHall } from './public.ts';
@@ -364,9 +364,23 @@ transferSector.gate(
   },
 );
 
+/** The one drawn way through a third company here: from the Shinkansen over the JR concourse. */
+const paidAreaWays: NonNullable<StationHubDataset['paidAreaWays']> = [
+  {
+    fareZone: paid('jr-east'),
+    gateIds: [
+      'sk:link:shinagawa:jr-central-south-transfer-gate',
+      'sk:link:shinagawa:keikyu-jr-transfer-gate',
+    ],
+    sourceIds: [jrMap.id],
+    note: 'JR East draws one step-free line from the Shinkansen South Transfer Gate to the Keikyu transfer gate. Which tickets the two gates accept in a row was not checked. The way outside has no more gates, so the router takes that one.',
+  },
+];
+
 export const keikyu = {
   sectors: [keikyuSector, transferSector],
   levels,
+  paidAreaWays,
   lines: [railLine],
   operator: operator(
     owner,

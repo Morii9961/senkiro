@@ -10,6 +10,11 @@
   );
 }
 
+/* While the fullscreen explorer shows the close button, the one under it cannot be pressed. */
+.closeMoved > header > button {
+  visibility: hidden;
+}
+
 .eyebrow {
   color: var(--sk-color-text-subtle);
   font-size: var(--sk-text-2xs);

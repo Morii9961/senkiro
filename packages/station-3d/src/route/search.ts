@@ -5,7 +5,8 @@
  * compared lexicographically (Lab C, generalised to the contract's place/link graph):
  *
  *   1. fewest paid areas of a company at neither end. Such an area is entered only when nothing
- *      else connects, and the result names it: no source says which ticket allows it;
+ *      else connects, however far round, and the result names it with the reason: an operator's
+ *      plan draws the way (`paidAreaWays`), or the model merely knows no other;
  *   2. fewest gate passes      — never leave a paid area and come back in;
  *   3. fewest floors changed   — a lift past three floors counts three;
  *   4. fewest boardings        — consecutive stairs / escalator / lift links of one kind are
@@ -30,12 +31,14 @@ import {
   isPaidFareZone,
   type SkId,
   type StationLinkKind,
+  type StationPaidAreaReason,
   type StationRouteFound,
   type StationRouteMode,
   type StationRouteNotFound,
   type StationRouteQuery,
   type StationRouteResult,
   type StationRouteStep,
+  type StationRouteViaPaidArea,
 } from '@senkiro/contracts';
 import {
   effectiveStepFree,
@@ -306,6 +309,28 @@ function faresOf(tree: Tree, target: SkId<'place'>): string | undefined {
   return key === undefined ? undefined : tree.dist.get(key)?.slice(0, 2).join('/');
 }
 
+/** The plan that draws the way through the foreign area entered at `path[entry]`, if one does. */
+function drawnWay(
+  graph: IndoorGraph,
+  path: readonly GraphEdge[],
+  entry: number,
+  fareZone: FareZone,
+): StationRouteViaPaidArea['drawnWay'] {
+  const entered = path[entry]?.link.id;
+  const left = path.slice(entry + 1).find(({ to }) => graph.nodes.get(to)?.zone !== fareZone)
+    ?.link.id;
+  const way = graph.paidAreaWays.find(
+    ({ fareZone: zone, gateIds }) =>
+      zone === fareZone &&
+      entered !== undefined &&
+      left !== undefined &&
+      entered !== left &&
+      gateIds.includes(entered) &&
+      gateIds.includes(left),
+  );
+  return way && { gateIds: way.gateIds, sourceIds: way.sourceIds, note: way.note };
+}
+
 function notFound(
   mode: StationRouteMode,
   reason: StationRouteNotFound['reason'],
@@ -329,6 +354,8 @@ function assemble(
   origin: SkId<'place'>,
   path: readonly GraphEdge[],
   home: HomeOperators,
+  /** Why the route enters a foreign area that no plan draws a way through. */
+  undrawn: StationPaidAreaReason,
 ): StationRouteFound {
   const steps: StationRouteStep[] = path.map((edge, index) => ({
     index,
@@ -355,17 +382,20 @@ function assemble(
   for (const edge of path) {
     levelChanges += edge.floorSpan;
   }
-  const viaPaidAreas = path.flatMap((edge, stepIndex) => {
+  const viaPaidAreas = path.flatMap((edge, stepIndex): StationRouteViaPaidArea[] => {
     const zone = graph.nodes.get(edge.to)?.zone;
-    return zone !== undefined && entersForeignArea(graph, edge, home)
-      ? [
-          {
-            stepIndex,
-            fareZone: zone,
-            operatorIds: [...(graph.paidAreaOperators.get(zone) ?? [])],
-          },
-        ]
-      : [];
+    if (zone === undefined || !entersForeignArea(graph, edge, home)) {
+      return [];
+    }
+    const drawn = drawnWay(graph, path, stepIndex, zone);
+    return [
+      {
+        stepIndex,
+        fareZone: zone,
+        operatorIds: [...(graph.paidAreaOperators.get(zone) ?? [])],
+        ...(drawn ? { reason: 'drawn_on_operator_plan', drawnWay: drawn } : { reason: undrawn }),
+      },
+    ];
   });
   return {
     reachable: true,
@@ -423,7 +453,12 @@ export function routesFrom(
     return tree;
   };
   const homeFor = (target: SkId<'place'>) => new Set([...originOperators, ...operatorsAt(target)]);
-  const routeIn = (tree: Tree, target: SkId<'place'>, home: HomeOperators) => {
+  const routeIn = (
+    tree: Tree,
+    target: SkId<'place'>,
+    home: HomeOperators,
+    undrawn: StationPaidAreaReason = 'only_way_in_model',
+  ) => {
     const key = tree.bestState.get(target);
     if (key === undefined) {
       return null;
@@ -438,7 +473,7 @@ export function routesFrom(
       at = step.from;
     }
     path.reverse();
-    return assemble(graph, mode, origin, path, home);
+    return assemble(graph, mode, origin, path, home, undrawn);
   };
   let reachable: ReadonlySet<SkId<'place'>> | undefined;
   return {
@@ -461,7 +496,8 @@ export function routesFrom(
         return null;
       }
       const home = homeFor(target);
-      return routeIn(treeFor(home, true), target, home);
+      // Other ways exist here, so an area on this one is not «the only way in the model».
+      return routeIn(treeFor(home, true), target, home, 'only_confirmed_way');
     },
   };
 }
