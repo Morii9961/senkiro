@@ -275,55 +275,59 @@
   - 受电弓（单臂，接触高 `5.10 m`）：仅设 2/3/5 号车——`1002`/`1102` 居后（`-7.50..-5.80 m`）折膝朝 `+X`（`1202` 侧），`1052` 居前（`turn: true`）折膝朝 `-X`（`1252` 侧）。
 - 方向幕（`displays.json`，`series: "hanshin-1000"`）：选定官方尼崎站平日时刻表（2025-02-22 修订，`amagasaki_n1.pdf`）`10:19` 发车**快速急行 近铁奈良**（阪神段蓝底种别框，近铁段红底）；`p4-fleet-spec.test.ts` 一致性核验通过（`checked = 14 > 10`）。前灯组与侧 LED 材质均满足 LOD 信号白名单（先头车 6 个、中间车 2 个）。
 
-## 17. `hanshin-1000` 打包与 LOD 分级（`2026.12.27-2`）
+## 17. `hanshin-1000` 打包与 LOD 分级（`2026.12.27-3`）
 
-- 原车包：`E:\Workteree\SENKIRO-packs\p4-fleet\hanshin-1000\2026.12.27-2\`（构包源码提交 `05bb7e31ade6846ebdeb3c897dd12848efdac2aa`；后续仅 Biome 格式化 JSON 空白）。
-- 分级包：`E:\Workteree\SENKIRO-packs\p4-fleet-lod\hanshin-1000\2026.12.27-2\`（使用合入 `7878826f` 后的新版 `tools/fleet-lod/build.ts` 构建）。
+- 原车包：`E:\Workteree\SENKIRO-packs\p4-fleet\hanshin-1000\2026.12.27-3\`（构包源码提交 `50afbb5977b0cd19cf7ec45340ea2883407930af`）。
+- 分级包：`E:\Workteree\SENKIRO-packs\p4-fleet-lod\hanshin-1000\2026.12.27-3\`（使用合入 `7878826f` 后的新版 `tools/fleet-lod/build.ts` 构建）。
 
 | 车体键 | 实车 | 号车 | 原包大小 (B) | 三角面 | 节点 | SHA-256 前 12 位 | LOD mid (B / tri) | LOD far (B / tri) | gltf-validator (err/warn/info) |
 |---|---|---:|---:|---:|---:|---|---|---|---:|
-| `lead` | 1202（Tc） | 1 | 20,347,904 | 337,583 | 61 | `c9d6b262f835` | 1,575,900 / 38,264 | 272,960 / 16,317 | 0 / 0 / 629 |
-| `mid-panto-m1` | 1002（M1） | 2 | 19,763,232 | 341,298 | 43 | `adbc45b05159` | 1,111,448 / 35,688 | 175,412 / 14,032 | 0 / 0 / 541 |
-| `mid-panto-m2` | 1102（M2） | 3 | 19,763,236 | 341,298 | 43 | `bb13b1001afb` | 1,111,448 / 35,688 | 175,412 / 14,032 | 0 / 0 / 541 |
-| `mid` | 1302（T） | 4 | 19,640,552 | 322,514 | 41 | `491a2df879eb` | 1,081,360 / 31,245 | 161,268 / 12,324 | 0 / 0 / 524 |
-| `mid-panto-m3` | 1052（M3） | 5 | 19,763,276 | 341,298 | 43 | `87af2a9e7232` | 1,111,404 / 35,627 | 175,748 / 14,035 | 0 / 0 / 541 |
-| `lead-rear` | 1252（Tc） | 6 | 20,347,908 | 337,583 | 61 | `03d159b6d846` | 1,575,900 / 38,264 | 272,964 / 16,317 | 0 / 0 / 629 |
+| `lead` | 1202（Tc） | 1 | 19,839,032 | 319,153 | 63 | `ecf3cfc6c250` | 1,551,412 / 37,373 | 269,568 / 15,912 | 0 / 0 / 619 |
+| `mid-panto-m1` | 1002（M1） | 2 | 19,338,408 | 326,754 | 44 | `6339c9417dea` | 1,108,008 / 35,485 | 175,416 / 14,032 | 0 / 0 / 537 |
+| `mid-panto-m2` | 1102（M2） | 3 | 19,338,412 | 326,754 | 44 | `bf6e76c19007` | 1,108,008 / 35,485 | 175,416 / 14,032 | 0 / 0 / 537 |
+| `mid` | 1302（T） | 4 | 19,215,728 | 307,970 | 42 | `593a75906918` | 1,077,920 / 31,042 | 161,272 / 12,324 | 0 / 0 / 520 |
+| `mid-panto-m3` | 1052（M3） | 5 | 19,338,452 | 326,754 | 44 | `37f9e64450c7` | 1,107,964 / 35,424 | 175,752 / 14,035 | 0 / 0 / 537 |
+| `lead-rear` | 1252（Tc） | 6 | 19,839,036 | 319,153 | 63 | `ccc081feaf65` | 1,551,412 / 37,373 | 269,572 / 15,912 | 0 / 0 / 619 |
 
-## 18. `hanshin-1000` 并排拼图与 40-sample Cycles 审片（实拍 / 模型 / 结论）
+## 18. `hanshin-1000` 并排拼图与 40-sample Cycles 审片（第 5 轮 · 实拍 / 模型 / 结论）
 
-经过 4 轮迭代修复并最终完成 40-sample Cycles 审片与**实车/模型并排拼图逐对目视核验**（**0 P0、0 P1 残留**）：
-- 主并排拼图（5 对，左实车 / 右模型，含正面、3/4、镜像对齐侧面、头/尾灯组、客室）：`E:\Workteree\SENKIRO-evidence\2026-12-27\p4-fleet-hanshin-1000\hanshin-1000-side-by-side.jpg`
+响应主控独立拼图打回意见，完成第 5 轮针对性返修（提交 `50afbb59`），重渲全部 21 张 Re Vermilion 40-sample + 4 张 Vivace Orange 40-sample，并重新拼图逐对目视复核（**0 P0、0 P1**）：
+1. 额头前照灯盒放大并下移至 `0.68×0.25 m, y=3.38 m`；去掉居中白柱天线，改在 `parts.py` 自建偏右细深灰倒 L 天线（`z=-0.22 m`）。
+2. 下裙改为深炭灰 `#686d74`，左右外翼恢复宽挺直竖立造型（消除船底内收）。
+3. 裸不锈钢基色下压至 `#8e949a / #7a8086`（无清漆），白横条改为哑光 `#f6f8fa`，消除上部反光吞并 5–7 号白条造成的「下部 4 道暗纹」错觉，7 道白条自下至上锐利分明。
+4. 停用 `saloon_moulded` 高大弯翼隔板（`screens: "none"`），在 `parts.py` 重做靠背高度平顶低矮金属矩形隔板 + 向上弯折接行李架立杆 + 横向回墙扶手（`09-seats` 同角度对齐 `saloon_seat.jpg`）。
+5. 下部 7 格双色灯加宽拉低收细（`z=0.44..1.12, y=1.38, h=0.088`）、熏黑细框与细分隔条；贯通门框下延至底边分隔左右下唇彩条；`4a`/`4b` 拼图与 `75`/`76` 镜头统一为完整前脸双灯区同构图对比。
+6. Vivace Orange 前额改为向内收窄的梯形橙色眉额，两侧外角与驾驶室侧壁保持整洁裸不锈钢，不再向乘务员窗周围过包。
+
+- 主并排拼图：`E:\Workteree\SENKIRO-evidence\2026-12-27\p4-fleet-hanshin-1000\hanshin-1000-side-by-side.jpg`
 - 橙色切换涂装并排拼图：`E:\Workteree\SENKIRO-evidence\2026-12-27\p4-fleet-hanshin-1000\hanshin-1000-orange-side-by-side.jpg`
-- 全部 21 张 Re Vermilion 40-sample 原图：`E:\Workteree\SENKIRO-evidence\2026-12-27\p4-fleet-hanshin-1000\plates\`
-- 4 张 Vivace Orange 40-sample 图：`E:\Workteree\SENKIRO-evidence\2026-12-27\p4-fleet-hanshin-1000\orange\`
 
-| 视角 / 部位 | 实拍 | 模型（第 4 轮 40 samples + 并排拼图） | 结论 |
+| 视角 / 部位 | 实拍 | 模型（第 5 轮 40 samples + 并排拼图） | 结论 |
 |---|---|---|---|
-| `01-front`（正面 · Re Vermilion） | `re_1202f_orig.jpg`：圆弧赤红眉额+黑面罩、深框双 LED 前照灯、单排 7 格双色灯、宽银贯通门框+半圆渡り板、贯通门下连续红唇、后掠 V 形分体排障器、倒 L 无线电天线 | 拱顶眉额齐平屋檐无耳角；前 LED 牌内嵌风挡后无外凸；深框双前照灯收敛协调；圆拱渡り板带铰链座；连续红下唇贯穿贯通门下方；后掠 V 形分体排障器上留暗缝无碎面；`antennaFin` 倒 L 天线就位（心形标按红线略去） | **通过** |
-| `02-quarter`（3/4 · Re Vermilion） | `re_1205.jpg`：赤红驾驶室前围及侧颊包覆至乘务员门，接裸不锈钢车身、双圆弧空调与宽双格中窗 | 涂装界线准确、排障器斜切后掠透出车底空间、乘务员门四边凹缝清晰、无黄门边条、轮对贴地无穿模 | **通过** |
-| `03-side` / `20-mid-side`（侧面） | RailFile `1211F`（拼图已水平翻转对齐车头朝右）：3 门、宽双格中窗、单幅端窗、7 道白横带、双 `CU703A`、高位蓝标与窄窗下车号 | 车门/窗/空调纵向精准吻合；全部 6 柱均实数 7 道白横带；仅中窗保留竖中梃与上横梁，端窗恢复干净单幅；`1202` 与高位轮椅/婴儿车标清晰 | **通过**（P2：棚顶强反光下不锈钢略呈明暗带；侧车号偏深灰） |
-| `75-lamps-head` / `76-lamps-tail`（灯组） | `or_1202f_nara.jpg`、`tail_tsuruhashi.jpg`：单排 7 格琥珀通过灯 / 正红尾灯，无重影或双排 | 前部精准 7 条琥珀竖条发光，尾部精准 7 条正红竖条发光，零梳齿交错、零双排、零未亮对色圆点；`快速急行 / 奈良` 正置锐利无过曝 | **通过**（P2：水平胶囊框未加微倾角） |
-| `08-saloon` / `09-seats` / `09b-wheelchair`（客室） | `saloon_seat.jpg`、`saloon_door.jpg`、`saloon_priority.jpg`、`saloon_wheelchair.jpg` | 拱壁海报移至 `±1.61 m` 后完全避开 `stanchions: [4]` 立杆与吊环支架，清晰无遮挡；橄榄绿普通席+灰优先席+轮椅区红 SOS 对讲盒到位；深炭黑未亮单行门上 LED 居正无穿模；玻璃镜像优先席贴纸已移除；远端贯通门闭合无漏天 | **通过**（P2：隔板沿用公共 `saloon_moulded` 高翼板；座椅绒布贴图略偏像素感） |
-| `07-cab`（驾驶室） | `cab.jpg`：左 T 主控 / 右向内 L 制动、白底速度表 0–140 + 淡黄压力表 0–1200、右侧 TIMS 彩屏、暗绿小凹槽 | 40 samples 下 TIMS 清晰可读（含 `1202–1252` 与至 `近鉄奈良` 完整停车站），双圆表刻度指针锐利，制动 L 柄朝内，暗绿托盘准确，无冗余白板 | **通过**（P2：圆表周围淡方框与单侧偏高遮阳板） |
-| `30-panto` / `31-panto-m3` / `60-consist` | RailFile `1211F`：2/3/5 号车单臂受电弓（1002/1102 折膝朝 `+X`，1052 折膝朝 `-X`） | 绝缘子、阻尼缸、平衡杆与双滑板连接牢固，2/3/5 号车折膝方向与编组间距均与实车一致 | **通过** |
-| `orange/01-front`, `orange/02-quarter`, `orange/03-side`, `orange/12-crew-door` | `or_1212_front.jpg`、`or_1608_front.jpg`、RailFile `1211F` | 橙色限于前额、前裙中段（止于外立柱内侧）、客门与门上额块；外立柱、驾驶室侧颊与乘务员门为干净裸缎面不锈钢，顶部无橙色翘角 | **通过**（P2：橙色前额偏水平横带未作梯形微收） |
+| `01-front`（正面 · Re Vermilion） | `re_1202f_orig.jpg`（无纯正面直拍）：圆弧红眉、较大额头黑药丸双头灯、深炭灰宽挺分体下裙、宽银贯通门框下延至底分隔左右红唇、圆拱渡り板 | 额头灯盒 `0.68×0.25 m` 比例协调、宽银贯通框下延分隔左右红唇、圆拱渡り板带铰链、深炭灰下裙外翼挺直利落、无居中白柱天线（心形标按红线略去） | **通过** |
+| `02-quarter`（3/4 · 同角度对齐 `re_1205.jpg`） | `re_1205.jpg`：赤红前围与乘务员门接深色缎面不锈钢车身，7 道白横条锐利分明，深灰直立外翼下裙 | 机位与 `re_1205.jpg` 贴近；深缎面不锈钢上 7 道哑光白条从底到顶全部清晰无眩光粘连；深灰直立下裙与连续红唇界线准确；乘务员门四边凹缝清晰 | **通过** |
+| `03-side` / `20-mid-side`（侧面） | RailFile `1211F`（橙色旧版，拼图水平翻转对齐车头朝右）：3 门、宽双格中窗、单幅端窗、7 道白横带、偏右深灰倒 L 天线 | 纵向比例精确；6 柱均清晰 7 道白横条、窗下侧墙平整光面无多余横条；仅中窗保留竖中梃与上横梁，端窗单幅；深灰 `cab_radio_antenna` 位于车头顶后侧 | **通过** |
+| `75-lamps-head` / `76-lamps-tail`（`4a`/`4b` 全前脸同构图） | `or_1202f_nara.jpg`、`tail_tsuruhashi.jpg`：完整前脸同时可见额头双头灯与修长低矮 7 格双色灯 | 同构图全前脸对比：顶部双头灯（头灯亮/尾灯熄）、内嵌 `快速急行 / 奈良` 锐利无镜像、下部修长熏黑灯带精准 7 条琥珀 / 正红发光，零双排零梳齿 | **通过** |
+| `09-seats` / `08-saloon` / `09b-wheelchair`（客室） | `saloon_seat.jpg`：橄榄绿长椅、靠背高度平顶低矮金属矩形隔板 + 弯曲立杆 + 横向回墙扶手 | 同角度对比：`09-seats` 已替换为低矮平顶合金/不锈钢隔板 + 弯曲立杆 + 回墙横杆，与实拍高度一致；`08-saloon` 拱壁海报无立杆遮挡；`09b-wheelchair` 轮椅区/SOS/灰优先席清晰 | **通过** |
+| `07-cab` / `30-panto` / `31-panto-m3` / `60-consist` | `cab.jpg`、RailFile `1211F` | TIMS 可读（含 `1202–1252` 与至 `近鉄奈良` 停站）、双圆表清晰、制动 L 柄朝内、2/3/5 号车受电弓折膝方向准确 | **通过** |
+| `orange/01-front`, `orange/02-quarter`, `orange/03-side`, `orange/12-crew-door` | `or_1212_front.jpg`、`or_1608_front.jpg`、RailFile `1211F` | 梯形橙色眉额收于不锈钢外角之内，驾驶室侧壁与乘务员门整洁无过包，下部橙条止于外立柱内侧，深灰宽挺下裙轮廓准确 | **通过** |
 
 代表图路径（4 张）：
-- `E:\Workteree\SENKIRO-evidence\2026-12-27\p4-fleet-hanshin-1000\plates\{01-front,02-quarter,03-side,08-saloon}.png`
+- `E:\Workteree\SENKIRO-evidence\2026-12-27\p4-fleet-hanshin-1000\plates\{01-front,02-quarter,03-side,09-seats}.png`
 
 ## 19. `hanshin-1000` 验收命令与真实退出码
 
 | 命令 | 退出码 | 结果 |
 |---|---:|---|
-| `art.ps1` + `FrameSheet`（default & `-Livery orange`） | 0 | 贴图与 `framesheet_hanshin1000.png`（全部 10 帧复核通过）生成成功 |
-| `build.py`（第 4 轮 Re Vermilion 6 车 + Orange `lead`/`mid`） | 0 | 6/6 Re Vermilion + 2/2 Orange 导出成功 |
-| `audit.py`（第 4 轮 6 车全量） | 0 | 6/6 OK（`lead`/`lead-rear` `width 2.7501, length 18.3797, cab_mfd 63/63`；`mid*` `width 2.7500, length 18.1800`；门扫掠、通道、玻璃射线全过） |
-| `pack.py`（`2026.12.27-2`，commit `05bb7e31`） | 0 | 6/6 打包并写入 `p4-fleet-d2.ts` |
-| Khronos `gltf-validator@2.0.0-dev.3.10`（`2026.12.27-2` 全部 6 `.glb`） | 0 | 6/6 `errors=0 warnings=0`（infos: 629/629/541/541/541/524） |
-| `node tools/fleet-lod/build.ts --series hanshin-1000 --version 2026.12.27-2` | 0 | 6/6 分级并更新 `p4-fleet-lod.ts`（已同步合入 `7878826f` 新规则） |
+| `art.ps1` + `FrameSheet`（default & `-Livery orange`） | 0 | 贴图与 `framesheet_hanshin1000.png` 生成成功（10 帧复核通过） |
+| `build.py`（第 5 轮 Re Vermilion 6 车 + Orange `lead`/`mid`） | 0 | 6/6 Re Vermilion + 2/2 Orange 导出成功 |
+| `audit.py`（第 5 轮 6 车全量） | 0 | 6/6 OK（`lead`/`lead-rear` `width 2.7501, length 18.3797, cab_mfd 63/63`；`mid*` `width 2.7500, length 18.1800`；门扫掠、通道、玻璃射线全过） |
+| `pack.py`（`2026.12.27-3`，commit `50afbb59`） | 0 | 6/6 打包并写入 `p4-fleet-d2.ts` |
+| Khronos `gltf-validator@2.0.0-dev.3.10`（`2026.12.27-3` 全部 6 `.glb`） | 0 | 6/6 `errors=0 warnings=0`（infos: 619/619/537/537/537/520） |
+| `node tools/fleet-lod/build.ts --series hanshin-1000 --version 2026.12.27-3` | 0 | 6/6 分级并更新 `p4-fleet-lod.ts`（基于 `7878826f` 新规则） |
 | `SENKIRO_PACKS_DIR=E:\Workteree\SENKIRO-packs` 下 `packages/rail-3d-assets` `npx vitest run` | 0 | **14/14 文件、447/447 用例通过，0 失败，0 跳过**（含 `p4-fleet-spec` 58/58、`p4-fleet-glb` 99/99、`p4-fleet-lod` 166/166） |
-| `pnpm check`（含 `biome check --write` 修复 JSON 格式化后复跑） | 0 | `biome check --error-on-warnings .`（1691 文件 0 错 0 警）+ 28/28 typecheck（12.315s） |
-| `pnpm build` | 0 | 28/28 build（11.686s） |
+| `pnpm check` | 0 | `biome check --error-on-warnings .`（1691 文件 0 错 0 警）+ 28/28 typecheck |
+| `pnpm build` | 0 | 28/28 build（11.433s） |
 
 ## 20. `hanshin-1000` 未核实 / 遗留说明
 
