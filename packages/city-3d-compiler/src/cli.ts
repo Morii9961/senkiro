@@ -146,6 +146,7 @@ async function main(): Promise<void> {
       const result = await compileCityPack({
         config,
         fetcher,
+        scratchDir: cacheDir,
         writer: new NodeFsPackWriter(outDir),
         checkpoints: new NodeFsCheckpointStore(outDir),
         scope: scopeOf(flags),

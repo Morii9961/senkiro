@@ -1,3 +1,7 @@
+import { p4FleetD1 } from './p4-fleet-d1.ts';
+import { p4FleetD2 } from './p4-fleet-d2.ts';
+import { p4FleetE2333000 } from './p4-fleet-e233-3000.ts';
+
 /**
  * Phase 4 trains. The GLBs live outside Git in the pack folder `p4-fleet/<series>/<version>/`.
  * Entries between the series markers are written by blender-src/p4-fleet/common/pack.py.
@@ -58,7 +62,7 @@ export const p4Fleet: Readonly<Record<string, P4FleetSeries>> = {
   // jr-east-e235-1000
   'jr-east-e235-1000': {
     packId: 'p4-fleet/jr-east-e235-1000',
-    version: '2026.12.26-1',
+    version: '2026.12.27-1',
     title: 'E235-1000, Yokosuka and Sobu Rapid Line, basic set F-01 as delivered in 2020',
     sources: [
       {
@@ -85,7 +89,7 @@ export const p4Fleet: Readonly<Record<string, P4FleetSeries>> = {
         title: 'Railfile, set F-01: side elevations of every car',
         url: 'https://railfile.jp/east/formation/2020/08/e235-1000_f-01b.html',
         license: 'observation only',
-        accessed: '2026-12-22',
+        accessed: '2026-12-26',
       },
       {
         title: 'Travel Watch, press preview of the Green cars',
@@ -118,15 +122,16 @@ export const p4Fleet: Readonly<Record<string, P4FleetSeries>> = {
       'Bogie centres of the Green cars (14.15 m): measured on the side elevation, +/- 0.05 m.',
       'Bogie centres 13.8 m, wheelbase 2.1 m and wheel 0.86 m: carried over from E235-000, not confirmed for the 1000 subseries.',
       'Door height and all window, stripe, roof and underfloor positions: side elevations at 60 px/m, 10 to 20 mm per reading.',
+      'Profiled side frames, suspended equipment, fittings and finishes estimated from F-01 sea-side elevations, 2020-08-19. Hidden faces, traction link, bolt counts and depths are illustrative.',
     ],
     cars: {
       lead: {
         file: 'lead.glb',
         number: 'クハE234-1001',
         position: 1,
-        bytes: 21349344,
-        sha256: 'ead8e1e647d9824cbedf0d1a1d4f48754354fe3f8c963179e83bd50dd339fc68',
-        triangles: 445867,
+        bytes: 21301416,
+        sha256: '3cc36b927de41b2b1dd4311de0552915dea1bacc54a19b25f11375baed1724fc',
+        triangles: 434315,
         bodyLengthM: 19.57,
         couplingLengthM: 20.0,
         bodyWidthM: 2.95,
@@ -225,9 +230,9 @@ export const p4Fleet: Readonly<Record<string, P4FleetSeries>> = {
         file: 'mid.glb',
         number: 'モハE234-1001',
         position: 9,
-        bytes: 20631936,
-        sha256: '24d799fd5781746be72ea9773c154721c505e5ea957c905eecea16f737e9bce2',
-        triangles: 394970,
+        bytes: 20586460,
+        sha256: '524940964fd37d2baa2bf4cdc485f40a1721eb257cda771c3e36e81c958c76b2',
+        triangles: 387170,
         bodyLengthM: 19.5,
         couplingLengthM: 20.0,
         bodyWidthM: 2.95,
@@ -305,9 +310,9 @@ export const p4Fleet: Readonly<Record<string, P4FleetSeries>> = {
         file: 'mid-pantograph.glb',
         number: 'モハE235-1001',
         position: 10,
-        bytes: 20796804,
-        sha256: 'c2c7e2da559e087581c9e351c8064dd8b004db320abe8e11e3796bc6eb28aa74',
-        triangles: 419722,
+        bytes: 20711968,
+        sha256: 'b727fbe59c6a03935db7ecf73d0f2e7144205c9789df4b403eabd4fee599281a',
+        triangles: 400654,
         bodyLengthM: 19.5,
         couplingLengthM: 20.0,
         bodyWidthM: 2.95,
@@ -386,9 +391,9 @@ export const p4Fleet: Readonly<Record<string, P4FleetSeries>> = {
         file: 'green-4.glb',
         number: 'サロE234-1001',
         position: 4,
-        bytes: 23021256,
-        sha256: '0a2a93c8af0707605dcb8764267ce4f740ef08ac9089109eb1d79c6c97e8e251',
-        triangles: 453898,
+        bytes: 22969428,
+        sha256: '9c48e56dda82f44e5313f4d61c188e32891666ad59c6819ec129ddd72696d952',
+        triangles: 443202,
         bodyLengthM: 20,
         couplingLengthM: 20.5,
         bodyWidthM: 2.9,
@@ -440,9 +445,9 @@ export const p4Fleet: Readonly<Record<string, P4FleetSeries>> = {
         file: 'green-5.glb',
         number: 'サロE235-1001',
         position: 5,
-        bytes: 23045688,
-        sha256: '6a12e314e21c0696e90b9726d3c455df28a0d647025d65b13cc5214a5c26c9b7',
-        triangles: 458482,
+        bytes: 22992460,
+        sha256: '10f7419883c9d4cd0a8aa74e1d463f8473e31d6182a695c42cb30ca3173adb1e',
+        triangles: 448162,
         bodyLengthM: 20,
         couplingLengthM: 20.5,
         bodyWidthM: 2.9,
@@ -2499,5 +2504,8 @@ export const p4Fleet: Readonly<Record<string, P4FleetSeries>> = {
     },
   },
   // end jr-east-e259
+  ...p4FleetD1,
+  ...p4FleetD2,
   // new series go above
+  ...p4FleetE2333000,
 };

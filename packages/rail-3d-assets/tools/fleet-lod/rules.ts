@@ -28,7 +28,7 @@ export const CONTRACT_NODES =
   /^(?:door_[LR]\d_[ab]|bogie_\w+|wheelset_\w+|sign_\w+|saloon_lcd_\w+|cab_\w+)$/;
 
 /** Parts of the saloon: seen from outside only through the windows. */
-export const INSIDE = /^(?:saloon_(?!lcd_)|tsurikawa|luggage_racks|toilet_|washroom_)/;
+export const INSIDE = /^(?:saloon_(?!lcd_)|tsurikawa|luggage_(?:racks|storage)|toilet_|washroom_)/;
 
 /** Outer skin with everything that sits flush in it. */
 export const SKIN =
@@ -57,7 +57,7 @@ export const RULES: Readonly<Record<LodLevel, LevelRule>> = {
     insideErrorM: 0.03,
     pruneM: 0.02,
     keep: /./,
-    drop: /^(?:tsurikawa|luggage_racks|saloon_(?!lcd_|floor|ceiling|benches|seats)|toilet_|washroom_)/,
+    drop: /^(?:tsurikawa|luggage_(?:racks|storage)|saloon_(?!lcd_|floor|ceiling|benches|seats)|toilet_|washroom_)/,
     doorsOpen: true,
     pictures: [
       [/_(?:decals|front)$/, 1024],
@@ -75,7 +75,7 @@ export const RULES: Readonly<Record<LodLevel, LevelRule>> = {
     insideErrorM: 0.06,
     pruneM: 0.07,
     keep: /^(?:body_shell|bogie_\w+|wheelset_\w+|sign_\w+|light_\w+)$/,
-    drop: /^(?:tsurikawa|luggage_racks|saloon_(?!floor|ceiling)|toilet_|washroom_|cab_(?:master|reverser|mfd|seat|partition_desk))/,
+    drop: /^(?:tsurikawa|luggage_(?:racks|storage)|saloon_(?!floor|ceiling)|toilet_|washroom_|cab_(?:master|reverser|mfd|seat|partition_desk))/,
     doorsOpen: false,
     pictures: [
       [/_(?:decals|front)$/, 512],

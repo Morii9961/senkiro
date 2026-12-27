@@ -758,6 +758,7 @@ function HubExplorer({
               route={route}
               graph={graph}
               operators={dataset.operators}
+              sources={dataset.sources}
               locale={locale}
               active={activeStep?.index ?? (activePlanStep ? activePlanStep.index : null)}
               stepFree={stepFree}
