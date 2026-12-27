@@ -1,0 +1,1253 @@
+{
+  "series": "keihan-8000",
+  "title": "Keihan 8000 series (set 8001F, 8 cars including double-decker 8801 and Premium Car 8551)",
+  "axes": "Metres. +Y up, +Z right, rail top Y=0, L is -Z. +X points towards car 1 (Demachiyanagi end). lead-rear (8051, car 8) has its cab at +X and is rotated 180 degrees about Y in a consist.",
+  "provenance": {
+    "official": "Gauge 1.435 m, coupling lengths 18.90 m (lead) / 18.70 m (intermediate), body width 2.78 m, full height 4.205 m, single-leaf 1.10 m sliding doors (2/side ordinary & DD, 1/side Premium Car), seat width 0.43 m / pitch 0.92 m, 4M4T formation (cars 1-8: 8000-8100-8500-8800-8750-8550-8150-8050) follow Keihan official page and Wikipedia (ja). KW-88/KW-88B bogie wheelbase 2.10 m and wheel diameter 0.86 m follow Rail Hobidas.",
+    "measured": "All door centres, window bay spans, side LED bezels, double-decker crescent lower curve, roof cowling, twin crossing-arm pantographs, HVAC fairings and Premium Car gold-stripe heights were measured on RailFile.jp 8001F full 8-car line-scan elevation (9244x378 px, calibrated at 60.04 px/m from inner car pitch 1122.8 px / 18.70 m). Front curved black mask, upper dual LEDs, rectangular headlights, chrome-bezelled lower tail lamps, box skirt and wipers were scaled from front_8051.jpg and quarter_8057.jpg.",
+    "colors": "Elegant Red (#a81016), Elegant Yellow (#dfbd18), Elegant Gold (#9e8826) and double-deck olive-gold crescent (#6e6036) cross-referenced between published sRGB values (#b90b00, #e8d105, #828502) and sunlit dd_side.jpg samples (#c24037, #c09841, #62533b), adjusted for AgX linear rendering."
+  },
+  "sources": [
+    {
+      "title": "Keihan Electric Railway, 8000 series vehicle page",
+      "url": "https://www.keihan.co.jp/traffic/railfan/vehicle/8000.html",
+      "license": "observation only",
+      "accessed": "2026-12-27"
+    },
+    {
+      "title": "Wikipedia (ja), Keihan 8000 series",
+      "url": "https://ja.wikipedia.org/wiki/%E4%BA%AC%E9%98%AA8000%E7%B3%BB%E9%9B%BB%E8%BB%8A",
+      "license": "CC BY-SA 4.0",
+      "accessed": "2026-12-27"
+    },
+    {
+      "title": "Rail Hobidas, KW-88 / KW-88B bogie (wheelbase 2100 mm, wheel 860 mm)",
+      "url": "https://rail.hobidas.com/bogie/archives/2008/07/kw88kw88b_8000.html",
+      "license": "facts only",
+      "accessed": "2026-12-27"
+    },
+    {
+      "title": "RailFile, set 8001F full 8-car line-scan elevation",
+      "url": "https://railfile.jp/keihan/formation/2024/04/8001f.html",
+      "license": "observation only",
+      "accessed": "2026-12-27"
+    },
+    {
+      "title": "Wikimedia Commons, File:Keihan Series8000-8051.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Keihan_Series8000-8051.jpg",
+      "license": "CC0",
+      "accessed": "2026-12-27"
+    },
+    {
+      "title": "Wikimedia Commons, File:The executive class car of the railcar train (48743682076).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:The_executive_class_car_of_the_railcar_train_(48743682076).jpg",
+      "license": "CC BY 2.0",
+      "accessed": "2026-12-27"
+    },
+    {
+      "title": "Wikimedia Commons, File:Keihan8551.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Keihan8551.jpg",
+      "license": "CC BY-SA 4.0",
+      "accessed": "2026-12-27"
+    },
+    {
+      "title": "Wikimedia Commons, File:Keihan 8059 cabin.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:Keihan_8059_cabin.JPG",
+      "license": "CC0",
+      "accessed": "2026-12-27"
+    },
+    {
+      "title": "Wikimedia Commons, File:Keihan Series8000-8109 Outside-LED.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Keihan_Series8000-8109_Outside-LED.jpg",
+      "license": "CC0",
+      "accessed": "2026-12-27"
+    }
+  ],
+  "estimated": [
+    "Bogie centres ±6.25 m (12.50 m span): measured from RailFile 8001F wheel dark bands (±6.20..±6.29 m, no published direct figure).",
+    "Floor height 1.15 m, ordinary roof crown 3.70 m, HVAC cowling height 4.05 m, double-decker floor heights 0.59 m (1F) / 2.15 m (2F) and crescent lower edge curve: measured on RailFile 8001F at 60.04 px/m (~20 mm uncertainty).",
+    "Pantograph contact height 5.10 m and centres ±6.10 m on cars 1 and 7: measured from RailFile 8001F dark base frames; folded height 4.205 m is published.",
+    "Front curved plan outline, black mask crescent sweep, headlight/taillight pod sizes, skirt pocket and brown analog driving desk depth: scaled from front_8051.jpg, quarter_8057.jpg and cab_8059.jpg (~20-30 mm uncertainty).",
+    "Ordinary car regular 特急 side LED and Premium Car reserved 1205号 side LED frames: synthesized on the measured 4.000:1 dot-matrix housing (128x32 and 160x40 square dots) because no straight-on ordinary 特急 side LED photo exists on Commons.",
+    "Underfloor cabinet layouts approximated from RailFile 8001F silhouette (no close-up individual box photos available). Corporate logos, dove/pigeon emblem and Premium Car commercial trademarks are strictly omitted."
+  ],
+  "attributions": [
+    {
+      "text": "Original geometry and textures modelled for this project. Photographs were used for observation only; none are included. No Keihan corporate logo, pigeon/dove Limited Express emblem, or Premium Car commercial marks are reproduced.",
+      "url": null,
+      "license": "AGPL-3.0-only"
+    }
+  ],
+  "mesh": {
+    "smoothAngleDeg": 38
+  },
+  "materials": {
+    "red": {
+      "paint": true,
+      "color": "a81016",
+      "metallic": 0.08,
+      "roughness": 0.24,
+      "clearcoat": 0.96,
+      "clearcoatRoughness": 0.05
+    },
+    "yellow": {
+      "paint": true,
+      "color": "dfbd18",
+      "metallic": 0.05,
+      "roughness": 0.26,
+      "clearcoat": 0.95,
+      "clearcoatRoughness": 0.05
+    },
+    "gold": {
+      "paint": true,
+      "color": "9e8826",
+      "metallic": 0.65,
+      "roughness": 0.3,
+      "clearcoat": 0.9,
+      "clearcoatRoughness": 0.06
+    },
+    "dd_arch": {
+      "paint": true,
+      "color": "7c6c3b",
+      "metallic": 0.22,
+      "roughness": 0.32,
+      "clearcoat": 0.89,
+      "clearcoatRoughness": 0.07
+    },
+    "mask": {
+      "paint": true,
+      "color": "0c0e11",
+      "metallic": 0.12,
+      "roughness": 0.18,
+      "clearcoat": 0.92,
+      "clearcoatRoughness": 0.06
+    },
+    "gold_lattice": {
+      "color": "ffffff",
+      "metallic": 0.68,
+      "roughness": 0.32,
+      "texture": true
+    },
+    "sash": {
+      "color": "cdd2d6",
+      "metallic": 0.62,
+      "roughness": 0.3
+    },
+    "lamp_glass": {
+      "color": "8d979a",
+      "metallic": 0,
+      "roughness": 0.05,
+      "alpha": 0.08
+    },
+    "head": {
+      "color": "ffffff",
+      "unlit": "8a949a",
+      "metallic": 0,
+      "roughness": 0.14,
+      "emission": 6.5,
+      "texture": true
+    },
+    "tail": {
+      "color": "6e181e",
+      "metallic": 0.18,
+      "roughness": 0.14
+    },
+    "skirt": {
+      "color": "686f76",
+      "metallic": 0.18,
+      "roughness": 0.46
+    },
+    "coupler": {
+      "color": "454648",
+      "metallic": 0.45,
+      "roughness": 0.6
+    },
+    "roof": {
+      "color": "7a7d80",
+      "metallic": 0.1,
+      "roughness": 0.7
+    },
+    "hvac": {
+      "color": "bdbeb8",
+      "metallic": 0.22,
+      "roughness": 0.5
+    },
+    "seam_light": {
+      "color": "9d9e9b",
+      "metallic": 0.1,
+      "roughness": 0.52
+    },
+    "seam_dark": {
+      "color": "222024",
+      "metallic": 0,
+      "roughness": 0.9
+    },
+    "insulator": {
+      "color": "dcdedb",
+      "metallic": 0,
+      "roughness": 0.3
+    },
+    "bogie": {
+      "color": "59524c",
+      "metallic": 0.2,
+      "roughness": 0.72
+    },
+    "bogie_light": {
+      "color": "7d746b",
+      "metallic": 0.15,
+      "roughness": 0.7
+    },
+    "wheel": {
+      "color": "4d443e",
+      "metallic": 0.38,
+      "roughness": 0.62
+    },
+    "service": {
+      "color": "5b5652",
+      "metallic": 0.2,
+      "roughness": 0.68
+    },
+    "graphite": {
+      "color": "323134",
+      "metallic": 0.3,
+      "roughness": 0.62
+    },
+    "cast": {
+      "color": "525052",
+      "metallic": 0.42,
+      "roughness": 0.6
+    },
+    "decals": {
+      "color": "ffffff",
+      "metallic": 0,
+      "roughness": 0.38,
+      "texture": true,
+      "alphaClip": true,
+      "flatSpecular": true
+    },
+    "wood_dark": {
+      "color": "ffffff",
+      "metallic": 0,
+      "roughness": 0.38,
+      "texture": true,
+      "uvScale": 0.55
+    },
+    "velour": {
+      "color": "ffffff",
+      "metallic": 0,
+      "roughness": 0.95,
+      "texture": true,
+      "uvScale": 4
+    },
+    "velour_prem": {
+      "color": "ffffff",
+      "metallic": 0,
+      "roughness": 0.95,
+      "texture": true,
+      "uvScale": 4
+    },
+    "head_red": {
+      "color": "cc3044",
+      "metallic": 0,
+      "roughness": 0.65
+    },
+    "hoop_red": {
+      "color": "d44828",
+      "metallic": 0.08,
+      "roughness": 0.35
+    },
+    "headcloth": {
+      "color": "e6dfc8",
+      "metallic": 0,
+      "roughness": 0.9
+    },
+    "chrome": {
+      "color": "e8ecee",
+      "metallic": 0.96,
+      "roughness": 0.13
+    },
+    "floor": {
+      "color": "ffffff",
+      "metallic": 0,
+      "roughness": 0.44,
+      "texture": true,
+      "uvScale": 1
+    },
+    "carpet_dd": {
+      "color": "ffffff",
+      "metallic": 0,
+      "roughness": 0.94,
+      "texture": true,
+      "uvScale": 1.2
+    },
+    "carpet_prem": {
+      "color": "ffffff",
+      "metallic": 0,
+      "roughness": 0.94,
+      "texture": true,
+      "uvScale": 1.1
+    },
+    "aisle_prem": {
+      "color": "ffffff",
+      "metallic": 0,
+      "roughness": 0.9,
+      "texture": true,
+      "uvScale": 1
+    },
+    "curtain": {
+      "color": "ffffff",
+      "metallic": 0.04,
+      "roughness": 0.88,
+      "texture": true,
+      "uvScale": 2
+    },
+    "blind": {
+      "color": "c4a550",
+      "metallic": 0.04,
+      "roughness": 0.86
+    },
+    "ivory": {
+      "color": "ebeae4",
+      "metallic": 0.02,
+      "roughness": 0.44
+    },
+    "ceiling": {
+      "color": "f2f2ee",
+      "metallic": 0.02,
+      "roughness": 0.42
+    },
+    "cove_light": {
+      "color": "fff5e4",
+      "metallic": 0,
+      "roughness": 0.45,
+      "emission": 2.6
+    },
+    "lamp": {
+      "color": "fbfcff",
+      "metallic": 0,
+      "roughness": 0.45,
+      "emission": 3.8
+    },
+    "lens": {
+      "color": "f8f5ed",
+      "metallic": 0,
+      "roughness": 0.24,
+      "alpha": 0.72
+    },
+    "lens_rim": {
+      "color": "d5d5d0",
+      "metallic": 0.1,
+      "roughness": 0.4
+    },
+    "vane": {
+      "color": "d4d6d8",
+      "metallic": 0.5,
+      "roughness": 0.36
+    },
+    "speckle": {
+      "color": "888a8c",
+      "metallic": 0.1,
+      "roughness": 0.8
+    },
+    "belt": {
+      "color": "d8d8d6",
+      "metallic": 0,
+      "roughness": 0.75
+    },
+    "strap": {
+      "color": "b42434",
+      "metallic": 0,
+      "roughness": 0.42
+    },
+    "glass_door": {
+      "color": "202f30",
+      "metallic": 0.1,
+      "roughness": 0.06,
+      "alpha": 0.3
+    },
+    "skirting": {
+      "color": "686a6e",
+      "metallic": 0.4,
+      "roughness": 0.48
+    },
+    "desk_brown": {
+      "color": "6e472d",
+      "metallic": 0.04,
+      "roughness": 0.48
+    },
+    "desk_dark": {
+      "color": "202226",
+      "metallic": 0.15,
+      "roughness": 0.45
+    },
+    "bezel": {
+      "color": "1d1f23",
+      "metallic": 0.12,
+      "roughness": 0.32
+    },
+    "lever": {
+      "color": "8f9aa0",
+      "metallic": 0.35,
+      "roughness": 0.4
+    },
+    "grip_black": {
+      "color": "0e0f12",
+      "metallic": 0.05,
+      "roughness": 0.28
+    },
+    "switch_white": {
+      "color": "e6e5de",
+      "metallic": 0,
+      "roughness": 0.4
+    },
+    "cabfloor": {
+      "color": "505256",
+      "metallic": 0,
+      "roughness": 0.72
+    },
+    "speed": {
+      "color": "ffffff",
+      "metallic": 0,
+      "roughness": 0.22,
+      "emission": 0.35,
+      "texture": true
+    },
+    "monitor": {
+      "color": "ffffff",
+      "metallic": 0,
+      "roughness": 0.22,
+      "emission": 0.35,
+      "texture": true
+    },
+    "front_type": {
+      "color": "ffffff",
+      "metallic": 0,
+      "roughness": 0.4,
+      "emission": 1.6,
+      "texture": true,
+      "flatSpecular": true
+    },
+    "front_dest": {
+      "color": "ffffff",
+      "metallic": 0,
+      "roughness": 0.4,
+      "emission": 1.6,
+      "texture": true,
+      "flatSpecular": true
+    },
+    "side_dest": {
+      "color": "ffffff",
+      "metallic": 0,
+      "roughness": 0.4,
+      "emission": 1.6,
+      "texture": true,
+      "flatSpecular": true
+    },
+    "side_led": {
+      "color": "ffffff",
+      "metallic": 0,
+      "roughness": 0.4,
+      "emission": 1.6,
+      "texture": true,
+      "flatSpecular": true
+    },
+    "lcd_info": {
+      "color": "ffffff",
+      "metallic": 0,
+      "roughness": 0.22,
+      "emission": 1.0,
+      "texture": true
+    },
+    "lcd_premium": {
+      "color": "ffffff",
+      "metallic": 0,
+      "roughness": 0.2,
+      "emission": 1.0,
+      "texture": true
+    },
+    "poster1": { "color": "ffffff", "metallic": 0, "roughness": 0.55, "texture": true },
+    "poster2": { "color": "ffffff", "metallic": 0, "roughness": 0.55, "texture": true },
+    "poster3": { "color": "ffffff", "metallic": 0, "roughness": 0.55, "texture": true }
+  },
+  "defaults": {
+    "couplingLength": 18.7,
+    "body": {
+      "rear": -9.12,
+      "front": 9.12,
+      "width": 2.78,
+      "inset": 0.0795,
+      "wall": [0.95, 3.39],
+      "glazing": {
+        "z": 1.4698,
+        "frame": {
+          "material": "frit",
+          "w": 0.026,
+          "t": 0.004,
+          "seal": 0.007,
+          "inner": "alloy"
+        }
+      },
+      "skin": { "z": 1.467, "t": 0.005 },
+      "lining": { "material": "ivory", "z": 1.35, "t": 0.025, "low": 1.13 },
+      "finishes": {
+        "main": [["yellow", 0.95, 1.74], ["gold", 1.74, 1.82], ["red", 1.82, 3.39]],
+        "premium": [["red", 0.95, 3.39]]
+      },
+      "beads": { "main": [] },
+      "slabs": [
+        ["graphite", 1.028, 0.16, 2.58, 0.03],
+        ["floor", 1.122, 0.014, 2.66, 0],
+        ["ceiling", 3.55, 0.02, 1.5, 0]
+      ],
+      "eave": [[3.39, 1.4681], [3.47, 1.43], [3.54, 1.34], [3.61, 1.15], [3.66, 0.94], [3.69, 0.8]],
+      "eaveSkin": "red",
+      "crown": { "y": 3.74, "drop": 0.05, "half": 0.8 },
+      "roofInner": [[3.39, 1.34], [3.47, 1.24], [3.57, 1.04], [3.63, 0.78], [3.65, 0.2]],
+      "rails": [["graphite", 0.99, 1.36, 0.08, 0.09, 0.01]],
+      "sills": []
+    },
+    "doors": {
+      "kind": "single",
+      "leaf": 1.1,
+      "height": 1.85,
+      "centerY": 2.0625,
+      "recess": 0.025,
+      "trim": false,
+      "glass": {
+        "w": 0.76,
+        "h": 0.94,
+        "y": 2.41,
+        "r": 0.055,
+        "frame": { "material": "frit", "w": 0.022, "t": 0.004, "seal": 0.006 },
+        "inside": { "material": "alloy", "w": 0.018 }
+      },
+      "skin": { "material": "red", "uv": "none" },
+      "core": "alloy",
+      "inner": "wood_dark",
+      "corner": "red",
+      "bands": [["yellow", 0.95, 1.74], ["gold", 1.74, 1.82]],
+      "leafLabels": [],
+      "kick": { "y1": 1.27, "material": "inox" },
+      "frame": "painted",
+      "opening": [0.55, 2.985, 1.125, 0.032],
+      "openingR": 0.06,
+      "jambMaterial": "red",
+      "sill": { "material": "sash", "y": 1.118, "w": 1.08, "h": 0.028, "t": 0.008 },
+      "portal": "plain",
+      "floor": 1.15,
+      "threshold": [1.262, 1.379],
+      "post": { "material": "ivory", "w": 0.065, "z": 1.335, "d": 0.04, "r": 0.01 },
+      "header": {
+        "bottom": 2.975,
+        "w": 1.32,
+        "material": "ivory",
+        "section": [[2.975, 1.379], [2.975, 1.3], [3.01, 1.285], [3.29, 1.285], [3.29, 1.379]],
+        "strips": [["alloy", 2.99, 1.29, 0.02, 0.024]],
+        "housings": [
+          {
+            "node": "saloon_lcd_door",
+            "material": "lcd_info",
+            "shell": "wood_dark",
+            "sides": "L",
+            "doors": [0],
+            "dx": 0.0,
+            "w": 0.44,
+            "h": 0.258,
+            "y": 3.128,
+            "z": 1.04,
+            "tilt": 0.12,
+            "frame": 0.02,
+            "depth": 0.01,
+            "back": 0.14
+          }
+        ]
+      }
+    },
+    "sideSign": [
+      {
+        "x": { "L": [0.5], "R": [0.5] },
+        "y": 3.17,
+        "z": 1.4706,
+        "w": 0.74,
+        "h": 0.185,
+        "r": 0.025,
+        "material": "side_dest",
+        "node": "sign_dest_side_"
+      }
+    ],
+    "gangway": {
+      "lining": "ivory",
+      "outer": "red",
+      "frame": true,
+      "endPlate": "red",
+      "post": 0.11,
+      "lintel": [3.24, 1.35, 3.39],
+      "bulkhead": [2.2, 2.18, 0.96, 0.92],
+      "fittings": []
+    },
+    "bogies": {
+      "type": "bolster",
+      "centers": [-6.25, 6.25],
+      "wheelbase": 2.1,
+      "wheel": 0.86,
+      "gauge": 1.435,
+      "frameZ": 1.02,
+      "linkSide": "outer",
+      "bracket": "bogie_light",
+      "wheelMaterial": "wheel"
+    },
+    "hvac": [
+      {
+        "type": "vault",
+        "node": "hvac_center",
+        "x": 0.0,
+        "length": 8.95,
+        "half": 0.76,
+        "spring": 3.8,
+        "crest": 4.045,
+        "base": 3.7,
+        "material": "hvac",
+        "taper": 0.08,
+        "plates": [[-4.35, -1.6, "hvac"], [-1.5, 1.5, "hvac"], [1.6, 4.35, "hvac"]],
+        "plateIn": 0.05,
+        "grids": [
+          { "x": -3.0, "w": 1.8, "z": [0.3, 0.62], "cols": 18, "rows": 6 },
+          { "x": 0.0, "w": 2.1, "z": [0.3, 0.62], "cols": 20, "rows": 6 },
+          { "x": 3.0, "w": 1.8, "z": [0.3, 0.62], "cols": 18, "rows": 6 }
+        ],
+        "seams": [-1.55, 1.55],
+        "lugs": [-3.8, -1.5, 1.5, 3.8]
+      }
+    ],
+    "roof": {
+      "fittings": []
+    },
+    "underfloor": {
+      "cabinets": {
+        "L": [
+          [-3.2, 2.2, 0.56, 1.06, 3, "horizontal", "service"],
+          [-0.6, 2.0, 0.58, 1.08, 3, "sealed", "service"],
+          [2.1, 2.1, 0.54, 1.05, 3, "horizontal", "service"]
+        ],
+        "R": [
+          [-3.0, 2.1, 0.54, 1.05, 3, "sealed", "service"],
+          [0.0, 2.4, 0.58, 1.08, 4, "horizontal", "service"],
+          [2.8, 1.8, 0.52, 1.04, 2, "sealed", "service"]
+        ]
+      },
+      "tanks": [[-4.55, -3.9, 0.62, -0.78, 0.22], [3.6, 4.45, 0.62, 0.78, 0.22]]
+    },
+    "saloon": {
+      "kit": "transverse",
+      "floorY": 1.15,
+      "wallZ": 1.268,
+      "seat": {
+        "width": 0.9,
+        "depth": 0.52,
+        "height": 0.43,
+        "backTop": 1.04,
+        "backT": 0.095,
+        "lean": 0.1,
+        "wallGap": 0.02,
+        "plain": "velour",
+        "pattern": "velour",
+        "edge": 0.05,
+        "middle": 0.03,
+        "uv": 4,
+        "rest": {
+          "top": 1.15,
+          "w": 0.34,
+          "t": 0.08,
+          "cover": 0.36,
+          "material": "head_red",
+          "hem": 0.03
+        },
+        "arm": {
+          "t": 0.042,
+          "band": "alloy",
+          "cap": "graphite",
+          "capL": 0.34,
+          "panel": [[-0.2, 0.34], [0.2, 0.34], [0.2, 0.6], [-0.2, 0.6]]
+        },
+        "pedestal": { "material": "graphite", "r": 0.065 }
+      },
+      "rows": [
+        { "x": -3.6, "dir": 1 },
+        { "x": -2.68, "dir": 1 },
+        { "x": -1.76, "dir": 1 },
+        { "x": -0.84, "dir": 1 },
+        { "x": 0.08, "dir": 1 },
+        { "x": 1.0, "dir": 1 },
+        { "x": 1.92, "dir": 1 },
+        { "x": 2.84, "dir": 1 },
+        { "x": 3.76, "dir": 1 }
+      ],
+      "bench": {
+        "material": "velour",
+        "pitch": 0.46,
+        "depth": 0.5,
+        "height": 0.43,
+        "backTop": 0.96,
+        "end": { "bottom": 0.25, "top": 0.85, "depth": 0.52, "t": 0.045, "frame": "inox" }
+      },
+      "benches": [
+        { "side": "L", "from": -8.75, "seats": 6, "arms": "front" },
+        { "side": "R", "from": -8.75, "seats": 6, "arms": "front" },
+        { "side": "L", "from": 6.0, "seats": 6, "arms": "rear" },
+        { "side": "R", "from": 6.0, "seats": 6, "arms": "rear" }
+      ],
+      "floor": {
+        "from": -9.05,
+        "to": 9.05,
+        "uv": 1.0,
+        "skirting": { "material": "skirting", "h": 0.09 },
+        "skirtSpans": [[-8.95, -5.75], [-4.45, 4.45], [5.75, 8.95]]
+      },
+      "cornice": {
+        "material": "ivory",
+        "section": [[2.96, 1.268], [3.04, 1.2], [3.16, 1.12], [3.26, 1.04]]
+      },
+      "ceiling": {
+        "from": -8.95,
+        "to": 8.95,
+        "panels": 8,
+        "y": 3.41,
+        "edge": 1.04,
+        "slot": 0.72,
+        "duct": 0.28,
+        "vanes": 7,
+        "cove": [[3.26, 1.04], [3.34, 0.92], [3.4, 0.8]],
+        "glow": { "y": 3.38, "z": 0.62, "h": 0.025, "w": 0.11 },
+        "lens": {
+          "x": [-6.0, -3.0, 0.0, 3.0, 6.0],
+          "w": 0.8,
+          "y": 3.24,
+          "rise": 0.04,
+          "sag": 0.02,
+          "z": 1.06,
+          "d": 0.08
+        }
+      },
+      "rack": { "y": 1.82, "front": 0.96, "t": 0.026, "cheek": 0.24, "material": "inox" },
+      "racks": [[-8.6, -5.9, "LR"], [-4.2, 4.2, "LR"], [5.9, 8.6, "LR"]],
+      "straps": {
+        "y": 1.65,
+        "z": 0.96,
+        "pitch": 0.36,
+        "drop": 0.22,
+        "hang": 0.35,
+        "ring": 0.042,
+        "spans": [[-8.5, -6.0], [6.0, 8.5]]
+      },
+      "trim": { "w": 0.03, "low": 0.72, "joints": [-4.4, 0.0, 4.4] },
+      "frames": [
+        { "side": "L", "x": -7.4, "y": 1.5, "w": 0.44, "h": 0.31, "material": "poster1" },
+        { "side": "R", "x": 7.4, "y": 1.5, "w": 0.44, "h": 0.31, "material": "poster2" }
+      ],
+      "ends": [
+        {
+          "end": -1,
+          "depth": 0.1,
+          "material": "ivory",
+          "half": 0.39,
+          "top": 2.26,
+          "doorTop": 1.92,
+          "window": { "z": 0.84, "y": 1.24, "w": 0.48, "h": 0.86 },
+          "leaf": { "y": 1.18, "w": 0.34, "h": 0.96 }
+        },
+        {
+          "end": 1,
+          "depth": 0.1,
+          "material": "ivory",
+          "half": 0.39,
+          "top": 2.26,
+          "doorTop": 1.92,
+          "window": { "z": 0.84, "y": 1.24, "w": 0.48, "h": 0.86 },
+          "leaf": { "y": 1.18, "w": 0.34, "h": 0.96 }
+        }
+      ]
+    },
+    "audit": {
+      "steel": false,
+      "length": 18.24,
+      "flange": 0.027,
+      "contactHeight": 5.1,
+      "clear": [[[-8.5, 1.3, -0.26], [8.5, 2.85, 0.26]]],
+      "glazing": [[-1.3, 2.3], [-7.2, 2.3], [7.2, 2.3]]
+    }
+  },
+  "groups": {
+    "lead-common": {
+      "couplingLength": 18.9,
+      "body": { "front": 8.86 },
+      "doors": { "x": [5.05, -5.1], "slide": [1, -1] },
+      "nose": {
+        "foot": 0.95,
+        "top": 3.4,
+        "roofEnd": 8.86,
+        "plan": [[0.0, 9.18], [0.65, 9.15], [1.12, 9.06], [1.32, 8.95], [1.39, 8.86]],
+        "door": {
+          "half": 0.39,
+          "y0": 1.4,
+          "y1": 3.0,
+          "winW": 0.56,
+          "winY0": 1.98,
+          "winY1": 2.9,
+          "handle": [0.3, 1.92]
+        },
+        "window": {
+          "outline": [
+            [0.54, 1.92, 0.08],
+            [1.24, 1.92, 0.08],
+            [1.24, 2.92, 0.08],
+            [0.54, 2.92, 0.08]
+          ]
+        },
+        "headlight": { "z": 0.94, "y": 3.12, "w": 0.24, "h": 0.11 },
+        "taillight": { "z": 0.92, "y": 1.38, "w": 0.26, "h": 0.1 },
+        "signs": [
+          {
+            "node": "sign_type_front",
+            "material": "front_type",
+            "z": 0.36,
+            "y": 3.12,
+            "w": 0.56,
+            "h": 0.195,
+            "r": 0.02
+          },
+          {
+            "node": "sign_dest_front",
+            "material": "front_dest",
+            "z": -0.34,
+            "y": 3.12,
+            "w": 0.64,
+            "h": 0.195,
+            "r": 0.02
+          }
+        ],
+        "number": { "z": 0.88, "y": 1.72, "w": 0.42, "h": 0.11, "rect": [0, 0, 1024, 320] },
+        "skirt": { "x": 9.1 },
+        "coupler": { "face": 9.38, "y": 0.72 }
+      },
+      "crewDoor": {
+        "type": "painted",
+        "x": 8.45,
+        "w": 0.52,
+        "y0": 1.0,
+        "y1": 2.98,
+        "rails": [1.3, 2.28],
+        "handle": [-0.17, 1.78],
+        "sill": "sash"
+      },
+      "cab": { "partition": { "x": 7.62 } },
+      "sides": {
+        "L": [
+          {
+            "from": -9.12,
+            "to": -5.65,
+            "panes": [
+              { "x": -7.795, "w": 2.05, "y": 2.455, "h": 0.95, "r": 0.05 },
+              { "x": -6.425, "w": 0.69, "y": 2.455, "h": 0.95, "r": 0.05, "open": true }
+            ]
+          },
+          {
+            "from": -4.55,
+            "to": 4.5,
+            "panes": [
+              {
+                "x": -2.05,
+                "w": 4.0,
+                "y": 2.455,
+                "h": 0.95,
+                "r": 0.05,
+                "bars": [
+                  [0.0, 0.045, 0.015, "frit"],
+                  [-1.33, 0.04, 0.015, "frit"],
+                  [1.33, 0.04, 0.015, "frit"]
+                ],
+                "blinds": [[-1.7, 0.24, 0.94], [1.7, 0.24, 0.94]]
+              },
+              {
+                "x": 2.05,
+                "w": 3.96,
+                "y": 2.455,
+                "h": 0.95,
+                "r": 0.05,
+                "bars": [
+                  [0.0, 0.045, 0.015, "frit"],
+                  [-1.32, 0.04, 0.015, "frit"],
+                  [1.32, 0.04, 0.015, "frit"]
+                ],
+                "blinds": [[1.7, 0.24, 0.94]]
+              }
+            ]
+          },
+          {
+            "from": 5.6,
+            "to": 8.86,
+            "panes": [
+              { "x": 6.36, "w": 0.72, "y": 2.455, "h": 0.95, "r": 0.05, "open": true },
+              { "x": 7.28, "w": 1.12, "y": 2.455, "h": 0.95, "r": 0.05 },
+              { "x": 8.45, "w": 0.34, "y": 2.45, "h": 0.66, "r": 0.04 }
+            ]
+          }
+        ],
+        "R": "L"
+      },
+      "pocketWindows": [
+        { "x0": -6.77, "x1": -6.08, "y": 2.455, "h": 0.95 },
+        { "x0": 6.0, "x1": 6.72, "y": 2.455, "h": 0.95 }
+      ],
+      "saloon": {
+        "rows": [
+          { "x": -3.6, "dir": 1 },
+          { "x": -2.68, "dir": 1 },
+          { "x": -1.76, "dir": 1 },
+          { "x": -0.84, "dir": 1 },
+          { "x": 0.08, "dir": 1 },
+          { "x": 1.0, "dir": 1 },
+          { "x": 1.92, "dir": 1 },
+          { "x": 2.84, "dir": 1 },
+          { "x": 3.76, "dir": 1 },
+          { "x": 6.18, "dir": 1 },
+          { "x": 7.05, "dir": 1 }
+        ],
+        "benches": [
+          { "side": "L", "from": -8.75, "seats": 6, "arms": "front" },
+          { "side": "R", "from": -8.75, "seats": 6, "arms": "front" }
+        ],
+        "racks": [[-8.6, -5.9, "LR"], [-4.2, 4.2, "LR"]],
+        "straps": {
+          "y": 1.65,
+          "z": 0.96,
+          "pitch": 0.36,
+          "drop": 0.22,
+          "hang": 0.35,
+          "ring": 0.042,
+          "spans": [[-8.5, -6.0]]
+        },
+        "ceiling": { "to": 7.5 },
+        "floor": { "to": 7.55, "skirtSpans": [[-8.95, -5.75], [-4.45, 4.45], [5.75, 7.55]] },
+        "ends": [
+          {
+            "end": -1,
+            "depth": 0.1,
+            "material": "ivory",
+            "half": 0.39,
+            "top": 2.26,
+            "doorTop": 1.92,
+            "window": { "z": 0.84, "y": 1.24, "w": 0.48, "h": 0.86 },
+            "leaf": { "y": 1.18, "w": 0.34, "h": 0.96 }
+          }
+        ]
+      },
+      "audit": {
+        "steel": false,
+        "length": 18.303,
+        "flange": 0.027,
+        "contactHeight": 5.1,
+        "clear": [[[-8.5, 1.3, -0.26], [7.2, 2.85, 0.26]]],
+        "glazing": [[-1.3, 2.3], [-7.2, 2.3], [7.25, 2.3]],
+        "screens": [
+          {
+            "node": "cab_mfd_left",
+            "eye": [7.96, 2.52, -0.86],
+            "center": [8.515, 2.045, -0.98],
+            "right": [0, 0, 1],
+            "up": [0.257, 0.966, 0],
+            "w": 0.12,
+            "h": 0.12
+          },
+          {
+            "node": "cab_mfd_right",
+            "eye": [7.96, 2.52, -0.86],
+            "center": [8.515, 2.045, -0.74],
+            "right": [0, 0, 1],
+            "up": [0.257, 0.966, 0],
+            "w": 0.12,
+            "h": 0.12
+          }
+        ]
+      }
+    },
+    "mid-common": {
+      "doors": { "x": [5.1, -5.1], "slide": [1, -1] },
+      "sides": {
+        "L": [
+          {
+            "from": -9.12,
+            "to": -5.65,
+            "panes": [
+              { "x": -7.83, "w": 2.12, "y": 2.455, "h": 0.95, "r": 0.05 },
+              { "x": -6.46, "w": 0.62, "y": 2.455, "h": 0.95, "r": 0.05, "open": true }
+            ]
+          },
+          {
+            "from": -4.55,
+            "to": 4.55,
+            "panes": [
+              {
+                "x": -2.08,
+                "w": 4.02,
+                "y": 2.455,
+                "h": 0.95,
+                "r": 0.05,
+                "bars": [
+                  [0.0, 0.045, 0.015, "frit"],
+                  [-1.34, 0.04, 0.015, "frit"],
+                  [1.34, 0.04, 0.015, "frit"]
+                ]
+              },
+              {
+                "x": 2.08,
+                "w": 4.02,
+                "y": 2.455,
+                "h": 0.95,
+                "r": 0.05,
+                "bars": [
+                  [0.0, 0.045, 0.015, "frit"],
+                  [-1.34, 0.04, 0.015, "frit"],
+                  [1.34, 0.04, 0.015, "frit"]
+                ]
+              }
+            ]
+          },
+          {
+            "from": 5.65,
+            "to": 9.12,
+            "panes": [
+              { "x": 6.46, "w": 0.62, "y": 2.455, "h": 0.95, "r": 0.05, "open": true },
+              { "x": 7.83, "w": 2.12, "y": 2.455, "h": 0.95, "r": 0.05 }
+            ]
+          }
+        ],
+        "R": "L"
+      },
+      "pocketWindows": [
+        { "x0": -6.77, "x1": -6.15, "y": 2.455, "h": 0.95 },
+        { "x0": 6.15, "x1": 6.77, "y": 2.455, "h": 0.95 }
+      ]
+    }
+  },
+  "cars": {
+    "lead": {
+      "file": "lead.glb",
+      "number": "8001",
+      "position": 1,
+      "group": "lead-common",
+      "keihanPanto": { "centers": [6.1, -6.1], "contact": 5.1 },
+      "sideDecals": {
+        "numRect": [0, 1280, 512, 210],
+        "carNoRect": [0, 1792, 256, 256],
+        "markerX": 5.8
+      },
+      "nose": { "number": { "rect": [0, 0, 1024, 320] } },
+      "bogies": { "motors": true },
+      "audit": { "steel": false, "length": 18.303 }
+    },
+    "mid-siv": {
+      "file": "mid-siv.glb",
+      "number": "8101",
+      "position": 2,
+      "group": "mid-common",
+      "sideDecals": {
+        "numRect": [1024, 1280, 512, 210],
+        "carNoRect": [256, 1792, 256, 256],
+        "markerX": 6.0
+      },
+      "bogies": { "motors": true },
+      "audit": { "steel": false, "length": 18.24 }
+    },
+    "mid": {
+      "file": "mid.glb",
+      "number": "8501",
+      "position": 3,
+      "group": "mid-common",
+      "sideDecals": {
+        "numRect": [1536, 1280, 512, 210],
+        "carNoRect": [512, 1792, 256, 256],
+        "markerX": 6.0
+      },
+      "bogies": { "motors": false },
+      "audit": { "steel": false, "length": 18.24 }
+    },
+    "dd": {
+      "file": "dd.glb",
+      "number": "8801",
+      "position": 4,
+      "body": { "spans": [[-9.12, -4.6], [4.6, 9.12]] },
+      "doors": {
+        "x": [5.5, -5.5],
+        "slide": [1, -1],
+        "header": { "housings": [] }
+      },
+      "sideSign": [
+        {
+          "x": { "L": [7.5], "R": [7.5] },
+          "y": 3.17,
+          "z": 1.4706,
+          "w": 0.74,
+          "h": 0.185,
+          "r": 0.025,
+          "material": "side_dest",
+          "node": "sign_dest_side_"
+        }
+      ],
+      "sides": {
+        "L": [
+          {
+            "from": -9.12,
+            "to": -6.05,
+            "panes": [
+              { "x": -8.055, "w": 1.77, "y": 2.455, "h": 0.95, "r": 0.05 },
+              { "x": -6.815, "w": 0.71, "y": 2.455, "h": 0.95, "r": 0.05, "open": true }
+            ]
+          },
+          { "from": -4.95, "to": -4.6, "panes": [] },
+          { "from": 4.6, "to": 4.95, "panes": [] },
+          {
+            "from": 6.05,
+            "to": 9.12,
+            "panes": [
+              { "x": 6.815, "w": 0.71, "y": 2.455, "h": 0.95, "r": 0.05, "open": true },
+              { "x": 8.055, "w": 1.77, "y": 2.455, "h": 0.95, "r": 0.05 }
+            ]
+          }
+        ],
+        "R": "L"
+      },
+      "pocketWindows": [
+        { "x0": -7.17, "x1": -6.46, "y": 2.455, "h": 0.95 },
+        { "x0": 6.46, "x1": 7.17, "y": 2.455, "h": 0.95 }
+      ],
+      "hvac": [],
+      "ddSpec": { "numRect": [0, 1536, 512, 210], "carNoRect": [768, 1792, 256, 256] },
+      "bogies": { "motors": false },
+      "audit": {
+        "steel": false,
+        "length": 18.24,
+        "flange": 0.027,
+        "clear": [[[-8.5, 1.3, -0.26], [-6.1, 2.85, 0.26]], [[6.1, 1.3, -0.26], [8.5, 2.85, 0.26]]],
+        "glazing": [[0.45, 1.56], [0.85, 2.9], [7.7, 2.3]]
+      }
+    },
+    "premium": {
+      "file": "premium.glb",
+      "number": "8551",
+      "position": 6,
+      "body": {
+        "finishes": { "main": [["red", 0.95, 3.39]] }
+      },
+      "doors": {
+        "x": [5.0],
+        "slide": [1],
+        "header": { "housings": [] }
+      },
+      "sideSign": [
+        {
+          "x": { "L": [-1.6], "R": [-1.6] },
+          "y": 3.25,
+          "z": 1.4706,
+          "w": 0.64,
+          "h": 0.16,
+          "r": 0.02,
+          "material": "side_led",
+          "node": "sign_dest_side_"
+        }
+      ],
+      "sides": {
+        "L": [
+          {
+            "from": -9.12,
+            "to": 4.45,
+            "panes": [
+              {
+                "x": -5.6,
+                "w": 6.4,
+                "y": 2.455,
+                "h": 0.95,
+                "r": 0.05,
+                "bars": [
+                  [-1.6, 0.04, 0.015, "frit"],
+                  [0.0, 0.04, 0.015, "frit"],
+                  [1.6, 0.04, 0.015, "frit"]
+                ]
+              },
+              {
+                "x": 0.76,
+                "w": 6.14,
+                "y": 2.455,
+                "h": 0.95,
+                "r": 0.05,
+                "bars": [
+                  [-1.53, 0.04, 0.015, "frit"],
+                  [0.0, 0.04, 0.015, "frit"],
+                  [1.53, 0.04, 0.015, "frit"]
+                ]
+              }
+            ]
+          },
+          {
+            "from": 5.55,
+            "to": 9.12,
+            "panes": [
+              { "x": 6.33, "w": 0.68, "y": 2.455, "h": 0.95, "r": 0.05, "open": true },
+              { "x": 7.7, "w": 2.06, "y": 2.455, "h": 0.95, "r": 0.05 }
+            ]
+          }
+        ],
+        "R": "L"
+      },
+      "pocketWindows": [{ "x0": 5.99, "x1": 6.67, "y": 2.455, "h": 0.95 }],
+      "premiumSpec": { "numRect": [1536, 1536, 512, 210], "carNoRect": [1280, 1792, 256, 256] },
+      "bogies": { "motors": false },
+      "audit": {
+        "steel": false,
+        "length": 18.24,
+        "flange": 0.027,
+        "clear": [[[-8.5, 1.3, -0.22], [3.8, 2.85, 0.3]]],
+        "glazing": [[-1.5, 2.3], [1.6, 2.3], [7.36, 2.3]]
+      }
+    },
+    "mid-pantograph": {
+      "file": "mid-pantograph.glb",
+      "number": "8151",
+      "position": 7,
+      "group": "mid-common",
+      "keihanPanto": { "centers": [6.1, -6.1], "contact": 5.1 },
+      "sideDecals": {
+        "numRect": [1024, 1536, 512, 210],
+        "carNoRect": [1536, 1792, 256, 256],
+        "markerX": 6.0
+      },
+      "bogies": { "motors": true },
+      "audit": { "steel": false, "length": 18.24 }
+    },
+    "lead-rear": {
+      "file": "lead-rear.glb",
+      "number": "8051",
+      "position": 8,
+      "group": "lead-common",
+      "sideSign": [
+        {
+          "x": { "L": [-0.5], "R": [-0.5] },
+          "y": 3.17,
+          "z": 1.4706,
+          "w": 0.74,
+          "h": 0.185,
+          "r": 0.025,
+          "material": "side_dest",
+          "node": "sign_dest_side_"
+        }
+      ],
+      "sideDecals": {
+        "numRect": [512, 1280, 512, 210],
+        "carNoRect": [1792, 1792, 256, 256],
+        "markerX": 5.8
+      },
+      "nose": { "number": { "rect": [1024, 0, 1024, 320] } },
+      "bogies": { "motors": true },
+      "audit": { "steel": false, "length": 18.303 }
+    }
+  }
+}
