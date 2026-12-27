@@ -1,0 +1,117 @@
+.root {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  border-top: 2px solid var(--sk-color-rule, #141414);
+  border-bottom: 1px solid var(--sk-color-rule, #141414);
+}
+
+/* The studio wall. The floor of the picture fades into it. */
+.viewport {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background: linear-gradient(#f8f6f1 8%, #dedbd0 62%);
+  overflow: hidden;
+}
+
+[data-theme="dark"] .viewport {
+  background: linear-gradient(#0c0e11 8%, #1a1d23 62%);
+}
+
+.canvas {
+  position: absolute;
+  inset: 0;
+}
+
+.canvas canvas:focus-visible {
+  outline: 2px solid var(--sk-color-focus, #141414);
+  outline-offset: -4px;
+}
+
+.notice {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 8px 12px 10px;
+  color: var(--sk-color-text, #141414);
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.bar {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 3px;
+  background: var(--sk-color-hairline, #d8d4c8);
+}
+
+.fill {
+  height: 100%;
+  background: var(--sk-color-text, #141414);
+  transform-origin: left;
+}
+
+.tools {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  border-top: 1px solid var(--sk-color-rule, #141414);
+}
+
+.group {
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.tool {
+  min-height: 44px;
+  min-width: 44px;
+  padding: 0 12px;
+  border: 0;
+  background: none;
+  color: var(--sk-color-text-muted, #4a4842);
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.tool:hover {
+  color: var(--sk-color-text, #141414);
+}
+
+.tool[aria-pressed="true"] {
+  color: var(--sk-color-text, #141414);
+  font-weight: 700;
+  box-shadow: inset 0 -3px 0 var(--sk-color-text, #141414);
+}
+
+.tool:focus-visible {
+  outline: 2px solid var(--sk-color-focus, #141414);
+  outline-offset: -3px;
+}
+
+.load {
+  width: 100%;
+  min-height: 44px;
+  padding: 0 12px;
+  border: 0;
+  border-top: 1px solid var(--sk-color-hairline-strong, #8f8b7f);
+  background: none;
+  color: var(--sk-color-text, #141414);
+  font: inherit;
+  font-size: 14px;
+  text-align: left;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  cursor: pointer;
+}
+
+@media (max-width: 640px) {
+  .viewport {
+    aspect-ratio: 4 / 3;
+  }
+}
