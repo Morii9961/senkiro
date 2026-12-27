@@ -211,8 +211,20 @@
 }
 .headerActions {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: var(--sk-space-2);
+}
+/* The host's close button, last in the row: the corner where the panel under it has its own. */
+.hostClose {
+  display: contents;
+}
+.hostClose button {
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  width: var(--sk-control-height);
+  padding: 0;
 }
 .explorer button.enterWorldAction {
   border-color: var(--sk-color-seal);
@@ -1077,6 +1089,10 @@
   }
   .header {
     padding-block: 0 var(--sk-space-1);
+  }
+  .hostClose button {
+    width: var(--sk-touch-target);
+    height: var(--sk-touch-target);
   }
   .note {
     margin: 0.25rem 0 0.5rem;
