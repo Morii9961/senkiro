@@ -2,10 +2,12 @@ import { type AppTheme, type Locale, resolveLocalizedName } from '@senkiro/contr
 import type { PackStageState } from '@senkiro/rolling-stock/pack-stage';
 import {
   getSeatLayoutBook,
+  moreMarks,
   SEAT_LAYOUT_MESSAGES,
   SeatLayoutViewer,
+  useOverflow,
 } from '@senkiro/rolling-stock/seat-layout';
-import { lazy, Suspense, useState } from 'react';
+import { lazy, Suspense, useRef, useState } from 'react';
 import { fleetEstimates } from './fleet-estimates.ts';
 import { FLEET_MESSAGES } from './fleet-messages.ts';
 import { type FleetTrain, fleetTrain, modelledAs, nearestCab, stageCar } from './fleet-models.ts';
@@ -245,6 +247,8 @@ function FormationStrip({
   const name = (c: { no: number; number: string }) =>
     `${f.carNo(c.no)}${lang === 'en' ? ' ' : '（'}${lang === 'en' ? `(${c.number})` : `${c.number}）`}`;
   const model = current ? modelledAs(train, current.no) : null;
+  const strip = useRef<HTMLDivElement>(null);
+  const more = useOverflow(strip);
   return (
     <div className={styles.formation} data-vehicle-formation="">
       {train.ends ? (
@@ -254,7 +258,13 @@ function FormationStrip({
         </div>
       ) : null}
       {/* biome-ignore lint/a11y/useSemanticElements: a fieldset would add a frame and a legend */}
-      <div className={styles.formationCars} role="group" aria-label={f.formation}>
+      <div
+        ref={strip}
+        className={styles.formationCars}
+        role="group"
+        aria-label={f.formation}
+        {...moreMarks(more)}
+      >
         {train.cars.map((c) => {
           const like = modelledAs(train, c.no);
           return (

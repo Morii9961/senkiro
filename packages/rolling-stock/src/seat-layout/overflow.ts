@@ -35,7 +35,7 @@ export function useOverflow(box: RefObject<HTMLElement | null>): Overflow {
   return hidden;
 }
 
-/** Marks for the fading edges, see `[data-more-start]` in the style sheet. */
+/** Marks for the fading edges, see `[data-more-start]` in the style sheets. */
 export const moreMarks = ({ start, end }: Overflow) => ({
   'data-more-start': start || undefined,
   'data-more-end': end || undefined,

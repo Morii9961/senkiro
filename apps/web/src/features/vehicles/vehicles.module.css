@@ -555,6 +555,22 @@
   gap: 2px;
   overflow-x: auto;
   border-bottom: 2px solid var(--sk-color-rule);
+  mask-image: linear-gradient(
+    to right,
+    transparent,
+    #000 var(--more-start, 0px),
+    #000 calc(100% - var(--more-end, 0px)),
+    transparent
+  );
+}
+
+/* More cars are out of sight on that side. */
+.formationCars[data-more-start] {
+  --more-start: 2.5rem;
+}
+
+.formationCars[data-more-end] {
+  --more-end: 2.5rem;
 }
 
 .formationCar {
