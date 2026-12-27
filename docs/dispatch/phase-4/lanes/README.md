@@ -80,6 +80,7 @@
 - 设好 `SENKIRO_PACKS_DIR=E:\Workteree\SENKIRO-packs`，在 `packages/rail-3d-assets` 里直接跑 `npx vitest run`。经 `turbo` 或根目录 `pnpm test` 跑时读不到这个变量，GLB 用例会全部**跳过**，不能算通过。
 - 改到 `apps/web`、`station-3d` 或 `world-3d-*` 的，跑 Chromium **全部** e2e，不能只跑相关的几条。
 - 车模：`audit.py`、`gltf-validator` 0 错 0 警；四角度审片图对照实拍逐条写「实拍 / 模型 / 结论」。
+- 车模汇合前必须交一张**实车与模型并排的拼图**：正面、四分之三、侧面、灯组、客室各一对，左实车、右模型，机位尽量一致。轮廓、面罩形状、下裙、灯组、车窗形状有一眼能看出的差别就不算完成。只有模型图的不验收。
 - 没跑的写「未运行」，看不出来的写「未核实」，不写「全绿」。
 
 ## 7. 汇报格式
