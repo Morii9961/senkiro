@@ -81,17 +81,19 @@ E233-0 与 E235-1000 已能在预览页运行，也写好了 `src/fleet/*.json`�
 
 ## 5. 验证
 
-### 5.1 接入车模分级之后（2026-12-26 至 27）
+### 5.1 接入车模分级之后（2026-12-27，接着电源）
+
+合入总线 `ccd747e`（含 P4-FIX1）得到 `947aa70`，除注明外都在这一提交上跑：
 
 | 命令 | 结果 |
 |---|---|
 | `pnpm check` | 退出码 0，28/28 |
-| 其后只改过的 `p4-city-3d.spec.ts` | `apps/web` 的 `tsc` 与 Biome 都无报错 |
-| `world-3d-runtime`：`npx vitest run` | 395 过，2 条因 5 秒时限超时（当时机器在跑别的渲染）；给这条读真包的用例写明 60 秒后，两个相关文件重跑 35/35。**全量还没重跑** |
-| `apps/web`：`npx vitest run tests/rail-3d tests/world-3d` | 2 条超时，两个文件单独重跑 8/8 |
-| `pnpm build` 与首包 | **未运行** |
-| 分级的显存与帧时 | **未测** |
-| Chromium 全部用例 | **未运行**，等 P4-FIX1 合入后同步再跑 |
+| `pnpm build` | 退出码 0，28/28；入口首包 gzip **193.44 kB（188.9 KiB）**，上限 200 KiB。同步前是 193.25 kB，接入分级前是 193.26 kB |
+| `pnpm --filter @senkiro/web fonts:check` | 退出码 0，9 个子集，2,485 个汉字全覆盖 |
+| `world-3d-runtime`：`npx vitest run --maxWorkers=5`，同步前 | 退出码 0，14 个文件 397 条全过，无跳过 |
+| `apps/web`：`npx vitest run tests/rail-3d tests/world-3d --maxWorkers=3`，同步前 | 退出码 0，71 条全过，无跳过 |
+
+26 日夜里有两条读真包的用例超过了默认的 5 秒。27 日两套测试同时跑，它们最慢 2.7 秒；时限写明为 30 秒，断言没有改。
 
 ### 5.2 接入车模分级之前（2026-12-26）
 
