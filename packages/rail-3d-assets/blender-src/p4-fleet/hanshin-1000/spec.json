@@ -127,19 +127,29 @@
       "clearcoatRoughness": 0.05
     },
     "stripe_white": {
-      "color": "eceef0",
-      "metallic": 0.02,
-      "roughness": 0.36
+      "color": "f6f8fa",
+      "metallic": 0.0,
+      "roughness": 0.56
     },
     "door_led_off": {
       "color": "121417",
       "metallic": 0.08,
       "roughness": 0.32
     },
+    "brushed": {
+      "color": "8e949a",
+      "metallic": 0.92,
+      "roughness": 0.256
+    },
+    "dull": {
+      "color": "7a8086",
+      "metallic": 0.85,
+      "roughness": 0.384
+    },
     "skirt": {
-      "color": "adb2b8",
-      "metallic": 0.65,
-      "roughness": 0.34
+      "color": "686d74",
+      "metallic": 0.58,
+      "roughness": 0.4
     },
     "hvac": {
       "color": "d5d8dc",
@@ -594,15 +604,44 @@
         }
       ],
       "seats": [
-        { "side": "L", "x": -2.785, "seats": 8, "stanchions": [4] },
-        { "side": "R", "x": -2.785, "seats": 8, "stanchions": [4] },
-        { "side": "L", "x": 2.785, "seats": 8, "stanchions": [4] },
-        { "side": "R", "x": 2.785, "seats": 8, "stanchions": [4] },
+        {
+          "side": "L",
+          "x": -2.785,
+          "seats": 8,
+          "screens": "none",
+          "endDividers": "both",
+          "stanchions": [4]
+        },
+        {
+          "side": "R",
+          "x": -2.785,
+          "seats": 8,
+          "screens": "none",
+          "endDividers": "both",
+          "stanchions": [4]
+        },
+        {
+          "side": "L",
+          "x": 2.785,
+          "seats": 8,
+          "screens": "none",
+          "endDividers": "both",
+          "stanchions": [4]
+        },
+        {
+          "side": "R",
+          "x": 2.785,
+          "seats": 8,
+          "screens": "none",
+          "endDividers": "both",
+          "stanchions": [4]
+        },
         {
           "side": "L",
           "x": -7.25,
           "seats": 3,
-          "screens": "front",
+          "screens": "none",
+          "endDividers": "front",
           "back": "moquette_priority",
           "pad": "pad_priority"
         },
@@ -610,12 +649,13 @@
           "side": "R",
           "x": -7.68,
           "seats": 5,
-          "screens": "front",
+          "screens": "none",
+          "endDividers": "front",
           "back": "moquette_priority",
           "pad": "pad_priority"
         },
-        { "side": "L", "x": 7.68, "seats": 5, "screens": "rear" },
-        { "side": "R", "x": 7.68, "seats": 5, "screens": "rear" }
+        { "side": "L", "x": 7.68, "seats": 5, "screens": "none", "endDividers": "rear" },
+        { "side": "R", "x": 7.68, "seats": 5, "screens": "none", "endDividers": "rear" }
       ]
     },
     "roundStraps": [
@@ -850,19 +890,19 @@
           "y1": 3.16
         },
         "headlight": {
-          "w": 0.56,
-          "h": 0.175,
-          "r": 0.085,
-          "y": 3.43,
-          "podZ": 0.145,
-          "podR": 0.056
+          "w": 0.68,
+          "h": 0.25,
+          "r": 0.12,
+          "y": 3.38,
+          "podZ": 0.175,
+          "podR": 0.068
         },
         "lamps": {
-          "zIn": 0.52,
-          "zOut": 1.1,
-          "y": 1.44,
-          "h": 0.115,
-          "r": 0.045
+          "zIn": 0.44,
+          "zOut": 1.12,
+          "y": 1.38,
+          "h": 0.088,
+          "r": 0.036
         },
         "typeSign": { "z": 0.755, "y": 2.99, "w": 0.5, "h": 0.185, "lift": -0.016 },
         "destSign": { "z": -0.755, "y": 2.99, "w": 0.5, "h": 0.185, "lift": -0.016 },
@@ -891,9 +931,9 @@
           "x": 9.26,
           "y0": 0.24,
           "y1": 0.9,
-          "halfW": 1.24,
-          "notchHalfW": 0.48,
-          "sweep": 0.095
+          "halfW": 1.28,
+          "notchHalfW": 0.44,
+          "sweep": 0.09
         },
         "coupler": { "face": 9.54, "y": 0.78 },
         "number": { "z": 0.77, "y": 1.66, "w": 0.34, "h": 0.072, "rect": [0, 0, 768, 160] }
@@ -910,7 +950,7 @@
         }
       },
       "roof": {
-        "fittings": [{ "type": "antennaFin", "x": [8.32] }, { "type": "flare", "x": [7.72] }]
+        "fittings": [{ "type": "flare", "x": [7.72] }]
       },
       "roofUnits": [
         { "node": "hvac_cu703a_rear", "x": -3.3 },
@@ -928,10 +968,10 @@
           "duct": 0.22,
           "posters": [
             {
-              "x": [-4.0, -2.1, 2.1, 4.0],
+              "x": [-1.61, 1.61],
               "h": 0.28,
-              "w": 0.54,
-              "materials": ["poster1", "poster2", "poster3", "poster1"]
+              "w": 0.46,
+              "materials": ["poster1", "poster2"]
             }
           ]
         },
@@ -956,15 +996,44 @@
           }
         ],
         "seats": [
-          { "side": "L", "x": -2.785, "seats": 8, "stanchions": [4] },
-          { "side": "R", "x": -2.785, "seats": 8, "stanchions": [4] },
-          { "side": "L", "x": 2.785, "seats": 8, "stanchions": [4] },
-          { "side": "R", "x": 2.785, "seats": 8, "stanchions": [4] },
+          {
+            "side": "L",
+            "x": -2.785,
+            "seats": 8,
+            "screens": "none",
+            "endDividers": "both",
+            "stanchions": [4]
+          },
+          {
+            "side": "R",
+            "x": -2.785,
+            "seats": 8,
+            "screens": "none",
+            "endDividers": "both",
+            "stanchions": [4]
+          },
+          {
+            "side": "L",
+            "x": 2.785,
+            "seats": 8,
+            "screens": "none",
+            "endDividers": "both",
+            "stanchions": [4]
+          },
+          {
+            "side": "R",
+            "x": 2.785,
+            "seats": 8,
+            "screens": "none",
+            "endDividers": "both",
+            "stanchions": [4]
+          },
           {
             "side": "L",
             "x": -7.25,
             "seats": 3,
-            "screens": "front",
+            "screens": "none",
+            "endDividers": "front",
             "back": "moquette_priority",
             "pad": "pad_priority"
           },
@@ -972,12 +1041,13 @@
             "side": "R",
             "x": -7.68,
             "seats": 5,
-            "screens": "front",
+            "screens": "none",
+            "endDividers": "front",
             "back": "moquette_priority",
             "pad": "pad_priority"
           },
-          { "side": "L", "x": 6.92, "seats": 2, "screens": "rear" },
-          { "side": "R", "x": 6.92, "seats": 2, "screens": "rear" }
+          { "side": "L", "x": 6.92, "seats": 2, "screens": "none", "endDividers": "rear" },
+          { "side": "R", "x": 6.92, "seats": 2, "screens": "none", "endDividers": "rear" }
         ]
       },
       "roundStraps": [
