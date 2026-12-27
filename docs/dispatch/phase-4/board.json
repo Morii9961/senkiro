@@ -5,7 +5,7 @@
   "integration_branch": "integration/phase-4",
   "integration_worktree": "E:/SENKIRO/worktrees/integration-phase-4",
   "fork": "38ba910",
-  "updated_at": "2026-12-27T10:20:31+08:00",
+  "updated_at": "2026-12-27T10:48:52+08:00",
   "units": [
     {
       "id": "P4-W0-S1",
@@ -427,7 +427,7 @@
         "apps/web/tests/{rail-3d,world-3d}/**"
       ],
       "status": "in_progress",
-      "note": "分级已接入，正在跑全部浏览器用例",
+      "note": "正在跑全部浏览器用例，通过后合入",
       "lane": "claude",
       "launch": "95061a0",
       "session": "local_39dd0901-c55c-4aac-a2f1-b1a3cb78bcce"
@@ -1054,7 +1054,7 @@
       ],
       "status": "in_progress",
       "lane": "claude",
-      "note": "从 Codex 转来；先做近铁 80000",
+      "note": "在量近铁 80000 的尺寸，14:50 后续做",
       "launch": "23310c7",
       "session": "local_31503e64-3be3-485d-9ff0-0dda3160f30b"
     },
@@ -1245,12 +1245,14 @@
         "P4-FIX1"
       ],
       "owned_paths": [
-        "packages/station-3d/src/{graph,route}/**",
-        "packages/contracts/src/station*.ts"
+        "packages/station-3d/src/{graph,route,ui,plan2d}/**",
+        "packages/station-3d/src/i18n.ts",
+        "packages/contracts/src/station*.ts",
+        "packages/data-stations/src/**"
       ],
       "status": "in_progress",
       "lane": "claude",
-      "note": "从 Codex 转来；先存十三座枢纽的改动前基线",
+      "note": "寻路已合入；还差界面说明与新宿站外连接，14:50 后续做",
       "launch": "23310c7",
       "session": "local_889f2538-9a9e-46d5-88e4-9062d258fb77"
     },
@@ -1275,7 +1277,7 @@
       ],
       "status": "in_progress",
       "lane": "claude",
-      "note": "先做展示台与详情页，合入前等 S6-B",
+      "note": "展示台能看真车；在改布光，14:50 后续做",
       "launch": "653dd85",
       "session": "local_02cc4571-123c-48f8-9d0b-e88fbe095a3e"
     },
