@@ -1,3 +1,5 @@
+import { p4FleetE2333000 } from './p4-fleet-e233-3000.ts';
+
 /**
  * Phase 4 trains. The GLBs live outside Git in the pack folder `p4-fleet/<series>/<version>/`.
  * Entries between the series markers are written by blender-src/p4-fleet/common/pack.py.
@@ -2500,4 +2502,5 @@ export const p4Fleet: Readonly<Record<string, P4FleetSeries>> = {
   },
   // end jr-east-e259
   // new series go above
+  ...p4FleetE2333000,
 };
