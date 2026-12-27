@@ -38,7 +38,7 @@ describe('S0 Lab A/B/C archive audit & deduplicated catalog', () => {
   it('deduplicates all canonical series IDs and covers the 6 featured series cleanly', () => {
     const ids = ROLLING_STOCK_CATALOG.map((item) => item.id);
     expect(new Set(ids).size).toBe(ids.length);
-    expect(ROLLING_STOCK_CATALOG).toHaveLength(26);
+    expect(ROLLING_STOCK_CATALOG).toHaveLength(32);
 
     const featured = getFeaturedRollingStock();
     expect(featured).toHaveLength(6);
