@@ -127,10 +127,10 @@
       "clearcoatRoughness": 0.05
     },
     "bezel_green": {
-      "color": "009e44",
+      "color": "00d45a",
       "metallic": 0.0,
-      "roughness": 0.24,
-      "emission": 1.35
+      "roughness": 0.2,
+      "emission": 1.45
     },
     "sash": {
       "color": "22262b",
@@ -313,11 +313,17 @@
       "metallic": 0.15,
       "roughness": 0.44
     },
+    "pedestal_vent": {
+      "color": "ffffff",
+      "metallic": 0.1,
+      "roughness": 0.48,
+      "texture": true
+    },
     "part_glass": {
-      "color": "d2dee2",
+      "color": "d8e6ea",
       "metallic": 0.0,
-      "roughness": 0.14,
-      "alpha": 0.38
+      "roughness": 0.08,
+      "alpha": 0.18
     },
     "strap_white": {
       "color": "f0f2f4",
@@ -419,10 +425,10 @@
       "recess": 0.016,
       "trim": false,
       "glass": {
-        "w": 0.39,
-        "h": 1.18,
-        "y": 2.28,
-        "r": 0.065,
+        "w": 0.43,
+        "h": 1.16,
+        "y": 2.33,
+        "r": 0.075,
         "frame": {
           "material": "sash",
           "w": 0.022,
@@ -556,10 +562,10 @@
         "w": 0.56,
         "y0": 1.12,
         "y1": 2.96,
-        "rails": [1.4, 2.4],
+        "rails": [],
         "railX": 0.04,
-        "railOut": 0.032,
-        "rail": "chrome",
+        "railOut": 0.0,
+        "rail": "silver_body",
         "handle": [-0.18, 1.88],
         "sill": "alloy",
         "steps": [0.82, 0.56]
@@ -593,8 +599,8 @@
         "doorColors": ["door_blue", "door_green", "door_green", "door_green"],
         "doorIcons": { "0": "access" },
         "collectorShoe": true,
-        "fairing": [-4.5, 4.46],
-        "grilles": [-4.51, 4.31],
+        "fairing": [-4.32, 4.32],
+        "grilles": [],
         "usbCounter": true,
         "cross": false,
         "bays": [
@@ -650,8 +656,8 @@
         "doorColors": ["door_blue", "door_green", "door_green", "door_blue"],
         "doorIcons": { "0": "access", "3": "priority" },
         "collectorShoe": true,
-        "fairing": [-4.48, 4.48],
-        "grilles": [-4.41, 4.41],
+        "fairing": [-4.32, 4.32],
+        "grilles": [],
         "usbCounter": false,
         "cross": false,
         "bays": [
@@ -720,8 +726,8 @@
         "doorColors": ["door_blue", "door_grey", "door_grey", "door_blue"],
         "doorIcons": { "0": "access", "1": "seat", "2": "seat", "3": "priority" },
         "collectorShoe": false,
-        "fairing": [-4.48, 4.48],
-        "grilles": [-4.41, 4.41],
+        "fairing": [-4.32, 4.32],
+        "grilles": [],
         "usbCounter": false,
         "cross": true,
         "crossBays": [-4.41, 0.0, 4.41],
@@ -786,8 +792,8 @@
         "doorColors": ["door_blue", "door_green", "door_green", "door_blue"],
         "doorIcons": { "0": "access", "3": "priority" },
         "collectorShoe": false,
-        "fairing": [-4.48, 4.48],
-        "grilles": [-4.41, 4.41],
+        "fairing": [-4.32, 4.32],
+        "grilles": [],
         "usbCounter": false,
         "cross": false,
         "bays": [

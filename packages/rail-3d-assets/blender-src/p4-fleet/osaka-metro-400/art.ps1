@@ -144,9 +144,23 @@ New-ClearCanvas 2048 2048
 $cNums=@('406-01','401-01','408-01','402-01')
 for($i=0;$i -lt $cNums.Count;$i++){
     $x=$i*400
-    Write-Ink $cNums[$i] 'en' @(($x+16),22,352,116) '1e242c'
+    Write-Ink $cNums[$i] 'en' @(($x+16),22,352,116) '2b323a'
 }
 Write-Ink '406-01' 'en' @(1616,22,352,116) 'f6f8fa'
+
+# Fine perforated louvered pedestal texture for car 4 (408) single cross seats (matches inside_cross_408-07.jpg)
+New-Canvas 512 256 'd6dade'
+for($row=0;$row -lt 10;$row++){
+    $ry=26+$row*20
+    $ox=$(if($row%2){8}else{0})
+    for($col=0;$col -lt 18;$col++){
+        $rx=20+$col*26+$ox
+        if($rx+16 -lt 496){ Add-Round $rx $ry 16 6 2 '262c32' }
+    }
+}
+Add-Block 0 0 512 10 'e4e8ec'
+Add-Block 0 246 512 10 'c2c8ce'
+Save-Art 'pedestal_vent'
 
 # Row 1: door & side pictograms
 # [0, 192, 256, 256] White wheelchair icon on transparent bg (for blue door leaf)

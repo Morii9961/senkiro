@@ -1,10 +1,11 @@
-"""Osaka Metro 400 series saloon builder (round 2 QA-hardened, true glTF metres):
-- Paired dual 16:9 downward-tilted over-door LCDs placed cleanly IN FRONT of header housing!
-- Translucent glass sleeve partitions framed by slim curved outer rail (no opaque white slabs!)
-- Both long-seat cars (contoured multi-tone green 5-seat benches w/ perforated lower baffle,
-  blue 3-seat priority benches w/ orange straps, USB counter on lead car)
-  and car 4 (408) with 18 opposing 1+1 contoured fixed single transverse seats (-X on L, +X on R),
-  top-corner curved grab handle, sculpted armrest, multi-dot louvered pedestal & wheelchair floor decal.
+"""Osaka Metro 400 series saloon builder (silhouette-matched to inside_cross_408-07.jpg & inside_long_402-07.jpg):
+- Crystal-clear glass sleeve partitions in sleek curved chrome stanchion frames (NO frosted bathroom walls!)
+- Plush ergonomic wrap-around fabric 1+1 cross-seats for car 4 (408-01), continuous C-shaped curved dark
+  boomerang armrests, rounded top-aisle grab loop, fine perforated dash-grid pedestals (`pedestal_vent.png`),
+  angled white side cushion support cheeks, opposing orientation (-X on L, +X on R per al_20_02.pdf p.25)
+- Cantilevered long-seat benches (open underneath, white cast wall brackets, plush high-back cushions)
+- Slim doorway threshold mats tucked near door jamb (full green wheelchair mat at -7.78 corner only)
+- Flush slanted dark-grey header fascia carrying paired 16:9 over-door LCDs.
 """
 import kit
 from kit import BOTH, Batch, V, rounded, sin, cos
@@ -14,37 +15,43 @@ WALL_Z = 1.30
 
 
 def _glass_partition(seats, x, s):
-    """Transparent curved glass sleeve partition with slim outer frame & stainless stanchion pole."""
-    seats.box("part_glass", x, FLOOR_Y + 0.68, s * (WALL_Z - 0.28), 0.012, 0.72, 0.40, 0.004)
-    # Slim outer top/bottom edge trim (NO solid white slab covering the glass!)
-    seats.box("seat_pedestal", x, FLOOR_Y + 0.30, s * (WALL_Z - 0.28), 0.032, 0.04, 0.44, 0.01)
-    seats.box("seat_pedestal", x, FLOOR_Y + 1.04, s * (WALL_Z - 0.28), 0.028, 0.035, 0.42, 0.01)
-    seats.box("seat_pedestal", x, FLOOR_Y + 0.67, s * (WALL_Z - 0.06), 0.030, 0.76, 0.035, 0.01)
-    pole = [(x, FLOOR_Y + 0.30, s * (WALL_Z - 0.49)), (x, FLOOR_Y + 0.54, s * (WALL_Z - 0.53)),
-            (x, FLOOR_Y + 1.08, s * (WALL_Z - 0.53)), (x, FLOOR_Y + 1.62, s * (WALL_Z - 0.48)),
-            (x, FLOOR_Y + 1.82, s * (WALL_Z - 0.42))]
-    seats.tube("chrome", rounded(pole, 0.05, 4), 0.016, 12)
+    """Crystal-clear glass sleeve partition framed purely by a sleek sweeping chrome pole & slim channel."""
+    seats.box("part_glass", x, FLOOR_Y + 0.72, s * (WALL_Z - 0.25), 0.008, 0.76, 0.36, 0.002)
+    pole = [
+        (x, FLOOR_Y + 0.28, s * (WALL_Z - 0.44)),
+        (x, FLOOR_Y + 0.56, s * (WALL_Z - 0.48)),
+        (x, FLOOR_Y + 1.06, s * (WALL_Z - 0.46)),
+        (x, FLOOR_Y + 1.56, s * (WALL_Z - 0.42)),
+        (x, FLOOR_Y + 1.82, s * (WALL_Z - 0.38)),
+    ]
+    seats.tube("chrome", rounded(pole, 0.06, 4), 0.015, 12)
+    # Slim diagonal chrome lower edge rail supporting glass (inside_cross_408-07.jpg)
+    seats.tube("chrome", [(x, FLOOR_Y + 0.34, s * (WALL_Z - 0.44)),
+                          (x, FLOOR_Y + 0.34, s * (WALL_Z - 0.04))], 0.010, 8)
+    seats.tube("chrome", [(x, FLOOR_Y + 1.10, s * (WALL_Z - 0.45)),
+                          (x, FLOOR_Y + 0.90, s * (WALL_Z - 0.04))], 0.010, 8)
 
 
 def _long_bench(seats, racks, straps, x, count, s, kind="green"):
-    """Contoured cantilevered 5-seat green or 3-seat blue bench with UV-mapped per-seat moquette shades."""
+    """Cantilevered 5-seat green or 3-seat blue bench (open underneath, plush rounded cushions!)."""
     pitch = 0.47
     w = count * pitch
     mat_m = "moquette_green" if kind == "green" else "moquette_blue"
     strap_mat = "strap_white" if kind == "green" else "strap_orange"
 
-    # Under-seat light support feet + dark perforated lower kick baffle
-    for d in BOTH:
-        seats.box("wall_white", x + d * (w / 2 - 0.14), FLOOR_Y + 0.12, s * (WALL_Z - 0.12), 0.10, 0.24, 0.16, 0.015)
-    seats.box("header_grey", x, FLOOR_Y + 0.15, s * (WALL_Z - 0.08), w - 0.16, 0.24, 0.04, 0.008)
-    seats.box("seat_pedestal", x, FLOOR_Y + 0.27, s * (WALL_Z - 0.20), w, 0.07, 0.36, 0.02, 2)
+    # Thin cantilevered steel wall support gussets (open daylight underneath, NO chunky floor legs!)
+    for d in (-1, 0, 1):
+        seats.box("seat_pedestal", x + d * (w / 2 - 0.22), FLOOR_Y + 0.22, s * (WALL_Z - 0.14),
+                  0.05, 0.14, 0.24, 0.01)
+    seats.box("seat_pedestal", x, FLOOR_Y + 0.28, s * (WALL_Z - 0.22), w, 0.055, 0.38, 0.018, 2)
 
     for j in range(count):
         u0, u1 = j / count, (j + 1) / count
         xc = x - w / 2 + (j + 0.5) * pitch
-        seats.box("seat_pedestal", xc, FLOOR_Y + 0.34, s * (WALL_Z - 0.28), pitch - 0.010, 0.08, 0.47, 0.028, 3)
-        z_in, z_out = s * (WALL_Z - 0.51), s * (WALL_Z - 0.08)
-        y_top = FLOOR_Y + 0.425
+        # Plush thick rounded cushion pan
+        seats.box("seat_pedestal", xc, FLOOR_Y + 0.33, s * (WALL_Z - 0.29), pitch - 0.008, 0.06, 0.48, 0.025, 3)
+        z_in, z_out = s * (WALL_Z - 0.53), s * (WALL_Z - 0.08)
+        y_top = FLOOR_Y + 0.435
         pts = [(xc - pitch * 0.48, y_top, z_in), (xc + pitch * 0.48, y_top, z_in),
                (xc + pitch * 0.48, y_top, z_out), (xc - pitch * 0.48, y_top, z_out)]
         seats.face(mat_m, pts if s > 0 else pts[::-1], [(u0, 0.2), (u1, 0.2), (u1, 0.8), (u0, 0.8)])
@@ -52,10 +59,11 @@ def _long_bench(seats, racks, straps, x, count, s, kind="green"):
                  (xc + pitch * 0.48, y_top, z_in), (xc - pitch * 0.48, y_top, z_in)]
         seats.face(mat_m, pts_f if s > 0 else pts_f[::-1], [(u0, 0.05), (u1, 0.05), (u1, 0.25), (u0, 0.25)])
 
-        seats.box("seat_pedestal", xc, FLOOR_Y + 0.68, s * (WALL_Z - 0.058), pitch - 0.010, 0.53, 0.095, 0.03, 3)
-        zb = s * (WALL_Z - 0.112)
+        # Plush thick rounded contoured high backrest
+        seats.box(mat_m, xc, FLOOR_Y + 0.69, s * (WALL_Z - 0.095), pitch - 0.014, 0.54, 0.11, 0.04, 3)
+        zb = s * (WALL_Z - 0.152)
         pts_b = [(xc - pitch * 0.48, FLOOR_Y + 0.42, zb), (xc + pitch * 0.48, FLOOR_Y + 0.42, zb),
-                 (xc + pitch * 0.48, FLOOR_Y + 0.94, zb), (xc - pitch * 0.48, FLOOR_Y + 0.94, zb)]
+                 (xc + pitch * 0.48, FLOOR_Y + 0.96, zb), (xc - pitch * 0.48, FLOOR_Y + 0.96, zb)]
         seats.face(mat_m, pts_b[::-1] if s > 0 else pts_b, [(u0, 0.1), (u1, 0.1), (u1, 0.9), (u0, 0.9)])
 
     for d in BOTH:
@@ -72,9 +80,10 @@ def _long_bench(seats, racks, straps, x, count, s, kind="green"):
         z_r = s * (WALL_Z - 0.14 - j * 0.095)
         racks.rod("chrome", (x - w / 2, rack_y, z_r), (x + w / 2, rack_y, z_r), 0.010, 10)
     for u in (x - w / 2, x, x + w / 2):
-        racks.tube("header_grey", [(u, rack_y + 0.14, s * (WALL_Z - 0.02)),
-                                   (u, rack_y - 0.01, s * (WALL_Z - 0.08)),
-                                   (u, rack_y - 0.01, s * (WALL_Z - 0.44))], 0.014, 10)
+        # Sculpted white cast-metal luggage rack brackets (matches inside_long_402-07.jpg)
+        racks.tube("wall_white", [(u, rack_y + 0.14, s * (WALL_Z - 0.02)),
+                                  (u, rack_y - 0.01, s * (WALL_Z - 0.08)),
+                                  (u, rack_y - 0.01, s * (WALL_Z - 0.44))], 0.016, 10)
 
     rail_z = s * (WALL_Z - 0.54)
     racks.rod("chrome", (x - w / 2, FLOOR_Y + 1.84, rail_z), (x + w / 2, FLOOR_Y + 1.84, rail_z), 0.015, 10)
@@ -83,36 +92,56 @@ def _long_bench(seats, racks, straps, x, count, s, kind="green"):
         u = x - w / 2 + (j + 0.5) * (w / n_straps)
         y_ring = FLOOR_Y + 1.56
         straps.box("arm_dark" if strap_mat == "strap_white" else strap_mat,
-                   u, (FLOOR_Y + 1.84 + y_ring) / 2, rail_z, 0.026, FLOOR_Y + 1.84 - y_ring, 0.008, 0.002)
+                   u, (FLOOR_Y + 1.84 + y_ring) / 2, rail_z, 0.024, FLOOR_Y + 1.84 - y_ring, 0.008, 0.002)
         path = [(u + du, y_ring + dy, rail_z) for du, dy in
                 [(0, 0), (-0.048, -0.105), (-0.042, -0.118), (0.042, -0.118), (0.048, -0.105), (0, 0)]]
         straps.tube(strap_mat, path, 0.011, 8)
 
 
 def _single_cross_seat(seats, x, s, face_dir):
-    """Contoured high-back single transverse bucket seat for car 4 (408-01).
+    """Ergonomic wrap-around fabric 1+1 fixed cross seat matching inside_cross_408-07.jpg!
     face_dir: +1 faces +X (Nagata), -1 faces -X (Cosmosquare)."""
     zc = s * (WALL_Z - 0.34)
-    # Enclosed light-grey pedestal with fine louver slots on front AND aisle faces
-    seats.box("seat_pedestal", x, FLOOR_Y + 0.16, zc, 0.44, 0.32, 0.50, 0.024, 3)
-    for k in range(5):
-        seats.box("header_grey", x + face_dir * 0.222, FLOOR_Y + 0.065 + k * 0.045, zc, 0.006, 0.013, 0.34, 0.002)
-        seats.box("header_grey", x, FLOOR_Y + 0.065 + k * 0.045, s * (WALL_Z - 0.592), 0.30, 0.013, 0.006, 0.002)
-    # Beveled contoured bucket seat cushion
-    seats.box("moquette_cross", x + face_dir * 0.03, FLOOR_Y + 0.37, zc, 0.52, 0.125, 0.52, 0.048, 4)
-    # Sculpted curved high backrest
-    bx = x - face_dir * 0.20
-    seats.box("seat_pedestal", bx - face_dir * 0.045, FLOOR_Y + 0.70, zc, 0.065, 0.68, 0.50, 0.042, 4)
-    seats.box("moquette_cross", bx + face_dir * 0.025, FLOOR_Y + 0.71, zc, 0.11, 0.67, 0.50, 0.045, 4)
-    # Sweeping curved aisle-side dark armrest
-    za = s * (WALL_Z - 0.61)
-    seats.box("seat_pedestal", x - face_dir * 0.06, FLOOR_Y + 0.49, za, 0.24, 0.17, 0.036, 0.016, 3)
-    seats.box("arm_dark", x + face_dir * 0.03, FLOOR_Y + 0.585, za, 0.36, 0.044, 0.062, 0.02, 3)
-    # Curved grab handle looping cleanly over the TOP-AISLE backrest shoulder corner!
-    handle = [(bx, FLOOR_Y + 0.94, s * (WALL_Z - 0.59)),
-              (bx - face_dir * 0.02, FLOOR_Y + 1.07, s * (WALL_Z - 0.58)),
-              (bx + face_dir * 0.03, FLOOR_Y + 1.08, s * (WALL_Z - 0.46))]
-    seats.tube("arm_dark", rounded(handle, 0.03, 4), 0.014, 10)
+    # Fine perforated dash-grid metal pedestal (`pedestal_vent.png` on front, back & aisle!)
+    pw, ph, pd = 0.42, 0.30, 0.46
+    seats.box("seat_pedestal", x, FLOOR_Y + ph / 2, zc, pw, ph, pd, 0.012, 2)
+    # Front & rear vent plates
+    for e in BOTH:
+        seats.panel("pedestal_vent", (x + e * (pw / 2 + 0.002), FLOOR_Y + ph / 2, zc),
+                    (0, 0, -e), (0, 1, 0), pd - 0.04, ph - 0.04)
+    # Aisle vent plate (normal points into aisle: -s along Z)
+    seats.panel("pedestal_vent", (x, FLOOR_Y + ph / 2, zc - s * (pd / 2 + 0.002)),
+                (-s, 0, 0), (0, 1, 0), pw - 0.04, ph - 0.04)
+    # Angled white side cheek bracket supporting armrest pivot
+    seats.box("wall_white", x + face_dir * 0.02, FLOOR_Y + 0.34, zc - s * (pd / 2 + 0.015),
+              0.44, 0.10, 0.032, 0.014, 2)
+
+    # Thick plush overhanging ergonomic fabric cushion (ZERO stark white rear slab!)
+    seats.box("moquette_cross", x + face_dir * 0.05, FLOOR_Y + 0.38, zc, 0.56, 0.16, 0.54, 0.072, 4)
+    # Thick softly rounded wrap-around high backrest (dome top, rounded side bolsters)
+    bx = x - face_dir * 0.19
+    seats.box("moquette_cross", bx, FLOOR_Y + 0.72, zc, 0.16, 0.72, 0.54, 0.074, 4)
+
+    # Continuous curved C-shaped / boomerang dark-grey armrest sweeping down to pedestal pivot!
+    za = s * (WALL_Z - 0.62)
+    arm_pts = [
+        (bx + face_dir * 0.06, FLOOR_Y + 0.70, za),
+        (x + face_dir * 0.16, FLOOR_Y + 0.58, za),
+        (x + face_dir * 0.19, FLOOR_Y + 0.44, za),
+        (x + face_dir * 0.12, FLOOR_Y + 0.33, za),
+    ]
+    seats.tube("arm_dark", rounded(arm_pts, 0.06, 5), 0.024, 12)
+    seats.rod("sash", (x + face_dir * 0.12, FLOOR_Y + 0.33, za - s * 0.028),
+              (x + face_dir * 0.12, FLOOR_Y + 0.33, za + s * 0.028), 0.014, 8)
+
+    # Clean rounded tubular grab loop arching from aisle side up over the top-aisle backrest shoulder
+    handle = [
+        (bx + face_dir * 0.01, FLOOR_Y + 0.80, s * (WALL_Z - 0.61)),
+        (bx - face_dir * 0.01, FLOOR_Y + 1.07, s * (WALL_Z - 0.60)),
+        (bx + face_dir * 0.02, FLOOR_Y + 1.11, s * (WALL_Z - 0.44)),
+        (bx + face_dir * 0.02, FLOOR_Y + 1.05, s * (WALL_Z - 0.32)),
+    ]
+    seats.tube("arm_dark", rounded(handle, 0.04, 5), 0.014, 10)
 
 
 def _usb_counter(fit, x_end):
@@ -141,32 +170,28 @@ def _ceiling_and_lights(ceiling, x0, x1):
 def _door_mats_and_lcds(floor, lcd_l, lcd_r, header_fit, car):
     for s in BOTH:
         for dx in car["doors"]["x"]:
-            floor.box("mat_yellow", dx, FLOOR_Y + 0.003, s * 1.18, 1.32, 0.005, 0.10)
-            floor.box("mat_green", dx, FLOOR_Y + 0.003, s * 0.90, 1.32, 0.005, 0.46)
+            # Compact threshold mats tucked cleanly inside the doorway zone (NOT protruding into center aisle!)
+            floor.box("mat_yellow", dx, FLOOR_Y + 0.0025, s * 1.24, 1.30, 0.004, 0.08)
+            floor.box("mat_green", dx, FLOOR_Y + 0.0025, s * 1.08, 1.30, 0.004, 0.24)
             for d in BOTH:
                 header_fit.rod("chrome", (dx + d * 0.72, FLOOR_Y + 0.02, s * 1.24),
                                (dx + d * 0.72, 2.98, s * 1.24), 0.015, 10)
-            # Dark grey metallic header box (front face at z = 1.15), paired 16:9 LCDs IN FRONT at z = 1.125!
-            header_fit.box("header_grey", dx, 3.13, s * 1.20, 1.48, 0.30, 0.10, 0.014, 2)
+            # Sleek flush slanted dark-grey header fascia (matches inside_cross_408-07.jpg!)
+            header_fit.box("header_grey", dx, 3.13, s * 1.22, 1.46, 0.29, 0.06, 0.010, 2)
             tilt = 0.16
             n = V((0, -sin(tilt), -s * cos(tilt)))
             up = V((0, cos(tilt), -s * sin(tilt)))
-            hc = V((dx, 3.115, s * 1.122))
+            hc = V((dx, 3.118, s * 1.172))
             w_lcd, h_lcd = 0.46, 0.258
-            c_left = hc + V((s * 0.245, 0, 0)) + n * 0.012
-            c_right = hc + V((-s * 0.245, 0, 0)) + n * 0.012
-            # Dark bezel backing directly behind the paired screens
-            header_fit.box("cab_console", dx, 3.115, s * 1.132, 1.00, 0.28, 0.016, 0.006, 2)
+            c_left = hc + V((s * 0.245, 0, 0)) + n * 0.010
+            c_right = hc + V((-s * 0.245, 0, 0)) + n * 0.010
+            header_fit.box("cab_console", dx, 3.118, s * 1.182, 1.00, 0.275, 0.012, 0.005, 2)
             lcd_l.panel("lcd_left", c_left, (-s, 0, 0), up, w_lcd, h_lcd)
             lcd_r.panel("lcd_right", c_right, (-s, 0, 0), up, w_lcd, h_lcd)
 
-    # Prominent wheelchair/stroller green floor mat with crisp white pictograms inside doorway vestibule
-    floor.plate((-7.78, FLOOR_Y + 0.011, 0.88), (1, 0, 0), 1.18, 0.58, [0, 480, 512, 256],
+    # Full-width wheelchair/stroller green floor mat in designated corner (-7.78, R/+Z side)
+    floor.plate((-7.78, FLOOR_Y + 0.008, 0.90), (1, 0, 0), 1.18, 0.58, [0, 480, 512, 256],
                 up=(0, 0, -1), k="decals")
-    if car["om400"].get("cross"):
-        # Also mirror the wheelchair/stroller icon on the cross-car side vestibule mat for clear visibility
-        floor.plate((-6.615, FLOOR_Y + 0.011, 0.90), (1, 0, 0), 1.16, 0.44, [0, 480, 512, 256],
-                    up=(0, 0, -1), k="decals")
 
 
 def _gangway_doors(car):
@@ -209,7 +234,6 @@ def build(car):
                     _single_cross_seat(seats, bx + k, -1, -1)
                     _single_cross_seat(seats, bx + k, 1, 1)
                 for s in BOTH:
-                    # Glass sleeve partitions flanking each doorway end of cross-seat bays
                     _glass_partition(seats, bx - 1.38, s)
                     _glass_partition(seats, bx + 1.38, s)
                     rack_y = FLOOR_Y + 1.80
@@ -220,7 +244,7 @@ def build(car):
                               (bx + 1.3, FLOOR_Y + 1.84, s * (WALL_Z - 0.54)), 0.015, 10)
                     for j in range(4):
                         u = bx - 0.9 + j * 0.6
-                        straps.box("arm_dark", u, FLOOR_Y + 1.70, s * (WALL_Z - 0.54), 0.026, 0.28, 0.008)
+                        straps.box("arm_dark", u, FLOOR_Y + 1.70, s * (WALL_Z - 0.54), 0.024, 0.28, 0.008)
         else:
             for bay in cfg["bays"]:
                 for s in BOTH:
