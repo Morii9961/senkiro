@@ -25,6 +25,8 @@ export const DRAPE_OFFSETS_M = {
 const MIN_TRIANGLE_CROSS_M2 = 2e-5;
 
 export interface DrapeOptions {
+  /** Missing cells already have a separate coastal water surface. */
+  readonly skipCoveredWater?: boolean;
   readonly offsetM: number;
   /** UV (metres) for a tile-local point. */
   readonly uv: (east: number, north: number) => readonly [number, number];
@@ -106,7 +108,9 @@ export function drapeTriangles(
             continue;
           }
           if (!planes) {
-            stats.noDataPieces += 1;
+            if (!options.skipCoveredWater) {
+              stats.noDataPieces += 1;
+            }
             continue;
           }
           const plane = planes[h as 0 | 1];
@@ -140,3 +144,33 @@ export function drapeTriangles(
 
 /** World-aligned UVs: metres east/north of the tile corner (continuous across tiles). */
 export const planarUv = (east: number, north: number): readonly [number, number] => [east, north];
+
+/** Match terrain-mesh's all-four-corners rule and clip apron cells to the tile.
+ * T.P. zero is the display datum, not a measured water height or a DEM replacement. */
+export function addCoastalWater(field: TerrainField, tile: TileIndex, water: SurfaceBuilder): void {
+  const grid = field.grid(tile);
+  const size = CITY_TILE_SIZE_M;
+  const step = grid.spacingM;
+  for (let r = 0; r < grid.rows - 1; r++) {
+    for (let c = 0; c < grid.cols - 1; c++) {
+      if (field.cellPlanes(grid, c, r)) {
+        continue;
+      }
+      const x = grid.originEasting + c * step - tile.tx * size;
+      const y = grid.originNorthing + r * step - tile.ty * size;
+      const x0 = Math.max(0, x);
+      const y0 = Math.max(0, y);
+      const x1 = Math.min(size, x + step);
+      const y1 = Math.min(size, y + step);
+      if (x0 >= x1 || y0 >= y1) {
+        continue;
+      }
+      const sw = water.vertex(x0, y0, 0, x0, y0);
+      const se = water.vertex(x1, y0, 0, x1, y0);
+      const nw = water.vertex(x0, y1, 0, x0, y1);
+      const ne = water.vertex(x1, y1, 0, x1, y1);
+      water.triangle(sw, se, ne);
+      water.triangle(sw, ne, nw);
+    }
+  }
+}

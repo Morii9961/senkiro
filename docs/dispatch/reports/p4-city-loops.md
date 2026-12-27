@@ -1,6 +1,6 @@
 # Dispatch Report — P4-S6-I
 
-- **Status** PAUSED_QUOTA，2026-12-27 10:04 第三次停点，共享额度 87%，主控要求保留在跑任务。
+- **Status** PAUSED_QUOTA，2026-12-27 20:49 最终收线，详见 §10。
 - **Branch** cx/p4-city-loops
 - **Base Commit** 8b2f3a65015bf5e6653e68268f92e92c254a1176
 - **Head Commit** 本报告所在提交
@@ -70,3 +70,14 @@ YES。本报告以及 packages/city-3d-compiler 下 README.md、src/cli.ts、src
 以本节为准。基线 e1bf871b。大阪 compile 0，peaks.log 提交 / 工作集 1450864640 / 1429696512 字节。osaka-loop-line.verify 记 ok，484 块、1936 文件、98098 建筑、868 接缝最大 0 m，verify 退出码需重取。按 23:15 先登记大阪，使用原 extract-rail-alignment.mjs --job packages/world-3d-runtime/scripts/jobs/osaka-loop-line.json --osm-json "$ev/osaka-loop-line.osm.json" 退出 0，两条 relation 均 forward、单一链。原地形坡度包络在首尾有 2.89 / 7 m 差异，新增 node packages/world-3d-motion/scripts/close-rail-loop.mjs osaka-loop-line 续接同一坡度包络并去重停车位。高度为地形驱动，非实测。精确重复首尾点默认闭合，显式 closed 优先。运动包 test --maxWorkers=2 66/66 通过，Biome 首轮 1（块语句等，见 close-biome.log）。下一步修格式、核实双向三维、补登记测试及 index。core 旧测试仍会拒绝登记，未到汇合条件。
 
 东京旧 1 MiB 重取超时。retry-small.py 按 128 KiB 修复末块，保留 old63.bin，osm.mjs 与 check-raw.mjs 顺序退出 0。tokyo-plane.log 双向 30 站、零重叠、最大步长 0.010754 rad 以下。未启动东京编译，先单独读锁，再按 §5 执行 & "$ev/build27.ps1" -cities tokyo-yamanote-loop -dest $packs（先更新脚本锁判断到任意 timing run）。无后台任务。M4/M5 和正式验收未运行。所有证据仍在原 $ev。
+
+
+## 10. 12 月 27 日 20:49 收线
+
+主控树 INBOX 停在 10:12，已从 origin/integration/phase-4 读到 16:05 正文。按优先级保留 M2，先做可独立摘取的 M4，未申请全环合入。
+
+- M4 在编译器增加显式 --coastal-water tp-zero。只在确认缺值是海水的范围启用。缺值格按地形同一规则裁到瓦片内，单独输出 WATR。街景使用独立的地表采样，缺值角点取 T.P. 零基准，实测 DEM、建筑保护、实例定位及 GI 仍走原数据。识别 OSM 明标 bridge 的道路，沿中心线以不超过 2.5 m 的间隔判定是否跨缺值格，整段保留道路带。没有测量桥面净空或潮位，路面采用显示基准，未证明实际桥高。旧包 1557 是各类贴地碎片合计，并非桥梁数量。
+- Biome 修复检查 7 文件退出 0，pnpm --filter @senkiro/city-3d-compiler typecheck 0，pnpm --filter @senkiro/city-3d-compiler test --maxWorkers=2 退出 0，16 文件 198 项通过。新增测试核对水面存在、无丢弃、地形和 GI 字节保持、全缺值仍拒绝。git diff --check 0。日志 m4-biome.log、m4-type.log、m4-test.log。
+- 横滨新包任务 70762 仍在运行，最后看到读取关东 OSM。& "$ev/coast.ps1" -cities yokohama-minatomirai -dest "$packs/versions/2026.12.27-1"。旧包未动。$ev 为 E:/Workteree/SENKIRO-evidence/2026-12-26/P4-S6-I。查 yokohama-minatomirai.log、.err、.verify 和 peaks.log。须确认 compile、verify 退出码、峰值、coastal road bridge runs、缺值格覆盖以及 drapeNoDataPieces 新旧差异，完成 index 和检查后再交付。不重复启动现有进程。未做画面验证。
+- M5 按主控最后指令由主控采用 entries.json 计算，本地 plan.mjs 试算用了航拍 z17，实际为 z18，不使用其下载量。未编译七区。
+- M2/M3 仍见 §9。运动包 Biome 风格已修，独立提交。全环登记测试及其余总验收未完成，pnpm check、pnpm build、GLB 直接测试、Chromium 全量均未运行。无代表图、无持锁。无合并推送。
