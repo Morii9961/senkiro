@@ -20,10 +20,11 @@ for (const [op, from, to] of [
   const id = (name) => Object.keys(data.stations).find((k) => data.stations[k] === name);
   const lookup = timetableSearch(data);
   const search = (time) => lookup(id(from), '2026-12-28', time, id(to));
-  assert.equal(search('06:00').status, 'OK');
+  assert.equal(search('06:00').status, to ? 'OK' : 'DEPARTURES_ONLY');
   assert.equal(search('26:00').status, 'NO_ROUTE');
   if (!to) {
-    assert.equal(lookup(id(from), '2026-12-28', '06:00', id('栄')).status, 'MISSING_DATA');
+    assert.equal(lookup(id(from), '2026-12-28', '06:00', id('栄')).status, 'DEPARTURES_ONLY');
+    assert.equal(lookup(id(from), '2026-12-31', '06:00').status, 'MISSING_DATA');
     assert.equal(data.trips.length, 0);
     assert.equal(data.boards.length, 384);
   }

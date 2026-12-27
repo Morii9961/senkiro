@@ -1,6 +1,6 @@
 # Dispatch Report — P4-S9
 
-- **Status** PAUSED_QUOTA，89%，待复核同线不同 pattern 的估算回退。
+- **Status** PAUSED_QUOTA，主控要求 90% 前提交，12 月 27 日下午同步基线 5e09b9df。
 - **Branch** cx/p4-timetables
 - **Base Commit** 8b2f3a65015bf5e6653e68268f92e92c254a1176
 - **Head Commit** 本报告所在提交，M1 为 d5df4c3861a4dcb27d9e776f871e6b80c743e5d8
@@ -52,4 +52,31 @@ python -B packages/data-japan/timetables/audit.py <证据目录> 退出 0。逐�
 |福冈|空港箱崎 1-1-4、2-27-3、5-1-5，七隈 1-1-3、6-24-4|77 站次一致|
 |名古屋|高畑、金山、日比野、上小田井、太閤通、上飯田|逐站平日首发与标记 6/6，不能串车|
 
-node packages/route-engine/scripts/audit-timetables.mjs 退出 0。关东实图浅草线泉岳寺 12:13 至三田 12:14 为真实班次，仅测试中将三田至芝公园按五班车折为 6 分间隔，逐段标记正确。100 次混搜 P50/P95 41.764/53.164 ms（mixed.json）。押上至浅草橋 24:22 末班，24:23 无车。神户新神戸 24:32 至西神中央 25:07，24:33 无车。实图末班未叠加同线估算，原单测仅证明同 pattern 不回退。续工补不同 pattern 情形。
+node packages/route-engine/scripts/audit-timetables.mjs 退出 0。关东实图浅草线泉岳寺 12:13 至三田 12:14 为真实班次，仅测试中将三田至芝公园按五班车折为 6 分间隔，逐段标记正确。100 次混搜 P50/P95 41.764/53.164 ms（mixed.json）。押上至浅草橋 24:22 末班，24:23 无车。神户新神戸 24:32 至西神中央 25:07，24:33 无车。实图末班未叠加同线估算，下午追加的单测覆盖了同线同停站序列不同 pattern ID。
+
+### 12 月 27 日下午补验
+
+- 同步后 `pnpm --filter @senkiro/web test` exit 0（45 文件 429 项，web.log，jsdom 的 scrollTo 有提示）。含 route-planner 切到关东清空端点测试，未实机核对提示文字。未改 Web 或 Worker 的关西限制，不扩大 AppRegion。
+- `pnpm --filter @senkiro/route-engine test --maxWorkers=2` exit 0（50 项，route3.log）。12:03 可乘、12:04 无车，同线同序列不同 ID 的估算不能顶替。不同停站序列的交叠区间尚未覆盖。
+- 四个改动文件 Biome exit 0。实包 bench-timetables.mjs exit 0，已断言名古屋仅发车、特殊日缺数据。此前根 check/build/GLB 结果属于上午版本。下一步核对交叠区间、区域图转换范围，重跑最终验收。
+
+### Claude 接线说明
+
+从 route-engine 导入，index 用 data-japan/timetables 下已提交的对应索引，base 指向包服务根目录。
+
+```ts
+const response = await fetch(`${base}/${index.packId}/${index.version}/service.json`);
+if (!response.ok) throw new Error('时刻表包下载失败');
+const data = await readTimetable(index, new Uint8Array(await response.arrayBuffer()));
+const search = timetableSearch(data);
+const result = search(originStationId, '2026-12-28', '24:22', destinationStationId);
+```
+
+按版本复用 search。站号用 data.stations 的键，按日本运行日查，省略目的地查本站。加载或校验异常单独报错。以下四态适用于有效输入。
+
+|status|界面|
+|---|---|
+|OK|显示 services 直达班次。stops 各项依次是站号、到、发、可选的未区分到发时刻，缺失不补。|
+|DEPARTURES_ONLY|仅展示 boards 的方向、发车时刻、图例。即使指定目的地也不承诺列车到达。|
+|NO_ROUTE|该运行日所查方向或站表在指定时刻后无剩余记录。|
+|MISSING_DATA|提示所选日期、站点或区间缺可核实资料，不判断停运。|

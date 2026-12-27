@@ -298,6 +298,8 @@ describe('timetable RAPTOR', () => {
 
   it('uses the graph calendar and does not replace a missed train with frequency', () => {
     const input = inputWithTrip();
+    const alternative = pattern('other-id', ['a', 'd']);
+    add(input, alternative, frequency(alternative, [0, 4]));
     input.serviceGraph.calendars = [
       {
         calendarId: 'weekday',

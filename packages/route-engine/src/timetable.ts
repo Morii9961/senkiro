@@ -142,10 +142,11 @@ export function timetableSearch(data: Timetable) {
       });
     }
     services.sort((a, b) => a.at.localeCompare(b.at));
-    const status =
-      services.length || (!destination && boards.some((b) => b.departures.length))
-        ? 'OK'
-        : covered || (!destination && boards.length)
+    const status = services.length
+      ? 'OK'
+      : boards.some((b) => b.departures.length)
+        ? 'DEPARTURES_ONLY'
+        : covered || boards.length
           ? 'NO_ROUTE'
           : 'MISSING_DATA';
     return { status, services, boards };

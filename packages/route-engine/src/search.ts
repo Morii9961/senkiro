@@ -64,6 +64,11 @@ export function activeRuns(network: RouteNetwork, query: RouteQuery, minute: num
   const date = query.time.date;
   const day = dayTypeOf(date);
   const exactPatterns = new Set<number>();
+  // Different importers may use different pattern IDs for the same directed service.
+  const covered = new Map<SkId<'line'>, Set<string>>();
+  function section(stops: readonly SkId<'station'>[]) {
+    return stops.join('/');
+  }
   const enabled = new Map<number, ActiveRun>();
   const calendar = new Map<string, boolean>();
   const shinkansenLines = new Set(
@@ -99,10 +104,24 @@ export function activeRuns(network: RouteNetwork, query: RouteQuery, minute: num
         const runsToday = calendar.get(id) ?? network.resolveServiceDay?.(id, date) === true;
         calendar.set(id, runsToday);
         if (runsToday) {
+          if (!exactPatterns.has(run.pattern)) {
+            for (const line of pattern.railLineIds) {
+              const sequences = covered.get(line) ?? new Set<string>();
+              sequences.add(section(pattern.stopStationIds));
+              covered.set(line, sequences);
+            }
+          }
           exactPatterns.add(run.pattern);
           enabled.set(index, { headway: null, requiresSurcharge });
         }
       } else if (!exactPatterns.has(run.pattern) && validOn(run.frequency, date)) {
+        if (
+          pattern.railLineIds.some((line) =>
+            covered.get(line)?.has(section(pattern.stopStationIds)),
+          )
+        ) {
+          continue;
+        }
         enabled.set(index, {
           headway: headwayAt(run.frequency.headways, day, minute),
           requiresSurcharge,
