@@ -9,6 +9,7 @@ import {
   type PassageWay,
   resolveLocalizedName,
   type StationLinkKind,
+  type StationPaidAreaReason,
   type StationPlaceKind,
 } from '@senkiro/contracts';
 
@@ -240,16 +241,48 @@ export function linkWayLabel(
   return names.length ? `${walk} · ${names.join(' / ')}` : walk;
 }
 
-/** Notice for a route through the paid area of a company at neither end. */
-export function viaPaidAreaNotice(locale: Locale, companies: readonly string[]): string {
+/** Why a route passes a third company's paid area, and what that does not say. */
+const VIA_REASON: Record<StationPaidAreaReason, Record<Locale, (company: string) => string>> = {
+  drawn_on_operator_plan: {
+    'zh-CN': (company) => `${company}的站内图画出了这条路线，`,
+    ja: (company) => `${company}の構内図に描かれている経路です。`,
+    en: () => 'The company’s own station map draws this way. ',
+  },
+  only_way_in_model: {
+    'zh-CN': () => '这是因为模型没有收录站外道路，不代表现实中必须进站。',
+    ja: () => 'モデルに駅の外の道が入っていないためで、実際に改札を通る必要があるとは限りません。',
+    en: () =>
+      'The model does not include the ways outside the station, so this does not mean you must enter. ',
+  },
+  only_confirmed_way: {
+    'zh-CN': () => '不借道的路线含有无台阶未核实的路段。',
+    ja: () => '通らない経路には、段差の有無が未確認の区間があります。',
+    en: () => 'The way that avoids it has parts not confirmed step-free. ',
+  },
+};
+
+/**
+ * Notice for a route through the paid area of a company at neither end. With `reason` it also
+ * says why; without, it only names the company.
+ */
+export function viaPaidAreaNotice(
+  locale: Locale,
+  companies: readonly string[],
+  reason?: StationPaidAreaReason,
+): string {
   const known = companies.length > 0;
   if (locale === 'ja') {
-    return `${known ? companies.join('・') : '他社'}の改札内を通ります。必要なきっぷは未確認です。`;
+    const company = known ? companies.join('・') : '他社';
+    return `${company}の改札内を通ります。${reason ? VIA_REASON[reason].ja(company) : ''}必要なきっぷは未確認です。`;
   }
   if (locale === 'en') {
-    return `Passes through the paid area of ${known ? companies.join(' and ') : 'another company'}. The ticket needed is not verified.`;
+    const company = known ? companies.join(' and ') : 'another company';
+    return `Passes through the paid area of ${company}. ${reason ? VIA_REASON[reason].en(company) : ''}The ticket needed is not verified.`;
   }
-  return `途经${known ? companies.join('、') : '其他公司'}的检票口内，所需车票未核实。`;
+  const company = known ? companies.join('、') : '其他公司';
+  return reason
+    ? `途经${company}的检票口内。${VIA_REASON[reason]['zh-CN'](company)}所需车票未核实。`
+    : `途经${company}的检票口内，所需车票未核实。`;
 }
 
 /** Offer of the fully confirmed way beside a route with unconfirmed links, or the way back. */
