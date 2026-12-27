@@ -78,6 +78,11 @@ Add-Block 760 560 430 100 '2d343e'
 Write-Centered '列車番号  1428' 760 590 430 34 'eef2f6'
 Save-Art 'monitor'
 
+# Right cab angled TIMS screen (dark standby glass, textured for GLB UV contract)
+New-Canvas 256 144 '14171c'
+Add-Round 6 6 244 132 4 '1b2028'
+Save-Art 'tims_off'
+
 # Original promo screen (right door LCD) — 16:9 widescreen, zero trademarks or third-party ads.
 New-Canvas 1280 720 '1c2026'
 Add-Block 0 0 1280 720 'e8ecf0'
