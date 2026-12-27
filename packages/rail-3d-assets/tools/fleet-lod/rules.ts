@@ -37,7 +37,7 @@ export const SKIN =
 const UNDERLAY_SINK_M = 0.005;
 
 /** Paint that lies on the sheet of a door instead of taking its place. */
-export const DOOR_PAINT = /^mat_v3_(?:stripe(?:_\w+)?|yellow)$/;
+export const DOOR_PAINT = /^mat_v3_(?:stripe(?:_\w+)?|film_\w+|yellow)$/;
 
 /**
  * How far a layer sinks into the car because another one lies only 0.4 to 1.5 mm above it: the

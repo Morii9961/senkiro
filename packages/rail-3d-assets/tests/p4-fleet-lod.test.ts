@@ -256,7 +256,7 @@ describe('fleet LOD tool', () => {
       );
     };
     leaf(doc)?.addPrimitive(sheet);
-    for (const name of ['mat_v3_stripe', 'mat_v3_stripe_orange', 'mat_v3_yellow']) {
+    for (const name of ['mat_v3_stripe', 'mat_v3_film_blue', 'mat_v3_yellow']) {
       expect(DOOR_PAINT.test(name), name).toBe(true);
     }
     expect(DOOR_PAINT.test('mat_v3_amber_yellow')).toBe(false);
