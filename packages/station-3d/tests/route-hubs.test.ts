@@ -20,6 +20,7 @@ import {
   umedaHubDataset,
   yokohamaHubDataset,
 } from '../../data-stations/src/index.ts';
+import { shinjukuStreets } from '../../data-stations/src/shinjuku-streets.ts';
 import { buildIndoorGraph } from '../src/graph/build.ts';
 import { routesFrom } from '../src/route/search.ts';
 
@@ -189,19 +190,23 @@ function withDetour(
 }
 
 describe('another company’s paid area comes last', () => {
-  const street = Array.from({ length: 8 }, () => 'unpaid' as const);
-
   it.each(['standard', 'step_free'] as const)(
-    'Shinjuku, JR South to East Exit, %s: only for want of a street in the model',
+    'Shinjuku, JR South to East Exit, %s: only while the model has no streets',
     (mode) => {
       const ends = ['jr-south-exit', 'jr-east-exit'] as const;
-      const borrowed = route(shinjukuHubDataset, ...ends, mode);
+      const streets = new Set(shinjukuStreets.links.map(({ id }) => id));
+      const indoors = {
+        ...shinjukuHubDataset,
+        links: shinjukuHubDataset.links.filter(({ id }) => !streets.has(id)),
+      };
+      const borrowed = route(indoors, ...ends, mode);
       expect(borrowed.viaPaidAreas?.map(({ reason }) => reason)).toEqual(['only_way_in_model']);
       expect(borrowed.viaPaidAreas?.[0]).not.toHaveProperty('drawnWay');
-      const round = route(withDetour(shinjukuHubDataset, ...ends, street), ...ends, mode);
+      const round = route(shinjukuHubDataset, ...ends, mode);
       expect(round).not.toHaveProperty('viaPaidAreas');
-      expect(round.steps.length).toBeGreaterThan(borrowed.steps.length);
-      expect(round.levelChanges).toBeGreaterThan(borrowed.levelChanges);
+      expect(round.gatePasses).toBe(0);
+      // No source describes the pavement, so the way says so even with a lift on it.
+      expect(round.unconfirmedStepFreeCount).toBeGreaterThan(0);
     },
   );
 
@@ -239,4 +244,43 @@ describe('another company’s paid area comes last', () => {
       expect(round.steps.length).toBeGreaterThan(borrowed.steps.length);
     },
   );
+});
+
+describe('streets around Shinjuku', () => {
+  const slugs = (from: string, to: string, mode: StationRouteMode) =>
+    route(shinjukuHubDataset, from, to, mode).steps.map(({ linkId }) => linkId.split(':').at(-1));
+
+  it('climbs from the new-line concourse to the South Exit by stairs, or by lift and pavement', () => {
+    const ends = ['keio-new-line-b1f-concourse', 'odakyu-south-exit'] as const;
+    const walk = route(shinjukuHubDataset, ...ends, 'standard');
+    expect(walk.gatePasses).toBe(0);
+    const lift = slugs(...ends, 'step_free');
+    expect(lift).toContain('koshu-kaido-slope');
+    expect(lift.some((slug) => slug?.endsWith('-elevator'))).toBe(true);
+    expect(
+      route(shinjukuHubDataset, ...ends, 'step_free').unconfirmedStepFreeCount,
+    ).toBeGreaterThan(0);
+  });
+
+  it('reaches Exit A1 of the Oedo Line by its lift', () => {
+    const ends = ['jr-b1f-west-unpaid', 'toei-oedo-exit-a1'] as const;
+    expect(slugs(...ends, 'step_free')).toContain('oedo-exit-a1-elevator');
+    expect(route(shinjukuHubDataset, ...ends, 'step_free')).not.toHaveProperty('viaPaidAreas');
+  });
+
+  it('counts a slope that may have steps as a climb: no loop outside instead of the platform stairs', () => {
+    expect(slugs('jr-b1f-east-west-free-passage', 'jr-2f-new-south-concourse', 'standard')).toEqual(
+      expect.not.arrayContaining(['koshu-kaido-slope']),
+    );
+    const known = {
+      ...shinjukuHubDataset,
+      links: shinjukuHubDataset.links.map((link) =>
+        link.id.endsWith(':koshu-kaido-slope') ? { ...link, hasSteps: false } : link,
+      ),
+    };
+    const ends = ['jr-b1f-east-west-free-passage', 'jr-2f-new-south-concourse'] as const;
+    expect(route(known, ...ends, 'standard').steps.map(({ linkId }) => linkId)).toContain(
+      'sk:link:shinjuku:koshu-kaido-slope',
+    );
+  });
 });
