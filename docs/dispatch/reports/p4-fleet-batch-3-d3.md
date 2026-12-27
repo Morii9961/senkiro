@@ -1,9 +1,37 @@
 # P4-S5-D3 交付与验收报告（先发探路车：`jr-east-e353`）
 
-- Status: `READY_FOR_MERGE`
-- 分支：`gm/p4-d3-e353`（基线 `66b3abf`，已合并 `integration/phase-4-gemini` `dd6a6072` 至 `212a4a34`）
-- 封包源提交 SHA（`builtFrom.commit`）：`74663eae1c3b6f28700f1aa7623936eea7f40389`
+- Status: `REWORK_CODE_READY`（正在静音锁 `P4-S6-B timing run` 下等待放行重建、审计、Cycles 渲染、5 组左实车右模型并排拼图、新版本封包及 LOD 重出；下方旧版验收记录仅为 2026-12-27 上轮基线）
+- 分支：`gm/p4-d3-e353`（快进同步自 `f624996b`）
+- 封包源提交 SHA（上轮旧包基线）：`74663eae1c3b6f28700f1aa7623936eea7f40389`
 - 写区：`packages/rail-3d-assets/blender-src/p4-fleet/e353/**`、`packages/rail-3d-assets/src/manifests/p4-fleet-d3.ts`、`packages/rail-3d-assets/src/manifests/p4-fleet.ts`（仅引入并展开 `p4FleetD3`）、`packages/rail-3d-assets/src/manifests/p4-fleet-lod.ts`（追加 `jr-east-e353` 分级清单）、`docs/dispatch/reports/p4-fleet-batch-3-d3.md`
+
+---
+
+## 0. 2026-12-27 返工代码就绪摘要（待静音锁释放后渲染与复验）
+
+针对 Claude 主控对比拼图（`e353-sheet.jpg`、`e353-keihan8000-fronts.jpg`）指出的 4 项返工：
+
+1. **白色下裙与黑色分隔线**（`parts.py`）：重塑 `y=0.24–0.79 m` 白色下裙与 `y=0.24–0.36 m` 车钩下方白色底梁（将车钩凹腔暗框缩回 `x <= 10.47, y >= 0.36, |z| <= 0.44` 防止穿模），在 `y=0.79–0.825 m` 加入水平黑色分隔线 `band_black`，与上部白色鼻颊顺滑衔接。
+2. **金属灰窄面罩 + 凹陷黑色灯槽**（`parts.py` / `spec.json`）：将中央面罩收窄至半宽 `0.48–0.56 m`、改用金属钛灰 `#5e6670`（`metallic: 0.62, roughness: 0.28, clearcoat: 0.90, clearcoatRoughness: 0.06`）；两侧 `|z|=zm..zl` 开出 `0.048 m` 深凹哑光黑灯槽 `frit`（修正两侧壁朝内法线），5 段竖排头灯与 3 块红尾灯全部内收至 `x_floor + 0.014 m`（深于面罩外表面 `0.034 m`）。
+3. **紫色连续弧线色带与 10 图采样**（`parts.py` / `spec.json`）：`_violet_back_z(y)` 自车顶檐口（`x=8.65, y=3.17–3.46 m`）连续弧线扫过肩部并渐窄垂至裙底（`y=0.36 m`）。已对 6 张 Commons + 4 张 RailFile `S102` 实车照片执行单线程 RGB 中位数采样：
+
+| 照片 | 采样像素数 `n` | 梓紫中位数 RGB | Hex |
+| --- | ---: | --- | --- |
+| `front_s101.jpg` | 1,031 | `(134, 95, 215)` | `#865fd7` |
+| `front_s107.jpg` | 343 | `(82, 91, 196)` | `#525bc4` |
+| `front_s116.jpg` | 461 | `(68, 75, 175)` | `#444baf` |
+| `tail_azusa33.jpg` | 579 | `(107, 112, 175)` | `#6b70af` |
+| `coupling.jpg` | 674 | `(110, 123, 196)` | `#6e7bc4` |
+| `car12_kuha352.jpg` | 6,066 | `(97, 89, 212)` | `#6159d4` |
+| `rf_car12_tc_e352-2.jpg` | 684 | `(92, 109, 186)` | `#5c6dba` |
+| `rf_car8_t_e353-2.jpg` | 476 | `(89, 106, 183)` | `#596ab7` |
+| `rf_car9_ts_e353-2.jpg` | 550 | `(90, 107, 183)` | `#5a6bb7` |
+| `rf_car5_m_e353-502.jpg` | 749 | `(94, 111, 186)` | `#5e6fba` |
+
+   Commons 6 图原始中位数 `#665dc4`（`102, 93, 196`），10 图原始中位数 `#5d6bba`（`93, 107, 186`）；导出材质 `azusa_violet` 定值为 **`#5248b8`**（`paint: true, metallic: 0.14, roughness: 0.34, clearcoat: 0.86, clearcoatRoughness: 0.08`），待渲染后对照实拍确认。
+4. **普通车客室过道与带孔顶栅**（`saloon_e353.py` / `spec.json`）：过道加宽至 `0.74 m`（`aw=0.37`），铺设整幅黑白交替水磨石宽横带（`aisle_light` `#d4d6d6` / `aisle_dark` `#2c3036`，`0.32 m` 节距）与两侧深色纵边；中央顶板改为 `0.58 m` 宽亮白顶板 + 双排并行穿孔暗格栅条纹。
+5. **静音期已完成轻检**：`python -m py_compile`（`0`）、`json.tool`（`0`）、`biome check --error-on-warnings spec.json`（`0`）、纯 Python 几何数学 mock 构建（`0`，`max_x(y>1.13)=10.715`、`max_|z|=1.460`）。
+6. **待静音锁释放后执行**：Blender 重建、5 节 `audit.py`、40 samples 渲染、5 组左实车右模型并排拼图、新版本 `pack.py`、`fleet-lod/build.ts`、`gltf-validator`、`vitest`、`pnpm check`、`pnpm build`。
 
 ---
 
