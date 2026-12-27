@@ -67,7 +67,7 @@ E235-1000 外观清点剩下的两项（对照表 `E:\Workteree\SENKIRO-evidence
 
 ## 4. P4-S5-E1 · E5 与 H5
 
-> 归 Claude 线。等 C2 的车头曲面工具合入总线后开工。清单写进新文件 `packages/rail-3d-assets/src/manifests/p4-fleet-e5-h5.ts`。
+> 归 Claude 线。C2 的车头曲面工具已合入总线（`67352ac`，`common/section_loft.py`），可以开工。清单写进新文件 `packages/rail-3d-assets/src/manifests/p4-fleet-e5-h5.ts`。
 
 - 一套车体与车头，E5 和 H5 用配色与内装参数区分，差别见补充资料 §7.1。侧面的列车图案属于标识，不画。
 - 转向架复用 C2 的高速台车参数，尺寸按 E5 的来源。
