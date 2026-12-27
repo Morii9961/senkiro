@@ -524,9 +524,20 @@ def pod_face(car):
     m.emit("toilet_face")
 
 
+def pod_poster(car):
+    """Poster on the light half of the large toilet, towards the doorway."""
+    t = car["saloon"]["toilet"]
+    m, s = Batch(), -1 if t["side"] == "L" else 1
+    m.box("alloy", t["to"] + .010, 2.45, s * 1.15, .008, .394, .37, .003)
+    m.panel("ad7", (t["to"] + .0152, 2.45, s * 1.15), (0, 0, -1), (0, 1, 0), .34, .364)
+    m.emit("toilet_poster")
+
+
 def build(car):
     if car.get("endSeat"):
         end_seat(car)
+    if car.get("nose") and car["saloon"].get("toilet"):
+        pod_poster(car)
     if car.get("podFace"):
         pod_face(car)
     if car.get("aerials"):

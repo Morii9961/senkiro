@@ -82,10 +82,10 @@ Write-Ink '0' 'en' @(888,808,58,84) $paper; Write-Ink 'km/h' 'en' @(956,866,72,3
 Add-Block 1078 896 44 36 '2348a0'
 Save-Art 'speed'
 
-foreach($k in 1..6){
+foreach($k in 1..7){
     # Original travel sheets in four palettes.
-    $p=@(@('0f5f78','f2c14e','f8f3e6'),@('b5452c','f4e3c1','2b2b33'),@('355e3b','e9d8a6','ffffff'),@('283a6b','f08a5d','fdf6ec'),@('f3e9d2','d8572a','31424f'),@('2f6f9f','f6d365','ffffff'),@('e8efe4','3c8d5a','24523a'))[$k]
-    $w=1280; $h=if($k -eq 4){480}elseif($k -gt 4){640}else{900}
+    $p=@(@('0f5f78','f2c14e','f8f3e6'),@('b5452c','f4e3c1','2b2b33'),@('355e3b','e9d8a6','ffffff'),@('283a6b','f08a5d','fdf6ec'),@('f3e9d2','d8572a','31424f'),@('2f6f9f','f6d365','ffffff'),@('e8efe4','3c8d5a','24523a'),@('d98a93','fbe7c6','ffffff'))[$k]
+    $w=if($k -eq 7){840}else{1280}; $h=if($k -eq 4){480}elseif($k -gt 4){640}else{900}
     New-Canvas $w $h $p[0]
     Add-Disc ($w*.74) ($h*.36) ($h*.42) $p[1]
     foreach($i in 0..5){
@@ -93,8 +93,8 @@ foreach($k in 1..6){
         $g.DrawBezier($pen,0,($h*.6+$h*.07*$i),($w*.3+40*$k),($h*.42+$h*.06*$i),($w*.55-50*$k),($h*.85+$h*.04*$i),$w,($h*.56+$h*.07*$i))
         $pen.Dispose()
     }
-    Write-Label @('','海まで一本。','田園の駅','川をこえて','朝の湘南','週末は北へ','並木のある街')[$k] 46 34 ($h*.15) $p[2]
-    Write-Label @('','ONE TRAIN TO THE SEA','STATIONS IN THE FIELDS','ACROSS THE RIVER','MORNING TRAIN','NORTH FOR THE WEEKEND','TREES ALONG THE STREET')[$k] 52 ($h*.26) ($h*.06) $p[2]
+    Write-Label @('','海まで一本。','田園の駅','川をこえて','朝の湘南','週末は北へ','並木のある街','春の汽車旅')[$k] 46 34 ($h*.15) $p[2]
+    Write-Label @('','ONE TRAIN TO THE SEA','STATIONS IN THE FIELDS','ACROSS THE RIVER','MORNING TRAIN','NORTH FOR THE WEEKEND','TREES ALONG THE STREET','SPRING BY TRAIN')[$k] 52 ($h*.26) ($h*.06) $p[2]
     Save-Art "ad$k"
 }
 
@@ -325,7 +325,7 @@ foreach($i in 0..5){Add-Disc (1412+70*$i) 364 16 '2c8a3c'; Add-Stroke (1412+70*$
 Add-Round 1024 440 512 96 10 '7fc4e8'; Write-Centered '弱冷房車' 1024 446 512 66 $paper
 Write-Centered 'U626' 1024 560 512 128 'cfe8dc'
 Add-Wheelchair 1024 760 512 'ffffff' 'clear'
-Add-Pram 1536 760 512 'ffffff' 'clear'
+$g.TranslateTransform(3584,0); $g.ScaleTransform(-1,1); Add-Pram 1536 760 512 'ffffff' 'clear'; $g.ResetTransform()  # pushed to the left, as on the floor of the car
 Write-Centered 'GREEN CAR' 0 1300 512 66 '2f9e44'
 # Row numbers above the Green seats: one tile per seat pair, 1AB, 1CD, 2AB ...
 foreach($i in 0..47){
