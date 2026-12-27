@@ -175,37 +175,63 @@ def build_shell():
     win.emit("deck_glazing")
 
 
+def _dd_headrest_curved(m, x_ctr, y_ctr, zc, w, h_side, h_mid, depth, d, tilt):
+    """Draped coral-red headrest cover with a smooth curved U-shaped lower hem (after dd_2f.jpg)."""
+    n_seg = 14
+    y_top = y_ctr + h_side / 2
+    # Local 2D (z_off, y_local) profile: straight top corners, smooth cosine-arched bottom hem
+    front_prof = []
+    for i in range(n_seg + 1):
+        u = -1.0 + 2.0 * i / n_seg
+        zl = u * (w / 2)
+        droop = (h_mid - h_side) * cos(u * pi / 2)
+        yl = -h_side / 2 - droop
+        front_prof.append((zl, yl))
+    # Add rounded top shoulders returning cleanly across top
+    front_prof.append((w / 2, h_side / 2 - 0.015))
+    front_prof.append((w / 2 - 0.018, h_side / 2))
+    front_prof.append((-w / 2 + 0.018, h_side / 2))
+    front_prof.append((-w / 2, h_side / 2 - 0.015))
+
+    def to_world(lx, ly, lz):
+        wx = x_ctr + lx * cos(tilt) - ly * sin(tilt)
+        wy = y_ctr + lx * sin(tilt) + ly * cos(tilt)
+        return (wx, wy, zc + lz)
+
+    front_prof = front_prof[::-1]
+    a = [to_world(-depth / 2, ly, zl) for zl, ly in front_prof]
+    b = [to_world(depth / 2, ly, zl) for zl, ly in front_prof]
+    m.solid("head_red", a, b)
+
+
 def _dd_seat_pair(m, x, y_floor, z_center, d, s):
-    """Compact 2+2 Keihan 8000 double-deck velvet seat pair with coral-red headrest & orange grab hoop."""
+    """Compact 2+2 Keihan 8000 double-deck velvet seat pair with curved headrest & shoulder semicircular grab bow."""
     sw = 0.43
     gap = 0.025
     total = 2 * sw + gap
     h = y_floor + 0.42
     top = y_floor + 1.07
+    tilt = -d * 0.14
+    y_back = (h + top - 0.08) / 2
     m.box("graphite", x, y_floor + 0.16, z_center, 0.24, 0.30, total * 0.65, 0.02, 2)
     for i in range(2):
         zc = z_center + (i - 0.5) * (sw + gap)
         m.box("velour", x + d * 0.02, h - 0.05, zc, 0.46, 0.12, sw - 0.01, 0.04, 4)
-        m.box("velour", x - d * 0.17, (h + top - 0.08) / 2, zc, 0.11, top - h - 0.06, sw - 0.02, 0.04, 4, -d * 0.14)
-        m.box("head_red", x - d * 0.21, top - 0.07, zc, 0.09, 0.20, sw - 0.08, 0.03, 3, -d * 0.14)
-    # Signature orange-red closed circular grab hoop mounted above the aisle-side headrest corner
-    z_h = z_center - s * (total / 2 - 0.07)
-    x_h = x - d * 0.224
-    cy_h, r_maj, r_min = top + 0.132, 0.072, 0.012
-    m.rod("hoop_red", (x_h, top + 0.024, z_h), (x_h, cy_h - r_maj + 0.004, z_h), 0.013, 16)
-    rings = [
-        [
-            (
-                x_h + r_min * cos(2 * pi * j / 12),
-                cy_h + (r_maj + r_min * sin(2 * pi * j / 12)) * sin(2 * pi * k / 24),
-                z_h - (r_maj + r_min * sin(2 * pi * j / 12)) * cos(2 * pi * k / 24),
-            )
-            for j in range(12)
-        ]
-        for k in range(24)
-    ]
-    for k in range(24):
-        m.join("hoop_red", rings[k - 1], rings[k])
+        m.box("velour", x - d * 0.17, y_back, zc, 0.11, top - h - 0.06, sw - 0.02, 0.04, 4, tilt)
+        # Coral-red headrest cover draped over top front & back with curved bottom edge
+        _dd_headrest_curved(m, x - d * 0.212, top - 0.058, zc, sw - 0.06, 0.155, 0.225, 0.128, d, tilt)
+    # Aisle-side shoulder-mounted semicircular orange-red grab bow (after dd_2f.jpg)
+    z_c = z_center - s * (total / 2 - 0.065)
+    cy_h, r_arc, r_tube = top - 0.085, 0.120, 0.012
+    x_h = x - d * 0.235
+    arc_pts = [(x_h, cy_h + r_arc * sin(-0.28 * pi), z_c - s * (r_arc * cos(-0.28 * pi) - 0.07))]
+    for k in range(25):
+        alpha = -0.28 * pi + (0.94 * pi) * k / 24
+        arc_pts.append((x_h, cy_h + r_arc * sin(alpha), z_c - s * r_arc * cos(alpha)))
+    # Extend upper leg cleanly into backrest top shoulder so no open tube end shows
+    a_end = 0.66 * pi
+    arc_pts.append((x_h + d * 0.02, top - 0.04, z_c - s * r_arc * cos(a_end)))
+    m.tube("hoop_red", arc_pts, r_tube, 12)
     for az in (z_center - total / 2 - 0.015, z_center + total / 2 + 0.015, z_center):
         m.box("graphite", x + d * 0.02, h + 0.17, az, 0.32, 0.038, 0.042, 0.01, 2)
 
@@ -223,13 +249,10 @@ def build_interior():
         m_ceil.box("ceiling", xc, 3.40, 0.0, xw, 0.025, 2.40)
         for s in BOTH:
             m_ceil.box("lamp", xc, 3.382, s * 0.42, xw - 0.25, 0.012, 0.10, 0.004)
-    # Lower & upper deck floors (warm taupe floral carpet)
+    # Lower & upper deck floors (continuous taupe floral carpet, NO yellow aisle lines per dd_2f.jpg)
     m_floor.face("carpet_dd", [(-4.60, f_lo + 0.002, 1.30), (4.60, f_lo + 0.002, 1.30), (4.60, f_lo + 0.002, -1.30), (-4.60, f_lo + 0.002, -1.30)], [(-4.6, 1.3), (4.6, 1.3), (4.6, -1.3), (-4.6, -1.3)])
     m_floor.box("graphite", 0.0, f_hi - 0.06, 0.0, 8.80, 0.12, 2.62)
     m_floor.face("carpet_dd", [(-4.40, f_hi + 0.002, 1.30), (4.40, f_hi + 0.002, 1.30), (4.40, f_hi + 0.002, -1.30), (-4.40, f_hi + 0.002, -1.30)], [(-4.4, 1.3), (4.4, 1.3), (4.4, -1.3), (-4.4, -1.3)])
-    for s in BOTH:
-        m_floor.box("yellow", 0.0, f_lo + 0.005, s * 0.29, 8.40, 0.004, 0.035)
-        m_floor.box("yellow", 0.0, f_hi + 0.005, s * 0.29, 8.40, 0.004, 0.035)
 
     # Lower & upper deck warm ivory ceilings with twin continuous light strips
     m_ceil.box("ivory", 0.0, 2.02, 0.0, 8.80, 0.03, 2.58)
