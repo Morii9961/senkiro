@@ -168,12 +168,12 @@
       "roughness": 0.4
     },
     "handrail_orange": {
-      "color": "e8b420",
+      "color": "ebc026",
       "metallic": 0.04,
       "roughness": 0.3
     },
     "strap_orange": {
-      "color": "dd9420",
+      "color": "e4a628",
       "metallic": 0.02,
       "roughness": 0.34
     },
@@ -921,7 +921,7 @@
           "innerPod": [0.735, 1.562, 0.042]
         },
         "typeSign": { "z": 0.0, "y": 3.24, "w": 0.62, "h": 0.41, "lift": 0.004 },
-        "destSign": { "z": -0.78, "y": 3.1, "w": 0.48, "h": 0.32, "lift": -0.016 },
+        "destSign": { "z": -0.81, "y": 3.14, "w": 0.48, "h": 0.32, "lift": -0.016 },
         "wipers": [
           {
             "name": "left",
@@ -950,8 +950,8 @@
           "y0": 0.11,
           "y1": 0.99,
           "halfW": 1.418,
-          "notchHalfW": 0.56,
-          "notchTop": 0.88,
+          "notchHalfW": 0.59,
+          "notchTop": 0.9,
           "sweep": 0.09
         },
         "coupler": { "face": 10.0, "y": 0.77 },

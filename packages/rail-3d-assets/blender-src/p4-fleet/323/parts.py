@@ -186,29 +186,29 @@ _ORG_BOT_PTS = [
 
 
 def _mask_top_y(z):
-    """Huge rounded top corner of the dark slate-grey mask (front_ls01.jpg: R ~ 0.46 m)."""
-    if z <= 0.79:
-        return 3.505 - 0.030 * (z / 0.79) ** 2
-    t = min(1.0, (z - 0.79) / (_MASK_Z_OUT - 0.79))
-    return 3.475 - 0.445 * (1.0 - max(0.0, 1.0 - t * t) ** 0.5)
+    """Huge rounded top corner of the dark slate-grey mask (front_ls01.jpg: broader flat brow, R ~ 0.40 m)."""
+    if z <= 0.86:
+        return 3.515 - 0.025 * (z / 0.86) ** 2
+    t = min(1.0, (z - 0.86) / (_MASK_Z_OUT - 0.86))
+    return 3.490 - 0.440 * (1.0 - max(0.0, 1.0 - t * t) ** 0.5)
 
 
 def _org_top_y(z):
-    """Outer orange border hugging the rounded top arch of the dark mask (~0.072 m wide)."""
-    if z <= 0.79:
-        return 3.575 - 0.030 * (z / 0.79) ** 2
-    t = min(1.0, (z - 0.79) / (_ORG_Z_OUT - 0.79))
-    return 3.545 - 0.515 * (1.0 - max(0.0, 1.0 - t * t) ** 0.5)
+    """Outer orange border hugging the rounded top arch of the dark mask (~0.068 m wide)."""
+    if z <= 0.86:
+        return 3.580 - 0.025 * (z / 0.86) ** 2
+    t = min(1.0, (z - 0.86) / (_ORG_Z_OUT - 0.86))
+    return 3.555 - 0.505 * (1.0 - max(0.0, 1.0 - t * t) ** 0.5)
 
 
 def _win_y_span(z):
     """Rounded outer windscreen cutout inside front_mask (z in [0.47, 1.18])."""
     y_bot = 2.14 + 0.12 * max(0.0, (z - 0.47) / 0.71) ** 1.4
-    if z <= 0.79:
-        y_top = 3.36 - 0.02 * (z / 0.79) ** 2
+    if z <= 0.85:
+        y_top = 3.37 - 0.02 * (z / 0.85) ** 2
     else:
-        t = min(1.0, (z - 0.79) / (1.18 - 0.79))
-        y_top = 3.34 - 0.34 * (1.0 - max(0.0, 1.0 - t * t) ** 0.5)
+        t = min(1.0, (z - 0.85) / (1.18 - 0.85))
+        y_top = 3.35 - 0.33 * (1.0 - max(0.0, 1.0 - t * t) ** 0.5)
     # Round bottom-outer corner lightly
     if z > 1.08:
         t = min(1.0, (z - 1.08) / 0.10)
@@ -418,21 +418,21 @@ def _curved_lamps(loft, chin, glass):
         chin.join("lamp_case", ring_front if s > 0 else ring_front[::-1], ring_in if s > 0 else ring_in[::-1])
         chin.face("lamp_case", ring_in if s > 0 else ring_in[::-1])
 
-        # Unit 1: outboard upper prismatic RED tail lens (tilted wedge with clear black gap past mid pod)
+        # Unit 1: outboard upper prismatic RED tail lens (tucked cleanly inside black almond bezel)
         tail_b = Batch()
         t_zy = [
-            (0.965, 1.592), (1.115, 1.652), (1.148, 1.715),
-            (1.115, 1.778), (0.965, 1.710), (0.952, 1.652),
+            (0.968, 1.608), (1.088, 1.654), (1.124, 1.704),
+            (1.088, 1.748), (0.968, 1.696), (0.954, 1.650),
         ]
         t_back = [_loft_pt(loft, s * z, y, 0.006) for z, y in t_zy]
         t_front = [_loft_pt(loft, s * z, y, 0.013) for z, y in t_zy]
         tail_b.join("tail", t_back if s > 0 else t_back[::-1], t_front if s > 0 else t_front[::-1])
         tail_b.face("tail", t_front if s > 0 else t_front[::-1])
-        # Subtle vertical prism flutes
+        # Subtle vertical prism flutes strictly inside wedge height
         for k in range(1, 5):
-            zf = 0.968 + (1.125 - 0.968) * (k / 5.0)
-            yf_c = 1.652 + (zf - 0.965) * ((1.715 - 1.652) / (1.148 - 0.965))
-            chin.rod("lamp_case", _loft_pt(loft, s * zf, yf_c - 0.052, 0.014), _loft_pt(loft, s * zf, yf_c + 0.052, 0.014), 0.0018, 6)
+            zf = 0.975 + (1.095 - 0.975) * (k / 5.0)
+            yf_c = 1.652 + (zf - 0.968) * ((1.704 - 1.652) / (1.124 - 0.968))
+            chin.rod("lamp_case", _loft_pt(loft, s * zf, yf_c - 0.036, 0.014), _loft_pt(loft, s * zf, yf_c + 0.036, 0.014), 0.0016, 6)
 
         # Units 2 & 3: middle cool-white + inner lower warm-amber 7-LED hex pods (tilted along cheek)
         head_b = Batch()
@@ -447,8 +447,8 @@ def _curved_lamps(loft, chin, glass):
             axis = tuple(nrm)
             chin.lathe("inox", c, axis, [(0, r), (0.011, r), (0.013, r - 0.006), (0.004, r - 0.009)], 24)
             chin.lathe("lamp_reflector", c + nrm * 0.002, axis, [(0, r - 0.008), (0.002, r - 0.008)], 22)
-            right = nrm.cross(UP_V).normalized()
-            up_loc = right.cross(nrm).normalized()
+            right = UP_V.cross(nrm).normalized()
+            up_loc = nrm.cross(right).normalized()
             pitch = r * 0.50
             bead_r = r * 0.21
             dies = [(0.0, 0.0)] + [(pitch * cos(i * pi / 3), pitch * sin(i * pi / 3)) for i in range(6)]
@@ -479,8 +479,8 @@ def _signs(loft, car):
         u, v = _loft_uv_from_zy(loft, d["z"], d["y"])
         s = 1 if d["z"] >= 0 else -1
         nrm = loft.normal(u, v, s)
-        right = nrm.cross(UP_V).normalized()  # viewer's right facing the nose
-        up_loc = right.cross(nrm).normalized()
+        right = UP_V.cross(nrm).normalized()  # viewer's right (-Z) when facing the nose
+        up_loc = nrm.cross(right).normalized()
         c = loft.point(u, v, s) + nrm * d.get("lift", 0.005)
         b.panel("sign_case", c + nrm * 0.001, right, up_loc, d["w"] + 0.036, d["h"] + 0.036)
         b.panel(mat, c + nrm * 0.005, right, up_loc, d["w"], d["h"])
@@ -516,8 +516,8 @@ def _windscreen_decals(loft, car):
         u, v = _loft_uv_from_zy(loft, d["z"], d["y"])
         s = 1 if d["z"] >= 0 else -1
         nrm = loft.normal(u, v, s)
-        right = nrm.cross(UP_V).normalized()
-        up_loc = right.cross(nrm).normalized()
+        right = UP_V.cross(nrm).normalized()
+        up_loc = nrm.cross(right).normalized()
         c = loft.point(u, v, s) + nrm * 0.006
         fit.plate(tuple(c), tuple(right), d["w"], d["h"], d["rect"], up=tuple(up_loc), k="decals")
     return fit
