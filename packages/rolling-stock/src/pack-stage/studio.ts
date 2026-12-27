@@ -10,6 +10,7 @@ import {
   Mesh,
   MeshBasicMaterial,
   MeshStandardMaterial,
+  type Object3D,
   PCFShadowMap,
   type PerspectiveCamera,
   PlaneGeometry,
@@ -261,6 +262,11 @@ export interface Studio {
   setCar(car: CarShape): void;
   setTheme(theme: AppTheme): void;
   setView(view: PackStageView, inside: Inside | null): void;
+  /**
+   * Builds the shaders of `root` in the background. Drawn without this, each one stops the page
+   * for a moment, and there are dozens.
+   */
+  prepare(root: Object3D, camera: PerspectiveCamera): Promise<void>;
   /** Call when what stands on the stage has changed. */
   refreshShadow(): void;
   resize(width: number, height: number): void;
@@ -395,6 +401,22 @@ export class PhotoStudio implements Studio {
     this.view = view;
     this.inside = inside;
     this.apply();
+  }
+
+  async prepare(root: Object3D, camera: PerspectiveCamera): Promise<void> {
+    if (this.quality === 'full') {
+      // The mirror image and the inside views are drawn aside first, where colours are not yet
+      // toned for the screen. That makes them other shaders than the ones of the screen.
+      let ready: Promise<unknown>;
+      this.renderer.setRenderTarget(this.floor.getRenderTarget());
+      try {
+        ready = this.renderer.compileAsync(root, camera, this.scene);
+      } finally {
+        this.renderer.setRenderTarget(null);
+      }
+      await ready;
+    }
+    await this.renderer.compileAsync(root, camera, this.scene);
   }
 
   refreshShadow(): void {

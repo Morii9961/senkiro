@@ -43,10 +43,21 @@ function car(key: string, preview = true): PackStageCar {
 
 /** A graphics card and a pack host that only keep books. */
 function bench(missing: readonly string[] = []) {
-  const books = { live: 0, made: 0, renderers: 0, studios: 0, decoders: 0, asked: [] as string[] };
+  const books = {
+    live: 0,
+    made: 0,
+    renderers: 0,
+    studios: 0,
+    decoders: 0,
+    drawn: 0,
+    asked: [] as string[],
+  };
   const held: (() => void)[] = [];
+  /** `built` settles when the graphics card is done with the shaders it was given. */
+  const card = { built: Promise.resolve() };
   const bench = {
     books,
+    card,
     /** Set to keep the original from arriving until `release()`. */
     hold: false,
     release: () => {
@@ -80,9 +91,12 @@ function bench(missing: readonly string[] = []) {
           setCar: () => undefined,
           setTheme: () => undefined,
           setView: () => undefined,
+          prepare: () => card.built,
           refreshShadow: () => undefined,
           resize: () => undefined,
-          render: () => undefined,
+          render: () => {
+            books.drawn += 1;
+          },
           dispose: () => {
             books.studios -= 1;
           },
@@ -164,6 +178,24 @@ describe('PackStageController', () => {
     expect(states.at(-1)).toEqual({ phase: 'original', download: null, failure: null });
     expect(controller.getStats().liveModels).toBe(1);
     expect(b.books.live).toBe(3);
+    controller.dispose();
+  });
+
+  it('draws nothing and shows no car until the shaders are built', async () => {
+    const b = bench();
+    let built: () => void = () => undefined;
+    b.card.built = new Promise<void>((resolve) => {
+      built = resolve;
+    });
+    const { controller } = stage(b.parts);
+    controller.setCar(car('a'), { original: false });
+    await vi.waitFor(() => expect(b.books.made).toBe(1));
+    await new Promise((resolve) => setTimeout(resolve, 60));
+    expect(b.books.drawn).toBe(0);
+    expect(controller.getState().phase).toBe('loading');
+    built();
+    await phase(controller, 'preview');
+    await vi.waitFor(() => expect(b.books.drawn).toBeGreaterThan(0));
     controller.dispose();
   });
 

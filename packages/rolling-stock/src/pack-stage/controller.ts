@@ -121,6 +121,9 @@ export class PackStageController {
 
   private readonly heading = new Vector3();
   private frame: number | null = null;
+  /** Settles once the shaders of the empty stage are built; nothing is drawn before that. */
+  private warm: Promise<void> | null = null;
+  private warmed = false;
   private framesRendered = 0;
   private disposed = false;
 
@@ -192,7 +195,15 @@ export class PackStageController {
     this.lightView();
     this.frameView();
     this.publish(IDLE);
+    this.warm ??= this.warmUp();
     void this.load(car, original, this.loading.signal);
+    this.invalidate();
+  }
+
+  private async warmUp(): Promise<void> {
+    // A shader that cannot be built ahead is built when it is drawn; that is slow, not wrong.
+    await this.studio?.prepare(this.scene, this.camera).catch(() => undefined);
+    this.warmed = true;
     this.invalidate();
   }
 
@@ -454,7 +465,9 @@ export class PackStageController {
    */
   private async prepare(root: Object3D, signal: AbortSignal): Promise<void> {
     const renderer = this.renderer as WebGLRenderer;
-    await renderer.compileAsync(root, this.camera, this.scene);
+    await this.warm;
+    signal.throwIfAborted();
+    await this.studio?.prepare(root, this.camera);
     for (const texture of modelTextures(root)) {
       signal.throwIfAborted();
       renderer.initTexture(texture);
@@ -700,7 +713,7 @@ export class PackStageController {
 
   private readonly renderFrame = () => {
     this.frame = null;
-    if (this.disposed || this.host.clientWidth < 1) {
+    if (this.disposed || !this.warmed || this.host.clientWidth < 1) {
       return;
     }
     const { motion } = this;
