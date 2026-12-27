@@ -47,12 +47,12 @@
 | W4 | [P4-S6-G4](s6-g-hubs.md) | 涩谷站内 3D | Opus 5.6 · XHigh | S6-D1、W0-R6 |
 | W4 | P4-W0-R7 | 二十款车的照片与参数缺口（[资料](research/fleet-d-gaps.md)） | Gemini Helium · High | W0-R4、W0-R5 |
 | W4 | [P4-FIX1](fix1-station-close.md) | 站内 3D 关闭按钮被遮挡、字体缺字 | Opus 5.6 · High | S6-F、S7 |
-| W4 | [P4-S6-H](codex-compute.md) | 神户与函馆城市包（没有 PLATEAU） | Codex GPT-6.3 Astra · High | S6-I |
+| W4 | [P4-S6-H](codex-compute.md) | 神户与函馆城市包（没有 PLATEAU） | Opus 5.6 · High | S6-I |
 | W5 | [P4-S5-D1](s5-d-fleet-batch-3.md) | 323、Y500、315、17000、18000、东急 2020 | Gemini 4 Neon · High | W0-R7 |
 | W5 | [P4-S5-D2](s5-d-fleet-batch-3.md) | 阪急 2300、京阪 8000、阪神 1000、281、名铁 2000 | Gemini 4 Neon · High | W0-R7 |
 | W5 | [P4-S5-D3](s5-d-fleet-batch-3.md) | E353、大阪地铁 400、丸之内 2000、733-3000、函馆 9600 | Gemini 4 Neon · High | W0-R7 |
-| W5 | [P4-S5-E1](s5-e-codex-heavy.md) | E5 与 H5 | Codex GPT-6.3 Astra · XHigh | S5-C2 的车头 |
-| W5 | [P4-S5-E2](s5-e-codex-heavy.md) | 近铁 80000 与小田急 70000 | Codex GPT-6.3 Astra · XHigh | W0-R7 |
+| W5 | [P4-S5-E1](s5-e-codex-heavy.md) | E5 与 H5 | Opus 5.6 · XHigh | S5-C2 的车头 |
+| W5 | [P4-S5-E2](s5-e-codex-heavy.md) | 近铁 80000 与小田急 70000 | Opus 5.6 · XHigh | W0-R7 |
 | W5 | [P4-S5-E3](s5-e-codex-heavy.md) | 通勤车转向架与车底设备部件 | Codex GPT-6.3 Astra · High | S5-A-R1 |
 | W5 | [P4-S5-G](s5-g-seat-layouts.md) | 其余 21 款车的席位图 | Gemini 4 Neon · High | S5-B |
 | W6 | [P4-S6-I](codex-compute.md) | 编译器分块流式化，大阪环状线与山手线全环 | Codex GPT-6.3 Astra · High | S6-B1 |
@@ -60,8 +60,8 @@
 | W6 | [P4-S5-H](s5-h-e233-3000.md) | E233 系 3000 番台 | Opus 5.6 · High | S5-C、W0-R7 |
 | W6 | [P4-S10](codex-compute.md) | 全国 JR 营业公里：只做来源核对，没有可用来源，不录数据 | Sonnet 5.6 · High | S1、S3 |
 | W6 | [P4-S5-F](codex-compute.md) | 车模细节分级与显存控制 | Opus 5.6 · High | S5-C、S5-A-R1 |
-| W6 | [P4-S11](codex-compute.md) | 站内寻路：付费区规则、坡道与动く歩道 | Codex GPT-6.3 Astra · High | FIX1 |
-| W6 | P4-S8 | 车型图鉴页接入新车模与展示台 | Opus 5.6 · High | S6-B |
+| W6 | [P4-S11](codex-compute.md) | 站内寻路：付费区规则、坡道与动く歩道 | Opus 5.6 · High | 合入前等 FIX1 |
+| W6 | [P4-S8](s8-vehicle-gallery.md) | 车型图鉴页接入新车模与展示台 | Opus 5.6 · High | S5-C；合入前要等 FIX1、S6-B |
 | W6 | P4-EXIT | 全国制霸统计、全栈联调与 Exit Gate 4 | Opus 5.6 · XHigh | 其余全部 |
 
 **并发不设上限**（Morii，2026-12-22）；三主控共用一台机器，实际并发按[并行规则](lanes/README.md) §5 的内存与显卡约束。前置已满足的单立即开工；没有派单书链接的单，由主控在前置落定后补写。
@@ -456,20 +456,14 @@ P4-S5-C3 收工（`a3ceb94`、`16c1f5f`、`dd7cad5`）、P4-S5-F 四款分级（
 
 截至 2026-12-26 23:55：49 单里已合入 31 单。Gemini 在 12-25 夜间接管，合入了五单余下的部分与 P4-W0-R7，E235-1000 由 Claude 主控代为合入，全部统一复核过；3D 线 V3 九张工单全部封板并合流。Morii 定了三主控并行：Claude、Gemini、Codex 各管一条集成分支，由 Claude 汇合，规则见 [lanes/README.md](lanes/README.md)。
 
-**2026-12-27 00:25 停电暂停**：宿舍停电检修，电脑用电池，各会话存盘停手。接回电源后按这个顺序恢复：
-
-1. P4-FIX1（分支 `7deb78a`）：重新启动等待脚本，先跑整个 3D 组；它占测试锁时别的会话不开重活。0 失败后合入。
-2. P4-S5-F（`40feebe`）：E259 分级包已出，逐字节重做比对完成 19/28 件；重跑 E233-0 与 E235-1000 共 13 件，再合入。
-3. P4-S5-H（`ded9dfa`）：接着做其余车体。
-4. P4-S6-B：接着接入车模分级，等 FIX1 合入后跑全部 Chromium 用例。断电前的未提交改动另有备份：`E:\Workteree\SENKIRO-evidence\2026-12-27\p4-s6-b-wip-0025\`。
-5. Codex 线排了 02:14 自动续工，停电会错过，来电后要在 Codex 里手动接续。Gemini 周额度约 10:30 重置。
+**2026-12-27 10:00 来电复工**：00:01 至 09:54 宿舍停电，没有丢文件。四单按这个顺序接着做：P4-FIX1 先取锁跑 3D 组；P4-S5-F 续做剩下 13 件逐字节比对；P4-S5-H 重新导出并打包；P4-S6-B 提交停电前的改动，接着装车模分级，等 FIX1 合入后跑全部 Chromium 用例。Codex 线 09:58 已续工。Gemini 周额度约 10:30 重置，要 Morii 启动。
 
 **下一步**
 
 | 主控 | 单号 | 状态 |
 |---|---|---|
-| Claude | P4-FIX1、P4-S6-B、P4-S5-F、P4-S5-H → P4-S8 → P4-EXIT | 前两单 2026-12-26 13:32 已开工；后两单 18:40 开工（[启动提示词](claude-start-prompts.md)）；S8 等 FIX1 合入、S6-B 装好车模加载后写派单书 |
+| Claude | P4-FIX1、P4-S6-B、P4-S5-F、P4-S5-H、P4-S8、P4-S5-E2、P4-S11 → P4-S5-E1、P4-S6-H → P4-EXIT | 前两单 2026-12-26 13:32 已开工；后两单 18:40 开工（[启动提示词](claude-start-prompts.md)）；[S8](s8-vehicle-gallery.md) 12-27 上午开工，展示台与详情页先做，合入前等 FIX1 与 S6-B；S9 合入后另开一单，把真实时刻表接进网页（都营、神户进路线页，福冈、名古屋从站点页查站表，不扩大 `AppRegion`） |
 | Gemini | P4-S5-D1、D2、D3 与 P4-S5-G 并行 | 提示词见 [lanes/gemini](lanes/gemini/START-PROMPT.md) |
-| Codex | 车模：P4-S5-C2、E3 → E1 → E2；计算：P4-S6-I、S9 → S11 → S6-H | C2、E3 已提交源码，等出图；提示词见 [lanes/codex](lanes/codex/START-PROMPT.md)；12-27 收工时在 `STATUS.md` 汇报一次 |
+| Codex | 只剩 P4-S5-C2、E3、S6-I、S9，做完收线，不再派新单（Morii，2026-12-27）。E1 等 C2 的车头工具，S6-H 等 S6-I，都由 Claude 接 | C2、E3 已提交源码，等出图；提示词见 [lanes/codex](lanes/codex/START-PROMPT.md)；12-27 收工时在 `STATUS.md` 汇报一次 |
 
 **等 Morii 决定**：是否注册 ODPT 与 G 空間情報センター 账号；是否安装 Docker 以验收同步后端。
