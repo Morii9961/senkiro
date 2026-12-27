@@ -151,7 +151,18 @@ export class PlateauSource {
   }
 
   async loadBuildings(box: LonLatBox): Promise<PlateauBuildingWithSource[]> {
-    const byId = new Map<string, PlateauBuildingWithSource>();
+    const all: PlateauBuildingWithSource[] = [];
+    for await (const batch of this.buildingBatches(box)) {
+      for (const building of batch) {
+        all.push(building);
+      }
+    }
+    return all;
+  }
+
+  /** Keep first occurrence and ZIP order across files, without retaining their geometry. */
+  async *buildingBatches(box: LonLatBox): AsyncGenerator<PlateauBuildingWithSource[]> {
+    const seen = new Set<string>();
     for (const group of this.#groups('bldg')) {
       const first = group.datasets[0] as PlateauDatasetSource;
       if (group.zipUrl) {
@@ -177,9 +188,11 @@ export class PlateauSource {
             }
           }
           this.#guard.passThrough(`${zip.url}#${entry.name}`, 'plateau-citygml', heights);
+          const batch: PlateauBuildingWithSource[] = [];
           for (const b of parsed) {
-            if (!byId.has(b.gmlId)) {
-              byId.set(b.gmlId, {
+            if (!seen.has(b.gmlId)) {
+              seen.add(b.gmlId);
+              batch.push({
                 ...b,
                 attributionId: first.attributionId,
                 datum: 'orthometric_tp',
@@ -187,6 +200,7 @@ export class PlateauSource {
               count += 1;
             }
           }
+          yield batch;
         }
         this.#record(
           group.datasets,
@@ -199,6 +213,7 @@ export class PlateauSource {
         );
       } else {
         const result = await readTiles3dBuildings(this.#ctx.fetcher, first.url, box);
+        const batch: PlateauBuildingWithSource[] = [];
         for (const b of result.buildings) {
           const n = b.polygons.reduce((m, p) => m + p.exterior.length / 3, 0);
           const heights = new Float64Array(n);
@@ -227,14 +242,16 @@ export class PlateauSource {
               k += 1;
             }
           }
-          if (!byId.has(b.gmlId)) {
-            byId.set(b.gmlId, {
+          if (!seen.has(b.gmlId)) {
+            seen.add(b.gmlId);
+            batch.push({
               ...b,
               attributionId: first.attributionId,
               datum: 'orthometric_tp',
             });
           }
         }
+        yield batch;
         this.#record(
           group.datasets,
           '3dtiles',
@@ -246,7 +263,6 @@ export class PlateauSource {
         );
       }
     }
-    return [...byId.values()];
   }
 
   async loadPointFeatures(kind: 'veg' | 'frn', box: LonLatBox): Promise<PlateauPointWithSource[]> {
