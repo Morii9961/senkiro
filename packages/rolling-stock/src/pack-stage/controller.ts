@@ -423,6 +423,7 @@ export class PackStageController {
       this.model = arrived;
       this.triangles = countTriangles(arrived);
       this.scene.add(arrived);
+      this.studio?.setStanding(true);
       this.clearGlass();
       this.lightView();
       this.publish({ phase: level, download: null, failure: null });
@@ -510,6 +511,7 @@ export class PackStageController {
     if (this.model) {
       releaseModel(this.model);
       this.model = null;
+      this.studio?.setStanding(false);
       this.triangles = 0;
       this.liveModels -= 1;
     }

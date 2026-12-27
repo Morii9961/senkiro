@@ -113,6 +113,8 @@ const FLOOR_SHADER = {
     contactColor: { value: new Color() },
     halfCar: { value: new Vector2() },
     mirror: { value: 0 },
+    /** 1 with a car on the track, 0 while the track is empty. */
+    stands: { value: 0 },
   },
   vertexShader: /* glsl */ `
     uniform mat4 textureMatrix;
@@ -129,6 +131,7 @@ const FLOOR_SHADER = {
     uniform vec3 contactColor;
     uniform vec2 halfCar;
     uniform float mirror;
+    uniform float stands;
     uniform sampler2D tDiffuse;
     varying vec4 vMirror;
     varying vec3 vWorld;
@@ -138,7 +141,7 @@ const FLOOR_SHADER = {
       float away = length(max(d, 0.0));
       float under = min(max(d.x, d.y), 0.0);
       vec3 base = mix(color, contactColor,
-        0.94 * exp(-away * 2.2) * smoothstep(0.3, -0.7, under + away * 0.3));
+        stands * 0.94 * exp(-away * 2.2) * smoothstep(0.3, -0.7, under + away * 0.3));
 
       vec2 uv = vMirror.xy / vMirror.w;
       vec4 seen = vec4(0.0);
@@ -267,8 +270,8 @@ export interface Studio {
    * for a moment, and there are dozens.
    */
   prepare(root: Object3D, camera: PerspectiveCamera): Promise<void>;
-  /** Call when what stands on the stage has changed. */
-  refreshShadow(): void;
+  /** Says whether a car stands on the track. An empty track has no shadow under a car. */
+  setStanding(standing: boolean): void;
   resize(width: number, height: number): void;
   render(camera: PerspectiveCamera): void;
   dispose(): void;
@@ -419,7 +422,11 @@ export class PhotoStudio implements Studio {
     await this.renderer.compileAsync(root, camera, this.scene);
   }
 
-  refreshShadow(): void {
+  setStanding(standing: boolean): void {
+    const { stands } = this.floorMaterial.uniforms;
+    if (stands) {
+      stands.value = standing ? 1 : 0;
+    }
     this.renderer.shadowMap.needsUpdate = true;
   }
 
@@ -546,7 +553,7 @@ export class PhotoStudio implements Studio {
     } else {
       this.lightCab();
     }
-    this.refreshShadow();
+    this.renderer.shadowMap.needsUpdate = true;
   }
 
   /** A long strip along the side, one behind the roof, and a soft light that grounds the car. */

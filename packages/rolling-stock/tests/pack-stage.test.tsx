@@ -50,6 +50,7 @@ function bench(missing: readonly string[] = []) {
     studios: 0,
     decoders: 0,
     drawn: 0,
+    standing: false,
     asked: [] as string[],
   };
   const held: (() => void)[] = [];
@@ -92,7 +93,9 @@ function bench(missing: readonly string[] = []) {
           setTheme: () => undefined,
           setView: () => undefined,
           prepare: () => card.built,
-          refreshShadow: () => undefined,
+          setStanding: (standing: boolean) => {
+            books.standing = standing;
+          },
           resize: () => undefined,
           render: () => {
             books.drawn += 1;
@@ -205,8 +208,10 @@ describe('PackStageController', () => {
     controller.setCar(car('a'), { original: true });
     await phase(controller, 'original');
     b.hold = true;
+    expect(b.books.standing).toBe(true);
     controller.setCar(car('b'), { original: true });
     expect(b.books.live).toBe(0);
+    expect(b.books.standing).toBe(false);
     await phase(controller, 'preview');
     controller.setCar(car('c'), { original: false });
     b.release();
