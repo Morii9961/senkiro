@@ -192,7 +192,6 @@ def _face(car, f):
     # Orange cheeks sweep slightly upward at rear edge to meet the side wall neatly
     for s in BOTH:
         x_end, z_end, _, _ = plan.at(s * edge)
-        m.box("front_silver", x_end - .01, (foot + 1.06) / 2, z_end - s * .02, .04, 1.06 - foot, .04)
         m.box("front_orange", x_end - .01, (1.59 + 3.60) / 2, z_end - s * .005, .03, 3.60 - 1.59, .012)
 
 
@@ -258,9 +257,10 @@ def _signs(f):
         x, z, nx, nz = plan.at(u)
         right = V((nz, 0, -nx))  # viewer's right when facing the nose
         c = V((x + nx * d.get("lift", .007), d["y"], z + nz * d.get("lift", .007)))
-        # Dark recessed bezel frame
-        b.box("sign_case", c.x - nx * .003, c.y, c.z - nz * .003, .016, d["h"] + .04, d["w"] + .04, .006)
-        b.panel(mat, c + V((nx, 0, nz)) * .007, right, UP_V, d["w"], d["h"])
+        # Oriented dark recessed bezel backing parallel to the nose curve
+        nrm = V((nx, 0, nz))
+        b.panel("sign_case", c + nrm * .002, right, UP_V, d["w"] + .04, d["h"] + .04)
+        b.panel(mat, c + nrm * .007, right, UP_V, d["w"], d["h"])
         b.emit(node_name)
 
 

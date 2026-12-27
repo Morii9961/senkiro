@@ -22,15 +22,8 @@ def _screen(m, node_name, mat, x, top, z, w, h, up=.19, angle_z=0.0):
     nrm = right.cross(up_v).normalized()
     if nrm.x > 0:
         nrm = -nrm
-    # Matte bezel frame
-    for du, dv, bw, bh in (
-        (0, h / 2 + .014, w + .046, .022),
-        (0, -h / 2 - .014, w + .046, .022),
-        (w / 2 + .016, 0, .022, h + .042),
-        (-w / 2 - .016, 0, .022, h + .042),
-    ):
-        q = c + right * du + up_v * dv + nrm * .002
-        m.box("bezel", q.x, q.y, q.z, .020, bh, bw, .004, 2, -LEAN)
+    # Oriented matte bezel backing frame flush with the sloped/angled monitor plane
+    m.panel("bezel", c + nrm * .003, right, up_v, w + .048, h + .044)
     s = Batch()
     s.panel(mat, c + nrm * .008, right, up_v, w, h)
     s.emit("cab_mfd_" + node_name)
