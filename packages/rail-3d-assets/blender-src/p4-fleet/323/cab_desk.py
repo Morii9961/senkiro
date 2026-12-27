@@ -68,21 +68,42 @@ def _desk(spec):
     plan = [(front, -1.32), (front, 1.32), (9.00, 1.32), (9.00, .14), (9.08, -.06), (9.08, -.96), (8.94, -1.06), (8.94, -1.32)]
     m.solid("desk_console", *[[(a, y, z) for a, z in plan] for y in (top - .06, top)])
     m.box("pad_black", 9.04, top - .065, -.52, .08, .12, .80, .035, 5)
-    # Recessed flat binnacle housing for the two front LCDs + right angled wing
+    # Recessed flat binnacle housing for the two front LCDs + solid angled right wing pedestal for TIMS
     sec = ((fx, top), (fx + .155, top + .335), (fx + .09, top + .36), (fx + .09, top + .38), (fx + .38, top + .36), (fx + .40, top))
     m.solid("desk_console", *[[(a, b, z) for a, b in sec] for z in (-1.02, -.02)])
+    # Solid angled TIMS console wing resting flush on the main desk (no floating overhang!)
+    ax, az, aw, ah, aup, aang = fx - .04, .16, .28, .16, .17, -.48
+    ac = _lift(ax, top, az, 0, aup)
+    aright = V((sin(aang), 0, cos(aang)))
+    aup_v = V((sin(LEAN) * cos(aang), cos(LEAN), -sin(LEAN) * sin(aang)))
+    anrm = aright.cross(aup_v).normalized()
+    if anrm.x > 0:
+        anrm = -anrm
+    bw, bh = aw / 2 + .035, ah / 2 + .032
+    f_pts = [ac + aright * (su * bw) + aup_v * (sv * bh) - anrm * .002 for su, sv in ((-1, -1), (1, -1), (1, 1), (-1, 1))]
+    b_pts = [V((p.x - anrm.x * .24, top - .01 if sv < 0 else p.y - anrm.y * .22, p.z - anrm.z * .24)) for p, (_, sv) in zip(f_pts, ((-1, -1), (1, -1), (1, 1), (-1, 1)))]
+    bot_f = [V((f_pts[0].x, top - .01, f_pts[0].z)), V((f_pts[1].x, top - .01, f_pts[1].z))]
+    m.face("desk_console", [f_pts[0], f_pts[1], f_pts[2], f_pts[3]])
+    m.face("desk_console", [b_pts[3], b_pts[2], b_pts[1], b_pts[0]])
+    m.face("desk_console", [f_pts[3], f_pts[2], b_pts[2], b_pts[3]])
+    m.face("desk_console", [f_pts[0], b_pts[0], b_pts[3], f_pts[3]])
+    m.face("desk_console", [f_pts[1], f_pts[2], b_pts[2], b_pts[1]])
+    m.face("desk_console", [bot_f[0], bot_f[1], f_pts[1], f_pts[0]])
+    m.face("desk_console", [bot_f[0], f_pts[0], b_pts[0]])
+    m.face("desk_console", [bot_f[1], b_pts[1], f_pts[1]])
     # Left front LCD (gauges) + right front LCD (0-160 km/h speedometer) + right angled dark wing LCD
     _screen(m, "left", "monitor", fx, top, -.78, .32, .18, up=.18)
     _screen(m, "right", "speed", fx, top, -.28, .32, .18, up=.18)
-    _screen(m, "aux", "tims_off", fx - .04, top, .16, .28, .16, up=.17, angle_z=-.48)
+    _screen(m, "aux", "tims_off", ax, top, az, aw, ah, up=aup, angle_z=aang)
     # Center stack between the front LCDs: octagonal red emergency button + speaker + yellow dimmer lever
     em = _lift(fx, top, -.53, 0, .24)
     m.rod("frit", em, em + NORMAL * .010, .038, 8)
     m.rod("red", em + NORMAL * .010, em + NORMAL * .026, .030, 8, .026)
     dim = _lift(fx, top, -.53, 0, .10)
     m.box("amber", dim.x, dim.y, dim.z, .032, .038, .028, .006, 2, -LEAN)
-    # Twin horizontal handles: left power controller + right brake handle
-    _controller(9.08, top - .01, -.96)
+    # Twin horizontal handles: left power controller (with recessed base plate) + right brake handle
+    m.box("frit", 9.08, top + .002, -.92, .26, .006, .16, .003)
+    _controller(9.08, top - .01, -.92)
     m.box("frit", 9.10, top + .002, -.34, .28, .006, .18, .003)
     m.box("rubber", 9.10, top + .05, -.34, .046, .12, .052, .012, 3, .35)
     m.rod("rubber", (9.06, top + .135, -.42), (9.06, top + .135, -.26), .023, 20)

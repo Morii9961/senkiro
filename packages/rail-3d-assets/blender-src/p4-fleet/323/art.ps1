@@ -6,7 +6,7 @@ param([Parameter(Mandatory)][string]$OutputDir,[string]$FrameSheet)
 Read-Displays (Join-Path $PSScriptRoot 'displays.json')
 if($FrameSheet){Save-FrameSheet $FrameSheet; return}
 $rng=[Random]::new(323)
-$ink='1a2026'; $paper='ffffff'; $orange='e85a19'; $women='a81e3b'
+$ink='1a2026'; $paper='ffffff'; $orange='e85a19'; $women='b8265c'
 
 # Every screen with text shows its default frame from displays.json.
 Save-DefaultFrames
@@ -166,7 +166,7 @@ Save-Art 'door_yellow'
 
 # ---- Opaque labels atlas (2048x2048) ----
 New-Canvas 2048 2048 'f1f3f4'
-# Door header 19-bar vertical stripe [0,0,1024,160]: 8 split (red top / orange bot) + 3 yellow center + 8 split (red / orange).
+# Door header 19-bar vertical stripe [0,0,1024,160]: 8 smooth red->orange gradients + 3 yellow center + 8 gradients.
 Add-Block 0 0 1024 160 'c8cfd6'
 $bw=1024.0/19.0
 foreach($i in 0..18){
@@ -175,8 +175,15 @@ foreach($i in 0..18){
     if($i -ge 8 -and $i -le 10){
         Add-Block $x 8 $w 144 'f8d22e'
     }else{
-        Add-Block $x 8 $w 70 'd6344a'
-        Add-Block $x 80 $w 72 'eb7824'
+        $steps=18
+        for($k=0; $k -lt $steps; $k++){
+            $t=$k/($steps-1.0)
+            $r=[int](214+(240-214)*$t)
+            $gg=[int](46+(130-46)*$t)
+            $b=[int](74+(34-74)*$t)
+            $hex='{0:x2}{1:x2}{2:x2}' -f $r,$gg,$b
+            Add-Block $x (8+$k*(144.0/$steps)) $w (144.0/$steps+1) $hex
+        }
     }
 }
 
@@ -223,12 +230,12 @@ Write-Label '非常用ドアコック' 286 1044 38 'c23a2a'
 foreach($i in 0..3){Add-Block 286 (1110+24*$i) (310-48*($i%3)) 7 'c98a80'}
 Add-Poly @(426,1222,466,1222,446,1256) 'c23a2a'
 
-# Women-only car magenta plaque [0,1344,768,384]
+# Women-only car magenta plaque [0,1344,768,384] — wider magenta margins matching side_m322_7.jpg
 Add-Block 0 1344 768 384 $women
-Add-Round 36 1380 696 312 24 $paper
-Add-Round 48 1392 672 288 18 $women
-Write-Centered '女性専用車' 48 1420 672 110 $paper
-Write-Centered 'Women Only' 48 1564 672 64 $paper
+Add-Round 84 1396 600 280 24 $paper
+Add-Round 96 1408 576 256 18 $women
+Write-Centered '女性専用車' 96 1432 576 98 $paper
+Write-Centered 'Women Only' 96 1564 576 56 $paper
 
 Save-Art 'labels'
 

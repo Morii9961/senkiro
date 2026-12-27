@@ -62,9 +62,9 @@ def _lamp_housing(f, s, on):
     fill(m, "lamp_case", plan, on(offset(contour, -.018)), step=.04, lift=back)
     frame(m, "lamp_case", plan, on(contour), .018, .009, back)
 
-    # Unit 1: outboard prismatic red tail lens (wedge filling outboard ~46% of housing)
+    # Unit 1: outboard prismatic red tail lens (clear gap from middle 7-LED pod!)
     tail_b = Batch()
-    u_t0 = u_in + (u_out - u_in) * .54
+    u_t0 = u_in + (u_out - u_in) * .665
     t_loop = loop([
         (u_t0, (y_in + y_out) * .5 - hh * .66, .022),
         (u_out - .022, y_out - hh * .68, .048),
@@ -73,6 +73,12 @@ def _lamp_housing(f, s, on):
     ], n=6)
     fill(tail_b, "tail", plan, on(t_loop), step=.03, lift=-.010)
     tail_b.join("tail", ring(plan, on(t_loop), -.026), ring(plan, on(t_loop), -.010))
+    # Subtle vertical prism flutes behind clear cover glass for red tail depth
+    for k in range(1, 5):
+        uk = u_t0 + (u_out - .020 - u_t0) * (k / 5.0)
+        p0 = V(plan.place(s * uk, (y_in + y_out) * .5 - hh * .55, -.007))
+        p1 = V(plan.place(s * uk, (y_in + y_out) * .5 + hh * .55, -.007))
+        m.rod("lamp_case", p0, p1, .0022, 6)
 
     # Units 2 & 3: round 7-LED pods (1 center + 6 hexagonal ring), both on mat_v3_head with split UVs
     head_b = Batch()
@@ -102,7 +108,7 @@ def _lamp_housing(f, s, on):
                 head_b.attrs[fi] = (idx, [(uv_u, .5) for _ in head_b.faces[fi]])
 
     # Clear protective cover glass over the almond lamp housing
-    fill(f.glass, "lamp_cover", plan, on(offset(contour, -.016)), step=.04, lift=.005)
+    fill(f.glass, "lamp_cover", plan, on(offset(contour, -.010)), step=.035, lift=.007)
     f.lights[s] = {"head": head_b, "tail": tail_b}
     return contour
 
@@ -145,12 +151,12 @@ def _face(car, f):
     ], n=8)
     lamp_holes = [offset(lamp_base, -.004), mirrored(offset(lamp_base, -.004))]
 
-    # Orange outer surround frame (behind/outside the central mask; punched at lamp pods)
-    fill(m, "front_orange", plan, outer_sheet, [mask_poly, *lamp_holes], step=.07, lift=0.0)
-    # Central dark grey mask plate (cutouts for gangway door + left/right windscreens)
-    fill(m, "front_mask", plan, mask_poly, [door_hole, *w_holes], step=.06, lift=.003)
+    # Orange outer surround frame (punched for central mask, gangway door, and almond lamps)
+    fill(m, "front_orange", plan, outer_sheet, [mask_poly, door_hole, *lamp_holes], step=.07, lift=0.0)
+    # Central dark grey mask plate (cutouts for gangway door, windscreens, AND almond lamps!)
+    fill(m, "front_mask", plan, mask_poly, [door_hole, *w_holes, *lamp_holes], step=.06, lift=.003)
 
-    # Lower horizontal livery bands across the front cheeks (below y=1.59 down to bumper shelf y=1.06)
+    # Lower horizontal livery bands across the front cheeks (clipped tightly to almond lamp holes)
     bands = [
         ("front_orange", 1.544, 1.593, .005),
         ("front_silver", 1.348, 1.544, .0045),
@@ -163,15 +169,19 @@ def _face(car, f):
             for s in BOTH:
                 p = [(gw, y0), (edge, y0), (edge, y1), (gw, y1)]
                 lh = lamp_base if s > 0 else mirrored(lamp_base)
-                # Only clip against the lamp contour when this band overlaps the lamp Y span.
+                poly = p if s > 0 else mirrored(p)
                 if y1 > 1.40 and y0 < 1.74:
-                    # Build exact vertical strips clear of the almond lamp zone (inner/outer cheek).
+                    # Clip strictly outside the almond contour using exact cheek cutouts
                     inner_p = [(gw, y0), (u_in, y0), (u_in, y1), (gw, y1)]
                     outer_p = [(u_out + .018, y0), (edge, y0), (edge, y1), (u_out + .018, y1)]
                     fill(m, mat, plan, inner_p if s > 0 else mirrored(inner_p), step=.06, lift=dz)
                     fill(m, mat, plan, outer_p if s > 0 else mirrored(outer_p), step=.06, lift=dz)
+                    # Continuous band strip beneath the lamp opening up to its lower curve
+                    if y0 < 1.41:
+                        low_p = [(u_in, y0), (u_out + .018, y0), (u_out + .018, min(y1, 1.405)), (u_in, min(y1, 1.405))]
+                        fill(m, mat, plan, low_p if s > 0 else mirrored(low_p), step=.06, lift=dz)
                 else:
-                    fill(m, mat, plan, p if s > 0 else mirrored(p), step=.08, lift=dz)
+                    fill(m, mat, plan, poly, step=.08, lift=dz)
         else:
             fill(m, mat, plan, [(-edge, y0), (edge, y0), (edge, y1), (-edge, y1)], step=.08, lift=dz)
 
@@ -207,9 +217,15 @@ def _gangway_door(f, opening, d):
     ], n=6)
     fill(m, "rubber", plan, opening, [offset(win, -.02)], .08, -.020)
     fill(m, "front_mask", plan, leaf, [offset(win, -.006)], .06, back)
-    # Matching horizontal waist bands across the gangway door lower panel
-    for mat, y0, y1 in (("front_orange", 1.544, 1.593), ("front_silver", 1.348, 1.544), ("front_brown", 1.313, 1.348), ("front_orange", 1.268, 1.313), ("front_silver", d["y0"] + .01, 1.268)):
-        fill(m, mat, plan, [(-d["half"] + .01, y0), (d["half"] - .01, y0), (d["half"] - .01, y1), (-d["half"] + .01, y1)], step=.07, lift=back + .003)
+    # Matching horizontal waist bands across the gangway door lower panel (continuous with cheeks)
+    for mat, y0, y1, dl in (
+        ("front_orange", 1.544, 1.593, .005),
+        ("front_silver", 1.348, 1.544, .0045),
+        ("front_brown", 1.313, 1.348, .0055),
+        ("front_orange", 1.268, 1.313, .005),
+        ("front_silver", d["y0"] + .006, 1.268, .004),
+    ):
+        fill(m, mat, plan, [(-d["half"] + .008, y0), (d["half"] - .008, y0), (d["half"] - .008, y1), (-d["half"] + .008, y1)], step=.07, lift=back + dl)
     frame(m, "rubber", plan, win, .022, .009, back - .002)
     fill(f.glass, "cab_glass", plan, offset(win, -.020), step=.06, lift=back - .006)
     # Silver handle on viewer's left (+Z) edge near waist
@@ -232,11 +248,11 @@ def _hood(car, f):
         u = plan.u(z)
         xf, zf, _, _ = plan.at(u)
         t = abs(z) / 1.469
-        # Front top arch height: 3.60 at center, sloping gently to 3.38 at side eave
-        yf = 3.60 - .22 * (t ** 2.4)
-        yr = 3.63 - .25 * (t ** 2.2)
+        # Front top arch height: gentle rounded brow showing silver hood fairing clearly from straight-on
+        yf = 3.58 - .20 * (t ** 2.2)
+        yr = 3.635 - .25 * (t ** 2.1)
         front_row.append((xf, yf, zf))
-        mid_row.append(((xf + rear) / 2 + .04 * (1 - t * t), (yf + yr) / 2 + .065 * (1 - t * t), zf))
+        mid_row.append(((xf + rear) / 2 + .045 * (1 - t * t), (yf + yr) / 2 + .085 * (1 - t * t), zf))
         rear_row.append((rear, yr, zf))
     m.strip("front_silver", front_row, mid_row)
     m.strip("front_silver", mid_row, rear_row)
@@ -323,25 +339,30 @@ def _skirt_and_coupler(f):
             r0 = [(apron_x(z), y0, s * z) for z in zs_mid]
             r1 = [(apron_x(z), y0 + .16, s * z) for z in zs_mid]
             m.strip("front_silver", *((r0, r1) if s < 0 else (r1, r0)))
-        # Side bolted inspection hatch outline
+        # Flush recessed inspection hatch outline (no protruding thick slab)
         hz = (nhw + hw) * .52
-        m.box("seam", apron_x(hz) + .003, (y0 + y1) * .5, s * hz, .004, .44, .32, .002)
-        m.box("front_silver", apron_x(hz) + .005, (y0 + y1) * .5, s * hz, .004, .42, .30, .002)
+        m.box("seam", apron_x(hz) + .001, (y0 + y1) * .5, s * hz, .003, .44, .32, .001)
+        m.box("front_silver", apron_x(hz) + .002, (y0 + y1) * .5, s * hz, .003, .42, .30, .001)
     # Recessed dark shelf behind bumper/coupler notch
     m.box("graphite", x0 - .22, .72, 0, .08, .54, 2 * nhw + .10, .01)
     # Horizontal bumper shelf ledge connecting nose sheet to skirt
     m.box("front_silver", x0 - .14, 1.035, 0, .28, .055, 2.74, .012)
-    # White set numeral "21" on lower right apron (+Z or center!) — front_ls01 shows it centered on apron below coupler
+    # White set numeral "21" on lower center apron below coupler
     m.plate((x0 + .012, .24, 0), (0, 0, -1), .20, .13, [1024, 576, 384, 256], k="decals")
-    # Twin vertical spring-box dampers flanking coupler
+    # Twin vertical spring-box dampers and brake hoses flanking coupler
     for s in BOTH:
         m.box("cast", x0 - .14, .78, s * .42, .12, .32, .10, .01)
+        m.tube("rubber", [(x0 - .08, .88, s * .30), (x0 - .02, .64, s * .32), (x0 - .06, .48, s * .24)], .016, 8)
+        m.box("cast", x0 - .06, .47, s * .24, .04, .04, .04, .006)
 
-    # Tight-lock Shibata coupler (face at +10.00 m, y = 0.77 m)
+    # Tight-lock Shibata coupler (face at +10.00 m, y = 0.77 m) + lower electrical coupler box
     c = f.n["coupler"]
     cx, cy = c["face"], c["y"]
     m.rod("cast", (cx - .65, cy, 0), (cx - .14, cy, 0), .080, 24)
     m.box("graphite", cx - .12, cy, 0, .20, .28, .26, .03, 4)
+    m.box("cast", cx - .15, cy - .22, 0, .18, .12, .24, .02, 3)
+    for dz in (-.07, 0.0, .07):
+        m.rod("alloy", (cx - .06, cy - .22, dz), (cx - .04, cy - .22, dz), .012, 10)
     face = [(-.14, .16), (-.10, .19), (.10, .19), (.14, .16), (.14, -.16), (-.14, -.16)]
     m.solid("rusty", *[[(u, cy + b, a) for a, b in face] for u in (cx - .036, cx - .006)])
     m.lathe("cast", (cx - .012, cy, .055), (1, 0, 0), [(0, .072), (.016, .064), (.032, .038), (.004, .024)], 28)
@@ -442,10 +463,10 @@ def _round_handstraps(car):
                 h = y - drop
                 m.box(belt_mat, u, (y + h) / 2, s * z, .026, drop, .006, .002)
                 m.box("rubber", u, y, s * z, .032, .040, .040, .010, 2)
-                # Circular orange ring
+                # Smooth circular orange ring
                 r = .062
-                pts = [(u + r * cos(k * pi / 9), h - r + r * sin(k * pi / 9), s * z) for k in range(19)]
-                m.tube(ring_mat, pts, .0105, 8)
+                pts = [(u + r * cos(k * pi / 14), h - r + r * sin(k * pi / 14), s * z) for k in range(29)]
+                m.tube(ring_mat, pts, .0105, 12)
     for item in car.get("roundCrossStraps", []):
         x, y, half, count = item["x"], item["y"], item["half"], item["count"]
         belt_mat = item.get("belt", "strap_belt")
@@ -457,22 +478,72 @@ def _round_handstraps(car):
             h = y - .19
             m.box(belt_mat, x, (y + h) / 2, z, .006, .19, .026, .002)
             r = .060
-            pts = [(x, h - r + r * sin(k * pi / 9), z + r * cos(k * pi / 9)) for k in range(19)]
-            m.tube("strap_orange", pts, .0105, 8)
+            pts = [(x, h - r + r * sin(k * pi / 14), z + r * cos(k * pi / 14)) for k in range(29)]
+            m.tube("strap_orange", pts, .0105, 12)
     if m.faces:
         m.emit("tsurikawa")
 
 
 def _car8_lumbar_pads(car):
-    """Car 8 (lead-rear) standing-bay white dividers carry 2 horizontal dark-green padded lumbar cushions."""
+    """Car 8 (lead-rear) standing-bay white dividers carry 2 horizontal rounded capsule lumbar cushions
+    mounted strictly inside the door-facing surface of the full-height white divider."""
     if not car.get("lumbarPads"):
         return
     m = Batch()
     for x, d in car["lumbarPads"]:
         for s in BOTH:
-            for y in (1.72, 1.98):
-                m.box("lumbar_green", x + d * .04, y, s * 1.12, .05, .14, .44, .018, 3)
+            for y in (1.74, 2.00):
+                # Capsule (stadium profile): width 0.30 m (z=1.00..1.30 inside divider edge), height 0.11 m
+                z0, z1, r = 1.055, 1.245, .055
+                m.box("lumbar_green", x + d * .036, y, s * ((z0 + z1) / 2), .046, r * 2, z1 - z0, .016, 4)
+                for ze in (z0, z1):
+                    m.rod("lumbar_green", (x + d * .013, y, s * ze), (x + d * .059, y, s * ze), r, 20)
     m.emit("saloon_lumbar_pads")
+
+
+def _roof_hv_details(car):
+    """Add mounting pad under isolated roof insulators, HV bus cable runs between arrester/box/insulator/panto,
+    and link the panto_single damper piston tip cleanly up to the lower arm."""
+    p_list = []
+    if car.get("pantograph"):
+        p_list.append(car["pantograph"])
+    p_list.extend(car.get("pantographs", []))
+    if not p_list:
+        return
+    m = Batch()
+    from roof import camber
+    for p in p_list:
+        sgn = -1.0 if p.get("turn") else 1.0
+        folded = p.get("folded", False)
+        px = p["pivot"]
+        kx, ky = p["knee"]
+        y_frame = p.get("frame", 3.79)
+        # Connect damper piston tip (common/roof.py puts it at (px+0.84, y+0.16/-, -0.05)) to lower arm
+        tip_y = y_frame + (.045 if folded else .16)
+        tip_x = px + .84
+        t = (tip_x - px) / max(1e-6, kx - px)
+        arm_y = (y_frame + .04) + t * (ky - (y_frame + .04))
+        m.rod("cast", (sgn * tip_x, tip_y, sgn * (-.05)), (sgn * tip_x, arm_y, 0.0), .020, 12)
+        m.rod("cast", (sgn * tip_x, arm_y, -.045), (sgn * tip_x, arm_y, .045), .028, 12)
+        # Base pad under the isolated end insulator + HV cable tying arrester -> panto frame -> insulator
+        # Note: spec.json places arrester (z=0.48) and insulator (z=0.55) at +Z on all cars.
+        ix, iz = sgn * 8.55, .55
+        iy = camber(car, .55)
+        m.box("cast", ix, iy + .008, iz, .20, .032, .20, .008, 2)
+        ax, az = sgn * 5.75, .48
+        ay = camber(car, .48)
+        m.rod("cast", (ax, ay + .44, az), (ax, ay + .48, az), .030, 12)
+        m.tube("rubber", [
+            (ax, ay + .46, az),
+            (sgn * 6.02, ay + .34, .50),
+            (sgn * 6.32, y_frame, .52),
+        ], .014, 8)
+        m.tube("rubber", [
+            (sgn * 8.08, y_frame, .52),
+            (sgn * 8.32, iy + .18, .535),
+            (ix, iy + .14, iz),
+        ], .014, 8)
+    m.emit("roof_hv_details")
 
 
 def _apply_car4_warm_lamps(car):
@@ -491,6 +562,7 @@ def build(car):
         _wau708b(item["node"], item["x"])
     _round_handstraps(car)
     _car8_lumbar_pads(car)
+    _roof_hv_details(car)
     _apply_car4_warm_lamps(car)
     if car.get("nose"):
         _build_front(car)
