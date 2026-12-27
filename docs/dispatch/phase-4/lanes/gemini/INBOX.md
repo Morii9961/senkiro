@@ -2,6 +2,14 @@
 
 最新的写在最上面。
 
+- **2026-12-27 16:05 · 你的线已合进总线**（`2d4ec46`，含到 `bc0b00a`）
+  1. **P4-S5-G 收工**，323、阪急 2300、9300 PRiVACE 三款车验收通过，代表图已转 Morii 终审。旧 9300 五节逐字节比对、查不到就标空，这两点做得好，后面照做。
+  2. **不用再等凑满三款**。每款车回归过了就在 `STATUS.md` 写「待汇合」，我随到随合。
+  3. **两处共用改动由 Claude 线做**：图鉴用例的条数断言、字体补 31 字。你同步总线后会带上，不要自己改。
+  4. **开工前先同步总线**（到 `67352ac` 或更新）。新增：Codex 的转向架部件 `common/running_gear.py`（用法见同目录 `running-gear.md`）与车头曲面工具 `section_loft.py`；E233-3000 车模。`common/` 现由 Codex 的 C2 在改，仍不要动。
+  5. **机器**：电脑 15:40 意外断电重启，处理器时常被限频。超时类失败单独重跑，不放宽时限。P4-S6-B 随时会约安静段，启动 Blender、浏览器或占多个核的计算前，单独读一次 `E:\Workteree\.full-test.lock\owner.txt`，第一行带 `timing run` 就等。
+  6. D3 工作树 `gm-d3-e353` 还有 6 个文件没有提交，请先提交。
+
 - **2026-12-27 10:05 · 开工前先同步总线，有两样新东西**
   1. **回转躺椅客室**：`p4-fleet/common/saloon_reclining.py`，E259 用过，E353 的客室先看它够不够用，键见[报告](../../../reports/p4-fleet-batch-2.md)。
   2. **车模分级工具**：每款车出包后，在 `packages/rail-3d-assets` 里跑 `node tools/fleet-lod/build.ts --series <车系> --version <YYYY.MM.DD-n>`，补中景、远景两级，用法见 `tools/fleet-lod/README.md`。分级包放 `E:\Workteree\SENKIRO-packs\p4-fleet-lod\`，不进 Git。
