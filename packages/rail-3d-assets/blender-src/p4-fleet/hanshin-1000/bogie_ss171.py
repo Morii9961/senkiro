@@ -78,10 +78,11 @@ def _bogie(car, sign, motored):
             for y in (.35, .74):
                 m.rod("cast", (v, y, z + s * .055), (v, y, z + s * .130), .028, 12)
             m.box("cast", (u + v) / 2, .33, z + s * .048, .19, .048, .086, .012)
-            # Tread brake unit, hanger link & shoe positioned cleanly against 1.435 m wheels (wheel tread z ~0.714..0.798 m)
+            # Tread brake unit, outboard mounting bracket & shoe clearly aligned to 1.435 m wheel treads
             w = u - d * (r + .065)
-            m.box("alloy", w - d * .055, .48, s * .785, .18, .22, .18, .03, 3)
-            m.rod("cast", (w - d * .055, .58, s * .83), (w - d * .055, .74, s * .94), .024, 10)
+            m.box("alloy", w - d * .055, .48, s * .865, .18, .18, .16, .025, 3)
+            m.box("cast", w - d * .055, .48, s * .765, .16, .20, .16, .025, 3)
+            m.rod("cast", (w - d * .055, .56, s * .89), (w - d * .055, .74, s * .96), .026, 10)
             m.solid("graphite", *[[(u - d * (r + g) * cos(t), r + (r + g) * sin(t), s * q)
                                    for g, t in [(.004, k * .095) for k in range(-3, 4)] + [(.052, k * .095) for k in range(3, -4, -1)]]
                                   for q in (.692, .795)])
