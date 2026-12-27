@@ -22,6 +22,8 @@ export interface InteriorSpot {
    * seats, poles and walls. Null keeps the eye where it is.
    */
   readonly walkX: readonly [min: number, max: number] | null;
+  /** Underside of the ceiling at its lowest: the lamps are lit just below it. */
+  readonly ceilingY: number;
 }
 
 export interface PackStageCar {

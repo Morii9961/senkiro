@@ -28,6 +28,7 @@ const aisle: InteriorSpot = {
   look: [-4, 2.1, 0],
   lensMm: 20,
   walkX: [-9.7, 7.2],
+  ceilingY: 3.3,
 };
 
 function insideBody({ x, y, z }: Vector3): boolean {
@@ -107,7 +108,7 @@ describe('interior camera', () => {
   });
 
   it('stays where it is in a cab, and never tips over', () => {
-    const cab = { ...aisle, walkX: null };
+    const cab = { ...aisle, walkX: null, ceilingY: 3.3 };
     const look = interiorStart(cab, 16 / 9);
     expect(walkInterior(look, cab, 3)).toBe(look);
     expect(turnInterior(look, 0, 99).pitch).toBeLessThan(Math.PI / 2);

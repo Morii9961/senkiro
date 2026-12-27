@@ -22,6 +22,7 @@ const spot = (id: string, walkX: readonly [number, number] | null) => ({
   look: [-4, 2.1, 0] as const,
   lensMm: 20,
   walkX,
+  ceilingY: 3.3,
 });
 
 function car(key: string, preview = true): PackStageCar {

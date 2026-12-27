@@ -5,7 +5,6 @@ import {
   Mesh,
   type Object3D,
   PerspectiveCamera,
-  Raycaster,
   Scene,
   Vector3,
   WebGLRenderer,
@@ -50,7 +49,6 @@ const TURN_STEP = MathUtils.degToRad(9);
 const WALK_STEP_M = 0.8;
 const ZOOM_STEP = 1.18;
 const INTERIOR_FOV = [28, 80] as const;
-const UP = new Vector3(0, 1, 0);
 
 /** What the stage needs from the outside; tests put stand-ins here. */
 export interface PackStageParts {
@@ -472,31 +470,12 @@ export class PackStageController {
       this.studio?.setView(this.view, null);
       return;
     }
-    const [eyeX, eyeY] = spot.eye;
     const inside: Inside = {
-      eyeX,
-      ceilingY: this.ceilingAbove(spot) ?? eyeY + 0.6,
+      eyeX: spot.eye[0],
+      ceilingY: spot.ceilingY,
       lamp: this.car?.lampColor ?? '#ffffff',
     };
     this.studio?.setView(this.view, inside);
-  }
-
-  /** Beside the middle, clear of ducts; the median, since posters hang and hatches are open. */
-  private ceilingAbove({ eye, walkX }: InteriorSpot): number | null {
-    if (!this.model) {
-      return null;
-    }
-    const [from, to] = walkX ?? [eye[0], eye[0]];
-    const found: number[] = [];
-    this.model.updateMatrixWorld(true);
-    for (const part of [0.1, 0.3, 0.5, 0.7, 0.9]) {
-      const start = new Vector3(from + (to - from) * part, eye[1], 0.36);
-      const hit = new Raycaster(start, UP, 0, 1.4).intersectObject(this.model, true)[0];
-      if (hit) {
-        found.push(hit.point.y);
-      }
-    }
-    return found.sort((a, b) => a - b)[Math.floor(found.length / 2)] ?? null;
   }
 
   /** The panes are made dark to be looked at from outside; from a seat one looks through them. */

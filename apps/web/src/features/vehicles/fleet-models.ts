@@ -50,60 +50,75 @@ const LOWER = say('一层', '1階', 'Lower deck');
 const CAB = say('驾驶室', '運転台', 'Cab');
 
 /** Eyes and lenses of the review pictures of each model, see `shots.json` next to its source. */
-const cab = (eye: InteriorSpot['eye'], look: InteriorSpot['look'], lensMm: number) => ({
+const cab = (
+  eye: InteriorSpot['eye'],
+  look: InteriorSpot['look'],
+  lensMm: number,
+  ceilingY: number,
+) => ({
   id: 'cab',
   label: CAB,
   eye,
   look,
   lensMm,
   walkX: null,
+  ceilingY,
 });
 const saloon = (
   eye: InteriorSpot['eye'],
   look: InteriorSpot['look'],
   lensMm: number,
   walkX: InteriorSpot['walkX'],
-): InteriorSpot => ({ id: 'saloon', label: SALOON, eye, look, lensMm, walkX });
+  ceilingY: number,
+): InteriorSpot => ({ id: 'saloon', label: SALOON, eye, look, lensMm, walkX, ceilingY });
 
 const jrEastLead: CarInside = {
-  saloon: [saloon([6.6, 2.62, 0.05], [-4, 2.1, 0], 20, [-9.2, 7.2])],
-  cab: cab([7.98, 2.66, -0.3], [9.4, 2.1, -0.42], 17),
+  saloon: [saloon([6.6, 2.62, 0.05], [-4, 2.1, 0], 20, [-9.2, 7.2], 3.23)],
+  cab: cab([7.98, 2.66, -0.3], [9.4, 2.1, -0.42], 17, 3.27),
 };
 const jrEastMid: CarInside = {
-  saloon: [saloon([6.6, 2.62, 0.05], [-4, 2.1, 0], 20, [-9.2, 9.2])],
+  saloon: [saloon([6.6, 2.62, 0.05], [-4, 2.1, 0], 20, [-9.2, 9.2], 3.23)],
 };
 const green235: CarInside = {
   saloon: [
-    { ...saloon([-4, 3.68, 0], [4, 3.05, 0], 20, [-4.2, 4.2]), id: 'upper', label: UPPER },
-    { ...saloon([-4, 1.8, 0], [4, 1.25, 0], 20, [-4.2, 4.2]), id: 'lower', label: LOWER },
+    { ...saloon([-4, 3.68, 0], [4, 3.05, 0], 20, [-4.2, 4.2], 3.84), id: 'upper', label: UPPER },
+    { ...saloon([-4, 1.8, 0], [4, 1.25, 0], 20, [-4.2, 4.2], 2.08), id: 'lower', label: LOWER },
   ],
 };
 const green233: CarInside = {
   saloon: [
-    { ...saloon([4.3, 3.62, 0.02], [-4, 2.92, 0], 20, [-4.6, 4.6]), id: 'upper', label: UPPER },
-    { ...saloon([4.3, 1.78, 0.02], [-4, 1.1, 0], 20, [-4.6, 4.6]), id: 'lower', label: LOWER },
+    {
+      ...saloon([4.3, 3.62, 0.02], [-4, 2.92, 0], 20, [-4.6, 4.6], 3.83),
+      id: 'upper',
+      label: UPPER,
+    },
+    {
+      ...saloon([4.3, 1.78, 0.02], [-4, 1.1, 0], 20, [-4.6, 4.6], 2.08),
+      id: 'lower',
+      label: LOWER,
+    },
   ],
 };
 const hankyuLead: CarInside = {
-  saloon: [saloon([6.35, 2.66, 0.05], [-4, 2.02, 0], 20, [-8.5, 7.2])],
-  cab: cab([8, 2.62, -0.6], [8.95, 2.02, -0.9], 20),
+  saloon: [saloon([6.35, 2.66, 0.05], [-4, 2.02, 0], 20, [-8.5, 7.2], 3.45)],
+  cab: cab([8, 2.62, -0.6], [8.95, 2.02, -0.9], 20, 3.43),
 };
 const hankyuMid: CarInside = {
-  saloon: [saloon([6.35, 2.66, 0.05], [-4, 2.02, 0], 20, [-8.5, 8.5])],
+  saloon: [saloon([6.35, 2.66, 0.05], [-4, 2.02, 0], 20, [-8.5, 8.5], 3.45)],
 };
 const jrWestLead: CarInside = {
-  saloon: [saloon([0.3, 2.62, 0], [-6.5, 1.95, 0], 22, [-9.1, 7.5])],
-  cab: cab([8.12, 2.56, -0.6], [9.16, 2, -0.8], 20),
+  saloon: [saloon([0.3, 2.62, 0], [-6.5, 1.95, 0], 22, [-9.1, 7.5], 3.3)],
+  cab: cab([8.12, 2.56, -0.6], [9.16, 2, -0.8], 20, 3.28),
 };
 const jrWestMid: CarInside = {
-  saloon: [saloon([0.3, 2.62, 0], [-6.5, 1.95, 0], 22, [-9.1, 9.1])],
+  saloon: [saloon([0.3, 2.62, 0], [-6.5, 1.95, 0], 22, [-9.1, 9.1], 3.3)],
 };
 const e259End: CarInside = {
-  saloon: [saloon([3.95, 2.7, 0], [-2.5, 2.05, 0], 20, [-6.4, 4.2])],
-  cab: cab([8.7, 3.78, -0.3], [10, 3.38, -0.24], 17),
+  saloon: [saloon([3.95, 2.7, 0], [-2.5, 2.05, 0], 20, [-6.4, 4.2], 3.42)],
+  cab: cab([8.7, 3.78, -0.3], [10, 3.38, -0.24], 17, 3.93),
 };
 const e259Mid: CarInside = {
-  saloon: [saloon([3.95, 2.7, 0], [-2.5, 2.05, 0], 20, [-6.4, 6.4])],
+  saloon: [saloon([3.95, 2.7, 0], [-2.5, 2.05, 0], 20, [-6.4, 6.4], 3.42)],
 };
 
 const SHARED_LETTERING = say(
@@ -316,7 +331,10 @@ export const FLEET_TRAINS: Readonly<Record<string, FleetTrain>> = {
       moha258: e259Mid,
       moha259: e259Mid,
       'moha259-500': e259Mid,
-      kuro: { ...e259End, saloon: [saloon([4.05, 2.7, 0], [-2.5, 2.05, 0], 20, [-6.4, 4.2])] },
+      kuro: {
+        ...e259End,
+        saloon: [saloon([4.05, 2.7, 0], [-2.5, 2.05, 0], 20, [-6.4, 4.2], 3.42)],
+      },
     },
     notes: [SHARED_LETTERING],
   },
