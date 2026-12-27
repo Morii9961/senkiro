@@ -1,5 +1,7 @@
 # Codex 主控启动提示词
 
+> **2026-12-27 起收线**：Codex 只做完 P4-S5-C2、P4-S5-E3、P4-S6-I、P4-S9 四单，不再派新单。E1、E2、S11、S6-H 已转 Claude 线。下文与此不同的以这一段为准。
+
 把分隔线以下整段发给 Codex 的新会话（项目选 `E:\SENKIRO`，模型 GPT-6.3 Astra，推理档 xhigh）。
 
 ---
@@ -12,7 +14,7 @@
 
 1. `docs/dispatch/phase-4/lanes/README.md`：三主控的分工、写区、锁、内存与验收底线。
 2. `docs/dispatch/phase-4/s5-e-codex-heavy.md`：车模四单，含 N700S 现有车头的五处毛病。
-   `docs/dispatch/phase-4/codex-compute.md`：不用 Blender 的六单。
+   `docs/dispatch/phase-4/codex-compute.md`：不用 Blender 的四单（原六单，两单已转 Claude 线）。
 3. `docs/dispatch/phase-4/README.md` §3、§4、§7，`packages/rail-3d-assets/blender-src/p4-fleet/common/README.md`，`docs/dispatch/phase-4/lanes/codex/INBOX.md`。
 
 看完用一段话告诉 Morii 打算先开哪几单，不用等批准，接着就开工。

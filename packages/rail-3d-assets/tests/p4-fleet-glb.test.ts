@@ -341,7 +341,11 @@ for (const [key, series] of Object.entries(p4Fleet)) {
         }
         expect(maps.size).toBe(finishes.length * 2);
         expect(glass?.alphaMode).toBe('BLEND');
-        expect(glass?.pbrMetallicRoughness?.baseColorFactor?.[3]).toBeCloseTo(0.41);
+        // Darker privacy glass has to be declared in the series spec.
+        const alpha = spec?.materials?.train_glass?.alpha ?? 0.41;
+        expect(alpha).toBeGreaterThanOrEqual(0.41);
+        expect(alpha).toBeLessThanOrEqual(0.75);
+        expect(glass?.pbrMetallicRoughness?.baseColorFactor?.[3]).toBeCloseTo(alpha);
         expect(glass?.extensions?.KHR_materials_ior?.ior).toBeCloseTo(1.52);
         expect(glass?.extensions?.KHR_materials_clearcoat?.clearcoatFactor).toBeCloseTo(0.78);
         for (const n of doc.nodes.filter((o) =>

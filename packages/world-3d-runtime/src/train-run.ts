@@ -16,8 +16,20 @@ const OPEN_DELAY_S = 1.2;
 const RESTART_AFTER_S = 10;
 
 /** Nose to tail over couplers. */
-export function trainLengthM(carCount: number): number {
-  return carCount * DEFAULT_CONSIST_LAYOUT.couplerPitchM;
+export function trainLengthM(
+  carCount: number,
+  carLengthM: number = DEFAULT_CONSIST_LAYOUT.couplerPitchM,
+): number {
+  return carCount * carLengthM;
+}
+
+/**
+ * Middle of each door along a car that is not modelled. Doors stand a little closer together than
+ * an even division of the car, because of the couplers and the cab.
+ */
+export function evenDoorCentersM(doorsPerSide: number, carLengthM: number): number[] {
+  const pitch = (0.96 * carLengthM) / doorsPerSide;
+  return Array.from({ length: doorsPerSide }, (_, i) => (i - (doorsPerSide - 1) / 2) * pitch);
 }
 
 /** Consist index (0 leads) of a painted car number, and back; the mapping is its own inverse. */
@@ -56,12 +68,19 @@ export class TrainRun {
     readonly stops: readonly StationStopPlan[];
     readonly doors: TrainDoorDriver;
     readonly carCount: number;
+    readonly carPitchM?: number;
+    /** Bogie pivots, metres from the middle of a car; of the standard car when absent. */
+    readonly bogieX?: number;
   }) {
     this.#trackId = options.trackId;
     this.#track = options.track;
     this.#doors = options.doors;
     this.stops = options.stops;
-    this.kinematics = new ConsistKinematics(options.track, { carCount: options.carCount });
+    this.kinematics = new ConsistKinematics(options.track, {
+      carCount: options.carCount,
+      ...(options.carPitchM ? { couplerPitchM: options.carPitchM } : {}),
+      ...(options.bogieX ? { bogieCentreDistanceM: 2 * options.bogieX } : {}),
+    });
     this.#controller = this.#start(0);
     this.kinematics.update(this.#controller.motion, 0);
   }
