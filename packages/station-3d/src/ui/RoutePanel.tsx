@@ -2,11 +2,13 @@ import type {
   Locale,
   Operator,
   SkId,
+  SourceRecord,
   StationRouteFound,
   StationRouteResult,
   StationRouteStep,
   StationRouteViaPaidArea,
 } from '@senkiro/contracts';
+import { useState } from 'react';
 import type { IndoorGraph } from '../graph/build.ts';
 import {
   confirmedWayNotice,
@@ -18,6 +20,7 @@ import {
 } from '../i18n.ts';
 import { floorLabel } from '../plan2d/layout.ts';
 import { AccessSymbol } from '../plan2d/symbols.tsx';
+import { SourcesDialog } from './SourcesDialog.tsx';
 import styles from './StationExplorer.module.css';
 
 function StepIcon({ kind, entrance }: { kind: StationRouteStep['kind']; entrance: boolean }) {
@@ -49,6 +52,7 @@ export function RoutePanel({
   route,
   graph,
   operators,
+  sources,
   locale,
   active,
   stepFree,
@@ -58,12 +62,14 @@ export function RoutePanel({
   route: StationRouteResult | null;
   graph: IndoorGraph;
   operators: readonly Operator[];
+  sources: readonly SourceRecord[];
   locale: Locale;
   active: number | null;
   stepFree: boolean;
   confirmedWay?: ConfirmedWay | undefined;
   onStep: (step: StationRouteStep) => void;
 }) {
+  const [showSources, setShowSources] = useState(false);
   const levels = [...graph.levels.values()];
   // Localized like the floor buttons: English shows «M2F», never «中2F» (P1-S4).
   const floorName = (id: SkId<'level'> | undefined) => {
@@ -72,8 +78,16 @@ export function RoutePanel({
   };
   const companyNames = (ids: readonly SkId<'operator'>[]) =>
     operators.flatMap(({ id, names }) => (ids.includes(id) ? (nameText(names, locale) ?? []) : []));
-  const viaNotice = ({ operatorIds }: StationRouteViaPaidArea) =>
-    viaPaidAreaNotice(locale, companyNames(operatorIds));
+  const viaNotice = ({ operatorIds, reason }: StationRouteViaPaidArea) =>
+    viaPaidAreaNotice(locale, companyNames(operatorIds), reason);
+  // One line per company and reason, however often the route enters.
+  const viaNotices = new Map(
+    (route?.reachable ? (route.viaPaidAreas ?? []) : []).map((area) => [viaNotice(area), area]),
+  );
+  const drawnBy = new Set(
+    [...viaNotices.values()].flatMap(({ drawnWay }) => drawnWay?.sourceIds ?? []),
+  );
+  const drawnSources = sources.filter(({ id }) => drawnBy.has(id));
   const usualZones = confirmedWay?.usual.viaPaidAreas?.map(({ fareZone }) => fareZone) ?? [];
   const extraAreas =
     confirmedWay?.confirmed.viaPaidAreas?.filter(
@@ -141,11 +155,30 @@ export function RoutePanel({
               {t(locale, 'unconfirmedStepFree')} {route.unconfirmedStepFreeCount}
             </p>
           ) : null}
-          {[...new Set(route.viaPaidAreas?.map(viaNotice))].map((notice) => (
-            <p key={notice} className={styles.routeNotice} data-route-via-paid-area="">
+          {[...viaNotices].map(([notice, { reason, drawnWay }]) => (
+            <p key={notice} className={styles.routeNotice} data-route-via-paid-area={reason ?? ''}>
               {notice}
+              {drawnWay && drawnSources.length ? (
+                <>
+                  {' '}
+                  <button
+                    type="button"
+                    className={styles.wayToggle}
+                    onClick={() => setShowSources(true)}
+                  >
+                    {t(locale, 'showSources')}
+                  </button>
+                </>
+              ) : null}
             </p>
           ))}
+          {showSources && drawnSources.length ? (
+            <SourcesDialog
+              sources={drawnSources}
+              locale={locale}
+              onClose={() => setShowSources(false)}
+            />
+          ) : null}
           {confirmedWay && offer ? (
             <p className={styles.routeNotice} data-route-confirmed-way={confirmedWay.showing}>
               {offer.text}{' '}
@@ -211,7 +244,11 @@ export function RoutePanel({
                           <span className={styles.unverified}>{t(locale, 'unverified')}</span>
                         ) : null}
                       </span>
-                      {via ? <span className={styles.stepNotice}>{viaNotice(via)}</span> : null}
+                      {via ? (
+                        <span className={styles.stepNotice}>
+                          {viaPaidAreaNotice(locale, companyNames(via.operatorIds))}
+                        </span>
+                      ) : null}
                     </span>
                   </button>
                 </li>

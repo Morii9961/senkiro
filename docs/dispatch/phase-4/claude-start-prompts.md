@@ -88,3 +88,36 @@ SENKIRO 是日本铁路网页应用（AGPL-3.0，数据必须有出处与许可�
 > 检查：报告里的链接逐条打开过；`pnpm check` 退出 0。每笔提交只有一行署名 `Co-Authored-By: Claude Sonnet 5.6 <noreply@anthropic.com>`；`--no-ff` 合并提交不加署名。自己检查后合入 `integration/phase-4`（工作树 `E:\SENKIRO\worktrees\integration-phase-4`），合入前先同步；不碰 `main`，不推送，不改看板，不用子代理。
 >
 > 额度按 5 小时窗口算，查完一家就提交一次。完工或卡住时用 `SendMessage` 发给主控 `local_67448231-5a02-4f92-818a-d35f7119e113`，写明分支 HEAD、合并哈希、结论和没核实的地方。
+
+## P4-S5-E1 E5 系与 H5 系车模
+
+- 模型：Opus 5.6 · XHigh；分支短名 `p4-e5-h5`；会话短名 `p4-s5-e1`；从 `integration/phase-4` 切出。前置已满足，等 Morii 发话就开。
+
+**背景**
+
+SENKIRO 是开源的日本铁路网页应用，正在做 Phase 4。每单一个独立会话、独立工作树，施工会话自己检查并合入 `integration/phase-4`，不碰 main、不推送，再向主控汇报。车模对照实车高清照片 1:1 复刻，灯组、方向幕、用语逐项核对，不画商标。本单原定等 N700S 的车头曲面工具，`section_loft.py` 已于 2026-12-27 合入总线。
+
+**提示词**
+
+> 你是 P4-S5-E1 的施工会话（Claude Opus 5.6 · XHigh），做新干线 E5 系与 H5 系车模，各 10 辆编组。
+>
+> 先读：
+> 1. `docs/dispatch/phase-4/s5-e-codex-heavy.md` §1、§2、§4。
+> 2. `docs/dispatch/phase-4/README.md` §3（机器与锁）、§7.1（写实质感）；`docs/dispatch/phase-4/lanes/README.md` §5。
+> 3. `packages/rail-3d-assets/blender-src/p4-fleet/common/README.md`、`common/section_loft.py`（车头曲面，`from section_loft import Loft`）、`common/saloon_reclining.py`（回转躺椅客室）。N700S 的用法可只读参考 `E:\Workteree\SENKIRO\cx-n700s`，不要改它。
+> 4. `docs/dispatch/phase-4/research/` 里 E5/H5 的条目，E259 与 E233-3000 两份车模报告的写法。座位数与特殊座位以 `packages/rolling-stock/src/seat-layout/data/shinkansen-e5-h5.ts` 为准。
+>
+> 要做的：
+> - 一套车体与车头，E5 与 H5 用配色和内装参数区分。GranClass、绿色车、普通车三种客室和驾驶室都做。侧面的列车图案属于标识，不画；社名与商标也不画。
+> - 开工先搜实车高清照片并量尺寸：车头正面、侧面、四分之三、俯视，前照灯与尾灯点亮，侧面方向幕，车内屏，三种客室，驾驶室，受电弓与转向架。照片只存 `E:\Workteree\SENKIRO-evidence\<日期>\p4-fleet-e5-h5\`，记作者、许可、链接、日期，不进 Git。
+> - 方向幕和车内屏各选一趟真实列车，写明车次与来源。看不清或查不到的写「未核实」或「推定」。
+> - 第一阶段只做车头：长鼻曲面、挡风玻璃、灯组、色带。出正面、侧面、四分之三、俯视、斑马纹五张图，与实拍并排拼成一张，把路径发给主控，不停下等，接着做其余部分。
+> - 涂装按 §7.1 用清漆层，与实车照片比对取值。
+>
+> 写区：`packages/rail-3d-assets/blender-src/p4-fleet/e5-h5/**`、新文件 `src/manifests/p4-fleet-e5-h5.ts`、`src/manifests/p4-fleet.ts` 的导入与展开各一行、`src/manifests/p4-fleet-lod.ts` 的本车段落、报告 `docs/dispatch/reports/p4-fleet-e5-h5.md`。`common/` 由 P4-S5-C2 在改，不要动；缺能力就在自己目录里写模块，并在报告里说明。
+>
+> 完成标准：
+> - 每节车体审计通过，GLB 校验 0 错误；设 `SENKIRO_PACKS_DIR=E:\Workteree\SENKIRO-packs`，在 `packages/rail-3d-assets` 里直接跑 `npx vitest run` 全过、0 跳过；`pnpm check`、`pnpm build` 退出 0；分级包用 `tools/fleet-lod/build.ts` 补上。
+> - 每做完一步就提交，每笔只带一行 `Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>`，纯合并不带。
+> - 全部通过后同步总线、重跑检查，`--no-ff` 合入 `integration/phase-4`，不推送，用 `SendMessage` 汇报：提交号、检查结果、总览拼图路径、未核实项。
+> - 5 小时额度用到约 90% 时先提交再停，写明从哪里接着做。
