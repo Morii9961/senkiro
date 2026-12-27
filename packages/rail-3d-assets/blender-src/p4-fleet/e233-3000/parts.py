@@ -10,6 +10,7 @@ from pathlib import Path
 
 import cab
 import green  # noqa: F401  replaces parts of common/doubledeck.py for this series
+import saloon_moulded as sm
 from kit import BOTH, SIDES, Batch, V, cos, outline, pi, rounded, sin, spline
 from saloon_transverse import closed, pillow, turned
 
@@ -449,6 +450,32 @@ def aerials(car):
         m.rod("cast", (u, y + .23, v), (u, y + .268, v), .010, 8)
     m.lathe("graphite", (x, y + .235, z), (0, 1, 0), [(0, .034), (.050, .034), (.052, .040), (.072, .040), (.076, .030), (.080, .008), (.096, .006), (.096, 0)], 24)
     m.emit("roof_aerials")
+
+
+class LeafBatch(Batch):
+    """The gangway leaf is painted right to its edges; only the kick plate and the handle are steel."""
+
+    def box(self, k, x, y, z, dx, dy, dz, *rest):
+        if k == "inox" and dy in (1.85, .06) and dx == .028:
+            k = "gangway_leaf"
+        return super().box(k, x, y, z, dx, dy, dz, *rest)
+
+
+def crossbars(m, car):
+    """Bars at both edges of every door bay. Their rings hang edge-on to somebody looking along the car."""
+    common_bars(m, car)
+    for item in car["saloon"].get("crossbars", []):
+        x, y = item["x"], item.get("y", 3.02)
+        belt, grip = (item["belt"],) * 2 if item.get("belt") else ("rubber", "strap")
+        for i in range(item.get("rings", 0)):
+            u, h = .51 * (i - 1), y - .15
+            m.box(belt, x, (y + h) / 2, u, .03, .15, .006, .002)
+            m.box(belt, x, y, u, .044, .044, .034, .012, 3)
+            m.box(grip, x, h - .004, u, .05, .03, .026, .009, 3)
+            m.tube(grip, rounded([(x, h - .01, u), (x - .066, h - .128, u), (x + .066, h - .128, u), (x, h - .01, u)], .026, 5), .0105, 10)
+
+
+common_bars, sm.crossbars, sm.Batch = sm.crossbars, crossbars, LeafBatch
 
 
 def end_seat(car):

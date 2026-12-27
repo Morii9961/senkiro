@@ -82,10 +82,10 @@ Write-Ink '0' 'en' @(888,808,58,84) $paper; Write-Ink 'km/h' 'en' @(956,866,72,3
 Add-Block 1078 896 44 36 '2348a0'
 Save-Art 'speed'
 
-foreach($k in 1..4){
+foreach($k in 1..6){
     # Original travel sheets in four palettes.
-    $p=@(@('0f5f78','f2c14e','f8f3e6'),@('b5452c','f4e3c1','2b2b33'),@('355e3b','e9d8a6','ffffff'),@('283a6b','f08a5d','fdf6ec'),@('f3e9d2','d8572a','31424f'))[$k]
-    $w=1280; $h=if($k -eq 4){480}else{900}
+    $p=@(@('0f5f78','f2c14e','f8f3e6'),@('b5452c','f4e3c1','2b2b33'),@('355e3b','e9d8a6','ffffff'),@('283a6b','f08a5d','fdf6ec'),@('f3e9d2','d8572a','31424f'),@('2f6f9f','f6d365','ffffff'),@('e8efe4','3c8d5a','24523a'))[$k]
+    $w=1280; $h=if($k -eq 4){480}elseif($k -gt 4){640}else{900}
     New-Canvas $w $h $p[0]
     Add-Disc ($w*.74) ($h*.36) ($h*.42) $p[1]
     foreach($i in 0..5){
@@ -93,8 +93,8 @@ foreach($k in 1..4){
         $g.DrawBezier($pen,0,($h*.6+$h*.07*$i),($w*.3+40*$k),($h*.42+$h*.06*$i),($w*.55-50*$k),($h*.85+$h*.04*$i),$w,($h*.56+$h*.07*$i))
         $pen.Dispose()
     }
-    Write-Label @('','海まで一本。','田園の駅','川をこえて','朝の湘南')[$k] 46 34 ($h*.15) $p[2]
-    Write-Label @('','ONE TRAIN TO THE SEA','STATIONS IN THE FIELDS','ACROSS THE RIVER','MORNING TRAIN')[$k] 52 ($h*.26) ($h*.06) $p[2]
+    Write-Label @('','海まで一本。','田園の駅','川をこえて','朝の湘南','週末は北へ','並木のある街')[$k] 46 34 ($h*.15) $p[2]
+    Write-Label @('','ONE TRAIN TO THE SEA','STATIONS IN THE FIELDS','ACROSS THE RIVER','MORNING TRAIN','NORTH FOR THE WEEKEND','TREES ALONG THE STREET')[$k] 52 ($h*.26) ($h*.06) $p[2]
     Save-Art "ad$k"
 }
 
@@ -186,19 +186,10 @@ foreach($i in 0..12){
     Add-Disc ($x+156) ($y+29) 42 'd8322a'; Add-Disc ($x+156) ($y+29) 32 $paper; Add-Stroke ($x+145) ($y+29) ($x+167) ($y+29) 6 $ink; Add-Stroke ($x+143) ($y+16) ($x+169) ($y+42) 5 'd8322a'
     Write-Label $codes[$i] ($x+122) ($y+50) 33 $paper
 }
-# Stopping pattern panel above the doors: stations of the Shonan-Shinjuku and Utsunomiya Lines, drawn for this model.
-Add-Block 1024 680 1024 132 'fbfbf9'
-Write-Label '湘南新宿ライン・宇都宮線 停車駅のご案内' 1040 684 17 $ink
-$stops='逗子','鎌倉','北鎌倉','大船','戸塚','東戸塚','保土ケ谷','横浜','新川崎','武蔵小杉','西大井','大崎','恵比寿','渋谷','新宿','池袋','赤羽','浦和','大宮','土呂','東大宮','蓮田','白岡','新白岡','久喜','東鷲宮','栗橋','古河','野木','間々田','小山','小金井'
-Add-Block 1046 724 980 5 'd8322a'; Add-Block 1046 731 980 5 'f0782a'; Add-Block 1600 738 426 4 '2f8f4a'
-foreach($i in 0..31){
-    $x=1050+31.4*$i
-    Add-Round ($x-6) 718 13 62 5 '4a5058'; Add-Round ($x-5) 719 11 60 4 $paper
-    $n=$stops[$i]; $k=[math]::Min(13,56/$n.Length)
-    foreach($j in 0..($n.Length-1)){Write-Centered "$($n[$j])" ($x-9.5) (720+$k*$j) 20 9 $ink}
-    foreach($j in 0..1){Add-Block ($x-10) (786+7*$j) (13+($i*7+$j*5)%9) 3 '9aa2aa'}
-}
-Add-Block 1760 690 10 10 'd8322a'; Write-Label '特別快速・快速' 1774 685 13 $ink; Add-Block 1900 690 10 10 'f0782a'; Write-Label '普通' 1914 685 13 $ink
+# Sticker beside the door display.
+Add-Round 1024 690 320 80 6 '4c5258'
+Add-Round 1044 708 40 22 5 $paper; Add-Stroke 1062 728 1054 746 6 $paper; Add-Stroke 1040 748 1068 748 6 $paper; Add-Poly @(1084,712,1096,706,1096,732,1084,726) $paper
+Write-Label '防犯カメラ作動中' 1100 696 26 $paper; Write-Label 'Security camera in operation.' 1102 736 15 $paper
 # Tall yellow strip on the door leaves: 50 mm by 1.4 m.
 Add-Block 1024 1152 32 896 'ffd21e'
 foreach($y in 1160,1560){Add-Block 1024 $y 32 12 'd8322a'; Add-Round 1030 ($y+18) 20 26 5 $ink}
@@ -257,6 +248,58 @@ foreach($i in 0..3){Add-Block 1500 (1856+20*$i) (90-22*($i%3)) 7 '8a94a4'}
 Write-Label 'お手洗・洗面所' 1106 1956 52 $paper; Write-Label 'Toilet' 1560 1966 40 $paper
 Save-Art 'labels'
 
+# Line plan above the doors. Stations, lines and colours follow the panel photographed on 2022-03-12; positions are its pixels.
+# The small print under the stations (transfers) is drawn as bars.
+New-Canvas 2560 336 'fbfcfd'
+function Get-RouteX($x){[float](($x-75)*1.4)}
+function Get-RouteY($y){[float](($y-22)*1.4)}
+function Add-Route($c,$points){
+    $pen=[Drawing.Pen]::new([Drawing.ColorTranslator]::FromHtml("#$c"),8.4); $pen.LineJoin='Round'
+    $list=[Drawing.PointF[]]@(for($i=0;$i -lt $points.Count;$i+=2){[Drawing.PointF]::new((Get-RouteX $points[$i]),(Get-RouteY $points[$i+1]))})
+    $g.DrawLines($pen,$list); $pen.Dispose()
+}
+function Add-Stops($names,$xs,$top,$bottom){
+    foreach($i in 0..($names.Count-1)){
+        $n=$names[$i]; $x=Get-RouteX $xs[$i]; $y=Get-RouteY $top; $h=1.4*($bottom-$top)
+        Add-Round ($x-9.5) $y 19 $h 9 '5a6068'; Add-Round ($x-8) ($y+1.5) 16 ($h-3) 7.5 'ffffff'
+        $k=[math]::Min(16,($h-8)/$n.Length); $size=[math]::Min(13,$k*.95)
+        foreach($q in 0..($n.Length-1)){Write-Centered "$($n[$q])" ($x-15) ($y+$h/2+$k*($q-$n.Length/2)-$size*.2) 30 $size '1c222b'}
+        foreach($q in 0..2){if(($i*5+$q*3)%4){Add-Block ($x-12) ($y+$h+5+6*$q) (16+($i*7+$q*5)%14) 2.5 '8b929b'}}
+    }
+}
+$orange,$red,$dark,$gold,$maroon,$blue,$leaf='f09a4a','d9304f','2d5a4c','cfc944','7a2a5c','7db4e6','7cc466'
+# Lines from the west: Tokaido trunk, then the Yokosuka branch that joins at Ofuna.
+Add-Route $maroon @(316,77,640,77,668,90,1070,90,1106,90,1130,90,1161,101,1880,101)
+Add-Route $dark @(316,84,640,84,692,202,872,202)
+Add-Route $gold @(316,91,640,91,668,98,1106,98,1135,98,1161,111,1880,111)
+Add-Route $red @(316,98,640,98,692,211,900,211,916,197,1030,197,1074,170,1138,92,1880,92)
+Add-Route $orange @(100,104,640,104,692,220,900,220,916,229,1030,229,1078,196,1140,121,1880,121)
+Add-Route $orange @(1078,202,1132,150,1161,182,1880,182)
+Add-Route $red @(900,211,916,205,1030,205,1078,180,1128,140,1161,212,1880,212)
+Add-Route $blue @(330,163,500,163,522,111,640,111,668,106,1106,106,1161,192,1880,192)
+Add-Route $leaf @(330,171,506,171,530,119,640,119,668,114,1106,114,1161,202,1880,202)
+Add-Route $orange @(100,207,580,207)
+Add-Stops @('伊東','宇佐美','網代','伊豆多賀','来宮','熱海','湯河原','真鶴','根府川','早川') @(100,121,142,163,184,207,228,250,271,293) 80 126
+Add-Stops @('小田原','鴨宮','国府津','二宮','大磯','平塚','茅ケ崎','辻堂','藤沢') @(316,337,360,381,403,427,449,471,493) 70 110
+Add-Stops @('大船','戸塚','東戸塚','保土ケ谷','横浜') @(531,557,581,605,637) 70 126
+Add-Stops @('逗子','鎌倉','北鎌倉') @(339,404,470) 146 188
+Add-Stops @('新川崎','武蔵小杉','西大井','大崎','恵比寿','渋谷','新宿','池袋') @(697,729,762,795,831,879,941,1003) 82 124
+Add-Stops @('川崎','品川','新橋','東京','上野','尾久') @(727,774,822,869,959,1023) 188 238
+Add-Stops @('赤羽','浦和','大宮') @(1070,1106,1161) 82 226
+Add-Stops @(,'さいたま新都心') @(,1131) 132 210
+Add-Stops @('宮原','上尾','北上尾','桶川','北本','鴻巣','北鴻巣','吹上','行田','熊谷','籠原','深谷','岡部','本庄','神保原','新町','倉賀野','高崎','高崎問屋町','井野','新前橋','前橋') @(1189,1219,1249,1278,1308,1337,1367,1396,1425,1454,1483,1513,1542,1570,1600,1630,1658,1688,1760,1790,1818,1845) 84 128
+Add-Stops @('土呂','東大宮','蓮田','白岡','新白岡','久喜','東鷲宮','栗橋','古河','野木','間々田','小山','小金井','自治医大','石橋','雀宮','宇都宮') @(1189,1231,1273,1314,1356,1399,1440,1482,1524,1565,1606,1648,1690,1731,1772,1814,1856) 174 220
+Add-Stops @('品川','新橋','東京','上野') @(103,200,295,437) 192 226
+Write-Label '東海道線・伊東線・上野東京ライン・湘南新宿ライン・宇都宮(東北)線・高崎線 停車駅のご案内' 32 16 27 '1c222b'
+$x=1390
+foreach($v in @($orange,'普通'),@($red,'快速アーバン・快速ラビット'),@($dark,'快速アクティー'),@($maroon,'特別快速'),@($gold,'快速（高崎線）'),@($blue,'普通（湘南新宿）'),@($leaf,'快速（湘南新宿）')){
+    Add-Block $x 28 12 12 $v[0]; Write-Label $v[1] ($x+13) 24 14 '1c222b'; $x+=30+15*$v[1].Length
+}
+Write-Label '上野東京ライン' 1110 212 14 '1c222b'
+$o=[char]0x14D; $dot=[char]0xB7
+Write-Label "T${o}kaid${o} Line${dot}It${o} Line${dot}Ueno-T${o}ky${o} Line${dot}Sh${o}nan-Shinjuku Line${dot}Utsunomiya (T${o}hoku) Line${dot}Takasaki Line" 1650 306 16 '1c222b'
+Save-Art 'route_map'
+
 # Clipped decals: lettering directly on steel, paint, glass and floor.
 New-ClearCanvas 2048 2048
 $capacity=126,149,158,90,90,158,160,160,149,126,131,149,137
@@ -309,4 +352,10 @@ Add-Round 300 1150 90 128 8 '2b2f33'; Add-Poly @(345,1162,380,1198,310,1198) 'f0
 # Priority seat notice on the end windows: name above, four pictograms below.
 Add-Round 16 1142 208 156 6 'f4f7f3'; Add-Block 16 1142 208 58 '2c8a3c'; Write-Centered '優先席' 16 1144 208 46 $paper
 foreach($i in 0..3){$x=46+49*$i; Add-Round ($x-21) 1210 42 80 5 '2f86b8'; Add-Disc $x 1224 15 $paper; Add-Stroke $x 1240 ($x+4) 1258 15 $paper; Add-Stroke ($x+4) 1260 ($x+12) 1278 9 $paper}
+# Speaker holes beside the door display; ringed door numbers for the inside of the leaves.
+foreach($i in 0..4){foreach($j in 0..4){Add-Disc (526+13*$i) (1166+13*$j) 7 '2b2f35'}}
+foreach($i in 0..7){
+    $x=600+72*($i%4); $y=1148+72*[math]::Floor($i/4)
+    Add-Disc ($x+32) ($y+32) 62 '2b3f78'; Add-Disc ($x+32) ($y+32) 52 'f8f8f6'; Write-Centered "$(1+[math]::Floor($i/2))$('AB'[$i%2])" ($x-4) ($y+13) 72 28 '2b3f78'
+}
 Save-Art 'decals'

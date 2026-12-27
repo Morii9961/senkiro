@@ -151,6 +151,11 @@ def leaf_trim(m, spec, c, d, s):
         m.plate((c, 2.655, s * 1.4435), (-s, 0, 0), .31, .11, (1088, 1840, 384, 104))
         m.plate((c, 2.655, s * 1.4465), (s, 0, 0), .31, .11, (1488, 1864, 124, 64))
         m.plate((c, 2.13, s * 1.4465), (s, 0, 0), .24, .085, (1088, 1840, 384, 104))
+        return
+    # Ringed door number at the top of the leaf: counted from the end towards car 1, A on the right seen from inside.
+    x = min(spec["x"], key=lambda q: abs(q - c))
+    i = 2 * sorted(spec["x"], reverse=True).index(x) + (0 if (c - x) * -s > 0 else 1)
+    m.plate((c - d * .205, 2.905, s * 1.4159), (-s, 0, 0), .044, .044, (600 + 72 * (i % 4), 1148 + 72 * (i // 4), 64, 64), k="decals")
 
 
 dd_door = dd.saloon_door
