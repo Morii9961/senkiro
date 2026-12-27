@@ -78,6 +78,25 @@ describe('Phase 4 formations', () => {
     }
   });
 
+  it('shows a train of the manifest that has no entry here, from outside', () => {
+    const { [E235]: written, ...others } = FLEET_TRAINS;
+    vi.spyOn(FLEET_TRAINS, E235 as never, 'get').mockReturnValue(undefined as never);
+    expect(Object.keys(others).length).toBeGreaterThan(0);
+    const train = fleetTrain(E235, 1067);
+    expect(train?.cars.map((c) => c.no)).toEqual(
+      Object.values(p4Fleet[written?.pack ?? '']?.cars ?? {})
+        .map((c) => c.position)
+        .sort((a, b) => a - b),
+    );
+    expect(train && stageCar(train, 4, PACKS, 'E235')).toMatchObject({
+      gaugeM: 1.067,
+      saloon: [],
+      cab: null,
+    });
+    expect(fleetTrain('sk:vehicle:jp:nothing', 1067)).toBeNull();
+    vi.restoreAllMocks();
+  });
+
   it('takes addresses, sizes and checksums from the manifests', () => {
     const train = fleetTrain(E235);
     const made = train && stageCar(train, 1, PACKS, 'E235');
@@ -147,17 +166,24 @@ describe('Phase 4 vehicle views', () => {
   it('numbers and turns every formation the way its seat map does', () => {
     // モハE234-1301 is one of モハE234-1300, and サロE233-24 of サロE233.
     const type = (number: string | null | undefined) => {
-      const [series = '', running = '0'] = (number ?? '').replace('C#', '').split('-');
+      const [series = '', running = '0'] = (number ?? '').replace(/C#|形/, '').split('-');
       return `${series}-${Math.floor(Number(running) / 100)}`;
     };
     for (const [id, train] of Object.entries(FLEET_TRAINS)) {
       const formation = getSeatLayoutBook(id)?.formations.find(
         (f) => f.id === train.seatFormationId,
       );
-      expect(formation?.cars.map((c) => [c.carNo, type(c.modelCode)])).toEqual(
-        train.cars.map((c) => [c.no, type(c.number)]),
-      );
-      const first = train.ends[0].ja.split('・')[0] as string;
+      // The E233-3000 pack also has the 5 cars that are coupled on, numbered 11 to 15.
+      const cars = train.cars.slice(0, formation?.cars.length);
+      expect(formation?.cars.map((c) => c.carNo)).toEqual(cars.map((c) => c.no));
+      // Seat map and car models name cars 3 and 6 to 8 of the E233-3000 differently, and the
+      // running numbers of the 323 come from several sets.
+      if (!/e233-3000|323/.test(id)) {
+        expect(formation?.cars.map((c) => type(c.modelCode))).toEqual(
+          cars.map((c) => type(c.number)),
+        );
+      }
+      const first = train.ends?.[0].ja.split('・')[0] as string;
       expect(formation?.ends.left?.ja).toContain(first);
     }
   });

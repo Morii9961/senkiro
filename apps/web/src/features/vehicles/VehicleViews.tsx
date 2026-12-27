@@ -54,10 +54,13 @@ export function VehicleViews({
   const m = VEHICLES_MESSAGES[lang];
   const f = FLEET_MESSAGES[lang];
   const book = getSeatLayoutBook(series.id);
-  const train = packsUrl && !forceFallback ? fleetTrain(series.id) : null;
+  const train =
+    packsUrl && !forceFallback ? fleetTrain(series.id, series.dimensionsMm.trackGaugeMm) : null;
 
   const [view, setView] = useState<View>('exterior');
-  const [carNo, setCarNo] = useState(train?.cars.find((c) => c.model.startsWith('lead'))?.no ?? 1);
+  const [carNo, setCarNo] = useState(
+    (train?.cars.find((c) => c.model.startsWith('lead')) ?? train?.cars[0])?.no ?? 1,
+  );
   const [asked, setAsked] = useState(false);
   const [lessData] = useState(wantsLessData);
   const [light] = useState(isPhone);
@@ -70,7 +73,7 @@ export function VehicleViews({
   const cabNo = train ? nearestCab(train, carNo) : null;
   const views: View[] = [
     'exterior',
-    ...(detailed ? (['saloon'] as const) : []),
+    ...(detailed && car.saloon.length > 0 ? (['saloon'] as const) : []),
     ...(detailed && cabNo !== null ? (['cab'] as const) : []),
     ...(book ? (['seats'] as const) : []),
   ];
@@ -202,10 +205,12 @@ export function VehicleViews({
         <figcaption className={styles.figureCaption}>
           {train && detailed ? (
             <>
-              <p>
-                <strong>{f.shown}</strong>
-                {train.set[lang]}
-              </p>
+              {train.set ? (
+                <p>
+                  <strong>{f.shown}</strong>
+                  {train.set[lang]}
+                </p>
+              ) : null}
               {train.notes.map((note) => (
                 <p key={note.en}>{note[lang]}</p>
               ))}
@@ -242,10 +247,12 @@ function FormationStrip({
   const model = current ? modelledAs(train, current.no) : null;
   return (
     <div className={styles.formation} data-vehicle-formation="">
-      <div className={styles.formationEnds}>
-        <span>← {f.towards(train.ends[0][lang])}</span>
-        <span>{f.towards(train.ends[1][lang])} →</span>
-      </div>
+      {train.ends ? (
+        <div className={styles.formationEnds}>
+          <span>← {f.towards(train.ends[0][lang])}</span>
+          <span>{f.towards(train.ends[1][lang])} →</span>
+        </div>
+      ) : null}
       {/* biome-ignore lint/a11y/useSemanticElements: a fieldset would add a frame and a legend */}
       <div className={styles.formationCars} role="group" aria-label={f.formation}>
         {train.cars.map((c) => {

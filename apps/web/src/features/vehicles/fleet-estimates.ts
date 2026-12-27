@@ -185,6 +185,144 @@ const STATEMENTS: Readonly<Record<string, readonly [Basis, zh: string, ja: strin
     '车身上的「SERIES E259」字样与各种标志没有画。',
     '車体の「SERIES E259」の文字とロゴ類は描いていません。',
   ],
+  // E233-3000
+  'Front profile, glass outline, wiper and skirt positions: carried over from the E233-0 of the same moulding and checked on photographs of sets U224, E-06 and E-56.':
+    [
+      'assumed',
+      '车头轮廓、前窗、雨刷与排障器的位置：沿用同一造型的 E233 系 0 番台，并对照 U224、E-06、E-56 编成的照片。',
+      '前面の輪郭、窓、ワイパー、スカートの位置：同じ造形のE233系0番台の値を流用し、U224・E-06・E-56編成の写真で確認。',
+    ],
+  'Tail lamp block: 16 rows counted, 12 columns from its proportions.': [
+    'assumed',
+    '尾灯：从照片数出 16 行，12 列由长宽比推出。',
+    '尾灯：16行は写真で数え、12列は縦横比から推定。',
+  ],
+  'Head lamp: six outer cups counted on set U222, the line of small beads between them follows from the same photograph.':
+    [
+      'measured',
+      '前照灯：外圈 6 颗在 U222 编成的照片上数出，中间一列小灯珠参照同一张照片。',
+      '前照灯：外側の6灯はU222編成の写真で数え、間の小さな灯の列も同じ写真による。',
+    ],
+  'Single door of the Green cars, 0.78 m between the outer frames: measured, no published width.': [
+    'measured',
+    '绿色车厢的单扇车门（外框间 0.78 米）：量出，没有找到公开数值。',
+    'グリーン車の片開きドア（外枠間0.78 m）：測定値。公表値は見つかっていません。',
+  ],
+  'Long seats in the cars with four-seat bays use a pitch of 0.45 m so that bay, benches and screens fit between the doors.':
+    [
+      'assumed',
+      '有四人对坐席的车厢：长座每席按 0.45 米排，才能与隔板一起放进车门之间。',
+      'ボックス席のある車両：ロングシートは1席0.45 mとし、仕切りとともにドア間に収めました。',
+    ],
+  'Inward lean of the lower body side, wheelbase and wheel diameter: as E233-0.': [
+    'assumed',
+    '车身下部内收、轴距与车轮直径：与 E233 系 0 番台相同。',
+    '車体下部の絞り、軸距、車輪径：E233系0番台と同じ値。',
+  ],
+  // Hankyu 2300
+  'Door width 1.30 m, floor height 1.15 m, bogie centres +-6.35 m, wheelbase 2.10 m and wheel diameter 0.86 m: no published 2300 value; verified on RailFile 60.00 px/m line-scan elevations and matches Hankyu standard module.':
+    [
+      'measured',
+      '车门宽 1.30 米、地板高 1.15 米、转向架中心 ±6.35 米、轴距 2.10 米、车轮直径 0.86 米：没有找到 2300 系的公开数值，在每米 60 像素的侧面图上核对过，与阪急标准车相同。',
+      'ドア幅1.30 m、床高さ1.15 m、台車中心±6.35 m、軸距2.10 m、車輪径0.86 m：2300系の公表値は見つからず、1 m＝60画素の側面図で確認。阪急の標準車と同じ値です。',
+    ],
+  'Front sweep-back plan curve, top twin-pocket 2x4 LED headlight bezel, lower horizontal tapered marker/tail strips, car number and skirt dimensions: scaled from front_2400.jpg and quarter_2303.jpg (~20 mm per reading).':
+    [
+      'measured',
+      '车头后掠曲线、上方双联前照灯框、下方标识灯与尾灯、车号和排障器：从 2400 与 2303 的照片量出，误差约 20 毫米。',
+      '前面の後退角、上部の2連前照灯、下部の標識灯と尾灯、車番、スカート：2400と2303の写真から算出、誤差約20 mm。',
+    ],
+  'Maroon #53252a, ivory cream #e8e0cc and PRiVACE gold pinstripe #b59c6b: sampled from photographs (no official colour code).':
+    [
+      'measured',
+      '栗色、象牙白与 PRiVACE 金线的颜色：从照片取色，没有找到官方色号。',
+      'マルーン、アイボリー、PRiVACE の金線の色：写真から採色。公式の色番号は見つかっていません。',
+    ],
+  'Contact height 5.10 m and exposed HVAC vault crest 3.845 m: measured on RailFile 2300F line-scan elevations.':
+    [
+      'measured',
+      '受电弓接触高 5.10 米、空调顶高 3.845 米：在 2300 编成的侧面图上量出。',
+      'パンタグラフの接触高さ5.10 m、冷房装置の高さ3.845 m：2300編成の側面図から測定。',
+    ],
+  'Driving cab desk depth and screen sizes: scaled from cab_2302.jpg and cab_partition_2302.jpg (~30 mm uncertainty).':
+    [
+      'measured',
+      '驾驶台进深与屏幕大小：从 2302 的驾驶室照片量出，误差约 30 毫米。',
+      '運転台の奥行きと画面の大きさ：2302の運転台の写真から算出、誤差約30 mm。',
+    ],
+  'General car side LED bezel (0.88 x 0.19 m at y=3.12 m): placed flush unlit per RailFile; no legible lit photo found.':
+    [
+      'assumed',
+      '普通车侧面显示屏（0.88 × 0.19 米）：位置按侧面图，没有找到清楚的点亮照片。',
+      '一般車の側面表示器（0.88 × 0.19 m）：位置は側面図による。点灯時の鮮明な写真は見つかっていません。',
+    ],
+  // JR West 323
+  'Door centres (-7.06, 0.00, +7.06 m): 4-point planar homographies on Moha 322-5 (D1 -7.08, D2 0.00, D3 +7.18 m) and opposite-side Moha 323-4 (spacing 6.99/6.99/13.97 m); mean = 7.060 m, matching the JR West unified 3-door pitch with 221/223/225 series.':
+    [
+      'measured',
+      '车门中心（−7.06、0、+7.06 米）：在两节车的照片上修正透视后量出，与 221、223、225 系的三门间距相同。',
+      'ドア中心（−7.06、0、+7.06 m）：2両の写真の遠近を補正して測定。221・223・225系の3ドア間隔と同じ値です。',
+    ],
+  'Window openings (end 1.04 m, between-door 0.86 / 2.10 / 0.86 m with 0.12 m stainless mullions, Y = 1.94..2.99 m, corner R = 0.095 m): homography-rectified upper wall of Moha 322-5 at 100 px/m, +/- 0.03 m.':
+    [
+      'measured',
+      '车窗大小与高度：在モハ322-5 的照片上修正透视后量出，误差约 30 毫米。',
+      '窓の大きさと高さ：モハ322-5の写真の遠近を補正して測定、誤差約30 mm。',
+    ],
+  'Side waist stripes (orange pinstripe 1.67..1.73 m, dark espresso band 1.73..1.80 m, door-flanking orange or women-only magenta blocks 1.93..2.95 m): Moha 322-5 & Moha 322-7 homography, +/- 0.03 m.':
+    [
+      'measured',
+      '侧面腰线与车门两旁的色块：在モハ322-5、322-7 的照片上修正透视后量出，误差约 30 毫米。',
+      '側面の帯とドア脇の色：モハ322-5・322-7の写真の遠近を補正して測定、誤差約30 mm。',
+    ],
+  'Side LED sign (160x32 square pitch measured by FFT on side_led_1.jpg: p_x=7.65-7.73 px, p_y=7.66-7.82 px; cutout 1284x260 px W/H=4.94, bezel 1299x276 px W/H=4.71): modelled at 0.96x0.192 m (5.00:1) inside 1.01x0.218 m bezel above Bay 2 large pane (X=+3.55 m, Y=3.255 m).':
+    [
+      'measured',
+      '侧面显示屏：点阵 160 × 32 与长宽比在照片上量出，车模按 0.96 × 0.192 米做。',
+      '側面表示器：160×32ドットと縦横比は写真から測定し、モデルは0.96 × 0.192 m。',
+    ],
+  'Front geometry (upright front_ls01.jpg, hx=1027.5 px/m from 2.95 m width, vy=1123.6 px/m from 3.68 m height; 8.9% yaw/pit-angle delta noted): orange arch, dark slate-grey central mask, 3-band curved waist, gangway door (0.66 m W), 4 wipers, skirt (0.11..1.01 m) and coupler notch (1.22 m W).':
+    [
+      'measured',
+      '车头的拱形、面罩、腰线、贯通门、雨刷与排障器：以车宽 2.95 米、车高 3.68 米为基准，从正面照片量出。',
+      '前面のアーチ、マスク、帯、貫通扉、ワイパー、スカート：車体幅2.95 mと高さ3.68 mを基準に正面写真から算出。',
+    ],
+  'Lamp cluster (zoomed crops of LS01/LS02/LS20/LS21): almond black housing (|z|=0.65..1.18 m, y=1.43..1.71 m), outboard red prismatic tail lens, middle 7-LED cool-white pod (dia 0.104 m), inner 7-LED warm-amber pod (dia 0.100 m).':
+    [
+      'measured',
+      '前照灯与尾灯：从 LS01、LS02、LS20、LS21 编成的照片量出。',
+      '前照灯と尾灯：LS01・LS02・LS20・LS21編成の写真から算出。',
+    ],
+  'Front signs (front_ls01.jpg W/H ~1.53): type sign above gangway door (0.66x0.44 m) and destination sign inside right windscreen (-Z driver side, 0.56x0.37 m), modelled as 96x64 LED (1.50:1) to keep kanji/macron strokes crisp; exact dot count unconfirmed.':
+    [
+      'assumed',
+      '前面显示屏：大小从照片量出，车模用 96 × 64 点，真实点数没有确认。',
+      '前面表示器：大きさは写真から算出。モデルは96×64ドットで、実際のドット数は未確認です。',
+    ],
+  'Roof layout (oblique LS08/LS13/LS20 + side Moha 323-503/323-4): 2x WAU708B HVAC units per car centered at +/-3.1 m (4.10 m long); raised WPS28E pantographs at lower-car-number end with knee outward towards car 1; contact height 5.15 m estimated, folded spare <= 4.085 m.':
+    [
+      'assumed',
+      '车顶：每车两台空调、受电弓的位置与朝向参照斜拍照片；接触高 5.15 米是推定。',
+      '屋根上：1両2台の冷房装置とパンタグラフの位置・向きは斜めの写真による。接触高さ5.15 mは推定です。',
+    ],
+  'Underfloor boxes (side Moha 322-5/323-4 homography): representative cabinet layout; no underside photograph found. Bogies (WDT63C/WTR246H-I): 0.5M (front motored, rear trailer), yaw dampers omitted per Wikipedia/JR West journal.':
+    [
+      'assumed',
+      '车底设备箱：按侧面照片放了有代表性的几个，没有找到车底照片。',
+      '床下機器箱：側面写真をもとに代表的なものを配置。床下の写真は見つかっていません。',
+    ],
+  'Saloon floor height set to 1.13 m (template saloon_moulded.py constant; 10 mm above official 1,120 mm). Circular orange handstraps, angled white dividers, car 4 warm lighting, car 8 4+4 layout with green lumbar cushions match photos.':
+    [
+      'assumed',
+      '客室地板高 1.13 米：比公开的 1.12 米高 10 毫米，是沿用了客室底模。吊环、隔板与 8 号车座席照照片。',
+      '客室の床高さ1.13 m：公表値1.12 mより10 mm高く、客室のひな型の値です。つり手、仕切り、8号車の座席は写真による。',
+    ],
+  'Commercial exclusions: no JR logos on windscreen or side black band; Osaka Loop Line trademark ring-dot emblem omitted from gangway window and side band.':
+    [
+      'omitted',
+      '前窗与侧面没有画 JR 标志，也没有画大阪环状线的标志。',
+      '前面窓と側面のJRマーク、大阪環状線のロゴは描いていません。',
+    ],
 };
 
 export type FleetEstimates = Readonly<Record<Basis, readonly string[]>>;

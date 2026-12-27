@@ -4,9 +4,10 @@ import { fleetLodPath, p4FleetLod } from '@senkiro/rail-3d-assets/p4-fleet-lod';
 import type { InteriorSpot, PackStageCar } from '@senkiro/rolling-stock/pack-stage';
 
 /**
- * Which trains have detailed car models, how the cars stand in the real formation, and where one
- * can stand inside. Sizes and addresses come from the manifests; what is written here is what a
- * manifest does not say.
+ * How the cars of the modelled trains stand in the real formation, and where one can stand inside.
+ * Which trains there are, their sizes and addresses come from the manifests; what is written here
+ * is what a manifest does not say. A train of the manifest without an entry here is shown all the
+ * same, see `fromManifest`.
  */
 export type Text = Readonly<Record<Locale, string>>;
 
@@ -31,11 +32,12 @@ interface CarInside {
 
 export interface FleetTrain {
   readonly pack: string;
-  readonly set: Text;
+  /** What train the models show. */
+  readonly set?: Text;
   readonly gaugeM: number;
   /** Colour of the saloon lamps, where they are not white. */
   readonly lampColor?: string;
-  readonly ends: readonly [left: Text, right: Text];
+  readonly ends?: readonly [left: Text, right: Text];
   /** In the order they are coupled, from the left end. */
   readonly cars: readonly FleetCar[];
   readonly inside: Readonly<Record<string, CarInside>>;
@@ -103,8 +105,22 @@ const hankyuLead: CarInside = {
   saloon: [saloon([6.35, 2.66, 0.05], [-4, 2.02, 0], 20, [-8.5, 7.2], 3.45)],
   cab: cab([8, 2.62, -0.6], [8.95, 2.02, -0.9], 20, 3.43),
 };
+const hankyuPrivace: CarInside = {
+  saloon: [saloon([1.55, 2.6, 0], [8.5, 2.1, 0.1], 20, [-8.4, 8.4], 3.4)],
+};
 const hankyuMid: CarInside = {
   saloon: [saloon([6.35, 2.66, 0.05], [-4, 2.02, 0], 20, [-8.5, 8.5], 3.45)],
+};
+const hankyu2300Lead: CarInside = {
+  saloon: hankyuLead.saloon,
+  cab: cab([7.8, 2.55, -0.6], [8.65, 1.98, -0.84], 20, 3.43),
+};
+const jr323Lead: CarInside = {
+  saloon: [saloon([6.4, 2.62, 0.05], [-4.5, 2.08, 0], 20, [-9.1, 7.2], 3.25)],
+  cab: cab([7.95, 2.66, -0.32], [9.38, 2.08, -0.38], 17, 3.27),
+};
+const jr323Mid: CarInside = {
+  saloon: [saloon([6.4, 2.62, 0.05], [-4.5, 2.08, 0], 20, [-9.1, 9.1], 3.25)],
 };
 const jrWestLead: CarInside = {
   saloon: [saloon([0.3, 2.62, 0], [-6.5, 1.95, 0], 22, [-9.1, 7.5], 3.3)],
@@ -258,9 +274,7 @@ export const FLEET_TRAINS: Readonly<Record<string, FleetTrain>> = {
       'lead-rear': hankyuLead,
       mid: hankyuMid,
       'mid-siv': hankyuMid,
-      privace: {
-        saloon: [saloon([1.55, 2.6, 0], [8.5, 2.1, 0.1], 20, [-8.4, 8.4], 3.4)],
-      },
+      privace: hankyuPrivace,
       'mid-pantograph': hankyuMid,
     },
     seatFormationId: 'hankyu-9300-privace-8car',
@@ -345,11 +359,176 @@ export const FLEET_TRAINS: Readonly<Record<string, FleetTrain>> = {
     seatFormationId: 'e259-6car',
     notes: [SHARED_LETTERING],
   },
+  'sk:vehicle:jp:jr-east-e233-3000': {
+    pack: 'jr-east-e233-3000',
+    set: say(
+      'U626 编成 10 辆，加挂 5 辆附属编成，湘南新宿线',
+      'U626編成10両と付属編成5両、湘南新宿ライン',
+      'Set U626 of 10 cars with a 5-car set, Shonan-Shinjuku Line',
+    ),
+    gaugeM: 1.067,
+    ends: [
+      say('小田原、沼津', '小田原・沼津', 'Odawara, Numazu'),
+      say('东京、宇都宫、高崎', '東京・宇都宮・高崎', 'Tokyo, Utsunomiya, Takasaki'),
+    ],
+    cars: [
+      { no: 1, number: 'クハE232-3026', model: 'lead' },
+      { no: 2, number: 'モハE232-3426', model: 'mid-cross' },
+      { no: 3, number: 'モハE233-3026', model: 'mid-pantograph-spare' },
+      { no: 4, number: 'サロE232-3026', model: 'green-4' },
+      { no: 5, number: 'サロE233-3026', model: 'green-5' },
+      { no: 6, number: 'モハE232-3826', model: 'mid-toilet' },
+      { no: 7, number: 'モハE233-3426', model: 'mid-pantograph' },
+      { no: 8, number: 'モハE232-3026', model: 'mid' },
+      { no: 9, number: 'モハE233-3226', model: 'mid-pantograph-cross' },
+      { no: 10, number: 'クハE233-3026', model: 'lead-rear' },
+      { no: 11, number: 'クハE232-3526', model: 'lead-long' },
+      { no: 12, number: 'モハE232-3600', model: 'mid' },
+      { no: 13, number: 'モハE233-3600', model: 'mid-pantograph-spare' },
+      { no: 14, number: 'サハE233-3026', model: 'trailer-cross' },
+      { no: 15, number: 'クハE233-3526', model: 'lead-rear-15' },
+    ],
+    inside: {
+      lead: jrEastLead,
+      'lead-long': jrEastLead,
+      'lead-rear': jrEastLead,
+      'lead-rear-15': jrEastLead,
+      mid: jrEastMid,
+      'mid-cross': jrEastMid,
+      'mid-toilet': jrEastMid,
+      'mid-pantograph': jrEastMid,
+      'mid-pantograph-spare': jrEastMid,
+      'mid-pantograph-cross': jrEastMid,
+      'trailer-cross': jrEastMid,
+      'green-4': green233,
+      'green-5': green233,
+    },
+    seatFormationId: 'e233-3000-10car',
+    notes: [
+      say(
+        '12、13 号车的真实车号没有查到，写的是所属的番台。',
+        '12・13号車の実際の番号は未確認のため、番台で示しています。',
+        'The real numbers of cars 12 and 13 were not found; their subseries is given.',
+      ),
+      SHARED_LETTERING,
+    ],
+  },
+  'sk:vehicle:jp:hankyu-2300': {
+    pack: 'hankyu-2300',
+    set: say(
+      '2300 编成，8 辆，4 号车是 PRiVACE 车厢',
+      '2300編成8両、4号車は PRiVACE',
+      'Set 2300 of 8 cars, car 4 is the PRiVACE car',
+    ),
+    gaugeM: 1.435,
+    lampColor: '#ffe8cb',
+    ends: [
+      say('大阪梅田', '大阪梅田', 'Osaka-umeda'),
+      say('京都河原町', '京都河原町', 'Kyoto-kawaramachi'),
+    ],
+    cars: [
+      { no: 1, number: '2300', model: 'lead' },
+      { no: 2, number: '2800', model: 'mid-pantograph' },
+      { no: 3, number: '2900', model: 'mid-siv' },
+      { no: 4, number: '2350', model: 'privace' },
+      { no: 5, number: '2450', model: 'mid' },
+      { no: 6, number: '2850', model: 'mid-pantograph' },
+      { no: 7, number: '2950', model: 'mid-siv' },
+      { no: 8, number: '2400', model: 'lead-rear' },
+    ],
+    inside: {
+      lead: hankyu2300Lead,
+      'lead-rear': hankyu2300Lead,
+      mid: hankyuMid,
+      'mid-siv': hankyuMid,
+      'mid-pantograph': hankyuMid,
+      privace: hankyuPrivace,
+    },
+    seatFormationId: 'hankyu-2300-8car',
+    notes: [SHARED_LETTERING],
+  },
+  'sk:vehicle:jp:jr-west-323': {
+    pack: 'jr-west-323',
+    set: say(
+      'LS21 编成，大阪环状线 8 辆',
+      'LS21編成、大阪環状線8両',
+      'Set LS21, Osaka Loop Line, 8 cars',
+    ),
+    gaugeM: 1.067,
+    ends: [
+      say('西九条、樱岛', '西九条・桜島', 'Nishikujo, Sakurajima'),
+      say('天满、京桥', '天満・京橋', 'Temma, Kyobashi'),
+    ],
+    cars: [
+      { no: 1, number: 'クモハ322-21', model: 'lead' },
+      { no: 2, number: 'モハ323-21', model: 'mid-pantograph-spare' },
+      { no: 3, number: 'モハ322-5', model: 'mid' },
+      { no: 4, number: 'モハ322-7', model: 'mid-women' },
+      { no: 5, number: 'モハ323-503', model: 'mid-pantograph' },
+      { no: 6, number: 'モハ322', model: 'mid' },
+      { no: 7, number: 'モハ322', model: 'mid' },
+      { no: 8, number: 'クモハ323-21', model: 'lead-rear' },
+    ],
+    inside: {
+      lead: jr323Lead,
+      'lead-rear': jr323Lead,
+      mid: jr323Mid,
+      'mid-women': jr323Mid,
+      'mid-pantograph': jr323Mid,
+      'mid-pantograph-spare': jr323Mid,
+    },
+    seatFormationId: '323-8car',
+    notes: [
+      say(
+        '3、4、5 号车的车号取自其他编成的照片，不是 LS21 里的真实车号。',
+        '3・4・5号車の番号は別の編成の写真によるもので、LS21の実際の番号ではありません。',
+        'The numbers of cars 3, 4 and 5 are those of other photographed sets, not the ones in LS21.',
+      ),
+      SHARED_LETTERING,
+    ],
+  },
 };
 
-export function fleetTrain(vehicleId: string): FleetTrain | null {
+const ONLY_MODELLED = say(
+  '这里只列出做了车模的车厢，可以看外观；同型的其他车厢没有列。',
+  'モデルのある車両だけを並べ、外観をご覧いただけます。同じ形のほかの車両は載せていません。',
+  'Only the cars that have a model are listed, to be seen from outside; others of the same type are left out.',
+);
+const fromManifests = new Map<string, FleetTrain>();
+
+/**
+ * A train nobody has written an entry for: its modelled cars, from outside. Where one can stand
+ * inside and which way the train points is not in the manifest, so neither is offered.
+ */
+function fromManifest(pack: string, gaugeMm: number | null): FleetTrain | null {
+  const series = p4Fleet[pack];
+  if (!series || gaugeMm === null) {
+    return null;
+  }
+  const known = fromManifests.get(pack);
+  if (known) {
+    return known;
+  }
+  const train: FleetTrain = {
+    pack,
+    gaugeM: gaugeMm / 1000,
+    cars: Object.entries(series.cars)
+      .map(([model, car]) => ({ no: car.position, number: car.number, model }))
+      .sort((a, b) => a.no - b.no),
+    inside: {},
+    notes: [ONLY_MODELLED],
+  };
+  fromManifests.set(pack, train);
+  return train;
+}
+
+/** The modelled train of a catalog entry. The packs are named like the entries. */
+export function fleetTrain(vehicleId: string, gaugeMm: number | null = null): FleetTrain | null {
   const train = FLEET_TRAINS[vehicleId];
-  return train && p4Fleet[train.pack] ? train : null;
+  if (train) {
+    return p4Fleet[train.pack] ? train : null;
+  }
+  return fromManifest(vehicleId.replace(/^sk:vehicle:jp:/, ''), gaugeMm);
 }
 
 function manifestCar(train: FleetTrain, no: number): { car: FleetCar; model: P4FleetCar } | null {
