@@ -527,3 +527,6 @@ def build(car):
     if car.get("nose"):
         front(car)
         desk.build(car)
+    if car.get("privace"):
+        import privace
+        privace.build(car)

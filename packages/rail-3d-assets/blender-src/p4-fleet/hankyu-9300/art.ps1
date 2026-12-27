@@ -116,6 +116,12 @@ Add-Plate 830 850 360 88 '101213' 'eceeec' 'バイパスブレーキスイッチ
 Add-Plate 1200 850 300 80 '101213' 'eceeec' '前照灯スイッチ' 'jpr' 16 18 'c9ccca'
 Add-Plate 1510 850 220 67 '101213' 'eceeec' '電気笛' 'jpr' 26 13 'c9ccca'
 Add-Round 1740 ($o+850) 230 132 12 'd23a35'; Add-Block 1746 ($o+896) 218 80 'f7f4ee'; Write-Ink '基本動作の励行' 'jp' @(1752,($o+858),206,30) 'ffffff'; Write-Ink '信号確認' 'jp' @(1766,($o+902),178,32) 'd23a35'; Write-Ink 'スタフ確認' 'jp' @(1760,($o+940),190,32) 'd23a35'
+# PRiVACE 2359 rotated 90 deg CW into unused right strip (1940, 1060, 104, 444) so existing atlas stays intact.
+$oldT=$g.Transform
+$g.TranslateTransform(2044,1060)
+$g.RotateTransform(90)
+Write-Ink '2359' 'en' @(24,14,396,76) 'f1f0ea'
+$g.Transform=$oldT
 Save-Art 'decals'
 
 # ---- Saloon materials ----
@@ -202,4 +208,14 @@ Add-Block 0 760 1280 74 'f4f6f2'
 Add-Disc 58 797 26 '4d8a6b'
 Write-Label '歩きやすい靴でお出かけください' 88 776 38 '1f2a2c'
 Save-Art 'lcd_ad'
+
+# ---- PRiVACE car 2359 striped carpet (car number placed in unused strip of decals.png) ----
+New-Canvas 512 512 '594c3d'
+foreach($i in 0..31){
+    $y=$i*16
+    Add-Block 0 $y 512 4 @('6b5c47','4e4234','7d6b4f','55493a')[$i%4]
+    Add-Block 0 ($y+8) 512 2 '8a7554'
+}
+foreach($i in 0..8000){Add-Block $rng.Next(0,512) $rng.Next(0,512) 2 1 @('665745','4a3e31','75644a')[$i%3]}
+Save-Art 'carpet'
 
