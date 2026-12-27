@@ -84,6 +84,7 @@ walk(
   keioConcourse,
   false,
   'Tokyo Metro’s view draws a short stair up from the landing.',
+  { ways: ['steps'] },
 );
 
 /** 2F deck at Shibuya Scramble Square, between the 3F concourse and the street. */

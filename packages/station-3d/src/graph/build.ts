@@ -9,11 +9,13 @@ import {
   type FareZone,
   isPaidFareZone,
   type SkId,
+  type SourcedFact,
   type StationGraph,
   type StationHubDataset,
   type StationLevel,
   type StationLink,
   type StationLinkKind,
+  type StationPaidAreaWay,
   type StationPlace,
 } from '@senkiro/contracts';
 
@@ -78,6 +80,8 @@ export interface IndoorGraph {
   floors: readonly number[];
   /** Companies behind each paid area: of its stations and of the lines that stop in it. */
   paidAreaOperators: ReadonlyMap<FareZone, readonly SkId<'operator'>[]>;
+  /** Ways through a paid area that an operator's plan draws from gate to gate. */
+  paidAreaWays: readonly SourcedFact<StationPaidAreaWay>[];
 }
 
 function compareText(a: string, b: string): number {
@@ -190,6 +194,7 @@ export function buildIndoorGraph(input: IndoorGraphSource): IndoorGraph {
     levels,
     floors,
     paidAreaOperators: paidAreaOperators(input),
+    paidAreaWays: ('paidAreaWays' in input && input.paidAreaWays) || [],
   };
 }
 

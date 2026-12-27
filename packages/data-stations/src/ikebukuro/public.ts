@@ -99,6 +99,7 @@ walk(
   northPassage,
   false,
   'JR draws steps where the Northern Passage meets Cherry Road by the いけふくろう statue.',
+  { ways: ['steps'] },
 );
 
 const linkCorridor = area(
@@ -273,6 +274,7 @@ walk(
   southEastCorridor,
   false,
   'Steps up from the South Passage.',
+  { ways: ['steps'] },
 );
 const southFarEast = area(
   'south-passage-far-east',

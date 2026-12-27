@@ -97,6 +97,8 @@ describe('confirmed way', () => {
     } as const;
     const areas = findConfirmedAlternative(buildIndoorGraph(hub), query)?.viaPaidAreas ?? [];
     expect(areas).toHaveLength(1);
+    // The usual route needs no such area, so this is not «the only way in the model».
+    expect(areas[0]?.reason).toBe('only_confirmed_way');
     const names = hub.operators
       .filter(({ id }) => areas[0]?.operatorIds.includes(id))
       .map(({ names: name }) => name[locale === 'zh-CN' ? 'zh' : locale] ?? name.ja);

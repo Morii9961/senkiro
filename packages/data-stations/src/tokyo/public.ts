@@ -221,7 +221,7 @@ walk(
   marunouchiUnderground,
   northUnderpass,
   true,
-  {},
+  { ways: ['steps', 'elevator'] },
   'The floor changes height at this end. A lift beside the steps, printed 段差解消エレベーター by JR East, keeps the way step-free; both stay on B1F.',
 );
 walk('north-underpass-kurobei', northUnderpass, kurobei, null, {}, drawnFlat);
