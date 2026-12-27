@@ -141,7 +141,7 @@ def front(car):
             if cells[0] <= i < cells[1] and cells[2] <= j < cells[3]:
                 return None
             if j < 4:
-                return "cap" if i < inner + frame else "stripe"
+                return "cap" if i < inner + frame else "stripe_orange"
             if i >= inner + frame:
                 return "cap"
             if i >= inner or j < 8 or j >= 18:

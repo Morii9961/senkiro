@@ -308,7 +308,7 @@
     "destination": {
       "emission": 1.8
     },
-    "stripe": {
+    "stripe_orange": {
       "color": "f07a22",
       "metallic": 0.05,
       "roughness": 0.34
@@ -561,9 +561,9 @@
       "finishes": {
         "main": [
           ["dull", 0.935, 1.395],
-          ["stripe", 1.395, 1.76],
+          ["stripe_orange", 1.395, 1.76],
           ["brushed", 1.76, 3.025],
-          ["stripe", 3.025, 3.19],
+          ["stripe_orange", 3.025, 3.19],
           ["brushed", 3.19, 3.323]
         ],
         "plain": [["dull", 0.935, 3.323]]
@@ -709,7 +709,7 @@
       "frame": "rounded",
       "surround": [0.7, 2.985, 1.125, 0.1],
       "surroundW": 0.046,
-      "bands": [["stripe", 1.395, 1.76]]
+      "bands": [["stripe_orange", 1.395, 1.76]]
     },
     "sideSign": {
       "y": 3.098,
@@ -775,18 +775,18 @@
         "finishes": {
           "main": [
             ["brushed", 0.935, 1.385],
-            ["stripe", 1.385, 1.77],
+            ["stripe_orange", 1.385, 1.77],
             ["dull", 1.77, 3.02],
-            ["stripe", 3.02, 3.18]
+            ["stripe_orange", 3.02, 3.18]
           ],
           "plain": [["dull", 0.935, 3.18]],
           "upper": [
             ["brushed", 0.935, 1.938],
-            ["stripe", 1.938, 2.563],
+            ["stripe_orange", 1.938, 2.563],
             ["dull", 2.563, 3.02],
-            ["stripe", 3.02, 3.18]
+            ["stripe_orange", 3.02, 3.18]
           ],
-          "deck": [["brushed", 0.92, 1.938], ["stripe", 1.938, 2.563], ["dull", 2.563, 2.62]]
+          "deck": [["brushed", 0.92, 1.938], ["stripe_orange", 1.938, 2.563], ["dull", 2.563, 2.62]]
         },
         "beads": {
           "main": [
@@ -1348,7 +1348,7 @@
         "rails": [1.32, 2.42],
         "vent": 1.245,
         "handle": -0.19,
-        "bands": [["stripe", 1.395, 1.76]]
+        "bands": [["stripe_orange", 1.395, 1.76]]
       },
       "doors": {
         "x": [6.07, 2.47, -2.47, -7.41]
@@ -9886,7 +9886,7 @@
         "rails": [1.32, 2.42],
         "vent": 1.245,
         "handle": -0.19,
-        "bands": [["stripe", 1.395, 1.76]]
+        "bands": [["stripe_orange", 1.395, 1.76]]
       },
       "doors": {
         "x": [6.07, 2.47, -2.47, -7.41]
