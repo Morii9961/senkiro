@@ -84,8 +84,8 @@ Save-Art 'speed'
 
 foreach($k in 1..7){
     # Original travel sheets in four palettes.
-    $p=@(@('0f5f78','f2c14e','f8f3e6'),@('b5452c','f4e3c1','2b2b33'),@('355e3b','e9d8a6','ffffff'),@('283a6b','f08a5d','fdf6ec'),@('f3e9d2','d8572a','31424f'),@('2f6f9f','f6d365','ffffff'),@('e8efe4','3c8d5a','24523a'),@('d98a93','fbe7c6','ffffff'))[$k]
-    $w=if($k -eq 7){840}else{1280}; $h=if($k -eq 4){480}elseif($k -gt 4){640}else{900}
+    $p=@(@('0f5f78','f2c14e','f8f3e6'),@('b5452c','f4e3c1','2b2b33'),@('355e3b','e9d8a6','ffffff'),@('283a6b','f08a5d','fdf6ec'),@('f3e9d2','d8572a','31424f'),@('2f6f9f','f6d365','ffffff'),@('e8efe4','3c8d5a','24523a'),@('d98a93','b8485c','ffffff'))[$k]
+    $w=if($k -eq 7){616}else{1280}; $h=if($k -eq 4){480}elseif($k -gt 4){640}else{900}
     New-Canvas $w $h $p[0]
     Add-Disc ($w*.74) ($h*.36) ($h*.42) $p[1]
     foreach($i in 0..5){

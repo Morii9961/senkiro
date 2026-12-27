@@ -2406,8 +2406,8 @@
           "doorMaterial": "end_grey",
           "labelRect": [0, 512, 1024, 512],
           "face": {
-            "panels": [[0.47, 0.93, "pod_blue"], [0.94, 1.36, "ivory"]],
-            "trims": [0.935],
+            "panels": [[0.47, 0.845, "pod_blue"], [0.855, 1.36, "ivory"]],
+            "trims": [0.85],
             "plates": [
               {
                 "y": 2.72,
@@ -13333,8 +13333,8 @@
           "doorMaterial": "end_grey",
           "labelRect": [0, 512, 1024, 512],
           "face": {
-            "panels": [[0.47, 0.93, "pod_blue"], [0.94, 1.36, "ivory"]],
-            "trims": [0.935],
+            "panels": [[0.47, 0.845, "pod_blue"], [0.855, 1.36, "ivory"]],
+            "trims": [0.85],
             "plates": [
               {
                 "y": 2.72,
@@ -14701,8 +14701,8 @@
           "doorMaterial": "end_grey",
           "labelRect": [0, 512, 1024, 512],
           "face": {
-            "panels": [[0.47, 0.93, "pod_blue"], [0.94, 1.36, "ivory"]],
-            "trims": [0.935],
+            "panels": [[0.47, 0.845, "pod_blue"], [0.855, 1.36, "ivory"]],
+            "trims": [0.85],
             "plates": [
               {
                 "y": 2.72,
