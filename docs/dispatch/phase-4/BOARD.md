@@ -2,7 +2,7 @@
 
 > 由 `render-board.mjs` 从 `board.json` 生成，不要手改本文件。
 
-更新时间：2026-12-27 16:23 · 集成线：`integration/phase-4` · 主控：P4-Coord (Claude Opus 5.6)
+更新时间：2026-12-27 20:50 · 集成线：`integration/phase-4` · 主控：P4-Coord (Claude Opus 5.6)
 
 共 50 单：等前置 3 · 进行中 11 · 已合入 36
 
@@ -70,9 +70,9 @@
 
 | 单号 | 内容 | 主控 | 模型 | 分支 | 前置 | 状态 | 备注 |
 |---|---|---|---|---|---|---|---|
-| [P4-S5-D1](s5-d-fleet-batch-3.md) | 323、Y500、315、17000、18000、东急 2020 | Gemini | Gemini 4 Neon · High | `gm/p4-d1-323` | P4-W0-R7 | 进行中 | 323 已合入；在做横滨高速 Y500 |
-| [P4-S5-D2](s5-d-fleet-batch-3.md) | 阪急 2300、京阪 8000、阪神 1000、281、名铁 2000 | Gemini | Gemini 4 Neon · High | `gm/p4-d2-hankyu-2300` | P4-W0-R7 | 进行中 | 阪急 2300 与 9300 PRiVACE 已合入；在做京阪 8000 |
-| [P4-S5-D3](s5-d-fleet-batch-3.md) | E353、大阪地铁 400、丸之内 2000、733、函馆 9600 | Gemini | Gemini 4 Neon · High | `gm/p4-d3-e353` | P4-W0-R7 | 进行中 | E353 已出图，在收尾 |
+| [P4-S5-D1](s5-d-fleet-batch-3.md) | 323、Y500、315、17000、18000、东急 2020 | Gemini | Gemini 4 Neon · High | `gm/p4-d1-323` | P4-W0-R7 | 进行中 | 323 已合入，车头外观返修；在做横滨高速 Y500 |
+| [P4-S5-D2](s5-d-fleet-batch-3.md) | 阪急 2300、京阪 8000、阪神 1000、281、名铁 2000 | Gemini | Gemini 4 Neon · High | `gm/p4-d2-hankyu-2300` | P4-W0-R7 | 进行中 | 阪急 2300、PRiVACE、京阪 8000 已合入，外观返修；在做阪神 1000 |
+| [P4-S5-D3](s5-d-fleet-batch-3.md) | E353、大阪地铁 400、丸之内 2000、733、函馆 9600 | Gemini | Gemini 4 Neon · High | `gm/p4-d3-e353` | P4-W0-R7 | 进行中 | E353 已合入，外观返修；在做大阪地铁 400 |
 | [P4-S5-E1](s5-e-codex-heavy.md) | E5 与 H5 | Claude | Opus 5.6 · XHigh | `claude/p4-e5-h5` | P4-S5-C2 | 等前置 | 车头曲面工具已合入，前置满足，等开工 |
 | [P4-S5-E2](s5-e-codex-heavy.md) | 近铁 80000 与小田急 70000 | Claude | Opus 5.6 · XHigh | `claude/p4-panorama-20856b` | P4-W0-R7 | 进行中 | 近铁 80000 车头已解出，在做外观 |
 | [P4-S5-E3](s5-e-codex-heavy.md) | 通勤车转向架与车底设备部件 | Codex | Codex GPT-6.3 Astra · High | `cx/p4-running-gear` | P4-S5-A-R1 | 已合入 `67352ac` | E235-1000 换新包 2026.12.27-1，分级包已重出 |
