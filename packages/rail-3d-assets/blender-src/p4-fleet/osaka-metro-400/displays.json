@@ -1,0 +1,385 @@
+{
+  "format": "senkiro-train-displays/1",
+  "series": "osaka-metro-400",
+  "about": "Screen contents of the Osaka Metro 400 series (Chuo Line). All default frames belong to one real weekday train departing Hommachi at 12:09 for Gakken-Nara-Tomigaoka.",
+  "train": {
+    "number": null,
+    "type": "普通",
+    "typeEn": "Local",
+    "destination": "学研奈良登美ヶ丘",
+    "destinationEn": "Gakken-Nara-Tomigaoka",
+    "destinationNumber": "C30",
+    "line": "中央線",
+    "day": "平日",
+    "station": "本町",
+    "stationEn": "Hommachi",
+    "stationNumber": "C16",
+    "time": "12:09",
+    "departs": "12:09",
+    "next": "堺筋本町",
+    "nextEn": "Sakaisujihommachi",
+    "nextNumber": "C17",
+    "source": ["timetable"],
+    "note": "Weekday Chuo Line / Kintetsu Keihanna Line through train leaving Hommachi (C16) at 12:09, next stop Sakaisujihommachi (C17) at 12:10, terminating at Gakken-Nara-Tomigaoka (C30). Osaka Metro timetables do not publish train numbers, and rolling-stock assignment between 400/30000A/Kintetsu sets varies by day."
+  },
+  "sources": {
+    "timetable": {
+      "url": "https://kensaku.osakametro.co.jp/timetable/ja/subway/dia/station/26182/1022/1/",
+      "author": "Osaka Metro",
+      "licence": "all rights reserved; facts only",
+      "date": "read 2026-12-27",
+      "shows": "Weekday Hommachi Chuo Line timetable towards Gakken-Nara-Tomigaoka including 12:09 departure."
+    },
+    "front-406-18f": {
+      "url": "https://commons.wikimedia.org/wiki/File:406-18f.jpg",
+      "author": "Springuy",
+      "licence": "CC0",
+      "date": "read 2026-12-27",
+      "shows": "Front LED inside upper-right windscreen showing 夢洲 / Yumeshima in white dots."
+    },
+    "quarter-406-01": {
+      "url": "https://commons.wikimedia.org/wiki/File:Osaka-Metro_Series400-01_(2024-02-17).jpg",
+      "author": "Himeji-Higashi11184",
+      "licence": "CC BY-SA 4.0",
+      "date": "2024-02-17",
+      "shows": "Front LED showing コスモスクエア / Cosmosquare and octagonal glowing green bezel."
+    },
+    "led-side-402-07": {
+      "url": "https://commons.wikimedia.org/wiki/File:Osaka-Metro_Series400-402-07_Outside-LED.jpg",
+      "author": "MaedaAkihiko",
+      "licence": "CC0",
+      "date": "2023-11-04",
+      "shows": "Side full-colour LED on 402-07 showing コスモスクエア / Cosmosquare with emerald C10 white-bordered box."
+    },
+    "lcd-yumeshima": {
+      "url": "https://commons.wikimedia.org/wiki/File:%E5%A4%A7%E9%98%AA%E3%83%A1%E3%83%88%E3%83%AD400%E7%B3%BB%E5%A4%A2%E6%B4%B2%E8%A1%8C%E3%81%8D%E6%AC%A1%E3%81%AF%E5%A4%A2%E6%B4%B2%E9%A7%85.jpg",
+      "author": "NatsuTV",
+      "licence": "CC0",
+      "date": "read 2026-12-27",
+      "shows": "Over-door dual LCDs: left next-stop bilingual/trilingual frame for Yumeshima C09, right route progress diagram."
+    },
+    "lcd-gakken": {
+      "url": "https://commons.wikimedia.org/wiki/File:Osaka-Metro_Series400-408-07_Inside-LCD.jpg",
+      "author": "MaedaAkihiko",
+      "licence": "CC0",
+      "date": "read 2026-12-27",
+      "shows": "Over-door dual LCDs on 408-07: left arriving at Gakken-Nara-Tomigaoka C30, right facility map and blue door-caution banner."
+    },
+    "lcd-end": {
+      "url": "https://commons.wikimedia.org/wiki/File:Series400_lcd.jpg",
+      "author": "Yakipana",
+      "licence": "CC BY-SA 4.0",
+      "date": "read 2026-12-27",
+      "shows": "Right LCD full arrival view for Cosmosquare C10 with transfer and platform facilities."
+    },
+    "mothji52-dots": {
+      "url": "https://mothji52.ldblog.jp/osakametro/400series/dest.html",
+      "author": "mothji52",
+      "licence": "facts only",
+      "date": "read 2026-12-27",
+      "shows": "LED dot matrix sizes: front 96x32 dots, side 160x32 dots."
+    }
+  },
+  "fonts": {
+    "jp": ["BIZ UDPGothic", "bold"],
+    "jpr": ["BIZ UDPGothic", "regular"],
+    "en": ["Arial", "bold"],
+    "enr": ["Arial", "regular"],
+    "zh": ["Microsoft YaHei", "bold"],
+    "sym": ["Arial", "bold"]
+  },
+  "inks": {
+    "w": "f4f8ff",
+    "g": "00b86b",
+    "k": "off"
+  },
+  "notPhotographed": [
+    "Dwell times and page rotation order for all front LED, side LED and over-door LCD displays.",
+    "Korean-language frame of the over-door left LCD (not present in the inspected Commons frames).",
+    "Lit front and side LED frames specifically showing 学研奈良登美ヶ丘 / C30 (synthesized from photographed Yumeshima / Cosmosquare dot layouts and mothji52 counts).",
+    "Cab rear partition wall, ceiling and driver seat interior (not visible in cab_409-07.jpg)."
+  ],
+  "screens": {
+    "frontDest": {
+      "nodes": ["sign_dest_front"],
+      "material": "front_dest",
+      "kind": "led",
+      "dots": [96, 32],
+      "dotPx": 12,
+      "margin": [2, 2],
+      "counted": "Front LED dot count 96x32 per mothji52; visible layout matches upper-right windscreen sign in front-406-18f and quarter-406-01 (3.000:1 active matrix).",
+      "default": "gakken-jp",
+      "rotation": ["gakken-jp", "cosmosquare-jp", "yumeshima-jp"],
+      "frames": {
+        "gakken-jp": {
+          "content": {
+            "destination": "学研奈良登美ヶ丘",
+            "destinationEn": "Gakken-Nara-Tomigaoka"
+          },
+          "seconds": null,
+          "source": ["quarter-406-01", "mothji52-dots", "timetable"],
+          "zones": [],
+          "text": [
+            { "s": "学研奈良登美ヶ丘", "font": "jp", "box": [2, 3, 92, 16], "ink": "w" },
+            { "s": "Gakken-Nara-Tomigaoka", "font": "en", "box": [3, 21, 90, 9], "ink": "w" }
+          ]
+        },
+        "cosmosquare-jp": {
+          "content": {
+            "destination": "コスモスクエア",
+            "destinationEn": "Cosmosquare"
+          },
+          "seconds": null,
+          "source": ["quarter-406-01", "mothji52-dots"],
+          "zones": [],
+          "text": [
+            { "s": "コスモスクエア", "font": "jp", "box": [4, 3, 88, 16], "ink": "w" },
+            { "s": "Cosmosquare", "font": "en", "box": [14, 21, 68, 9], "ink": "w" }
+          ]
+        },
+        "yumeshima-jp": {
+          "content": {
+            "destination": "夢洲",
+            "destinationEn": "Yumeshima"
+          },
+          "seconds": null,
+          "source": ["front-406-18f", "mothji52-dots"],
+          "zones": [],
+          "text": [
+            { "s": "夢洲", "font": "jp", "box": [26, 2, 44, 18], "ink": "w" },
+            { "s": "Yumeshima", "font": "en", "box": [18, 21, 60, 9], "ink": "w" }
+          ]
+        }
+      }
+    },
+    "sideLed": {
+      "nodes": ["sign_dest_side_L", "sign_dest_side_R"],
+      "material": "side_led",
+      "kind": "led",
+      "dots": [160, 32],
+      "dotPx": 8,
+      "margin": [0, 0],
+      "counted": "FFT on led-side-402-07 gave square pitch 9.33 px (X, peak/mean 8.66x) and 9.32 px (Y, peak/mean 4.69x) matching mothji52 160x32 count (5.000:1 active ratio). Model panel 0.80x0.16 m = 5.000:1 (0.0% square-dot error) inside 0.84x0.20 m bezel.",
+      "default": "gakken-jp",
+      "rotation": ["gakken-jp", "cosmosquare-jp"],
+      "frames": {
+        "gakken-jp": {
+          "content": {
+            "destination": "学研奈良登美ヶ丘",
+            "destinationEn": "Gakken-Nara-Tomigaoka"
+          },
+          "seconds": null,
+          "source": ["led-side-402-07", "mothji52-dots", "timetable"],
+          "zones": [
+            { "rect": [122, 5, 34, 22], "color": "f4f8ff" },
+            { "rect": [123, 6, 32, 20], "color": "00a85c" }
+          ],
+          "text": [
+            { "s": "学研奈良登美ヶ丘", "font": "jp", "box": [4, 4, 114, 15], "ink": "w" },
+            { "s": "Gakken-Nara-Tomigaoka", "font": "en", "box": [5, 21, 112, 9], "ink": "w" },
+            { "s": "C30", "font": "en", "box": [127, 9, 24, 14], "ink": "w" }
+          ]
+        },
+        "cosmosquare-jp": {
+          "content": {
+            "destination": "コスモスクエア",
+            "destinationEn": "Cosmosquare"
+          },
+          "seconds": null,
+          "source": ["led-side-402-07", "mothji52-dots"],
+          "zones": [
+            { "rect": [122, 5, 34, 22], "color": "f4f8ff" },
+            { "rect": [123, 6, 32, 20], "color": "00a85c" }
+          ],
+          "text": [
+            { "s": "コスモスクエア", "font": "jp", "box": [6, 4, 110, 15], "ink": "w" },
+            { "s": "Cosmosquare", "font": "en", "box": [18, 21, 86, 9], "ink": "w" },
+            { "s": "C10", "font": "en", "box": [127, 9, 24, 14], "ink": "w" }
+          ]
+        }
+      }
+    },
+    "lcdLeft": {
+      "nodes": ["saloon_lcd_door_L"],
+      "material": "lcd_left",
+      "kind": "lcd",
+      "canvas": [1280, 720],
+      "default": "sakaisujihommachi-next",
+      "rotation": ["sakaisujihommachi-next", "gakken-arriving", "yumeshima-final"],
+      "frames": {
+        "sakaisujihommachi-next": {
+          "content": {
+            "destination": "学研奈良登美ヶ丘",
+            "destinationEn": "Gakken-Nara-Tomigaoka",
+            "next": "堺筋本町",
+            "nextEn": "Sakaisujihommachi"
+          },
+          "seconds": null,
+          "source": ["lcd-yumeshima", "lcd-gakken", "timetable"],
+          "elements": [
+            { "t": "rect", "box": [0, 0, 1280, 88], "color": "283c50" },
+            { "t": "text", "s": "学研奈良登美ヶ丘 ゆき", "font": "jp", "box": [32, 20, 480, 48], "color": "f2f6fa" },
+            { "t": "round", "box": [1170, 16, 78, 56], "radius": 8, "color": "f0f3f6" },
+            { "t": "round", "box": [1176, 22, 66, 44], "radius": 5, "color": "1b242e" },
+            { "t": "text", "s": "4", "font": "en", "box": [1196, 26, 26, 36], "color": "f4f8ff" },
+            { "t": "rect", "box": [0, 88, 1280, 272], "color": "455361", "to": "c8d0d8" },
+            { "t": "text", "s": "つぎは", "font": "jp", "box": [540, 118, 200, 48], "color": "ffffff" },
+            { "t": "text", "s": "さかいすじほんまち", "font": "jp", "box": [120, 194, 1040, 118], "color": "ffffff" },
+            { "t": "rect", "box": [0, 360, 1280, 48], "color": "00a85c" },
+            { "t": "text", "s": "C17", "font": "en", "box": [590, 366, 100, 36], "color": "ffffff" },
+            { "t": "rect", "box": [0, 408, 1280, 312], "color": "3c434a" },
+            { "t": "rect", "box": [638, 434, 4, 260], "color": "626a72" },
+            { "t": "text", "s": "for Gakken-Nara-Tomigaoka", "font": "enr", "box": [44, 438, 540, 38], "color": "d4dce4" },
+            { "t": "text", "s": "Next", "font": "en", "box": [44, 504, 120, 42], "color": "9ee8c4" },
+            { "t": "text", "s": "Sakaisujihommachi", "font": "en", "box": [44, 574, 550, 62], "color": "f6f9fc" },
+            { "t": "text", "s": "开往 学研奈良登美丘", "font": "zh", "box": [686, 438, 430, 40], "color": "d4dce4" },
+            { "t": "text", "s": "下一站", "font": "zh", "box": [686, 504, 150, 44], "color": "9ee8c4" },
+            { "t": "text", "s": "堺筋本町", "font": "zh", "box": [686, 572, 340, 68], "color": "f6f9fc" }
+          ]
+        },
+        "gakken-arriving": {
+          "content": {
+            "destination": "学研奈良登美ヶ丘",
+            "destinationEn": "Gakken-Nara-Tomigaoka"
+          },
+          "seconds": null,
+          "source": ["lcd-gakken"],
+          "elements": [
+            { "t": "rect", "box": [0, 0, 1280, 88], "color": "283c50" },
+            { "t": "text", "s": "学研奈良登美ヶ丘 ゆき", "font": "jp", "box": [32, 20, 480, 48], "color": "f2f6fa" },
+            { "t": "rect", "box": [0, 88, 1280, 272], "color": "455361", "to": "c8d0d8" },
+            { "t": "text", "s": "まもなく終点", "font": "jp", "box": [470, 118, 340, 48], "color": "ffffff" },
+            { "t": "text", "s": "がっけんならとみがおか", "font": "jp", "box": [80, 194, 1120, 112], "color": "ffffff" },
+            { "t": "rect", "box": [0, 360, 1280, 48], "color": "00a85c" },
+            { "t": "text", "s": "C30", "font": "en", "box": [590, 366, 100, 36], "color": "ffffff" },
+            { "t": "rect", "box": [0, 408, 1280, 312], "color": "3c434a" },
+            { "t": "rect", "box": [638, 434, 4, 260], "color": "626a72" },
+            { "t": "text", "s": "for Gakken-Nara-Tomigaoka", "font": "enr", "box": [44, 438, 540, 38], "color": "d4dce4" },
+            { "t": "text", "s": "Arriving at Final Stop", "font": "en", "box": [44, 504, 420, 38], "color": "9ee8c4" },
+            { "t": "text", "s": "Gakken-Nara-Tomigaoka", "font": "en", "box": [44, 574, 550, 56], "color": "f6f9fc" },
+            { "t": "text", "s": "开往 学研奈良登美丘", "font": "zh", "box": [686, 438, 430, 40], "color": "d4dce4" },
+            { "t": "text", "s": "即将到达 终点站", "font": "zh", "box": [686, 504, 340, 42], "color": "9ee8c4" },
+            { "t": "text", "s": "学研奈良登美丘", "font": "zh", "box": [686, 572, 480, 62], "color": "f6f9fc" }
+          ]
+        },
+        "yumeshima-final": {
+          "content": {
+            "destination": "夢洲",
+            "destinationEn": "Yumeshima"
+          },
+          "seconds": null,
+          "source": ["lcd-yumeshima"],
+          "elements": [
+            { "t": "rect", "box": [0, 0, 1280, 88], "color": "283c50" },
+            { "t": "text", "s": "夢洲 ゆき", "font": "jp", "box": [32, 20, 260, 48], "color": "f2f6fa" },
+            { "t": "rect", "box": [0, 88, 1280, 272], "color": "455361", "to": "c8d0d8" },
+            { "t": "text", "s": "つぎは終点", "font": "jp", "box": [500, 118, 280, 48], "color": "ffffff" },
+            { "t": "text", "s": "ゆめしま", "font": "jp", "box": [340, 190, 600, 126], "color": "ffffff" },
+            { "t": "rect", "box": [0, 360, 1280, 48], "color": "00a85c" },
+            { "t": "text", "s": "C09", "font": "en", "box": [590, 366, 100, 36], "color": "ffffff" },
+            { "t": "rect", "box": [0, 408, 1280, 312], "color": "3c434a" },
+            { "t": "rect", "box": [638, 434, 4, 260], "color": "626a72" },
+            { "t": "text", "s": "for Yumeshima", "font": "enr", "box": [44, 438, 360, 38], "color": "d4dce4" },
+            { "t": "text", "s": "Next Final Stop", "font": "en", "box": [44, 504, 340, 38], "color": "9ee8c4" },
+            { "t": "text", "s": "Yumeshima", "font": "en", "box": [44, 574, 390, 64], "color": "f6f9fc" },
+            { "t": "text", "s": "开往 梦岛", "font": "zh", "box": [686, 438, 250, 40], "color": "d4dce4" },
+            { "t": "text", "s": "下一站 终点站", "font": "zh", "box": [686, 504, 320, 42], "color": "9ee8c4" },
+            { "t": "text", "s": "梦岛", "font": "zh", "box": [686, 572, 200, 68], "color": "f6f9fc" }
+          ]
+        }
+      }
+    },
+    "lcdRight": {
+      "nodes": ["saloon_lcd_door_R"],
+      "material": "lcd_right",
+      "kind": "lcd",
+      "canvas": [1280, 720],
+      "default": "route-door-caution",
+      "rotation": ["route-door-caution", "cosmosquare-arrival"],
+      "frames": {
+        "route-door-caution": {
+          "content": {
+            "station": "本町",
+            "stationNumber": "C16",
+            "next": "堺筋本町",
+            "destination": "学研奈良登美ヶ丘",
+            "time": "12:09"
+          },
+          "seconds": null,
+          "source": ["lcd-yumeshima", "lcd-gakken", "timetable"],
+          "elements": [
+            { "t": "rect", "box": [0, 0, 1280, 720], "color": "e6eaee" },
+            { "t": "rect", "box": [0, 0, 1280, 74], "color": "283c50" },
+            { "t": "text", "s": "路線案内  Route Map", "font": "jp", "box": [32, 18, 390, 38], "color": "f2f6fa" },
+            { "t": "text", "s": "12:09", "font": "en", "box": [1120, 18, 124, 38], "color": "d4e2f0" },
+            { "t": "rect", "box": [90, 270, 1100, 26], "color": "98a2ac" },
+            { "t": "rect", "box": [300, 270, 890, 26], "color": "00a85c" },
+            { "t": "disc", "at": [150, 283], "d": 48, "color": "68727c" },
+            { "t": "disc", "at": [350, 283], "d": 56, "color": "00a85c" },
+            { "t": "disc", "at": [350, 283], "d": 32, "color": "ffffff" },
+            { "t": "disc", "at": [590, 283], "d": 48, "color": "00a85c" },
+            { "t": "disc", "at": [830, 283], "d": 48, "color": "00a85c" },
+            { "t": "disc", "at": [1090, 283], "d": 48, "color": "00a85c" },
+            { "t": "poly", "points": [230, 262, 268, 283, 230, 304], "color": "d82820" },
+            { "t": "text", "s": "C16", "font": "en", "box": [114, 198, 72, 32], "color": "4a525a" },
+            { "t": "text", "s": "本町", "font": "jp", "box": [102, 326, 96, 34], "color": "3c434a" },
+            { "t": "text", "s": "C17", "font": "en", "box": [314, 192, 72, 34], "color": "008648" },
+            { "t": "text", "s": "堺筋本町", "font": "jp", "box": [270, 326, 160, 34], "color": "182026" },
+            { "t": "text", "s": "C18", "font": "en", "box": [554, 198, 72, 32], "color": "008648" },
+            { "t": "text", "s": "谷町四丁目", "font": "jp", "box": [504, 326, 172, 30], "color": "2c343c" },
+            { "t": "text", "s": "C23", "font": "en", "box": [794, 198, 72, 32], "color": "008648" },
+            { "t": "text", "s": "長田", "font": "jp", "box": [788, 326, 84, 34], "color": "2c343c" },
+            { "t": "text", "s": "C30", "font": "en", "box": [1054, 198, 72, 32], "color": "008648" },
+            { "t": "text", "s": "学研奈良登美ヶ丘", "font": "jp", "box": [956, 326, 268, 28], "color": "2c343c" },
+            { "t": "round", "box": [340, 404, 90, 56], "radius": 8, "color": "c8d0d8" },
+            { "t": "round", "box": [442, 404, 90, 56], "radius": 8, "color": "c8d0d8" },
+            { "t": "round", "box": [544, 404, 90, 56], "radius": 8, "color": "c8d0d8" },
+            { "t": "round", "box": [646, 404, 90, 56], "radius": 8, "color": "d82820" },
+            { "t": "round", "box": [748, 404, 90, 56], "radius": 8, "color": "c8d0d8" },
+            { "t": "round", "box": [850, 404, 90, 56], "radius": 8, "color": "c8d0d8" },
+            { "t": "text", "s": "1", "font": "en", "box": [372, 414, 26, 36], "color": "1c242c" },
+            { "t": "text", "s": "2", "font": "en", "box": [474, 414, 26, 36], "color": "1c242c" },
+            { "t": "text", "s": "3", "font": "en", "box": [576, 414, 26, 36], "color": "1c242c" },
+            { "t": "text", "s": "4", "font": "en", "box": [678, 414, 26, 36], "color": "ffffff" },
+            { "t": "text", "s": "5", "font": "en", "box": [780, 414, 26, 36], "color": "1c242c" },
+            { "t": "text", "s": "6", "font": "en", "box": [882, 414, 26, 36], "color": "1c242c" },
+            { "t": "rect", "box": [0, 494, 1280, 226], "color": "2486ce", "to": "58b6ec" },
+            { "t": "round", "box": [60, 526, 130, 162], "radius": 8, "color": "f2f6fa" },
+            { "t": "rect", "box": [122, 526, 6, 162], "color": "2486ce" },
+            { "t": "poly", "points": [125, 558, 172, 636, 78, 636], "color": "f5cf20" },
+            { "t": "text", "s": "!", "font": "en", "box": [116, 578, 18, 46], "color": "1c2228" },
+            { "t": "text", "s": "扉にご注意ください", "font": "jp", "box": [248, 542, 760, 68], "color": "ffffff" },
+            { "t": "text", "s": "Please be careful with doors.", "font": "en", "box": [248, 632, 720, 42], "color": "e6f4ff" }
+          ]
+        },
+        "cosmosquare-arrival": {
+          "content": {
+            "station": "コスモスクエア",
+            "stationNumber": "C10",
+            "destination": "コスモスクエア"
+          },
+          "seconds": null,
+          "source": ["lcd-end"],
+          "elements": [
+            { "t": "rect", "box": [0, 0, 1280, 720], "color": "f0f3f6" },
+            { "t": "rect", "box": [0, 0, 1280, 108], "color": "283c50" },
+            { "t": "text", "s": "まもなく終点", "font": "jp", "box": [40, 26, 300, 52], "color": "ffffff" },
+            { "t": "round", "box": [42, 140, 126, 126], "radius": 12, "color": "00a85c" },
+            { "t": "text", "s": "C", "font": "en", "box": [78, 152, 54, 42], "color": "ffffff" },
+            { "t": "text", "s": "10", "font": "en", "box": [64, 200, 82, 54], "color": "ffffff" },
+            { "t": "text", "s": "コスモスクエア", "font": "jp", "box": [200, 158, 760, 96], "color": "1c242c" },
+            { "t": "rect", "box": [60, 310, 1160, 160], "color": "ced4da" },
+            { "t": "rect", "box": [60, 310, 1160, 18], "color": "f2d200" },
+            { "t": "round", "box": [140, 356, 300, 68], "radius": 8, "color": "f2d200" },
+            { "t": "text", "s": "西改札 Ticket Gate", "font": "jp", "box": [164, 372, 252, 34], "color": "182026" },
+            { "t": "round", "box": [640, 356, 380, 68], "radius": 8, "color": "f2d200" },
+            { "t": "text", "s": "ニュートラム のりかえ", "font": "jp", "box": [666, 372, 328, 34], "color": "182026" },
+            { "t": "round", "box": [42, 540, 96, 96], "radius": 10, "color": "1c82c8" },
+            { "t": "text", "s": "P", "font": "en", "box": [68, 558, 44, 60], "color": "ffffff" },
+            { "t": "text", "s": "ニュートラム  New Tram", "font": "jp", "box": [172, 564, 520, 50], "color": "1c242c" }
+          ]
+        }
+      }
+    }
+  }
+}
