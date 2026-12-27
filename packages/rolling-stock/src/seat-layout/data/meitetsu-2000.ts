@@ -257,7 +257,11 @@ export const MEITETSU_2000_BOOK: SeatLayoutBook = {
   formations: [
     {
       id: 'meitetsu-2000-4car',
-      names: text('「μ-SKY」4 节编组（全车特别车）', '「ミュースカイ」4両編成（全車特別車）', 'μ-SKY, 4 cars (all reserved)'),
+      names: text(
+        '「μ-SKY」4 节编组（全车特别车）',
+        '「ミュースカイ」4両編成（全車特別車）',
+        'μ-SKY, 4 cars (all reserved)',
+      ),
       ends: {
         left: text('中部国际机场', '中部国際空港', 'Chubu Centrair Int’l Airport'),
         right: text('名铁岐阜·新鹈沼', '名鉄岐阜・新鵜沼', 'Meitetsu-Gifu / Shin-Unuma'),
@@ -279,7 +283,11 @@ export const MEITETSU_2000_BOOK: SeatLayoutBook = {
   ],
   gaps: [
     {
-      subject: text('官方席位图与行李架增设位置', '公式座席図・荷物置場増設位置', 'Official seat map and luggage-rack placements'),
+      subject: text(
+        '官方席位图与行李架增设位置',
+        '公式座席図・荷物置場増設位置',
+        'Official seat map and luggage-rack placements',
+      ),
       reason: text(
         '未取得名铁官方 PDF 平面图；正式席号（如 1A–12D）与后期行李架加装导致部分车窗常闭之对应排位尚未直证。',
         '公式PDF座席図未取得のため、席番（1A〜12D）と荷物置場増設の正確な位置関係は未確認。',

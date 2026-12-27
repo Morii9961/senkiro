@@ -110,10 +110,7 @@ const car1: CarLayout = {
   decks: mainDeck(LENGTH),
   doors: doorPairs(DOORS, DOOR),
   windows: [...windowPairs(BAYS, 3820)],
-  seats: [
-    ...bayBoth('bay-1', BAYS[0], 11),
-    ...bayBoth('bay-2', BAYS[1], 11),
-  ],
+  seats: [...bayBoth('bay-1', BAYS[0], 11), ...bayBoth('bay-2', BAYS[1], 11)],
   areas: [
     area('cab', 'cab', { x: 80, y: 100, length: 2470, width: WIDTH - 200 }),
     area('wheelchair-space', 'wheelchair-space', { x: 17855, y: 130, length: 1840, width: 900 }),
@@ -143,7 +140,11 @@ const car1: CarLayout = {
 /** KuHa 315 (car 8 / car 4): cab on right, 8-seat bench beside wheelchair space, 49 seats. */
 const carLeadRight: CarLayout = {
   id: '315-kuha315',
-  names: text('先头车（クハ315，49 席）', '先頭車（クハ315・49席）', 'Lead car (KuHa 315, 49 seats)'),
+  names: text(
+    '先头车（クハ315，49 席）',
+    '先頭車（クハ315・49席）',
+    'Lead car (KuHa 315, 49 seats)',
+  ),
   lengthMm: LENGTH,
   widthMm: WIDTH,
   leftEnd: SQUARE_END,
@@ -211,7 +212,8 @@ export const JR_CENTRAL_315_BOOK: SeatLayoutBook = {
         title: 'JR東海315系 形式図データ',
         publisher: '鉄道プレスネット（出典：国土交通省）',
         url: 'https://news.railway-pressnet.com/archives/36798',
-        notes: 'MLIT drawings: 20,100 × 2,978 mm, 1,300 mm doors, 11-seat bays, 4-seat ends, 8 priority seats per car.',
+        notes:
+          'MLIT drawings: 20,100 × 2,978 mm, 1,300 mm doors, 11-seat bays, 4-seat ends, 8 priority seats per car.',
       }),
       retrievedAt: RETRIEVED,
     },
@@ -230,7 +232,11 @@ export const JR_CENTRAL_315_BOOK: SeatLayoutBook = {
   formations: [
     {
       id: '315-0-8car',
-      names: text('0 番台 8 节编组（中央本线）', '0番台 8両編成（中央本線）', '0 series, 8 cars (Chuo Line)'),
+      names: text(
+        '0 番台 8 节编组（中央本线）',
+        '0番台 8両編成（中央本線）',
+        '0 series, 8 cars (Chuo Line)',
+      ),
       ends: {
         left: text('名古屋', '名古屋', 'Nagoya'),
         right: text('中津川', '中津川', 'Nakatsugawa'),
@@ -275,7 +281,11 @@ export const JR_CENTRAL_315_BOOK: SeatLayoutBook = {
   ],
   gaps: [
     {
-      subject: text('クハ314 厕所侧精确席数分配与 3000 番台弱冷房车', 'クハ314細部配置と3000番台弱冷房車設定', 'Detailed KuHa 314 seating split and 3000-series mild-cooling rule'),
+      subject: text(
+        'クハ314 厕所侧精确席数分配与 3000 番台弱冷房车',
+        'クハ314細部配置と3000番台弱冷房車設定',
+        'Detailed KuHa 314 seating split and 3000-series mild-cooling rule',
+      ),
       reason: text(
         '未直读形式图全部细部标注（如厕所对面是否有单座或全留轮椅空间）；未确认 4 辆编组 3000 番台弱冷房车设置。',
         '形式図の細部（トイレ向かいの座席有無）および3000番台4両編成の弱冷房車有無は未確認。',

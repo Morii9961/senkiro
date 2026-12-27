@@ -349,7 +349,8 @@ export const SHINKANSEN_E5_H5_BOOK: SeatLayoutBook = {
         title: 'E5系（はやぶさ・やまびこ・なすの）車両・座席案内',
         publisher: 'JR東日本',
         url: 'https://www.jreast.co.jp/train/shinkan/e5.html',
-        notes: '3+2 Ordinary, 2+2 Green Car (car 9), 2+1 Gran Class (car 10), car 5 accessible/multipurpose room.',
+        notes:
+          '3+2 Ordinary, 2+2 Green Car (car 9), 2+1 Gran Class (car 10), car 5 accessible/multipurpose room.',
       }),
       retrievedAt: RETRIEVED,
     },
@@ -359,7 +360,8 @@ export const SHINKANSEN_E5_H5_BOOK: SeatLayoutBook = {
         title: 'H5系（北海道新幹線）車両案内',
         publisher: 'JR北海道',
         url: 'https://www.jrhokkaido.co.jp/train/tr018_01.html',
-        notes: 'Same seat configuration as E5 series; notes baggage rack installations on selected sets.',
+        notes:
+          'Same seat configuration as E5 series; notes baggage rack installations on selected sets.',
       }),
       retrievedAt: RETRIEVED,
     },
@@ -374,7 +376,11 @@ export const SHINKANSEN_E5_H5_BOOK: SeatLayoutBook = {
     ),
     ordinaryStandard(
       'e5h5-ordinary-85',
-      text('普通车（85 席，带洗手间）', '普通車（85席・トイレつき）', 'Ordinary car (85 seats, toilets)'),
+      text(
+        '普通车（85 席，带洗手间）',
+        '普通車（85席・トイレつき）',
+        'Ordinary car (85 seats, toilets)',
+      ),
       17,
       true,
     ),
@@ -417,7 +423,11 @@ export const SHINKANSEN_E5_H5_BOOK: SeatLayoutBook = {
   ],
   gaps: [
     {
-      subject: text('官方逐车 PDF 座席图、723 席行李架改造版及 1/5/9 号车欠番', '公式座席PDF・723席荷物置場改修版・1/5/9号車の欠番', 'Official per-car PDF seat maps, 723-seat retrofit and omitted seat codes in cars 1/5/9'),
+      subject: text(
+        '官方逐车 PDF 座席图、723 席行李架改造版及 1/5/9 号车欠番',
+        '公式座席PDF・723席荷物置場改修版・1/5/9号車の欠番',
+        'Official per-car PDF seat maps, 723-seat retrofit and omitted seat codes in cars 1/5/9',
+      ),
       reason: text(
         '未直读 JR 东日本/JR 北海道官方 PDF 平面图；1、5、9 号车轮椅空位对应之准确席号欠番与部分编成大型行李置场撤座细节未核实。',
         '公式PDF平面図を直接取得しておらず、1・5・9号車の車いす付近の欠番や大型荷物置場改修時の減席箇所は未確認。',
