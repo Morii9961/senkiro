@@ -478,6 +478,144 @@
   gap: 6px;
 }
 
+.viewTabs {
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.viewTab {
+  min-width: 64px;
+  min-height: 44px;
+  padding: 0 var(--sk-space-4, 1rem);
+  border: 0;
+  border-radius: 0;
+  background: none;
+  color: var(--sk-color-text-muted);
+  font: inherit;
+  font-size: var(--sk-text-sm, 0.875rem);
+  cursor: pointer;
+}
+
+.viewTab:hover {
+  color: var(--sk-color-text);
+}
+
+.viewTab[aria-pressed="true"] {
+  color: var(--sk-color-text);
+  font-weight: 700;
+  box-shadow: inset 0 -3px 0 var(--sk-color-text);
+}
+
+.viewTab:focus-visible {
+  outline: 2px solid var(--sk-color-focus);
+  outline-offset: -3px;
+}
+
+/* As high as the stage that takes its place, so the page does not jump. */
+.stageLoading {
+  display: grid;
+  align-items: end;
+  aspect-ratio: 16 / 9;
+  padding: var(--sk-space-3, 0.75rem);
+  border-top: 2px solid var(--sk-color-rule);
+  color: var(--sk-color-text-muted);
+  font-size: var(--sk-text-xs, 0.75rem);
+}
+
+.stageNotice {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--sk-space-3, 0.75rem);
+  font-size: var(--sk-text-sm, 0.875rem);
+}
+
+.stageNotice p,
+.figureCaption p {
+  margin: 0;
+}
+
+.formation {
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+}
+
+.formationEnds {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--sk-space-4, 1rem);
+  color: var(--sk-color-text-muted);
+  font-size: var(--sk-text-xs, 0.75rem);
+}
+
+/* One train: the cars stand on a common rail and a gap marks each coupling. */
+.formationCars {
+  display: flex;
+  gap: 2px;
+  overflow-x: auto;
+  border-bottom: 2px solid var(--sk-color-rule);
+}
+
+.formationCar {
+  display: grid;
+  flex: 1 0 84px;
+  align-content: start;
+  gap: 2px;
+  min-height: 64px;
+  padding: 6px 6px 8px;
+  border: 0;
+  border-radius: 0;
+  background: var(--sk-color-surface-sunken);
+  color: var(--sk-color-text-muted);
+  font: inherit;
+  font-size: 11px;
+  line-height: 1.35;
+  text-align: left;
+  cursor: pointer;
+}
+
+.formationCar:hover {
+  color: var(--sk-color-text);
+}
+
+.formationCar[aria-pressed="true"] {
+  background: var(--sk-color-rule);
+  color: var(--sk-color-text-inverse);
+}
+
+.formationCar:focus-visible {
+  outline: 2px solid var(--sk-color-focus);
+  outline-offset: -3px;
+}
+
+.formationNo {
+  font-size: var(--sk-text-sm, 0.875rem);
+  font-weight: 700;
+}
+
+.formationNote {
+  margin: 0;
+  color: var(--sk-color-text);
+  font-size: var(--sk-text-xs, 0.75rem);
+  line-height: 1.6;
+}
+
+.basis summary {
+  min-height: 44px;
+  align-content: center;
+  color: var(--sk-color-text);
+  cursor: pointer;
+}
+
+.basis ul {
+  display: grid;
+  gap: 4px;
+  margin: 4px 0 10px;
+  padding-left: 1.2em;
+  line-height: 1.6;
+}
+
 .modelFigureTag,
 .photoFigureTag {
   display: inline-block;

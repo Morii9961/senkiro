@@ -13,6 +13,7 @@ import { RailLineSymbol } from '../official-symbols/rail-marks.tsx';
 import { RideVehicleConfirmation } from './RideVehicleConfirmation.tsx';
 import type { VehicleCatalogItem, VehicleStageComponent } from './types.ts';
 import { VehicleSources } from './VehicleSources.tsx';
+import { VehicleViews } from './VehicleViews.tsx';
 import styles from './vehicles.module.css';
 import { VEHICLES_MESSAGES } from './vehicles-messages.ts';
 
@@ -25,6 +26,8 @@ export interface VehicleDetailPanelProps {
   readonly stageComponent: VehicleStageComponent;
   readonly busy?: boolean;
   readonly forceFallback?: boolean;
+  /** Where the resource packs with the detailed cars are served. */
+  readonly packsUrl?: string | undefined;
   readonly prevSeriesName?: string | null | undefined;
   readonly nextSeriesName?: string | null | undefined;
   readonly onSelectPrev?: (() => void) | undefined;
@@ -42,9 +45,10 @@ export function VehicleDetailPanel({
   trackGraph,
   theme,
   lang,
-  stageComponent: StageComponent,
+  stageComponent,
   busy = false,
   forceFallback = false,
+  packsUrl,
   prevSeriesName,
   nextSeriesName,
   onSelectPrev,
@@ -141,22 +145,15 @@ export function VehicleDetailPanel({
       </header>
 
       {/* 3D schematic model (explicitly labelled distinct from real photos) */}
-      <figure className={styles.mediaFigure} data-vehicle-model-figure="">
-        <div className={styles.figureHeader}>
-          <span className={styles.modelFigureTag}>{m.modelFigureBadge}</span>
-        </div>
-        <StageComponent
-          seriesId={series.id}
-          theme={theme}
-          lang={lang}
-          initialPreset="front"
-          forceFallback={forceFallback}
-        />
-        <figcaption className={styles.figureCaption}>
-          <strong>{m.modelFigureCaptionPrefix}</strong>
-          {resolveLocalizedName(series.modelNote, lang).text}
-        </figcaption>
-      </figure>
+      <VehicleViews
+        key={series.id}
+        series={series}
+        theme={theme}
+        lang={lang}
+        stageComponent={stageComponent}
+        forceFallback={forceFallback}
+        packsUrl={packsUrl}
+      />
 
       {/* Livery swatch strip */}
       <div className={styles.swatchBar}>

@@ -1,0 +1,397 @@
+import type { Locale } from '@senkiro/contracts';
+import { type P4FleetCar, p4Fleet } from '@senkiro/rail-3d-assets/p4-fleet';
+import { fleetLodPath, p4FleetLod } from '@senkiro/rail-3d-assets/p4-fleet-lod';
+import type { InteriorSpot, PackStageCar } from '@senkiro/rolling-stock/pack-stage';
+
+/**
+ * Which trains have detailed car models, how the cars stand in the real formation, and where one
+ * can stand inside. Sizes and addresses come from the manifests; what is written here is what a
+ * manifest does not say.
+ */
+export type Text = Readonly<Record<Locale, string>>;
+
+const say = (zh: string, ja: string, en: string): Text => ({ 'zh-CN': zh, ja, en });
+
+interface FleetCar {
+  /** Car number on the train. */
+  readonly no: number;
+  readonly number: string;
+  /** Key of the car in the manifest whose model is shown. */
+  readonly model: string;
+  /** The model belongs to another type of car, not only to another car of the same type. */
+  readonly otherType?: true;
+  /** What the model shows differently from this car. */
+  readonly differs?: Text;
+}
+
+interface CarInside {
+  readonly saloon: readonly InteriorSpot[];
+  readonly cab?: InteriorSpot;
+}
+
+export interface FleetTrain {
+  readonly pack: string;
+  readonly set: Text;
+  readonly gaugeM: number;
+  readonly ends: readonly [left: Text, right: Text];
+  /** In the order they are coupled, from the left end. */
+  readonly cars: readonly FleetCar[];
+  readonly inside: Readonly<Record<string, CarInside>>;
+  /** Formation of the same train in the seat layout book. */
+  readonly seatFormationId?: string;
+  readonly notes: readonly Text[];
+}
+
+const SALOON = say('客室', '客室', 'Saloon');
+const UPPER = say('二层', '2階', 'Upper deck');
+const LOWER = say('一层', '1階', 'Lower deck');
+const CAB = say('驾驶室', '運転台', 'Cab');
+
+/** Eyes and lenses of the review pictures of each model, see `shots.json` next to its source. */
+const cab = (eye: InteriorSpot['eye'], look: InteriorSpot['look'], lensMm: number) => ({
+  id: 'cab',
+  label: CAB,
+  eye,
+  look,
+  lensMm,
+  walkX: null,
+});
+const saloon = (
+  eye: InteriorSpot['eye'],
+  look: InteriorSpot['look'],
+  lensMm: number,
+  walkX: InteriorSpot['walkX'],
+): InteriorSpot => ({ id: 'saloon', label: SALOON, eye, look, lensMm, walkX });
+
+const jrEastLead: CarInside = {
+  saloon: [saloon([6.6, 2.62, 0.05], [-4, 2.1, 0], 20, [-9.2, 7.2])],
+  cab: cab([7.98, 2.66, -0.3], [9.4, 2.1, -0.42], 17),
+};
+const jrEastMid: CarInside = {
+  saloon: [saloon([6.6, 2.62, 0.05], [-4, 2.1, 0], 20, [-9.2, 9.2])],
+};
+const green235: CarInside = {
+  saloon: [
+    { ...saloon([-4, 3.68, 0], [4, 3.05, 0], 20, [-4.2, 4.2]), id: 'upper', label: UPPER },
+    { ...saloon([-4, 1.8, 0], [4, 1.25, 0], 20, [-4.2, 4.2]), id: 'lower', label: LOWER },
+  ],
+};
+const green233: CarInside = {
+  saloon: [
+    { ...saloon([4.3, 3.62, 0.02], [-4, 2.92, 0], 20, [-4.6, 4.6]), id: 'upper', label: UPPER },
+    { ...saloon([4.3, 1.78, 0.02], [-4, 1.1, 0], 20, [-4.6, 4.6]), id: 'lower', label: LOWER },
+  ],
+};
+const hankyuLead: CarInside = {
+  saloon: [saloon([6.35, 2.66, 0.05], [-4, 2.02, 0], 20, [-8.5, 7.2])],
+  cab: cab([8, 2.62, -0.6], [8.95, 2.02, -0.9], 20),
+};
+const hankyuMid: CarInside = {
+  saloon: [saloon([6.35, 2.66, 0.05], [-4, 2.02, 0], 20, [-8.5, 8.5])],
+};
+const jrWestLead: CarInside = {
+  saloon: [saloon([0.3, 2.62, 0], [-6.5, 1.95, 0], 22, [-9.1, 7.5])],
+  cab: cab([8.12, 2.56, -0.6], [9.16, 2, -0.8], 20),
+};
+const jrWestMid: CarInside = {
+  saloon: [saloon([0.3, 2.62, 0], [-6.5, 1.95, 0], 22, [-9.1, 9.1])],
+};
+const e259End: CarInside = {
+  saloon: [saloon([3.95, 2.7, 0], [-2.5, 2.05, 0], 20, [-6.4, 4.2])],
+  cab: cab([8.7, 3.78, -0.3], [10, 3.38, -0.24], 17),
+};
+const e259Mid: CarInside = {
+  saloon: [saloon([3.95, 2.7, 0], [-2.5, 2.05, 0], 20, [-6.4, 6.4])],
+};
+
+const SHARED_LETTERING = say(
+  '同型的车厢共用一个车模，车身上写的是被借用那一节的车号。',
+  '同じ形の車両は一つのモデルを共用するため、車体の番号は元の車両のものです。',
+  'Cars of one type share a model, so the number on the body is that of the car it was made from.',
+);
+
+export const FLEET_TRAINS: Readonly<Record<string, FleetTrain>> = {
+  'sk:vehicle:jp:jr-east-e235-1000': {
+    pack: 'jr-east-e235-1000',
+    set: say(
+      '基本编成 F-01，2020 年出厂时的样子',
+      '基本編成 F-01、2020年の落成時',
+      'Basic set F-01 as delivered in 2020',
+    ),
+    gaugeM: 1.067,
+    ends: [
+      say('逗子、久里浜', '逗子・久里浜', 'Zushi, Kurihama'),
+      say('千叶、成田机场', '千葉・成田空港', 'Chiba, Narita Airport'),
+    ],
+    cars: [
+      { no: 1, number: 'クハE234-1001', model: 'lead' },
+      { no: 2, number: 'モハE234-1301', model: 'mid' },
+      {
+        no: 3,
+        number: 'モハE235-1301',
+        model: 'mid-pantograph',
+        differs: say(
+          '实车有 2 台受电弓，车模只有 1 台。',
+          '実車はパンタグラフ2基、モデルは1基です。',
+          'The real car has two pantographs, the model has one.',
+        ),
+      },
+      { no: 4, number: 'サロE234-1001', model: 'green-4' },
+      { no: 5, number: 'サロE235-1001', model: 'green-5' },
+      {
+        no: 6,
+        number: 'モハE234-1201',
+        model: 'mid',
+        differs: say(
+          '实车有无障碍厕所，车模里没有。',
+          '実車には車いす対応トイレがありますが、モデルにはありません。',
+          'The real car has an accessible toilet that the model lacks.',
+        ),
+      },
+      { no: 7, number: 'モハE235-1201', model: 'mid-pantograph' },
+      { no: 8, number: 'サハE235-1001', model: 'mid', otherType: true },
+      { no: 9, number: 'モハE234-1001', model: 'mid' },
+      { no: 10, number: 'モハE235-1001', model: 'mid-pantograph' },
+      {
+        no: 11,
+        number: 'クハE235-1001',
+        model: 'lead',
+        otherType: true,
+        differs: say(
+          '实车没有厕所，车模里有。',
+          '実車にはトイレがありませんが、モデルにはあります。',
+          'The real car has no toilet, the model has one.',
+        ),
+      },
+    ],
+    inside: {
+      lead: jrEastLead,
+      mid: jrEastMid,
+      'mid-pantograph': jrEastMid,
+      'green-4': green235,
+      'green-5': green235,
+    },
+    notes: [SHARED_LETTERING],
+  },
+  'sk:vehicle:jp:jr-east-e233-0': {
+    pack: 'jr-east-e233-0',
+    set: say(
+      'T24 编成，编入绿色车厢后的 12 辆',
+      'T24編成、グリーン車組込み後の12両',
+      'Set T24 with its Green cars, 12 cars',
+    ),
+    gaugeM: 1.067,
+    ends: [
+      say('东京', '東京', 'Tokyo'),
+      say('高尾、大月、青梅', '高尾・大月・青梅', 'Takao, Otsuki, Ome'),
+    ],
+    cars: [
+      { no: 1, number: 'クハE233-24', model: 'lead' },
+      { no: 2, number: 'モハE233-24', model: 'mid-pantograph-spare' },
+      { no: 3, number: 'モハE232-24', model: 'mid' },
+      { no: 4, number: 'サロE233-24', model: 'green-4' },
+      { no: 5, number: 'サロE232-24', model: 'green-5' },
+      { no: 6, number: 'サハE233-524', model: 'mid-toilet' },
+      { no: 7, number: 'モハE233-224', model: 'mid-pantograph' },
+      { no: 8, number: 'モハE232-224', model: 'mid' },
+      { no: 9, number: 'サハE233-24', model: 'mid', otherType: true },
+      { no: 10, number: 'モハE233-424', model: 'mid-pantograph' },
+      { no: 11, number: 'モハE232-424', model: 'mid' },
+      { no: 12, number: 'クハE232-24', model: 'lead-rear' },
+    ],
+    inside: {
+      lead: jrEastLead,
+      'lead-rear': jrEastLead,
+      mid: jrEastMid,
+      'mid-toilet': jrEastMid,
+      'mid-pantograph': jrEastMid,
+      'mid-pantograph-spare': jrEastMid,
+      'green-4': green233,
+      'green-5': green233,
+    },
+    notes: [SHARED_LETTERING],
+  },
+  'sk:vehicle:jp:hankyu-9300': {
+    pack: 'hankyu-9300',
+    set: say(
+      '9304 编成，原来的 8 辆横座编成',
+      '9304編成、当初のクロスシート8両',
+      'Set 9304 in its original 8-car transverse-seat formation',
+    ),
+    gaugeM: 1.435,
+    ends: [
+      say('大阪梅田', '大阪梅田', 'Osaka-umeda'),
+      say('京都河原町', '京都河原町', 'Kyoto-kawaramachi'),
+    ],
+    cars: [
+      { no: 1, number: '9304', model: 'lead' },
+      { no: 2, number: '9854', model: 'mid-siv' },
+      { no: 3, number: '9874', model: 'mid' },
+      { no: 4, number: '9884', model: 'mid' },
+      { no: 5, number: '9894', model: 'mid' },
+      { no: 6, number: '9864', model: 'mid-siv' },
+      { no: 7, number: '9804', model: 'mid-pantograph' },
+      { no: 8, number: '9404', model: 'lead-rear' },
+    ],
+    inside: {
+      lead: hankyuLead,
+      'lead-rear': hankyuLead,
+      mid: hankyuMid,
+      'mid-siv': hankyuMid,
+      'mid-pantograph': hankyuMid,
+    },
+    notes: [
+      say(
+        '2025 年 8 月 29 日起，实车的 4 号车换成了 PRiVACE 车厢 2359，这里仍是更换前的编成。',
+        '実車は2025年8月29日から4号車が PRiVACE の2359に替わっています。ここでは交換前の編成を示します。',
+        'Since 29 August 2025 car 4 of the real train has been the PRiVACE car 2359; this is the set before that.',
+      ),
+      SHARED_LETTERING,
+    ],
+  },
+  'sk:vehicle:jp:jr-west-225': {
+    pack: 'jr-west-225-100',
+    set: say(
+      '225 系 100 番台 I12 编成（网干），新快速 8 辆',
+      '225系100番台 I12編成（網干）、新快速8両',
+      '225-100 subseries, set I12 (Aboshi), 8-car Special Rapid',
+    ),
+    gaugeM: 1.067,
+    ends: [
+      say('敦贺、长滨', '敦賀・長浜', 'Tsuruga, Nagahama'),
+      say('姬路、播州赤穗', '姫路・播州赤穂', 'Himeji, Banshu-Ako'),
+    ],
+    cars: [
+      { no: 8, number: 'クモハ225-109', model: 'lead-rear' },
+      { no: 7, number: 'モハ224-121', model: 'mid' },
+      { no: 6, number: 'モハ224-122', model: 'mid' },
+      { no: 5, number: 'モハ225-613', model: 'mid-panto' },
+      { no: 4, number: 'モハ224-123', model: 'mid' },
+      { no: 3, number: 'モハ224-124', model: 'mid' },
+      { no: 2, number: 'モハ225-414', model: 'mid-2panto' },
+      { no: 1, number: 'クモハ224-109', model: 'lead' },
+    ],
+    inside: {
+      lead: jrWestLead,
+      'lead-rear': jrWestLead,
+      mid: jrWestMid,
+      'mid-panto': jrWestMid,
+      'mid-2panto': jrWestMid,
+    },
+    seatFormationId: '225-100-8car',
+    notes: [
+      say(
+        '这是 2016 年起的 100 番台，车头与 0 番台不同；0 番台没有单独的车模。',
+        '2016年からの100番台です。前面は0番台と異なり、0番台のモデルはありません。',
+        'This is the 100 subseries of 2016 on. Its front differs from the 0 subseries, which has no model here.',
+      ),
+      SHARED_LETTERING,
+    ],
+  },
+  'sk:vehicle:jp:jr-east-e259': {
+    pack: 'jr-east-e259',
+    set: say(
+      'Ne003 编成，2023 年起的新涂装',
+      'Ne003編成、2023年からの新塗装',
+      'Set Ne003 in the livery used since 2023',
+    ),
+    gaugeM: 1.067,
+    ends: [
+      say('东京', '東京', 'Tokyo'),
+      say('成田机场、铫子', '成田空港・銚子', 'Narita Airport, Choshi'),
+    ],
+    cars: [
+      { no: 1, number: 'クハE258-3', model: 'kuha' },
+      { no: 2, number: 'モハE258-3', model: 'moha258' },
+      { no: 3, number: 'モハE259-3', model: 'moha259' },
+      { no: 4, number: 'モハE258-503', model: 'moha258' },
+      { no: 5, number: 'モハE259-503', model: 'moha259-500' },
+      { no: 6, number: 'クロE259-3', model: 'kuro' },
+    ],
+    inside: {
+      kuha: e259End,
+      moha258: e259Mid,
+      moha259: e259Mid,
+      'moha259-500': e259Mid,
+      kuro: { ...e259End, saloon: [saloon([4.05, 2.7, 0], [-2.5, 2.05, 0], 20, [-6.4, 4.2])] },
+    },
+    notes: [SHARED_LETTERING],
+  },
+};
+
+export function fleetTrain(vehicleId: string): FleetTrain | null {
+  const train = FLEET_TRAINS[vehicleId];
+  return train && p4Fleet[train.pack] ? train : null;
+}
+
+function manifestCar(train: FleetTrain, no: number): { car: FleetCar; model: P4FleetCar } | null {
+  const car = train.cars.find((c) => c.no === no);
+  const model = car && p4Fleet[train.pack]?.cars[car.model];
+  return car && model ? { car, model } : null;
+}
+
+/** The car whose own number is on the model, when that is another one than `no`. */
+export function modelledAs(train: FleetTrain, no: number): FleetCar | null {
+  const found = manifestCar(train, no);
+  if (!found || found.car.number === found.model.number) {
+    return null;
+  }
+  return train.cars.find((c) => c.number === found.model.number) ?? null;
+}
+
+const files = new WeakMap<FleetTrain, Map<string, PackStageCar>>();
+
+/** Everything the stage needs to show one car, with addresses below `packsUrl`. */
+export function stageCar(
+  train: FleetTrain,
+  no: number,
+  packsUrl: string,
+  seriesName: string,
+): PackStageCar | null {
+  const found = manifestCar(train, no);
+  const series = p4Fleet[train.pack];
+  if (!found || !series) {
+    return null;
+  }
+  const { car, model } = found;
+  const title = `${seriesName} ${car.number}`;
+  const known = files.get(train) ?? new Map<string, PackStageCar>();
+  files.set(train, known);
+  const cacheKey = `${packsUrl} ${title}`;
+  const ready = known.get(cacheKey);
+  if (ready) {
+    return ready;
+  }
+  const name = model.file.replace(/\.glb$/, '');
+  const at = (path: string) => `${packsUrl.replace(/\/$/, '')}/${path}`;
+  const lod = p4FleetLod[train.pack]?.cars[car.model]?.mid;
+  const lodPath = fleetLodPath({ series: train.pack, version: series.version }, name, 'mid');
+  const inside = train.inside[car.model];
+  const made: PackStageCar = {
+    // Cars that share a model share the key, so that going from one to the other loads nothing.
+    key: `${train.pack}/${series.version}/${car.model}`,
+    title,
+    original: {
+      url: at(`${series.packId}/${series.version}/${model.file}`),
+      bytes: model.bytes,
+      sha256: model.sha256,
+    },
+    preview: lod && lodPath ? { url: at(lodPath), bytes: lod.bytes, sha256: lod.sha256 } : null,
+    lengthM: model.bodyLengthM,
+    widthM: model.bodyWidthM,
+    topM: model.topM,
+    gaugeM: train.gaugeM,
+    bogieCentersM: model.bogieCentersM,
+    saloon: inside?.saloon ?? [],
+    cab: inside?.cab ?? null,
+  };
+  known.set(cacheKey, made);
+  return made;
+}
+
+/** The car with a cab that stands closest to `no`. */
+export function nearestCab(train: FleetTrain, no: number): number | null {
+  const withCab = train.cars.filter((c) => train.inside[c.model]?.cab);
+  withCab.sort((a, b) => Math.abs(a.no - no) - Math.abs(b.no - no));
+  return withCab[0]?.no ?? null;
+}
