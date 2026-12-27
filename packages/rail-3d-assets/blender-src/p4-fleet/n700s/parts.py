@@ -80,20 +80,30 @@ def add_aero_skirts(m, car):
             m.box("skirt_grey", (b0 + b1) / 2.0, 0.43, 0.0, b1 - b0, 0.06, 2.86, 0.02)
 
 
-def add_roof_grey_band(m, car):
-    """Light warm-grey roof center panel (characteristic N700S roof stripe between white shoulders)."""
-    rear, front = car["body"]["rear"], car["body"]["front"]
-    c = car["body"]["crown"]
-    # Strip across Z in [-0.88, +0.88] sitting 3 mm proud of roof crown
-    zs = [-0.88 + 1.76 * i / 12 for i in range(13)]
-    r0 = [(rear, c["y"] - c["drop"] * (z / c["half"]) ** 2 + 0.003, z) for z in zs]
-    r1 = [(front, c["y"] - c["drop"] * (z / c["half"]) ** 2 + 0.003, z) for z in zs]
-    m.strip("roof_grey", r0, r1)
+def build_roof_skin(car, wing):
+    """Continue the cab's first ring and derivative down the straight car.
 
-
-def body_extra(car, m, windows):
-    """Hook called inside common/body.py before body_shell and side_glazing are emitted."""
-    add_roof_grey_band(m, car)
+    The grey band ends at v=4. The cubic at v=9 has height
+    (3.40 + 4*3.25 + 2.56)/6 = 3.16 and meets the vertical side at Z=±1.68.
+    Use the same six intervals per span as the nose on both sides of the split.
+    """
+    skin = Batch()
+    for side in BOTH:
+        previous = None
+        for j in range(9 * 6 + 1):
+            v = j / 6
+            point = wing.point(0, v, side)
+            normal = kit.xyz(wing.normal(0, v, side))
+            pair = []
+            for end in ("rear", "front"):
+                p = kit.V((car["body"][end], point.y, point.z))
+                wing.normals[kit.xyz(p)] = normal
+                pair.append(p)
+            if previous:
+                quad = [previous[0], pair[0], pair[1], previous[1]]
+                skin.face("roof_grey" if v <= 4 else "paint_white", quad if side > 0 else quad[::-1])
+            previous = pair
+    wing.emit(skin, "roof_skin")
 
 
 def build_aero_skirts_node(car):
@@ -142,8 +152,8 @@ def build(car):
     with kit.plain():
         build_aero_skirts_node(car)
         build_full_wrap_gangway(car)
+        wing = nose.shell(car["body"]["front"], car["nose"]["tipX"]) if car.get("nose") else nose.shell(5.4, 13.675)
+        build_roof_skin(car, wing)
         if car.get("nose"):
-            n = car["nose"]
-            wing = nose.shell(car["body"]["front"], n["tipX"])
             nose.build_nose_shell(wing, car)
             nose.build_cab(wing, car)

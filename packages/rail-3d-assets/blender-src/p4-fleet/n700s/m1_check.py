@@ -57,7 +57,7 @@ def apply_zebra(scene):
     bs["Roughness"].default_value = 0.015
 
     for obj in scene.objects:
-        if obj.type == "MESH" and obj.name in ("cab_front_assembly", "body_shell", "aero_skirts"):
+        if obj.type == "MESH" and obj.name in ("cab_front_assembly", "body_shell", "roof_skin", "aero_skirts"):
             for idx, slot in enumerate(obj.material_slots):
                 if slot.material and slot.material.name in (
                     "mat_v3_paint_blue", "mat_v3_paint_white", "mat_v3_skirt_grey", "mat_v3_roof", "mat_v3_roof_grey"
