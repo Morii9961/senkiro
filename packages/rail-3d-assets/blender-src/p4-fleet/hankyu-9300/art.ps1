@@ -203,3 +203,17 @@ Add-Disc 58 797 26 '4d8a6b'
 Write-Label '歩きやすい靴でお出かけください' 88 776 38 '1f2a2c'
 Save-Art 'lcd_ad'
 
+# ---- PRiVACE car 2359 standalone decals and striped carpet (existing atlas untouched) ----
+New-ClearCanvas 2048 2048
+Write-Ink '2359' 'en' @(80,30,860,180) 'f1f0ea'
+Save-Art 'privace_decals'
+
+New-Canvas 512 512 '594c3d'
+foreach($i in 0..31){
+    $y=$i*16
+    Add-Block 0 $y 512 4 @('6b5c47','4e4234','7d6b4f','55493a')[$i%4]
+    Add-Block 0 ($y+8) 512 2 '8a7554'
+}
+foreach($i in 0..8000){Add-Block $rng.Next(0,512) $rng.Next(0,512) 2 1 @('665745','4a3e31','75644a')[$i%3]}
+Save-Art 'carpet'
+

@@ -104,6 +104,13 @@
       "licence": "CC BY-SA 4.0",
       "date": "2021-02-13",
       "shows": "Desk of 9301 straight on: the same monitor page with coloured cells, and the ATS panel before renewal."
+    },
+    "lcd-privace-ltd": {
+      "url": "https://commons.wikimedia.org/wiki/File:Hankyu_Series2300-2352_LED.jpg",
+      "author": "MaedaAkihiko",
+      "licence": "CC0",
+      "date": "2025-06-16",
+      "shows": "PRiVACE side window LCD showing orange 特急 Limited Express, 大阪梅田 Osaka-umeda, 10011号 and 指定席 Reserved."
     }
   },
   "fonts": {
@@ -3584,6 +3591,43 @@
               "box": [694, 608, 130, 26],
               "color": "24211d"
             }
+          ]
+        }
+      }
+    },
+    "privaceSideLcd": {
+      "nodes": ["sign_dest_side_L", "sign_dest_side_R"],
+      "material": "privace_lcd",
+      "kind": "lcd",
+      "canvas": [1000, 600],
+      "default": "osaka-umeda",
+      "rotation": ["osaka-umeda"],
+      "frames": {
+        "osaka-umeda": {
+          "content": {
+            "type": "特急",
+            "destination": "大阪梅田",
+            "destinationEn": "Osaka-umeda"
+          },
+          "seconds": null,
+          "source": ["lcd-privace-ltd", "timetable"],
+          "note": "Layout follows Hankyu_Series2300-2352_LED.jpg; commercial PRiVACE wordmark and P logo are omitted and replaced by neutral text. Reserved car number omitted as timetable does not publish one for 9304F.",
+          "elements": [
+            { "t": "rect", "box": [0, 0, 1000, 600], "color": "0e172c" },
+            { "t": "rect", "box": [0, 0, 415, 228], "color": "e68a00" },
+            { "t": "rect", "box": [415, 0, 585, 228], "color": "152447" },
+            { "t": "text", "s": "特急", "font": "jp", "box": [92, 32, 232, 114], "color": "ffffff" },
+            { "t": "text", "s": "Limited Express", "font": "en", "box": [28, 162, 360, 44], "color": "ffffff" },
+            { "t": "text", "s": "大阪梅田", "font": "jp", "box": [512, 38, 392, 102], "color": "ffffff" },
+            { "t": "text", "s": "Osaka-umeda", "font": "en", "box": [538, 160, 340, 44], "color": "ffffff" },
+            { "t": "rect", "box": [0, 228, 1000, 6], "color": "d5dce8" },
+            { "t": "text", "s": "4 号車", "font": "jp", "box": [110, 290, 290, 96], "color": "f2f5ff" },
+            { "t": "rect", "box": [558, 250, 398, 168], "color": "ffffff", "radius": 6 },
+            { "t": "rect", "box": [566, 258, 382, 152], "color": "152447", "radius": 4 },
+            { "t": "text", "s": "指定席", "font": "jp", "box": [624, 272, 268, 72], "color": "ffffff" },
+            { "t": "text", "s": "Reserved", "font": "en", "box": [636, 356, 244, 38], "color": "ffffff" },
+            { "t": "rect", "box": [0, 442, 1000, 5], "color": "d5dce8" },
+            { "t": "text", "s": "座席指定車  Reserved Car", "font": "jp", "box": [190, 492, 620, 56], "color": "dce3f0" }
           ]
         }
       }

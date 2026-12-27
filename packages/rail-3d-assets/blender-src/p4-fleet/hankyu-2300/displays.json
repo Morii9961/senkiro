@@ -1,0 +1,265 @@
+{
+  "format": "senkiro-train-displays/1",
+  "series": "hankyu-2300",
+  "about": "Screen contents of the Hankyu 2300 series (2nd gen), set 2300F. All default frames belong to one real train.",
+  "train": {
+    "number": null,
+    "type": "特急",
+    "typeEn": "Limited Exp.",
+    "destination": "京都河原町",
+    "destinationEn": "Kyoto-kawaramachi",
+    "destinationNumber": "HK 86",
+    "line": "京都本線",
+    "day": "平日",
+    "station": "大阪梅田",
+    "stationEn": "Osaka-umeda",
+    "stationNumber": "HK 01",
+    "time": "10:50",
+    "departs": "10:50",
+    "next": "十三",
+    "nextEn": "Juso",
+    "nextNumber": "HK 03",
+    "reservedNumber": "10500 号",
+    "source": ["timetable", "zaikei-2025"],
+    "note": "Weekday Limited Express leaving Osaka-umeda at 10:50 with PRiVACE car 4 (arriving Kyoto-kawaramachi 11:33). Stops: Osaka-umeda 10:50, Juso 10:53, Awaji 10:58, Ibaraki-shi 11:07, Takatsuki-shi 11:11/11:12, Nagaoka-tenjin 11:19/11:20, Katsura 11:25, Karasuma 11:31, Kyoto-kawaramachi 11:33. Reserved number 10500号 is inferred from the single photographed 18:00 Semi-Limited Express showing 18000号; exact 2300F assignment on any given day is unpublished."
+  },
+  "sources": {
+    "timetable": {
+      "url": "https://www.hankyu.co.jp/privace/pdf/pr/osaka-umeda_weekday_up.pdf",
+      "author": "Hankyu Corporation",
+      "licence": "all rights reserved; facts only",
+      "date": "read 2026-12-26",
+      "shows": "Weekday departures from Osaka-umeda with PRiVACE car including 10:50."
+    },
+    "zaikei-2025": {
+      "url": "https://www.zaikei.co.jp/releases/3044241/",
+      "author": "Hankyu Corporation (press release)",
+      "licence": "all rights reserved; facts only",
+      "date": "2025-08-06",
+      "shows": "PRiVACE train types legend: Limited Express, Commuter Limited Express, Semi-Limited Express."
+    },
+    "front-2400": {
+      "url": "https://commons.wikimedia.org/wiki/File:%E9%98%AA%E6%80%A52300F_C-2400.jpg",
+      "author": "はんきゅーのとりてつ",
+      "licence": "CC BY-SA 4.0",
+      "date": "2025-07-26",
+      "shows": "Front of car 2400: left sign 京都河原町 / Kyoto-kawaramachi on black, right sign 特急 / Limited Exp. on red."
+    },
+    "quarter-2303": {
+      "url": "https://commons.wikimedia.org/wiki/File:Hankyu_Series2300-2303.jpg",
+      "author": "MaedaAkihiko",
+      "licence": "CC0",
+      "date": "2025-02-19",
+      "shows": "Set 2303 running with 大阪梅田 / 特急 front signs, lit lower-row headlights and white lower marker strips."
+    },
+    "lcd-privace-ltd": {
+      "url": "https://commons.wikimedia.org/wiki/File:Hankyu_Series2300-2352_LED.jpg",
+      "author": "MaedaAkihiko",
+      "licence": "CC0",
+      "date": "2025-06-16",
+      "shows": "PRiVACE side window LCD showing orange 特急 Limited Express, 大阪梅田 Osaka-umeda, 10011号 and 指定席 Reserved."
+    },
+    "lcd-privace-semi": {
+      "url": "https://commons.wikimedia.org/wiki/File:Hankyu_2300_PRiVACE_Semi-Limited-Express_Kyoto-kawaramachi.jpg",
+      "author": "にぶさま",
+      "licence": "CC BY-SA 4.0",
+      "date": "2026-08-10",
+      "shows": "PRiVACE side window LCD showing red 準特急 Semi-Limited Exp., 京都河原町 Kyoto-kawaramachi, 18000号 and 指定席 Reserved."
+    },
+    "lcd-door": {
+      "url": "https://commons.wikimedia.org/wiki/File:Hankyu_2300_LCD_Information_Board.jpg",
+      "author": "にぶさま",
+      "licence": "CC BY-SA 4.0",
+      "date": "2025-09-27",
+      "shows": "Single widescreen door LCD: green bar Limited Express | Bound for Kyoto-kawaramachi | Next Juso HK03; main 大阪梅田 / Osaka-umeda HK01."
+    },
+    "cab-2302": {
+      "url": "https://commons.wikimedia.org/wiki/File:Hankyu_2300_2302F_2302_Driving_Cab.jpg",
+      "author": "にぶさま",
+      "licence": "CC BY-SA 4.0",
+      "date": "2025-09-27",
+      "shows": "Driving desk of 2302: central T-handle controller, twin wide rectangular LCD monitors, white coiled handset."
+    }
+  },
+  "fonts": {
+    "jp": ["BIZ UDPGothic", "bold"],
+    "jpr": ["BIZ UDPGothic", "regular"],
+    "en": ["Arial", "bold"],
+    "enr": ["Arial", "regular"],
+    "sym": ["Arial", "bold"],
+    "num": ["Arial", "regular"]
+  },
+  "inks": {
+    "w": "f6f4ff"
+  },
+  "notPhotographed": [
+    "General car exterior side full-colour LED (cars 1-3, 5-8): RailFile shows the panel flush above the middle window switched off while running; no legible lit photo found.",
+    "Japanese-header page of the over-door widescreen LCD and stop-diagram pages between stations.",
+    "Dwell times and page rotation order for all LED and LCD displays."
+  ],
+  "screens": {
+    "frontType": {
+      "nodes": ["sign_type_front"],
+      "material": "front_type",
+      "kind": "led",
+      "dots": [144, 64],
+      "dotPx": 10,
+      "margin": [-2, -1],
+      "counted": "Matches Hankyu high-density 144x64 LED module (visible 140x62 = 2.258:1 inside window frame, matching measured panel 0.56x0.248 m = 2.258:1); lettering fitted from front-2400 because refresh scan crosses the red field in that photo.",
+      "default": "limited-exp",
+      "rotation": ["limited-exp"],
+      "frames": {
+        "limited-exp": {
+          "content": {
+            "type": "特急",
+            "typeEn": "Limited Exp."
+          },
+          "seconds": null,
+          "source": ["front-2400", "quarter-2303"],
+          "zones": [{ "rect": [0, 0, 144, 64], "color": "ee1c22" }],
+          "text": [
+            { "s": "特急", "font": "jp", "box": [18, 9, 108, 35], "ink": "w" },
+            { "s": "Limited Exp.", "font": "en", "box": [20, 47, 104, 11], "ink": "w" }
+          ]
+        }
+      }
+    },
+    "frontDestination": {
+      "nodes": ["sign_dest_front"],
+      "material": "front_dest",
+      "kind": "led",
+      "dots": [144, 64],
+      "dotPx": 10,
+      "margin": [-2, -1],
+      "counted": "Matches Hankyu high-density 144x64 LED module (visible 140x62 = 2.258:1); ink boxes measured on front-2400 showing 京都河原町 / Kyoto-kawaramachi.",
+      "default": "kyoto-kawaramachi",
+      "rotation": ["kyoto-kawaramachi"],
+      "frames": {
+        "kyoto-kawaramachi": {
+          "content": {
+            "destination": "京都河原町",
+            "destinationEn": "Kyoto-kawaramachi"
+          },
+          "seconds": null,
+          "source": ["front-2400"],
+          "zones": [],
+          "text": [
+            { "s": "京都河原町", "font": "jp", "box": [8, 9, 128, 34], "ink": "w" },
+            { "s": "Kyoto-kawaramachi", "font": "en", "box": [10, 46, 124, 12], "ink": "w" }
+          ]
+        }
+      }
+    },
+    "privaceSideLcd": {
+      "nodes": ["sign_dest_side_L", "sign_dest_side_R"],
+      "material": "privace_lcd",
+      "kind": "lcd",
+      "canvas": [1000, 600],
+      "default": "limited-exp",
+      "rotation": ["limited-exp", "semi-limited-exp"],
+      "frames": {
+        "limited-exp": {
+          "content": {
+            "type": "特急",
+            "typeEn": "Limited Exp.",
+            "destination": "京都河原町",
+            "destinationEn": "Kyoto-kawaramachi"
+          },
+          "seconds": null,
+          "source": ["lcd-privace-ltd", "timetable", "zaikei-2025"],
+          "note": "Layout measured from lcd-privace-ltd (aspect 1.66:1); orange Limited Express band per photo. Commercial PRiVACE wordmark and P logo are omitted and replaced by neutral text. Reserved car number 10500号 is inferred from 18000号 for 18:00.",
+          "elements": [
+            { "t": "rect", "box": [0, 0, 1000, 600], "color": "0e172c" },
+            { "t": "rect", "box": [0, 0, 415, 228], "color": "e68a00" },
+            { "t": "rect", "box": [415, 0, 585, 228], "color": "152447" },
+            { "t": "text", "s": "特急", "font": "jp", "box": [92, 32, 232, 114], "color": "ffffff" },
+            { "t": "text", "s": "Limited Express", "font": "en", "box": [28, 162, 360, 44], "color": "ffffff" },
+            { "t": "text", "s": "京都河原町", "font": "jp", "box": [465, 38, 480, 102], "color": "ffffff" },
+            { "t": "text", "s": "Kyoto-kawaramachi", "font": "en", "box": [465, 160, 480, 44], "color": "ffffff" },
+            { "t": "rect", "box": [0, 228, 1000, 6], "color": "d5dce8" },
+            { "t": "text", "s": "10500 号", "font": "jp", "box": [78, 290, 390, 96], "color": "f2f5ff" },
+            { "t": "rect", "box": [558, 250, 398, 168], "color": "ffffff", "radius": 6 },
+            { "t": "rect", "box": [566, 258, 382, 152], "color": "152447", "radius": 4 },
+            { "t": "text", "s": "指定席", "font": "jp", "box": [624, 272, 268, 72], "color": "ffffff" },
+            { "t": "text", "s": "Reserved", "font": "en", "box": [636, 356, 244, 38], "color": "ffffff" },
+            { "t": "rect", "box": [0, 442, 1000, 5], "color": "d5dce8" },
+            { "t": "text", "s": "座席指定車  Reserved Car", "font": "jp", "box": [190, 492, 620, 56], "color": "dce3f0" }
+          ]
+        },
+        "semi-limited-exp": {
+          "content": {
+            "type": "準特急",
+            "typeEn": "Semi-Limited Exp.",
+            "destination": "京都河原町",
+            "destinationEn": "Kyoto-kawaramachi"
+          },
+          "seconds": null,
+          "source": ["lcd-privace-semi"],
+          "note": "Photographed Kyoto-line red Semi-Limited Express header (lcd-privace-semi). Commercial logo omitted.",
+          "elements": [
+            { "t": "rect", "box": [0, 0, 1000, 600], "color": "0e172c" },
+            { "t": "rect", "box": [0, 0, 415, 228], "color": "c81e24" },
+            { "t": "rect", "box": [415, 0, 585, 228], "color": "152447" },
+            { "t": "text", "s": "準特急", "font": "jp", "box": [48, 32, 320, 114], "color": "ffffff" },
+            { "t": "text", "s": "Semi-Limited Exp.", "font": "en", "box": [24, 162, 368, 44], "color": "ffffff" },
+            { "t": "text", "s": "京都河原町", "font": "jp", "box": [465, 38, 480, 102], "color": "ffffff" },
+            { "t": "text", "s": "Kyoto-kawaramachi", "font": "en", "box": [465, 160, 480, 44], "color": "ffffff" },
+            { "t": "rect", "box": [0, 228, 1000, 6], "color": "d5dce8" },
+            { "t": "text", "s": "18000 号", "font": "jp", "box": [78, 290, 390, 96], "color": "f2f5ff" },
+            { "t": "rect", "box": [558, 250, 398, 168], "color": "ffffff", "radius": 6 },
+            { "t": "rect", "box": [566, 258, 382, 152], "color": "152447", "radius": 4 },
+            { "t": "text", "s": "指定席", "font": "jp", "box": [624, 272, 268, 72], "color": "ffffff" },
+            { "t": "text", "s": "Reserved", "font": "en", "box": [636, 356, 244, 38], "color": "ffffff" },
+            { "t": "rect", "box": [0, 442, 1000, 5], "color": "d5dce8" },
+            { "t": "text", "s": "座席指定車  Reserved Car", "font": "jp", "box": [190, 492, 620, 56], "color": "dce3f0" }
+          ]
+        }
+      }
+    },
+    "doorLcd": {
+      "nodes": ["saloon_lcd_door"],
+      "material": "lcd_info",
+      "kind": "lcd",
+      "canvas": [1680, 500],
+      "default": "osaka-umeda-start",
+      "rotation": ["osaka-umeda-start"],
+      "frames": {
+        "osaka-umeda-start": {
+          "content": {
+            "typeEn": "Limited Exp.",
+            "destinationEn": "Kyoto-kawaramachi",
+            "next": "十三",
+            "station": "大阪梅田",
+            "stationNumber": "HK 01"
+          },
+          "seconds": null,
+          "source": ["lcd-door", "timetable"],
+          "note": "Exact aspect ratio 3.36:1 (1680x500) measured from lcd-door. Shows train standing at Osaka-umeda HK01 bound for Kyoto-kawaramachi, next stop Juso HK03.",
+          "elements": [
+            { "t": "rect", "box": [0, 0, 1680, 500], "color": "e6f2fa", "to": "c7e3f2" },
+            { "t": "rect", "box": [0, 0, 1680, 112], "color": "19a045" },
+            { "t": "round", "box": [22, 18, 304, 76], "radius": 8, "color": "ffffff" },
+            { "t": "round", "box": [28, 24, 292, 64], "radius": 6, "color": "cc2229" },
+            { "t": "text", "s": "Limited Express", "font": "en", "box": [44, 38, 260, 36], "color": "ffffff" },
+            { "t": "text", "s": "Bound", "font": "en", "box": [352, 24, 96, 26], "color": "fff28c" },
+            { "t": "text", "s": "for", "font": "en", "box": [352, 54, 62, 26], "color": "fff28c" },
+            { "t": "text", "s": "Kyoto-kawaramachi", "font": "en", "box": [468, 30, 480, 50], "color": "ffffff" },
+            { "t": "text", "s": "Next", "font": "en", "box": [1010, 32, 98, 44], "color": "ffffff" },
+            { "t": "round", "box": [1132, 18, 412, 76], "radius": 6, "color": "e9f5ee" },
+            { "t": "text", "s": "Juso", "font": "en", "box": [1268, 32, 142, 48], "color": "1d262b" },
+            { "t": "round", "box": [1564, 18, 88, 76], "radius": 8, "color": "ffffff" },
+            { "t": "round", "box": [1570, 24, 76, 64], "radius": 5, "color": "19a045" },
+            { "t": "text", "s": "HK", "font": "en", "box": [1586, 28, 44, 22], "color": "ffffff" },
+            { "t": "text", "s": "03", "font": "en", "box": [1584, 52, 48, 32], "color": "ffffff" },
+            { "t": "text", "s": "おおさか うめだ", "font": "jpr", "box": [556, 134, 420, 42], "color": "1c2b35" },
+            { "t": "text", "s": "大阪梅田", "font": "jp", "box": [448, 194, 636, 178], "color": "121c22" },
+            { "t": "text", "s": "Osaka-umeda", "font": "en", "box": [530, 396, 470, 68], "color": "1c2b35" },
+            { "t": "round", "box": [1156, 212, 168, 152], "radius": 14, "color": "19a045" },
+            { "t": "text", "s": "HK", "font": "en", "box": [1188, 224, 104, 46], "color": "ffffff" },
+            { "t": "text", "s": "01", "font": "en", "box": [1184, 276, 112, 74], "color": "ffffff" }
+          ]
+        }
+      }
+    }
+  }
+}
