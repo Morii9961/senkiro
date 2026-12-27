@@ -146,7 +146,7 @@ export function VehicleDetailPanel({
 
       {/* 3D schematic model (explicitly labelled distinct from real photos) */}
       <VehicleViews
-        key={series.id}
+        key={`views:${series.id}`}
         series={series}
         theme={theme}
         lang={lang}
