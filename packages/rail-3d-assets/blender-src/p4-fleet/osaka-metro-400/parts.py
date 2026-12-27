@@ -61,8 +61,15 @@ def _recolor_doors_and_bands(car):
                     if mat_key != "door_green":
                         bands.box(mat_key, dx + d * 0.653, 2.05, s * 1.384, 0.004, 1.86, 0.026)
                 if mat_key != "door_green":
-                    # Top jamb cap slightly taller/deeper to completely mask green return sliver
-                    bands.box(mat_key, dx, 2.981, s * 1.385, 1.304, 0.010, 0.030)
+                    # Top jamb cap & rounded upper corner arcs seal green return completely (clear of door leaf 1.3661)
+                    bands.box(mat_key, dx, 2.980, s * 1.386, 1.320, 0.014, 0.032)
+                    from math import cos, pi, sin
+                    for d in BOTH:
+                        r_c = 0.065
+                        arc = [(dx + d * (0.65 - r_c + r_c * sin(t)), 2.98 - r_c + r_c * cos(t))
+                               for t in (i * pi / 16 for i in range(9))]
+                        pts_c = [(dx + d * 0.655, 2.985)] + arc[::-1]
+                        bands.solid(mat_key, *[[(a, b, s * e) for a, b in pts_c] for e in (1.370, 1.399)])
                 bands.box(mat_key, dx, 3.13, s * 1.3982, 1.43, 0.30, 0.0028)
                 bands.box(mat_key, dx, 1.0225, s * 1.3982, 1.43, 0.195, 0.0028)
                 # Brushed stainless door sill strip right above bottom skirt edge
@@ -270,11 +277,10 @@ def _nose_and_lamps(car):
         x_body = 8.45
         x_tip = 9.0978  # Exact 18.2000 m lead length from -9.10 including mullion/bezel
 
-        # Outer silver nose shell: OPEN front face (join + rear cap only — NEVER cap outer_front!)
+        # Outer silver nose shell: OPEN BOTH ends so driver cab looks cleanly out the split windscreen!
         body_ring = _octagon_ring(x_body, SKIRT_Y, BEVEL_TOP_Y, HALF_W, 0.35)
         outer_front = _octagon_ring(x_tip - 0.015, 1.00, 3.68, 1.385, 0.52)
         m.join("silver_body", body_ring, outer_front)
-        m.face("silver_body", body_ring[::-1])
 
         # Wide satin-silver chamfered bezel ring framing the 4 corner lamp pods & green rim
         silver_face_in = _octagon_ring(x_tip, 1.16, 3.52, 1.205, 0.50)
@@ -467,11 +473,16 @@ def _cab_interior():
         mr.panel("cab_mfd_r", (8.369, fy + 0.98, 0.44), (0, 0, 1), (0.295, 0.955, 0), 0.29, 0.181)
         mr.emit("cab_mfd_right")
 
-        # Upper-right Toughpad timetable tablet on articulated arm
+        # Console switches, emergency mushroom button & coiled handset silhouette
+        for k in range(4):
+            cab.rod("chrome", (8.40, fy + 0.84, -0.58 + k * 0.07), (8.36, fy + 0.87, -0.58 + k * 0.07), 0.012, 8)
+        cab.rod("red", (8.36, fy + 0.85, -0.26), (8.32, fy + 0.88, -0.26), 0.022, 12)
+        cab.box("sash", 8.34, fy + 0.80, 0.48, 0.08, 0.04, 0.16, 0.01)
+        # Upper-right Toughpad timetable tablet on articulated arm (strictly behind x=8.45!)
         tb = Batch()
-        tb.rod("sash", (8.56, fy + 1.08, 0.56), (8.48, fy + 1.24, 0.50), 0.014, 10)
-        tb.box("cab_console", 8.47, fy + 1.28, 0.50, 0.016, 0.19, 0.27, 0.008, tilt=-0.18)
-        tb.panel("cab_tablet", (8.46, fy + 1.28, 0.50), (0, 0, 1), (0.18, 0.984, 0), 0.24, 0.15)
+        tb.rod("sash", (8.48, fy + 1.08, 0.56), (8.40, fy + 1.24, 0.48), 0.014, 10)
+        tb.box("cab_console", 8.39, fy + 1.28, 0.48, 0.016, 0.19, 0.27, 0.008, tilt=-0.18)
+        tb.panel("cab_tablet", (8.38, fy + 1.28, 0.48), (0, 0, 1), (0.18, 0.984, 0), 0.24, 0.15)
         tb.emit("cab_mfd_tablet")
 
         # Driver seat
