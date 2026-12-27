@@ -127,10 +127,10 @@
       "clearcoatRoughness": 0.05
     },
     "bezel_green": {
-      "color": "00a84c",
+      "color": "009e44",
       "metallic": 0.0,
-      "roughness": 0.22,
-      "emission": 1.85
+      "roughness": 0.24,
+      "emission": 1.35
     },
     "sash": {
       "color": "22262b",

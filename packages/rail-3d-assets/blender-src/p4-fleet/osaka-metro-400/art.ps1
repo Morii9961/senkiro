@@ -96,8 +96,9 @@ Write-Ink 'MR  780 kPa' 'enr' @(240,94,120,20) 'b8c8da'
 Add-Block 236 130 154 20 '222b36'
 Add-Block 236 130 58 20 'e8a828'
 Write-Ink 'BC  210 kPa' 'enr' @(240,156,120,20) 'b8c8da'
-Add-Block 236 202 154 88 '18202a'
-Write-Ink '力行 N  戸閉完了' 'jp' @(248,230,130,28) '7ee8a4'
+Add-Block 236 202 162 88 '18202a'
+Write-Ink '力行 N' 'jp' @(248,214,88,24) '7ee8a4'
+Write-Ink '戸閉完了' 'jp' @(248,250,108,24) '7ee8a4'
 # Right vertical backlit ATC tile column
 for($i=0;$i -lt 5;$i++){
     $y=18+$i*56

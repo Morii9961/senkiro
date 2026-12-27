@@ -160,9 +160,13 @@ def _door_mats_and_lcds(floor, lcd_l, lcd_r, header_fit, car):
             lcd_l.panel("lcd_left", c_left, (-s, 0, 0), up, w_lcd, h_lcd)
             lcd_r.panel("lcd_right", c_right, (-s, 0, 0), up, w_lcd, h_lcd)
 
-    # Prominent wheelchair/stroller green floor mat with crisp white pictograms proud of floor & mat
-    floor.plate((-7.95, FLOOR_Y + 0.009, 0.90), (1, 0, 0), 1.30, 0.65, [0, 480, 512, 256],
+    # Prominent wheelchair/stroller green floor mat with crisp white pictograms inside doorway vestibule
+    floor.plate((-7.78, FLOOR_Y + 0.011, 0.88), (1, 0, 0), 1.18, 0.58, [0, 480, 512, 256],
                 up=(0, 0, -1), k="decals")
+    if car["om400"].get("cross"):
+        # Also mirror the wheelchair/stroller icon on the cross-car side vestibule mat for clear visibility
+        floor.plate((-6.615, FLOOR_Y + 0.011, 0.90), (1, 0, 0), 1.16, 0.44, [0, 480, 512, 256],
+                    up=(0, 0, -1), k="decals")
 
 
 def _gangway_doors(car):
