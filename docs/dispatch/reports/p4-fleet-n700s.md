@@ -130,3 +130,13 @@ M1 改用双向三次 B 样条。横截面 18 个控制点，纵向 13 站。鼻
 单文件 gltf-validator 2.0.0-dev.3.10 读取 §11 的 lead-1.glb，退出 0，0 错误、0 警告、224 信息。证据 E:\Workteree\SENKIRO-evidence\2026-12-27\P4-S5-C2\lead-precheck.json。尚无新整编验证，§11 五图仍为最近预审图。
 
 接续顺序同 §11。每次重任务先单独读锁，首行带 timing run 时不启动，60 分钟内不接管。主控确认本车出包后用 tools/fleet-lod/build.ts 生成中远两级及独立清单片段交 Claude。工具默认会写受限的 p4-fleet-lod.ts，应在证据目录使用隔离副本，只交付 jr-central-n700s 片段，原施工树的分级总清单不动。原始模型清单使用 p4-fleet-cx.ts，p4-fleet.ts 仅导入和展开。未出包，未运行分级、整编 audit、40 样本终审、全车 validator、pnpm check、pnpm build 或新包 vitest。
+
+## 13. 收线交接 · 2026-12-27 晚，整编已出包，未终验，勿合入
+
+主控树 INBOX 工作副本只到 10:12，从 8bf33b13 读取 16:05 答复。Claude 已认可 m1e 肩线和门带。整编生成基线 fefdec1c6cc1425e41dca947ba682a448749e711，按 §7 的 16 车映射交付 E:\Workteree\SENKIRO-packs\p4-fleet\jr-central-n700s\2026.12.27-1\，含 pack-index.json。只新增 p4-fleet-cx.ts 并在原始车清单导入与展开。证据根 E:\Workteree\SENKIRO-evidence\2026-12-27\P4-S5-C2\。
+
+- bl.ps1 build "" fleet27、audit "" fleet27 各退出 0，16 BUILT、16 AUDIT OK，见 fleet27-build.log、fleet27-audit.log。node validate.cjs 退出 0，16 件每件 0 错误 0 警告，见 validator.log。common/pack.py 与清单格式化均成功，见 pack.log。pnpm check 退出 0，28/28，见 check.log。
+- 本包设置 SENKIRO_PACKS_DIR 后 npx vitest run --maxWorkers=2 --reporter=verbose 首次退出 1，缺少总线新增依赖。pnpm install --frozen-lockfile --prefer-offline --ignore-scripts 退出 0，重跑退出 1，287/288，无跳过。N700S 的 18 项 GLB 检查均通过。唯一失败是 E235-1000 分级源版本 2026.12.26-1 与原车 2026.12.27-1 不符（vitest-final.log），由 Claude 线处理，未改其他线清单。
+- 40 样本 review 因全测锁退出 75，随后独立读锁确认 S11 要求暂不启动 Blender。未运行 40 样本终审、未完成至少 12 张逐图对照。pnpm build 启动申请遇主控收线指令，自动审批拒绝，未启动，无退出码。下一步补审片、pnpm build、分级核对及带包测试。
+- 分级仅在证据根 isolated 副本运行原工具 build.ts --series jr-central-n700s --version 2026.12.27-1 --jobs 2。先核实 lod.log 及 p4-fleet-lod 下的 pack-index.json，完成后取 isolated\packages\rail-3d-assets\src\manifests\p4-fleet-lod.ts 独立片段交 Claude，不写仓内总清单。
+收线提交时 lod.log 已记录 4 辆，尚未确认最终退出码。
