@@ -1,0 +1,272 @@
+{
+  "format": "senkiro-train-displays/1",
+  "series": "e353",
+  "about": "Screen contents of the JR East E353 series model (9-car basic set S102, cars 4-12). E353 has no front destination sign; exterior signs are side full-colour LEDs only. Default frames belong to weekday Limited Express Kaiji 35 (5135M).",
+  "train": {
+    "number": "5135M",
+    "type": "特急",
+    "typeEn": "Limited Exp.",
+    "destination": "甲府",
+    "destinationEn": "Kofu",
+    "line": "中央本線",
+    "day": "平日",
+    "station": "新宿",
+    "stationEn": "Shinjuku",
+    "time": "15:30",
+    "next": "立川",
+    "nextEn": "Tachikawa",
+    "source": ["timetable"],
+    "note": "Weekday Limited Express Kaiji 35 (5135M) departing Tokyo 15:15, Shinjuku 15:28/15:30, Tachikawa 15:55, Hachioji 16:04, Otsuki 16:31, Enzan 16:51, Yamanashi-shi 16:56, Isawa-onsen 17:00, arriving Kofu 17:06. Side LED frame directly matches Commons photograph Series_E353-LED_Kaiji-35.jpg (car 12)."
+  },
+  "sources": {
+    "timetable": {
+      "url": "https://www.jreast-timetable.jp/2701/train/060/063431.html",
+      "author": "JR East",
+      "licence": "all rights reserved; facts only",
+      "date": "read 2026-12-24",
+      "shows": "Weekday Limited Express Kaiji 35 (5135M): Tokyo 15:15, Shinjuku 15:30, Kofu 17:06."
+    },
+    "led-kaiji-35": {
+      "url": "https://commons.wikimedia.org/wiki/File:Series_E353-LED_Kaiji-35.jpg",
+      "author": "MaedaAkihiko",
+      "licence": "CC BY-SA 4.0",
+      "date": "2021-01-23",
+      "shows": "Side full-colour LED for car 12: top row blue 12, red 特急, white かいじ 35号; bottom row green badge 指定席, white 甲　府."
+    },
+    "led-azusa-81": {
+      "url": "https://commons.wikimedia.org/wiki/File:JRE_Saha-E353-20_Outside-LED.jpg",
+      "author": "MaedaAkihiko",
+      "licence": "CC0",
+      "date": "2026-02-22",
+      "shows": "Side full-colour LED for car 8: 8 特急 あずさ 81号 / 指定席 松　本."
+    },
+    "led-azusa-5": {
+      "url": "https://commons.wikimedia.org/wiki/File:Series_E353_LED_Destination_display.jpg",
+      "author": "D.Rapid",
+      "licence": "CC BY-SA 4.0",
+      "date": "2025-02-11",
+      "shows": "Side full-colour LED for car 4: 4 特急 あずさ 5号 / 指定席 南小谷."
+    },
+    "led-ome-en": {
+      "url": "https://commons.wikimedia.org/wiki/File:Ome-limited-express-e353-destination.jpg",
+      "author": "Meon43",
+      "licence": "CC BY-SA 4.0",
+      "date": "2019-04-28",
+      "shows": "English side LED frame format: car number, red LTD. EXPRESS, train name, green Reserved badge, for destination."
+    },
+    "inside-std": {
+      "url": "https://commons.wikimedia.org/wiki/File:JRE_Kuha-E352-9_Inside.jpg",
+      "author": "MaedaAkihiko",
+      "licence": "CC BY-SA 4.0",
+      "date": "2021-03-14",
+      "shows": "Car 12 ordinary saloon interior showing the two-row full-colour bulkhead LED above the end sliding door (small, displaying Kaiji 19), blue striped 2+2 seats, pale blue headrest covers and overhead luggage racks."
+    },
+    "inside-green": {
+      "url": "https://commons.wikimedia.org/wiki/File:JRE_Saro-E353-9_Inside.jpg",
+      "author": "MaedaAkihiko",
+      "licence": "CC BY-SA 4.0",
+      "date": "2021-03-14",
+      "shows": "Car 9 Green Car (Saro E353-9) interior with burgundy 2+2 seats, pink headrest covers, crimson aisle carpet and crimson bulkhead door."
+    }
+  },
+  "fonts": {
+    "jp": ["BIZ UDPGothic", "bold"],
+    "jpr": ["BIZ UDPGothic", "regular"],
+    "en": ["Arial", "bold"],
+    "enr": ["Arial", "regular"]
+  },
+  "inks": {
+    "w": "f4f4ff",
+    "b": "3b72ff",
+    "r": "f03048",
+    "g": "19aa4e",
+    "y": "ffd43b",
+    "o": "ff9a2e",
+    "k": "off"
+  },
+  "notPhotographed": [
+    "Rotation order and dwell time in seconds for all exterior and interior LED frames.",
+    "Legible close-up frame of the car-end interior two-row full-colour LED for Kaiji 35 (only a distant view of Kaiji 19 appears in inside-std).",
+    "English side LED frame specifically for Kaiji 35 (layout follows ome-2-en).",
+    "Side LED frames specifically showing car numbers 5, 9 and 10 during Kaiji 35 (car number is bound per car by runtime; default texture shows car 12 as photographed in led-kaiji-35).",
+    "Driving cab desk photographs on Wikimedia Commons (cab layout follows the textual description of Response 2015-08-02 preview in fleet-east.md 6.补)."
+  ],
+  "screens": {
+    "sideLed": {
+      "nodes": ["sign_dest_side_L", "sign_dest_side_R"],
+      "material": "side_led",
+      "kind": "led",
+      "dots": [128, 32],
+      "dotPx": 10,
+      "margin": [0, 0],
+      "bind": ["carNumber"],
+      "counted": "FFT on led-kaiji-35 gave 12.03 px horizontal pitch and 11.82 px vertical pitch inside the rounded bezel (1692x479 px, bezel aspect 3.532). The lit active field is 128 columns by 32 rows (4.000:1) matching fleet-east.md 6.8; the bezel adds border padding around the active matrix.",
+      "default": "kaiji-35-jp",
+      "rotation": ["kaiji-35-jp"],
+      "frames": {
+        "kaiji-35-jp": {
+          "content": {
+            "type": "特急",
+            "typeEn": "Limited Exp.",
+            "destination": "甲府",
+            "destinationEn": "Kofu"
+          },
+          "seconds": null,
+          "source": ["led-kaiji-35"],
+          "note": "Default exterior frame matching Series_E353-LED_Kaiji-35.jpg (car 12). Kerning between 甲 and 府 is preserved as two fitted glyphs so the text reads 甲　府 visually while concatenating to 甲府.",
+          "zones": [
+            { "rect": [0, 18, 49, 14], "color": "139642" }
+          ],
+          "text": [
+            { "s": "12", "box": [1, 1, 16, 15], "font": "en", "ink": "b" },
+            { "s": "特急", "box": [19, 2, 22, 13], "font": "jp", "ink": "r" },
+            { "s": "かいじ", "box": [45, 2, 34, 13], "font": "jp", "ink": "w" },
+            { "s": "35", "box": [87, 1, 20, 14], "font": "en", "ink": "w" },
+            { "s": "号", "box": [109, 2, 14, 13], "font": "jp", "ink": "w" },
+            { "s": "指定席", "box": [3, 19, 43, 11], "font": "jp", "ink": "w" },
+            { "s": "甲", "box": [62, 18, 16, 13], "font": "jp", "ink": "w" },
+            { "s": "府", "box": [92, 18, 16, 13], "font": "jp", "ink": "w" }
+          ]
+        },
+        "azusa-81-jp": {
+          "content": {
+            "type": "特急",
+            "destination": "松本"
+          },
+          "seconds": null,
+          "source": ["led-azusa-81"],
+          "zones": [
+            { "rect": [0, 18, 49, 14], "color": "139642" }
+          ],
+          "text": [
+            { "s": "8", "box": [5, 1, 10, 15], "font": "en", "ink": "b" },
+            { "s": "特急", "box": [19, 2, 22, 13], "font": "jp", "ink": "r" },
+            { "s": "あずさ", "box": [45, 2, 34, 13], "font": "jp", "ink": "w" },
+            { "s": "81", "box": [87, 1, 20, 14], "font": "en", "ink": "w" },
+            { "s": "号", "box": [109, 2, 14, 13], "font": "jp", "ink": "w" },
+            { "s": "指定席", "box": [3, 19, 43, 11], "font": "jp", "ink": "w" },
+            { "s": "松", "box": [62, 18, 16, 13], "font": "jp", "ink": "w" },
+            { "s": "本", "box": [92, 18, 16, 13], "font": "jp", "ink": "w" }
+          ]
+        },
+        "azusa-5-jp": {
+          "content": {
+            "type": "特急",
+            "destination": "南小谷"
+          },
+          "seconds": null,
+          "source": ["led-azusa-5"],
+          "zones": [
+            { "rect": [0, 18, 49, 14], "color": "139642" }
+          ],
+          "text": [
+            { "s": "4", "box": [5, 1, 10, 15], "font": "en", "ink": "b" },
+            { "s": "特急", "box": [19, 2, 22, 13], "font": "jp", "ink": "r" },
+            { "s": "あずさ", "box": [45, 2, 34, 13], "font": "jp", "ink": "w" },
+            { "s": "5", "box": [93, 1, 11, 14], "font": "en", "ink": "w" },
+            { "s": "号", "box": [109, 2, 14, 13], "font": "jp", "ink": "w" },
+            { "s": "指定席", "box": [3, 19, 43, 11], "font": "jp", "ink": "w" },
+            { "s": "南小谷", "box": [58, 18, 60, 13], "font": "jp", "ink": "w" }
+          ]
+        },
+        "ome-2-en": {
+          "content": {
+            "typeEn": "LTD. EXPRESS",
+            "destinationEn": "Shinjuku & Tokyo"
+          },
+          "seconds": null,
+          "source": ["led-ome-en"],
+          "zones": [
+            { "rect": [18, 2, 46, 12], "color": "c92438" },
+            { "rect": [0, 18, 49, 14], "color": "139642" }
+          ],
+          "text": [
+            { "s": "4", "box": [4, 2, 10, 13], "font": "en", "ink": "b" },
+            { "s": "LTD.EXPRESS", "box": [20, 4, 42, 8], "font": "en", "ink": "w" },
+            { "s": "OME 2", "box": [68, 2, 54, 12], "font": "en", "ink": "w" },
+            { "s": "Reserved", "box": [3, 20, 43, 9], "font": "en", "ink": "w" },
+            { "s": "for Shinjuku & Tokyo", "box": [51, 19, 76, 11], "font": "en", "ink": "w" }
+          ]
+        }
+      }
+    },
+    "saloonLedRear": {
+      "nodes": ["saloon_lcd_end_rear"],
+      "material": "saloon_led_r",
+      "kind": "led",
+      "dots": [128, 32],
+      "dotPx": 8,
+      "margin": [2, 2],
+      "bind": ["carNumber"],
+      "default": "kaiji-35-saloon",
+      "rotation": ["kaiji-35-saloon"],
+      "frames": {
+        "kaiji-35-saloon": {
+          "content": {
+            "type": "特急",
+            "typeEn": "Limited Exp.",
+            "destination": "甲府",
+            "destinationEn": "Kofu",
+            "station": "新宿",
+            "next": "立川",
+            "time": "15:30"
+          },
+          "seconds": null,
+          "source": ["inside-std", "timetable"],
+          "note": "Layout follows the distant bulkhead full-colour two-row LED seen in inside-std (car 12 Kaiji 19); content shows Kaiji 35 (5135M) departing Shinjuku 15:30.",
+          "zones": [
+            { "rect": [0, 0, 128, 2], "color": "2c5ec4" }
+          ],
+          "text": [
+            { "s": "特急", "box": [2, 4, 20, 11], "font": "jp", "ink": "r" },
+            { "s": "かいじ35号", "box": [24, 4, 46, 11], "font": "jp", "ink": "y" },
+            { "s": "甲府", "box": [73, 4, 22, 11], "font": "jp", "ink": "w" },
+            { "s": "15:30", "box": [99, 4, 27, 11], "font": "en", "ink": "y" },
+            { "s": "新宿", "box": [4, 19, 24, 11], "font": "jp", "ink": "w" },
+            { "s": "次は", "box": [42, 20, 22, 10], "font": "jp", "ink": "o" },
+            { "s": "立川", "box": [68, 19, 24, 11], "font": "jp", "ink": "w" }
+          ]
+        }
+      }
+    },
+    "saloonLedFront": {
+      "nodes": ["saloon_lcd_end_front"],
+      "material": "saloon_led_f",
+      "kind": "led",
+      "dots": [128, 32],
+      "dotPx": 8,
+      "margin": [2, 2],
+      "bind": ["carNumber"],
+      "default": "kaiji-35-saloon",
+      "rotation": ["kaiji-35-saloon"],
+      "frames": {
+        "kaiji-35-saloon": {
+          "content": {
+            "type": "特急",
+            "typeEn": "Limited Exp.",
+            "destination": "甲府",
+            "destinationEn": "Kofu",
+            "station": "新宿",
+            "next": "立川",
+            "time": "15:30"
+          },
+          "seconds": null,
+          "source": ["inside-std", "timetable"],
+          "note": "Matching forward bulkhead two-row full-colour LED on intermediate cars.",
+          "zones": [
+            { "rect": [0, 0, 128, 2], "color": "2c5ec4" }
+          ],
+          "text": [
+            { "s": "特急", "box": [2, 4, 20, 11], "font": "jp", "ink": "r" },
+            { "s": "かいじ35号", "box": [24, 4, 46, 11], "font": "jp", "ink": "y" },
+            { "s": "甲府", "box": [73, 4, 22, 11], "font": "jp", "ink": "w" },
+            { "s": "15:30", "box": [99, 4, 27, 11], "font": "en", "ink": "y" },
+            { "s": "新宿", "box": [4, 19, 24, 11], "font": "jp", "ink": "w" },
+            { "s": "次は", "box": [42, 20, 22, 10], "font": "jp", "ink": "o" },
+            { "s": "立川", "box": [68, 19, 24, 11], "font": "jp", "ink": "w" }
+          ]
+        }
+      }
+    }
+  }
+}
