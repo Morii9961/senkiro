@@ -37,14 +37,12 @@ def _drop_objects(names):
 
 
 def _crescent_y(x):
-    """Lower edge of the dark olive-gold crescent panel along X (m above rail)."""
+    """Graceful sweeping boat-smile lower edge of the olive-gold crescent panel along X (m above rail)."""
     ax = abs(x)
-    if ax <= 3.20:
-        return 1.12
-    if ax >= 4.58:
+    if ax >= 4.55:
         return 1.80
-    t = (ax - 3.20) / (4.58 - 3.20)
-    return 1.12 + 0.68 * (t * t * (3 - 2 * t))
+    t = ax / 4.55
+    return 0.80 + 1.00 * (t ** 2.2)
 
 
 def _tub_y(x):
@@ -53,9 +51,9 @@ def _tub_y(x):
     if ax <= 3.90:
         return 0.56
     if ax >= 4.60:
-        return 0.93
+        return 0.95
     t = (ax - 3.90) / 0.70
-    return 0.56 + 0.37 * (t * t)
+    return 0.56 + 0.39 * (t * t)
 
 
 def build_shell():
@@ -87,25 +85,24 @@ def build_shell():
             m.face("gold", p_g if s > 0 else p_g[::-1])
             # Lower tub inward underside return
             m.face("graphite", [(xa, ya_t, z_out), (xa, ya_t, z_in), (xb, yb_t, z_in), (xb, yb_t, z_out)] if s > 0 else [(xb, yb_t, z_out), (xb, yb_t, z_in), (xa, ya_t, z_in), (xa, ya_t, z_out)])
-            # Dark olive-gold crescent backdrop below lower window (y in [crescent, 1.80])
-            if abs(xa) > 3.98 and abs(xb) > 3.98:
+            # Dark olive-gold crescent backdrop (y in [crescent, 1.80], omitting lower window [-3.98, 3.98] x [1.18, 1.72])
+            if abs(xa) >= 3.98 and abs(xb) >= 3.98:
                 c_pts = [(xa, ya_c, z_out), (xb, yb_c, z_out), (xb, 1.80, z_out), (xa, 1.80, z_out)]
                 m.face("dd_arch", c_pts if s > 0 else c_pts[::-1])
             else:
-                # Below window sill (1.18) and above window head (1.72..1.80)
                 if ya_c < 1.18 or yb_c < 1.18:
                     lo_pts = [(xa, min(ya_c, 1.18), z_out), (xb, min(yb_c, 1.18), z_out), (xb, 1.18, z_out), (xa, 1.18, z_out)]
                     m.face("dd_arch", lo_pts if s > 0 else lo_pts[::-1])
                 hi_pts = [(xa, 1.72, z_out), (xb, 1.72, z_out), (xb, 1.80, z_out), (xa, 1.80, z_out)]
                 m.face("dd_arch", hi_pts if s > 0 else hi_pts[::-1])
 
-        # Vertical end pillars closing the step into the end bays at x = ±4.60
+        # Vertical end pillars closing the step into the end bays at x = ±4.60 (set back 3 mm to avoid Z-fighting)
         for xe, d in ((x0, -1), (x1, 1)):
-            m.box("red", xe, 2.59, s * (Z_SKIN - 0.02), 0.04, 1.62, 0.04, 0.004)
-            m.box("yellow", xe, 1.36, s * (Z_SKIN - 0.02), 0.04, 0.88, 0.04, 0.004)
-            # Lower deck window side pillars ([-4.60..-3.98] & [+3.98..+4.60])
+            m.box("red", xe, 2.59, s * (Z_SKIN - 0.022), 0.04, 1.62, 0.038, 0.004)
+            m.box("yellow", xe, 1.36, s * (Z_SKIN - 0.022), 0.04, 0.88, 0.038, 0.004)
+            # Lower deck window side pillars ([-4.60..-3.98] & [+3.98..+4.60]), tucked behind crescent face
             x_mid = xe - d * 0.31
-            m.box("dd_arch", x_mid, 1.49, s * (Z_SKIN - 0.015), 0.62, 0.62, 0.03)
+            m.box("dd_arch", x_mid, 1.49, s * (Z_SKIN - 0.017), 0.62, 0.62, 0.028)
             # Upper deck window side pillars ([-4.60..-4.24], [-3.78..-3.52] etc.)
             for xa_p, xb_p in ((xe - d * 0.36, xe), (xe - d * 1.08, xe - d * 0.82)):
                 u0, u1 = sorted((xa_p, xb_p))
@@ -145,20 +142,26 @@ def build_shell():
     for xe in (-4.60, 4.60):
         m.box("yellow", xe, 0.75, 0.0, 0.05, 0.38, 2.74)
 
-    # 7. Smooth pale-grey arched roof cowling over double-deck section ([-5.58, +5.58], crest 4.05 m)
-    cowl_pts = []
+    # 7. Hollow pale-grey arched roof cowling over double-deck section ([-5.58, +5.58], crest 4.05 m)
+    # Keep inner cavity completely above the 2F ceiling (y=3.84) and light strips (y=3.816)!
     half_z = 1.14
+    outer_arc = []
+    inner_arc = []
     for i in range(25):
         t = -1.0 + 2.0 * i / 24
         z = t * half_z
         y = 4.05 - 0.45 * (t * t)
-        cowl_pts.append((y, z))
-    cowl_pts.append((3.56, half_z))
-    cowl_pts.append((3.56, -half_z))
-    m.solid("hvac", *[[(x, y, z) for y, z in cowl_pts] for x in (-5.58, 5.58)])
+        outer_arc.append((y, z))
+        inner_arc.append((4.05 - 0.06 - 0.36 * (t * t), t * (half_z - 0.06)))
+    vault_ring = outer_arc + inner_arc[::-1]
+    m.solid("hvac", *[[(x, y, z) for y, z in vault_ring] for x in (-5.58, 5.58)])
     # Seam strips along the raised cowling
     for xs_r in (-3.7, -1.85, 0.0, 1.85, 3.7):
-        m.strip("seam_light", [(xs_r - 0.008, y + 0.002, z) for y, z in cowl_pts[:25]], [(xs_r + 0.008, y + 0.002, z) for y, z in cowl_pts[:25]])
+        m.strip("seam_light", [(xs_r - 0.008, y + 0.002, z) for y, z in outer_arc], [(xs_r + 0.008, y + 0.002, z) for y, z in outer_arc])
+    # Solid lower fairing plugs only over the vestibule overhangs ([-5.58..-4.45] & [+4.45..+5.58])
+    end_cap = outer_arc + [(3.56, half_z), (3.56, -half_z)]
+    for x0_c, x1_c in ((-5.58, -4.45), (4.45, 5.58)):
+        m.solid("hvac", *[[(x, y, z) for y, z in end_cap] for x in (x0_c, x1_c)])
 
     # 8. Compact end roof HVAC boxes above vestibules (x = ±6.95 m)
     for xe in (-6.95, 6.95):

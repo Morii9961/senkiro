@@ -108,7 +108,7 @@
     },
     "dd_arch": {
       "paint": true,
-      "color": "6b5e36",
+      "color": "7c6c3b",
       "metallic": 0.22,
       "roughness": 0.32,
       "clearcoat": 0.89,
@@ -153,7 +153,7 @@
       "roughness": 0.14
     },
     "skirt": {
-      "color": "8b9196",
+      "color": "686f76",
       "metallic": 0.18,
       "roughness": 0.46
     },
@@ -1039,7 +1039,7 @@
       "sideDecals": {
         "numRect": [0, 1280, 512, 210],
         "carNoRect": [0, 1792, 256, 256],
-        "markerX": 6.08
+        "markerX": 5.8
       },
       "nose": { "number": { "rect": [0, 0, 1024, 320] } },
       "bogies": { "motors": true },
@@ -1174,15 +1174,15 @@
                 ]
               },
               {
-                "x": 0.85,
-                "w": 6.32,
+                "x": 0.76,
+                "w": 6.14,
                 "y": 2.455,
                 "h": 0.95,
                 "r": 0.05,
                 "bars": [
-                  [-1.58, 0.04, 0.015, "frit"],
+                  [-1.53, 0.04, 0.015, "frit"],
                   [0.0, 0.04, 0.015, "frit"],
-                  [1.58, 0.04, 0.015, "frit"]
+                  [1.53, 0.04, 0.015, "frit"]
                 ]
               }
             ]
@@ -1243,7 +1243,7 @@
       "sideDecals": {
         "numRect": [512, 1280, 512, 210],
         "carNoRect": [1792, 1792, 256, 256],
-        "markerX": 6.08
+        "markerX": 5.8
       },
       "nose": { "number": { "rect": [1024, 0, 1024, 320] } },
       "bogies": { "motors": true },

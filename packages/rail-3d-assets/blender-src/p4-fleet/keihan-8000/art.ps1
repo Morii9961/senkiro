@@ -53,27 +53,25 @@ function Add-Grain($base,$tones,$n,$w,$h){
 Add-Grain '2e2b2c' @('3a3638','242224','444042','1d1c1e','353234') 850 1024 1024
 Save-Art 'wood_dark'
 
-# ---- Premium Car gold diamond-lattice door panel (no text, no bird emblem) ----
-New-Canvas 1024 1024 '9d8236'
-$sq = 128
-for($r=0;$r -lt 8;$r++){
-    for($c=0;$c -lt 8;$c++){
-        $x = $c * $sq; $y = $r * $sq
-        if(($r + $c) % 2 -eq 0){
-            Add-Block $x $y $sq $sq 'b89a46'
-            Add-Block ($x+8) ($y+8) ($sq-16) ($sq-16) 'c9ad59'
-            Add-Stroke $x $y ($x+$sq) ($y+$sq) 2 '8a6f29'
-            Add-Stroke ($x+$sq) $y $x ($y+$sq) 2 '8a6f29'
-        } else {
-            Add-Block $x $y $sq $sq '7d6526'
-            Add-Block ($x+10) ($y+10) ($sq-20) ($sq-20) '8f752f'
-        }
+# ---- Premium Car gold 45-degree diamond-lattice door panel (no text, no bird emblem) ----
+New-Canvas 1024 1024 '8c722c'
+$step = 128
+for($r=-1;$r -lt 10;$r++){
+    for($c=-1;$c -lt 10;$c++){
+        $cx = $c * $step; $cy = $r * $step
+        $light = (($r + $c) % 2 -eq 0)
+        Add-Poly @($cx,($cy-$step/2),($cx+$step/2),$cy,$cx,($cy+$step/2),($cx-$step/2),$cy) $(if($light){'c8ab56'}else{'8e732b'})
+        Add-Poly @($cx,($cy-$step/2+10),($cx+$step/2-10),$cy,$cx,($cy+$step/2-10),($cx-$step/2+10),$cy) $(if($light){'d9be6a'}else{'7d6423'})
+        Add-Stroke $cx ($cy-$step/2) ($cx+$step/2) $cy 3 '6e571c'
+        Add-Stroke ($cx+$step/2) $cy $cx ($cy+$step/2) 3 '6e571c'
+        Add-Stroke $cx ($cy+$step/2) ($cx-$step/2) $cy 3 '6e571c'
+        Add-Stroke ($cx-$step/2) $cy $cx ($cy-$step/2) 3 '6e571c'
     }
 }
 # Brushed horizontal metallic sheen streaks
 for($i=0;$i -lt 4000;$i++){
-    $c = @('d4bb6e','6e581e','aa8e3d')[$i % 3]
-    $b=[Drawing.SolidBrush]::new([Drawing.Color]::FromArgb(24,[Drawing.ColorTranslator]::FromHtml("#$c")))
+    $c = @('e0c87a','6b541b','b39744')[$i % 3]
+    $b=[Drawing.SolidBrush]::new([Drawing.Color]::FromArgb(22,[Drawing.ColorTranslator]::FromHtml("#$c")))
     $g.FillRectangle($b,$rng.Next(0,1024),$rng.Next(0,1024),$rng.Next(12,64),2)
     $b.Dispose()
 }

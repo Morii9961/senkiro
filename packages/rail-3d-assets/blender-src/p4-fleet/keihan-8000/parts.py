@@ -310,8 +310,26 @@ def pocket_windows(car):
     m.emit("pocket_glazing")
 
 
+def door_top_walls(car):
+    """Close exterior red frieze above single-leaf door openings (y in [2.990, 3.390]).
+
+    Starts 2.5 mm above door leaf top (2.9875) so doors sweep cleanly with zero collision,
+    while hiding the ivory interior door header from exterior side views.
+    """
+    d_spec = car.get("doors")
+    if not d_spec or not d_spec.get("x"):
+        return
+    hw = d_spec["leaf"] / 2
+    m = Batch()
+    for s, _ in SIDES:
+        for xd in d_spec["x"]:
+            m.box("red", xd, 3.19, s * (Z_SKIN - 0.0025), hw * 2 + 0.006, 0.40, 0.005)
+    m.emit("door_frieze_caps")
+
+
 def build(car):
     with plain():
+        door_top_walls(car)
         pocket_windows(car)
         if car.get("nose"):
             front(car)

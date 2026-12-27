@@ -129,9 +129,9 @@ def gold_stripes_and_decals(car):
         for xa, xb in ((-9.11, 4.18), (5.82, 9.11)):
             m.box("gold", (xa + xb) / 2, 1.77, s * (Z_SKIN + 0.0014), xb - xa, 0.036, 0.0018)
             m.box("gold", (xa + xb) / 2, 1.07, s * (Z_SKIN + 0.0014), xb - xa, 0.026, 0.0018)
-        # Gold car number 8551 + gold '6' marker beside door
+        # Gold car number 8551 + gold '6' marker centered on red pier [3.83, 4.18]
         m.plate((-s * 0.40, 1.48, s * (Z_SKIN + 0.0020)), (s, 0, 0), 0.46, 0.16, spec["numRect"], k="decals")
-        m.plate((3.92, 2.38, s * (Z_SKIN + 0.0020)), (s, 0, 0), 0.19, 0.27, spec["carNoRect"], k="decals")
+        m.plate((4.005, 2.38, s * (Z_SKIN + 0.0020)), (s, 0, 0), 0.19, 0.27, spec["carNoRect"], k="decals")
     m.emit("body_decals")
 
 
@@ -201,7 +201,7 @@ def saloon_premium():
     m_fit.box("wood_dark", 4.10, 3.16, 0.0, 0.05, 0.48, 2.52)
     # Gloss-black wide housing holding lcd_premium facing saloon (-X)
     m_fit.box("bezel", 4.04, 3.09, 0.0, 0.06, 0.38, 1.06, 0.012, 3)
-    m_lcd.panel("lcd_premium", (4.006, 3.09, 0.0), (0, 0, -1), UP, 0.62, 0.349)
+    m_lcd.panel("lcd_premium", (4.006, 3.09, 0.0), (0, 0, 1), UP, 0.62, 0.349)
 
     # End bulkheads
     for d in BOTH:
