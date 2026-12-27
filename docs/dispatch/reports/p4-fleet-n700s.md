@@ -122,3 +122,11 @@ M1 改用双向三次 B 样条。横截面 18 个控制点，纵向 13 站。鼻
 | 无实拍条纹测试 | 05 条纹越过车头与车顶交界，窗灯附近有弯曲 | 检查接缝用，曲面精度未核实 |
 
 本包设 SENKIRO_PACKS_DIR 后 npx vitest run --maxWorkers=2 退出 0，13 文件 188/188，未登记 N700S。整编 build 空车号参数 fleet27 遇 FIX1 计时锁返回 75，未启动。下一步待锁释放后用本轮 bl.ps1 build "" fleet27、audit "" fleet27、m1 "" m1f 40、review "" review 40。当前暂存 GLB 仅 lead-1 是本轮版。证据目录安装 gltf-validator 2.0.0-dev.3.10 退出 0，node validate.cjs 待整编重建后运行。整编审片、出包、清单接入、pnpm check/build 和带新包测试仍待完成。
+
+## 12. 12 月 27 日下午停点（基于 75fde77c）
+
+本轮只更新报告，未更动车模、共用件或任何清单。复核 INBOX 10:12、10:05 与 lanes §5 后，单独读锁为 P4-S5-H 非计时段。自动审批担心干扰计时，拒绝合并执行「扩大计时检查并启动建模」，该操作没有退出码。随后单独加严仓外 bl.ps1 的禁启条件（退出 0），首行任意 timing run 或存在全测锁目录均不启动。后者是本次保守选择。单独读锁未见 owner.txt 后，启动前又出现 P4-S11 全测锁，build "" fleet27 返回 75，Blender 没有启动。最后复查已换成 P4-S5-H，未动他人锁。
+
+单文件 gltf-validator 2.0.0-dev.3.10 读取 §11 的 lead-1.glb，退出 0，0 错误、0 警告、224 信息。证据 E:\Workteree\SENKIRO-evidence\2026-12-27\P4-S5-C2\lead-precheck.json。尚无新整编验证，§11 五图仍为最近预审图。
+
+接续顺序同 §11。每次重任务先单独读锁，首行带 timing run 时不启动，60 分钟内不接管。主控确认本车出包后用 tools/fleet-lod/build.ts 生成中远两级及独立清单片段交 Claude。工具默认会写受限的 p4-fleet-lod.ts，应在证据目录使用隔离副本，只交付 jr-central-n700s 片段，原施工树的分级总清单不动。原始模型清单使用 p4-fleet-cx.ts，p4-fleet.ts 仅导入和展开。未出包，未运行分级、整编 audit、40 样本终审、全车 validator、pnpm check、pnpm build 或新包 vitest。
