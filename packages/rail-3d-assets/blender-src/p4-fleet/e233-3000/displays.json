@@ -1,0 +1,3176 @@
+{
+  "format": "senkiro-train-displays/1",
+  "series": "e233-3000",
+  "about": "Every screen of the train: matrix or canvas size, frames, colours, dwell time and the photo behind each frame. Boxes are [x, y, width, height] from the top left; LED boxes count dots, LCD boxes count canvas pixels. Dots use the inks listed below.",
+  "train": {
+    "number": "2548Y",
+    "type": "普通",
+    "typeEn": "Local",
+    "destination": "小金井",
+    "destinationEn": "Koganei",
+    "line": "湘南新宿ライン 宇都宮線直通",
+    "day": "平日",
+    "station": "大崎",
+    "stationEn": "Ōsaki",
+    "stationNumber": "JS 17",
+    "time": "17:26",
+    "departs": "17:27",
+    "next": "恵比寿",
+    "nextEn": "Ebisu",
+    "nextArrivals": {
+      "恵比寿": "17:30",
+      "渋谷": "17:33",
+      "新宿": "17:39",
+      "池袋": "17:45",
+      "赤羽": "17:55",
+      "浦和": "18:04",
+      "大宮": "18:10",
+      "小山": "19:03",
+      "小金井": "19:10"
+    },
+    "source": ["timetable", "set-u626"],
+    "note": "Set U626 was photographed on this train between Ikebukuro and Ōtsuka on 16 April 2026 at 17:47; the timetable gives Ikebukuro 17:46."
+  },
+  "sources": {
+    "timetable": {
+      "url": "https://timetables.jreast.co.jp/2701/train/035/037151.html",
+      "author": "JR East",
+      "licence": "all rights reserved; facts only",
+      "date": "January 2027 edition, read 2026-12-26",
+      "shows": "Weekday train 2548Y, Local, Zushi 16:33 to Koganei 19:10; Ōsaki 17:26 to 17:27, Ebisu 17:30."
+    },
+    "set-u626": {
+      "url": "https://commons.wikimedia.org/wiki/File:Treinstel_E233_U626_als_een_stoptrein_naar_Koganei_(treinnummer%EF%BC%9A_2548Y)_rijdt_in_de_bocht_tussen_Ikebukuro_en_%C5%8Ctsuka,_-16_april_2026_17%EF%BC%9A47.jpg",
+      "author": "トトト",
+      "licence": "CC BY-SA 2.1 jp",
+      "date": "16 April 2026",
+      "shows": "Set U626 as 2548Y with tail lamps lit: green type block, red destination, white train number."
+    },
+    "front-ueno": {
+      "url": "https://commons.wikimedia.org/wiki/File:Ueno_tokyo_line_E233_the_front_indicate.JPG",
+      "author": "Toshinori baba",
+      "licence": "CC BY-SA 4.0",
+      "date": "2015-03-15",
+      "shows": "Front sign, every dot readable: 普通 with Local below on green, two lines of 16 dots beside it."
+    },
+    "front-e06": {
+      "url": "https://commons.wikimedia.org/wiki/File:Series-E233-3000-E6.jpg",
+      "author": "MaedaAkihiko",
+      "licence": "CC BY-SA 4.0",
+      "date": "2021-03-03",
+      "shows": "Set E-06 for Takasaki: two characters of 20 dots with small English letters below, in red."
+    },
+    "front-e56": {
+      "url": "https://commons.wikimedia.org/wiki/File:(JPN-Tokyo)_JR_East_Shonan-Shinjuku_Line_E233-3000_series_E-56_@_Shibuya_2026-06-11.jpg",
+      "author": "S5A-0043",
+      "licence": "CC BY 4.0",
+      "date": "11 June 2026",
+      "shows": "Set E-56: line names in red in two rows, train number 2840Y sharp enough to read its dots."
+    },
+    "side-shonan": {
+      "url": "https://commons.wikimedia.org/wiki/File:JRE_E233-3000_ShonanShinjuku.jpg",
+      "author": "Shokawasharyo",
+      "licence": "CC BY-SA 4.0",
+      "date": "2015-04-13",
+      "shows": "Two states of the side sign, every dot readable: 新宿経由 and the type at the left; line names; destination with 次は恵比寿."
+    },
+    "door-led": {
+      "url": "https://commons.wikimedia.org/wiki/File:JRE_E233-3000_Door-LED.jpg",
+      "author": "Shokawasharyo-commons",
+      "licence": "CC BY-SA 3.0",
+      "date": "2008-03-26",
+      "shows": "Display above the doors: destination in orange, running text in yellow-green, 96 x 32 dots."
+    },
+    "cab": {
+      "url": "https://commons.wikimedia.org/wiki/File:JRE_seriesE233train_type3000_cab.JPG",
+      "author": "E3uematsu",
+      "licence": "CC BY-SA 3.0",
+      "date": "2013-08-16",
+      "shows": "Lit cab of an E233-3000: meters at the left, conductor page in the centre, right screen dark."
+    },
+    "green-upper": {
+      "url": "https://commons.wikimedia.org/wiki/File:E233kei_green_car_2_floor.JPG",
+      "author": "Toshinori baba",
+      "licence": "CC BY-SA 3.0",
+      "date": "2012-01-27",
+      "shows": "Upper deck of a Green car: display beside the doorway with 東京 in orange, 行 in green and green running text; car number, service mark and smoking sign below."
+    },
+    "green-lower": {
+      "url": "https://commons.wikimedia.org/wiki/File:E233kei_green_car_1floor.JPG",
+      "author": "Toshinori baba",
+      "licence": "CC BY-SA 3.0",
+      "date": "2012-01-27",
+      "shows": "Lower deck: For in green, Tōkyō in orange, orange running text."
+    },
+    "green-end": {
+      "url": "https://commons.wikimedia.org/wiki/File:E233kei_green_car_1floor_NO2.JPG",
+      "author": "Toshinori baba",
+      "licence": "CC BY-SA 3.0",
+      "date": "2012-01-27",
+      "shows": "End saloon: grey housing above the gangway door, Next in green, Hayakawa in orange, orange running text."
+    }
+  },
+  "fonts": {
+    "jp": ["BIZ UDPGothic", "bold"],
+    "jpm": ["BIZ UDPGothic", "regular"],
+    "jpr": ["Yu Gothic UI", "regular"],
+    "enc": ["Arial Narrow", "bold"],
+    "enq": ["Arial Narrow", "regular"],
+    "en": ["Arial", "bold"],
+    "enm": ["Arial", "bold"],
+    "enr": ["Arial", "regular"],
+    "sym": ["Segoe UI Semibold", "regular"]
+  },
+  "inks": {
+    "W": "f2f5ff",
+    "R": "ff5a2a",
+    "O": "ff7a24",
+    "G": "c8f04a",
+    "L": "9fe03a",
+    "k": "off"
+  },
+  "notPhotographed": [
+    "Front sign for Koganei with every dot readable: the photo of 2548Y itself shows only colours and layout. The characters come from a 16 dot screen face; size and place follow set E-06.",
+    "Side sign with 普通 below 新宿経由: photographed with 快速. English frames of the side sign.",
+    "Display above the doors with 小金井 and 次は 恵比寿: photographed for Tokyo.",
+    "Conductor page for ten cars: photographed on a 5-car set; temperatures and passenger numbers are those of the photo.",
+    "Two small green words at the upper left and the code before 車掌情報 on the conductor page cannot be read and are left out.",
+    "Dwell time and page order of every screen.",
+    "Green car displays for this train: photographed for Tokyo and for Hayakawa in 2012."
+  ],
+  "screens": {
+    "front": {
+      "nodes": ["sign_dest_front"],
+      "material": "destination",
+      "kind": "led",
+      "dots": [160, 32],
+      "dotPx": 10,
+      "counted": "160 x 32, read dot by dot on the Ueno photo.",
+      "zones": {
+        "type": [0, 0, 48, 32],
+        "destination": [48, 0, 112, 32]
+      },
+      "default": "local-koganei",
+      "rotation": ["local-koganei", "local-line"],
+      "rotationNote": "Destination and line names alternate in photos of the same service; dwell time not found.",
+      "tail": "The red blocks beside the sign are light_tail_* geometry.",
+      "frames": {
+        "local-koganei": {
+          "content": {
+            "type": "普通",
+            "destination": "小金井",
+            "typeEn": "Local",
+            "destinationEn": "Koganei"
+          },
+          "seconds": null,
+          "source": ["front-ueno", "front-e06", "set-u626"],
+          "composed": "Type block dot by dot from the Ueno photo; destination in the size and place of set E-06.",
+          "zones": [
+            {
+              "rect": [0, 0, 48, 32],
+              "color": "14a05a"
+            }
+          ],
+          "dots": [
+            "................................................................................................................................................................",
+            "................................................................................RR.....................RR..................RR.....RR............................",
+            "......WW.......WW...........WW..................................................RR....................RRRR.................RR.....RR............................",
+            ".......WW.....WW............WWW..WWWWWWWWWWW....................................RR...................RR..RR................RR.....RR............................",
+            "........WW...WW..............WWW.WWWWWWWWWWW....................................RR..................RR....RR...............RR.....RR............................",
+            "...WWWWWWWWWWWWWWWWW..........WW....WW..WWW.....................................RR.................RR......RR..........RRRRRRRRRRRRRRRRR........................",
+            "...WWWWWWWWWWWWWWWWW.................WWWWW.................................RR...RR...RR...........RR........RR.............RR.....RR............................",
+            ".........WW.WW........................WWW..................................RR...RR....RR........RRRRRRRRRRRRRRRR...........RR.....RR............................",
+            "....WW...WW.WW...WW..............WWWWWWWWWWWW..............................RR...RR....RR.......RR......RR......RR..........RR.....RR............................",
+            ".....WW..WW.WW..WW...............WWWWWWWWWWWW..............................RR...RR.....RR..............RR..................RR.....RR............................",
+            "......WW.WW.WW.WW................WW...WW...WW.............................RR....RR.....RR..............RR..................RR.....RR............................",
+            "..WWWWWWWWWWWWWWWWWWW......WWWWW.WWWWWWWWWWWW.............................RR....RR......RR.......RRRRRRRRRRRRRR.......RRRRRRRRRRRRRRRRRRR.......................",
+            "..WWWWWWWWWWWWWWWWWWW......WWWWW.WWWWWWWWWWWW............................RR.....RR......RR.............RR..................RR.....RR............................",
+            "..............................WW.WW...WW...WW...........................RR......RR......RR........RR...RR...RR.............RR.....RR............................",
+            ".....WWWWWWWWWWWW.............WW.WWWWWWWWWWWW...................................RR................RR...RR...RR............RR......RR............................",
+            ".....WWWWWWWWWWWW.............WW.WWWWWWWWWWWW...................................RR.................RR..RR..RR.............RR......RR............................",
+            ".....WW........WW.............WW.WW...WW...WW...................................RR.................RR..RR..RR............RR.......RR............................",
+            ".....WWWWWWWWWWWW.............WW.WW...WW...WW...................................RR.....................RR...............RR........RR............................",
+            ".....WWWWWWWWWWWW.............WW.WW...WW..WWW................................RRRRR.............RRRRRRRRRRRRRRRRRR......RR.........RR............................",
+            ".....WW........WW...........WWWW.WW...WW.WWW....................................................................................................................",
+            ".....WWWWWWWWWWWW..........WW..WWW..............................................................................................................................",
+            ".....WWWWWWWWWWWW..........WW...WWWWWWWWWWWWWW......................................R..R..................................R.....................................",
+            ".....WW........WW................WWWWWWWWWWWWW......................................R..R..................................R.....................................",
+            "....................................................................................R.R.........................................................................",
+            "...........W........................W...............................................R.R....RRR...RR.R..RR...RRRR...RRR....R.....................................",
+            "...........W........................W...............................................RR....R...R.R..R..R..R..R...R.R...R...R.....................................",
+            "...........W......WWW...WWW...WWW...W...............................................R.R...R...R..RR....RRR..R...R.RRRRR...R.....................................",
+            "...........W.....W...W.W.........W..W...............................................R.R...R...R.R.....R..R..R...R.R.......R.....................................",
+            "...........W.....W...W.W......WWWW..W...............................................R..R..R...R..RRR..R..R..R...R.R...R...R.....................................",
+            "...........W.....W...W.W.....W...W..W...............................................R..R...RRR..R...R..RR.R.R...R..RRR....R.....................................",
+            "...........WWWWW..WWW...WWW...WWWWW.W............................................................RRR............................................................",
+            "................................................................................................................................................................"
+          ]
+        },
+        "local-line": {
+          "content": {
+            "type": "普通",
+            "typeEn": "Local",
+            "line": ["湘南新宿ライン", "宇都宮線直通"]
+          },
+          "seconds": null,
+          "source": ["front-ueno", "front-e56"],
+          "composed": "ライン and 線直通 dot by dot from the Ueno photo, the other characters from a 16 dot screen face with the same stroke width; red as on set E-56.",
+          "zones": [
+            {
+              "rect": [0, 0, 48, 32],
+              "color": "14a05a"
+            }
+          ],
+          "dots": [
+            "...................................................RR...RR.................RR............RR........RRR.........RR...............................................",
+            "....................................................RR..RR..RRRRRR.........RR............RR...RRRRRR...........RR...............................RR..............",
+            "......WW.......WW...........WW.......................RR.RR..RR..RR..RRRRRRRRRRRRRRRR..RRRRRRRRRR........RRRRRRRRRRRRRRRR....RRRRRRRR...........RRR..RR..........",
+            ".......WW.....WW............WWW..WWWWWWWWWWW..........RRRRRRRR..RR.........RR..........RR..RR.RR........RR............RR....RRRRRRRR..........RRR...RRR.........",
+            "........WW...WW..............WWW.WWWWWWWWWWW......RR....RR..RR..RR.........RR...........RRRR..RR........RR.RR.........RR.....................RRR.....RR.........",
+            "...WWWWWWWWWWWWWWWWW..........WW....WW..WWW........RR...RR..RRRRRR...RRRRRRRRRRRRRR...RRRRRRRRRRRRRRRR.....RR.RRRRRRRRR....RRRRRRRRRR.......RRR......RRR.....RR.",
+            "...WWWWWWWWWWWWWWWWW.................WWWWW..........RR.RRRR.RR..RR...RR.RR....RR.RR...........RR..RR......RR.....RR........RRRRRRRRRR......RRRR.......RR.....RR.",
+            ".........WW.WW........................WWW..............RRRR.RR..RR...RR..RR..RR..RR......RR...RR..RR......RR....RR.................RR....RRRRR..............RRR.",
+            "....WW...WW.WW...WW..............WWWWWWWWWWWW..........RRRRRRR..RR...RR.RRRRRRRR.RR...RRRRRRRRRR..RR.....RRR..RRRRRRRRR............RR..RRRRRRR..............RR..",
+            ".....WW..WW.WW..WW...............WWWWWWWWWWWW.......RRRRRRRRRRRRRR...RR....RR....RR......RR...RR..RR....RRRR..RR.....RR...........RRR..RRR..RR.............RRR..",
+            "......WW.WW.WW.WW................WW...WW...WW.......RRRRRR..RR..RR...RR....RR....RR.....RRR...RR..RR......RR..RR.....RR...........RR........RR............RRR...",
+            "..WWWWWWWWWWWWWWWWWWW......WWWWW.WWWWWWWWWWWW......RR.RRRR..RR..RR...RR.RRRRRRRR.RR.....RRRR..RR..RR......RR..RRRRRRRRR..........RRR........RR.........RRRRR....",
+            "..WWWWWWWWWWWWWWWWWWW......WWWWW.WWWWWWWWWWWW......RR...RR..RR..RR...RR....RR....RR....RRRRRRRR...RR......RR..RR.....RR........RRRR.........RR......RRRRRR......",
+            "..............................WW.WW...WW...WW.....RR....RR..RR..RR...RR....RR....RR...RR.RR..RR...RR......RR..RR.....RR......RRRRR..........RR......RRRR........",
+            ".....WWWWWWWWWWWW.............WW.WWWWWWWWWWWW.....RR....RR..RRRRRR...RR....RR..RRRR......RR..RR...RR......RR..RRRRRRRRR......RRR............RR..................",
+            ".....WWWWWWWWWWWW.............WW.WWWWWWWWWWWW...................................................................................................................",
+            ".....WW........WW.............WW.WW...WW...WW............RR.............RR...................RR.....................................RR..........................",
+            ".....WWWWWWWWWWWW.............WW.WW...WW...WW............RR.............RR..RRRRRRRR.........RR.............RR......RR..............RR..............RRRRRRRR....",
+            ".....WWWWWWWWWWWW.............WW.WW...WW..WWW.....RRRRRRRRRRRRRRRR...RRRRRRRRRRR..RR..RRRRRRRRRRRRRRRR.....RR....RRRRRRRR.....RRRRRRRRRRRRRR...RR.....R...R.....",
+            ".....WW........WW...........WWWW.WW...WW.WWW......RR............RR......RR.RR.RR..RR..RR............RR....RR..R..RR....RR...........RR..........RR.....R.R......",
+            ".....WWWWWWWWWWWW..........WW..WWW................RR............RR......RRRR..RR.RR...RR............RR...RR..RR..RR....RR...........RR...........R......R.......",
+            ".....WWWWWWWWWWWW..........WW...WWWWWWWWWWWWWW.......RRRRRRRRRR.....RRRRRRRRRRRR.RR......RRRRRRRRRR.......RRRR...RRRRRRRR........RRRRRRRRR..........RRRRRRRRRR..",
+            ".....WW........WW................WWWWWWWWWWWWW...........RR.............RR....RRRR.......RR......RR........RR....RR....RR....RR..RR.....RR..........RR..RR..RR..",
+            ".........................................................RR............RR.....RR.RR......RR......RR.......RR..R..RR....RR....RR..RRRRRRRRR.....RRRR.RRRRRRRRRR..",
+            "...........W........................W....................RR...........RRRRRRR.RR.RR......RRRRRRRRRR......RRRRRRR.RRRRRRRR....RR..RR.....RR.......RR.RR..RR..RR..",
+            "...........W........................W.............RRRRRRRRRRRRRRRR...RRR...RR.RR..RR.........RR..........RRRRR.R....RR...R...RR..RR.....RR.......RR.RR..RR..RR..",
+            "...........W......WWW...WWW...WWW...W....................RR.........RRRR...RR.RR..RR........RR..............RR...RRRRRR.R....RR..RRRRRRRRR.......RR.RRRRRRRRRR..",
+            "...........W.....W...W.W.........W..W....................RR...........RRRRRRR.RR..RR....RRRRRRRRRRRR......R.RR.R...RRRRR.....RR..RR.....RR.......RR.RR..RR..RR..",
+            "...........W.....W...W.W......WWWW..W....................RR...........RR...RR.RRRRR.....RR........RR......R.RR.R...RRR.R.....RR..RR.....RR.......RR.RR..RR..RR..",
+            "...........W.....W...W.W.....W...W..W....................RR...........RR...RR.RR........RR........RR.....RR.RR....R.RR.R.....RR..RRRRRRRRR.......RR.RR..RR.RRR..",
+            "...........WWWWW..WWW...WWW...WWWWW.W..................RRRR...........RRRRRRR.RR........RRRRRRRRRRRR.....R..RR...R..RR..R....RR.................RR.R............",
+            "............................................................................................................RR..R..RR....R...RRRRRRRRRRRRRRR...RR...RRRRRRRRRRR."
+          ]
+        }
+      }
+    },
+    "trainNumber": {
+      "nodes": ["sign_number_front"],
+      "material": "train_number",
+      "kind": "led",
+      "dots": [64, 16],
+      "dotPx": 14,
+      "counted": "Five characters of 11 x 16 dots with a pitch of 12, measured on 2840Y.",
+      "default": "2548y",
+      "rotation": ["2548y"],
+      "rotationNote": "Fixed.",
+      "frames": {
+        "2548y": {
+          "content": {
+            "number": "2548Y"
+          },
+          "seconds": null,
+          "source": ["front-e56", "set-u626"],
+          "composed": "2, 4, 8 and Y follow 2840Y; 5 is drawn in the same hand.",
+          "dots": [
+            "....WWWWW.....WWWWWWWWWW........WW......WWWWW.....WW.......WW...",
+            "...WWWWWWW....WWWWWWWWWW.......WWW.....WWWWWWW....WW.......WW...",
+            "..WWW...WWW...WW..............WWWW....WWW...WWW....WW.....WW....",
+            ".WWW.....WWW..WW..............WWWW....WW.....WW....WWW...WWW....",
+            ".WW.......WW..WW.............WW.WW....WW.....WW.....WW...WW.....",
+            "..........WW..WWWWWWW.......WWW.WW....WWW...WWW......WW.WW......",
+            ".........WWW..WWWWWWWW......WW..WW.....WWWWWWW.......WWWWW......",
+            "........WWW...WWW...WWW....WW...WW.....WWWWWWW........WWW.......",
+            ".......WWW...........WWW..WWW...WW....WWW...WWW.......WWW.......",
+            "......WWW.............WW..WW....WW...WWW.....WWW......WW........",
+            ".....WWW..............WW.WW.....WW...WW.......WW......WW........",
+            "....WWW......WW.......WW.WWWWWWWWWWW.WW.......WW......WW........",
+            "...WWW.......WWW.....WWW.WWWWWWWWWWW.WWW.....WWW......WW........",
+            "..WWW.........WWW...WWW.........WW....WWW...WWW.......WW........",
+            ".WWWWWWWWWWW...WWWWWWW..........WW.....WWWWWWW........WW........",
+            ".WWWWWWWWWWW....WWWWW...........WW......WWWWW.........WW........"
+          ]
+        }
+      }
+    },
+    "side": {
+      "nodes": ["sign_dest_side_L", "sign_dest_side_R"],
+      "material": "side_led",
+      "kind": "led",
+      "dots": [128, 32],
+      "dotPx": 10,
+      "counted": "128 x 32, read dot by dot on the photo of 2015.",
+      "zones": {
+        "route": [0, 0, 48, 16],
+        "type": [0, 16, 48, 16],
+        "destination": [48, 0, 80, 16],
+        "lower line": [48, 16, 80, 16]
+      },
+      "default": "koganei-next",
+      "rotation": ["koganei-next", "line"],
+      "rotationNote": "Both states are in one photo of the same train; dwell time not found.",
+      "frames": {
+        "koganei-next": {
+          "content": {
+            "type": "普通",
+            "destination": "小金井",
+            "route": "新宿経由",
+            "next": "恵比寿"
+          },
+          "seconds": null,
+          "source": ["side-shonan"],
+          "composed": "新宿経由, 行 and 次は恵比寿 dot by dot from the photo; 普通 and 小金井 in the same stroke width.",
+          "zones": [
+            {
+              "rect": [0, 0, 48, 32],
+              "color": "0f8a58"
+            }
+          ],
+          "dots": [
+            "..........................................................RR...................RR................RR....RR.......................",
+            "...W.............W.........W.............W................RR..................RRRR...............RR....RR.......................",
+            "...W......W......W........W..WWWWWW......W................RR.................RR..RR..............RR....RR.......................",
+            ".WWWWW.WWW..WWWWWWWWWWW..W........W......W...........RR...RR...RR...........RR....RR..........RRRRRRRRRRRRRR....................",
+            "..W.W..W....W.W.......W.W...W.W..W.......W...........RR...RR...RR..........RR......RR............RR....RR...........R...........",
+            "..W.W..W....W.W.......W..W.W..W.W...WWWWWWWWWWW......RR...RR....RR........RR........RR...........RR....RR..........R...RRRRR....",
+            ".WWWWW.WWWW..W.WWWWWWWW...W....W....W....W....W......RR...RR....RR......RRR.RRRRRRRR.RRR.........RR....RR.........R.............",
+            "...W...W.W..WW....W......W..W.W.W...W....W....W.....RR....RR....RR.............RR................RR....RR............R..........",
+            ".WWWWW.W.W...W.WWWWWWW..WWWWWW.W.WW.W....W....W.....RR....RR.....RR............RR............RRRRRRRRRRRRRRRR.......R.RRRRRRR...",
+            "...W...W.W...W.W.....W....W.W..W....WWWWWWWWWWW.....RR....RR.....RR......RRRRRRRRRRRRRR..........RR....RR..........RR.....R.....",
+            "..WWW..W.W...W.W.....W..W.WW.WWWWW..W....W....W....RR.....RR.....RR............RR................RR....RR.........R.R.....R.....",
+            "..WW.W.W.W...W.WWWWWWW..W.W.W..W....W....W....W...........RR...............RR..RR..RR...........RR.....RR...........R.....R.....",
+            ".W.W...W.W...W.W.....W..W.W....W....W....W....W...........RR................RR.RR..RR...........RR.....RR...........R.....R.....",
+            "...W..W..W...W.W.....W..W.W....W....WWWWWWWWWWW...........RR................RR.RR.RR...........RR......RR...........R.....R.....",
+            "...W.W...W...W.WWWWWWW....W.WWWWWWW.W.........W.........RRRR............RRRRRRRRRRRRRRRR......RR.......RR...........R...RRR.....",
+            "................................................................................................................................",
+            ".........WW....WW...........WW.........................................................G...............................G........",
+            "..........WW..WW.............WW.WWWWWWWWW..............................................G......G...G......G.............G.....G..",
+            "......WWWWWWWWWWWWWW..........WW......WW................G.......................GGGGGGGGGGGGGGG...G......G.......GGGGGGGGGGGGG..",
+            "..........WW..WW...................WWWW...........G.....G.................G.......G....G..........G......G.............G........",
+            ".......WW.WW..WW.WW.................WW.............G....G.........G.......G.......GGGGGGGGGGG.....G......G....G...GGGGGGGGGGG...",
+            "........WWWW..WWWW..............WWWWWWWWWW..........G..GGGGGGGG....G.G....GGGG....GG...G....G.....G......G...G.........G........",
+            ".....WWWWWWWWWWWWWWWW...........WW..WW..WW.............G..G..G.....G..GGGGG.......G....G....G.....GGGGG..G.GG.........G.......G.",
+            "...........................WWWW.WWWWWWWWWW..........G.G...G.G......G......G.......GGGGGGGGGGG.....G......GG.....GGGGGGGGGGGGGGG.",
+            "........WWWWWWWWWW...........WW.WW..WW..WW..........G.....G.......GG......G.......G....G....G.....G......G............G....G....",
+            "........WW......WW...........WW.WWWWWWWWWW..........G.....G.......G.......G.......G....G....G.....G.....GG...........G.....G..G.",
+            "........WW......WW...........WW.WW..WW..WW..........G....G.G......G.......G.......GGGGGGGGGGG.....G......G......GGGGGGGGGGGGGGG.",
+            "........WWWWWWWWWW...........WW.WW..WW..WW........GG.....G.G......G.G..GGGGG..........G...........G......G....G.....G.G....G....",
+            "........WW......WW...........WW.WW..WWWWWW.........G....G...G.....G.G.G...G.G.......G..G.....G....G......G....G....G...G...G....",
+            "........WW......WW..........WWWWW..................G...G.....G....GG...G..G..G...G..G...G..G..G...G..GG..G....G...G....G...G....",
+            "........WWWWWWWWWW.........WW...WWWWWWWWWWW..........GG.......G....G....GGG..G...G..G......G..G...GGG....G....G..G.........G....",
+            "................................................................................G...GGGGGGGG....GG........GGGGG.G.......GGGG...."
+          ]
+        },
+        "line": {
+          "content": {
+            "type": "普通",
+            "route": "新宿経由",
+            "line": ["湘南新宿ライン", "宇都宮線直通"]
+          },
+          "seconds": null,
+          "source": ["side-shonan"],
+          "composed": "All dots from the photo except 普通.",
+          "zones": [
+            {
+              "rect": [0, 0, 48, 32],
+              "color": "0f8a58"
+            }
+          ],
+          "dots": [
+            "................................................................................................................................",
+            "...W.............W.........W.............W.......R.....R.............R..........R...............R...............................",
+            "...W......W......W........W..WWWWWW......W........R....R..RRRR.......R..........R......RR.......R....................R..........",
+            ".WWWWW.WWW..WWWWWWWWWWW..W........W......W.........R.RRRRRR..R.RRRRRRRRRRRRR.RRRRRR.RRR....RRRRRRRRRRRR..RRRRR.......R..RR......",
+            "..W.W..W....W.W.......W.W...W.W..W.......W.......R.....R..R..R.......R.........R.R..R......R..........R.............R.....R.....",
+            "..W.W..W....W.W.......W..W.W..W.W...WWWWWWWWWWW...R....R..R..R..RRRRRRRRRRR....R.R..R......R.R.RRRRRRRR.............R.....R...R.",
+            ".WWWWW.WWWW..W.WWWWWWWW...W....W....W....W....W....R...R..RRRR..R..R...R..R..RRRRRR.RRRRRR...R...RR.....RRRRRRR....R..........R.",
+            "...W...W.W..WW....W......W..W.W.W...W....W....W.......RRR.R..R..R...R.R...R.....R...R..R....RR.RRRRRRR........R...RR..........R.",
+            ".WWWWW.W.W...W.WWWWWWW..WWWWWW.W.WW.W....W....W...R...RR.RR..R..R.RRRRRRR.R.....R...R..R....RR.R.....R........R..R.R..........R.",
+            "...W...W.W...W.W.....W....W.W..W....WWWWWWWWWWW...R..R.R..RRRR..R....R....R..RRRRRR.R..R...RRR.R.....R........R.R..R.........R..",
+            "..WWW..W.W...W.W.....W..W.WW.WWWWW..W....W....W...R..R.R..R..R..R....R....R.....R...R..R...R.RRRRRRRRR........R....R.........R..",
+            "..WW.W.W.W...W.WWWWWWW..W.W.W..W....W....W....W..R..R..R..R..R..R.RRRRRRR.R....RRR..R..R.....R.R.....R.......R.....R........R...",
+            ".W.W...W.W...W.W.....W..W.W....W....W....W....W..R.....R..R..R..R....R....R...R.R.R.R..R.....R.R.....R.......R.....R.......R....",
+            "...W..W..W...W.W.....W..W.W....W....WWWWWWWWWWW..R.....R..RRRR..R....R....R..R..R..R...R.....R.RRRRRRR......R......R....RRR.....",
+            "...W.W...W...W.WWWWWWW....W.WWWWWWW.W.........W........R..R..R..R....R..RRR.....R.R....R.....R.R.....R....RR.......R............",
+            "................................................................................................................................",
+            ".........WW....WW...........WW..................................................................................................",
+            "..........WW..WW.............WW.WWWWWWWWW..............R.........R...............R.........R....R...........R.......R..RRRRRRR..",
+            "......WWWWWWWWWWWWWW..........WW......WW...............R........RR....RRRR.......R.........R....R...........R........R.......R..",
+            "..........WW..WW...................WWWW...........RRRRRRRRRRR..RRRRRR.R..R..RRRRRRRRRRR...R...RRRRRR...RRRRRRRRRRR...R...RR.R...",
+            ".......WW.WW..WW.WW.................WW............R.........R....R..R.R..R..R.....RR..R..R..R.R...RR........R..............R....",
+            "........WWWW..WWWW..............WWWWWWWWWW........R.........R.RRRRRRR.R..R..R.RRRRRRR.R...R.R.RRRRRR...R.RRRRRRRR......RRRRRRR..",
+            ".....WWWWWWWWWWWWWWWW...........WW..WW..WW..........RRRRRRR......R.R..R.R.....R.....R......R..R....R...R.R......R......R..R..R..",
+            "...........................WWWW.WWWWWWWWWW.............R.........RR...R..R....R.....R.....R.R.RRRRRR...R.RRRRRRRR..RRR.RRRRRRR..",
+            "........WWWWWWWWWW...........WW.WW..WW..WW.............R.......RRRRRR.R...R...RRRRRRR....RRRRR...R.....R.R......R....R.R..R..R..",
+            "........WW......WW...........WW.WWWWWWWWWW........RRRRRRRRRRR..RRR..R.R...R......RR........R.RRR.RR.R..RRRRRRRRRR....R.RRRRRRR..",
+            "........WW......WW...........WW.WW..WW..WW.............R......RRR.RRR.R...R..RRRRRRRRR...R.RRR.RRRRR...R.R......R....R.R..R..R..",
+            "........WWWWWWWWWW...........WW.WW..WW..WW.............R........RRRRR.R.RR...R.......R...R.R.R.RRRRR...R.RRRRRRRR....R.R..R..R..",
+            "........WW......WW...........WW.WW..WWWWWW.............R........R...R.R......R.......R...R.R...R.R.R...R.R......R....R.R..R.RR..",
+            "........WW......WW..........WWWWW......................R........R...R.R......RRRRRRRRR.....R.RR.RR..RR.R............R.R.........",
+            "........WWWWWWWWWW.........WW...WWWWWWWWWWW..........RRR........RRRRR.R......R.......R.....R....RR.....RRRRRRRRRRR.R...RRRRRRRR.",
+            "................................................................................................................................"
+          ]
+        }
+      }
+    },
+    "door": {
+      "nodes": ["saloon_lcd_door"],
+      "material": "door_led",
+      "kind": "led",
+      "dots": [96, 32],
+      "dotPx": 10,
+      "counted": "Two lines of 16 dots, six characters wide, counted on the photo.",
+      "default": "next",
+      "rotation": ["next", "this-train"],
+      "rotationNote": "The lower line runs from right to left; speed not found.",
+      "frames": {
+        "next": {
+          "content": {
+            "destination": "小金井",
+            "next": "恵比寿"
+          },
+          "seconds": null,
+          "source": ["door-led"],
+          "composed": "Layout and colours of the photo with the destination and next stop of 2548Y.",
+          "dots": [
+            "...............O...............................O............................O.....O.............",
+            "...............O..............................O.O...........................O.....O.............",
+            "...............O.............................O...O..........................O.....O.............",
+            "..........O....O....O.......................O.....O......................OOOOOOOOOOOOO..........",
+            "..........O....O....O......................O.......O........................O.....O.............",
+            "..........O....O.....O....................O.........O.......................O.....O.............",
+            "..........O....O.....O..................OO..OOOOOOO..OO.....................O.....O.............",
+            ".........O.....O.....O.........................O............................O.....O.............",
+            ".........O.....O......O........................O........................OOOOOOOOOOOOOOO.........",
+            ".........O.....O......O..................OOOOOOOOOOOOO......................O.....O.............",
+            "........O......O......O........................O............................O.....O.............",
+            "...............O...........................O...O...O.......................O......O.............",
+            "...............O............................O..O...O.......................O......O.............",
+            "...............O............................O..O..O.......................O.......O.............",
+            ".............OOO........................OOOOOOOOOOOOOOO..................O........O.............",
+            "................................................................................................",
+            ".......L...............................................L..........L......L............L.........",
+            ".L.....L..........L........L....................LLLLLLLLLLLLLLL...L......L............L.........",
+            "..L....L..........L........L...........................L..........L......L.......LLLLLLLLLLLLL..",
+            "...L..LLLLLLLLL..L....LLLLLLLL....................LLLLLLLLLLL.....L......L............L.........",
+            "......L..L....L..L.........L......................L....L....L.....L......L....L...LLLLLLLLLLL...",
+            ".....L...L...L...L.........L......................L....L....L.....LLLLL..L..LL........L.........",
+            ".....L...L..L....L.........L......................LLLLLLLLLLL.....L......LLL....LLLLLLLLLLLLLLL.",
+            ".........L.......L.........L......................L....L....L.....L......L...........L......L...",
+            "........L.L......L.........L......................L....L....L.....L......L...........L......L...",
+            "...L....L.L......L.........L......................LLLLLLLLLLL.....L......L.......LLLLLLLLLLLLLL.",
+            "..L....L...L.....L.....LLLLL............................L.........L......L..........L.......L...",
+            ".L.....L...L.....L....L....LL.......................L....L........L......L.........L..L.....L...",
+            "L.....L.....L.....L...L....L.L...................L..L......L.L....L..LL..L....L...L....L....L...",
+            ".....L.......L....L....LLLL......................L..L......L..L...LLL....L....L.LL..........L...",
+            "....L.........L.................................L....LLLLLLL..L.LLL.......LLLLL...........LLL...",
+            "................................................................................................"
+          ]
+        },
+        "this-train": {
+          "content": {
+            "destination": "小金井",
+            "scroll": "この電車は、湘南新宿ライン宇都宮線直通、普通、小金井行きです。"
+          },
+          "seconds": null,
+          "source": ["door-led"],
+          "composed": "First six characters of the running text.",
+          "dots": [
+            "...............O...............................O............................O.....O.............",
+            "...............O..............................O.O...........................O.....O.............",
+            "...............O.............................O...O..........................O.....O.............",
+            "..........O....O....O.......................O.....O......................OOOOOOOOOOOOO..........",
+            "..........O....O....O......................O.......O........................O.....O.............",
+            "..........O....O.....O....................O.........O.......................O.....O.............",
+            "..........O....O.....O..................OO..OOOOOOO..OO.....................O.....O.............",
+            ".........O.....O.....O.........................O............................O.....O.............",
+            ".........O.....O......O........................O........................OOOOOOOOOOOOOOO.........",
+            ".........O.....O......O..................OOOOOOOOOOOOO......................O.....O.............",
+            "........O......O......O........................O............................O.....O.............",
+            "...............O...........................O...O...O.......................O......O.............",
+            "...............O............................O..O...O.......................O......O.............",
+            "...............O............................O..O..O.......................O.......O.............",
+            ".............OOO........................OOOOOOOOOOOOOOO..................O........O.............",
+            "................................................................................................",
+            ".................................LLLLLLLLLLLLL.........L........................................",
+            ".......................................L...............L..........L........L....................",
+            "....LLLLLLLL.........LLLLL......LLLLLLLLLLLLLLL..LLLLLLLLLLLLL....L........L....................",
+            "...................LL.L...LL....L......L......L........L.........L....LLLLLLLL..................",
+            "..................L...L.....L...L.LLLL.L.LLLL.L........L.........L.........L....................",
+            ".................L....L.....L..........L..........LLLLLLLLLLL....L.........L....................",
+            ".................L....L......L....LLLL.L.LLLL.....L....L....L....L.........L....................",
+            "................L....L.......L....................LLLLLLLLLLL....L.........L....................",
+            "...L............L....L.......L....LLLLLLLLLLL.....L....L....L....L.........L....................",
+            "..L.............L....L.......L....L....L....L.....LLLLLLLLLLL....L.........L....................",
+            "..L.............L...L.......L.....LLLLLLLLLLL..........L.........L.....LLLLL....................",
+            "..L..............L..L.......L.....L....L....L..........L.........L....L....LL...................",
+            "...L..............LL......LL......LLLLLLLLLLL.L.LLLLLLLLLLLLLLL...L...L....L.L..L...............",
+            "....LLLLLLLLL...........LL.............L......L........L..........L....LLLL......L..............",
+            ".......................................LLLLLLLL........L..........................L.............",
+            "................................................................................................"
+          ]
+        }
+      }
+    },
+    "cabLeft": {
+      "nodes": ["cab_mfd_left"],
+      "material": "speed",
+      "kind": "lcd",
+      "canvas": [1280, 960],
+      "default": "gauges",
+      "rotation": ["gauges"],
+      "rotationNote": "",
+      "frames": {
+        "gauges": {
+          "content": {
+            "speed": "0",
+            "note": "Standing at a station."
+          },
+          "seconds": null,
+          "source": ["cab"],
+          "art": "speed"
+        }
+      }
+    },
+    "cabCentre": {
+      "nodes": ["cab_mfd_right"],
+      "material": "monitor",
+      "kind": "lcd",
+      "canvas": [1280, 960],
+      "default": "conductor",
+      "rotation": ["conductor"],
+      "rotationNote": "",
+      "frames": {
+        "conductor": {
+          "content": {
+            "page": "車掌情報",
+            "clock": "17:26:40"
+          },
+          "seconds": null,
+          "source": ["cab"],
+          "composed": "Photographed on a 5-car set; drawn for ten cars with the clock of 2548Y at Ōsaki.",
+          "elements": [
+            {
+              "t": "rect",
+              "box": [0, 0, 1280, 960],
+              "color": "06070c"
+            },
+            {
+              "t": "rect",
+              "box": [0, 127, 1280, 278],
+              "color": "33437a"
+            },
+            {
+              "t": "rect",
+              "box": [0, 744, 1280, 86],
+              "color": "2b3a6a"
+            },
+            {
+              "t": "rect",
+              "box": [259, 40, 89, 78],
+              "color": "dfe6f4"
+            },
+            {
+              "t": "rect",
+              "box": [264, 46, 84, 73],
+              "color": "121d4a"
+            },
+            {
+              "t": "rect",
+              "box": [264, 46, 78, 67],
+              "color": "1c2c6c"
+            },
+            {
+              "t": "text",
+              "s": "運行",
+              "box": [270.8, 52.5, 56.6, 22.9],
+              "font": "jpm",
+              "color": "4fe0a8"
+            },
+            {
+              "t": "text",
+              "s": "情報",
+              "box": [270.8, 83.5, 56.6, 22.9],
+              "font": "jpm",
+              "color": "4fe0a8"
+            },
+            {
+              "t": "rect",
+              "box": [1196, 27, 84, 84],
+              "color": "dfe6f4"
+            },
+            {
+              "t": "rect",
+              "box": [1202, 32, 78, 78],
+              "color": "121d4a"
+            },
+            {
+              "t": "rect",
+              "box": [1202, 32, 73, 73],
+              "color": "1c2c6c"
+            },
+            {
+              "t": "text",
+              "s": "初期",
+              "box": [1208.6, 39.1, 56.6, 25.6],
+              "font": "jpm",
+              "color": "eef3fb"
+            },
+            {
+              "t": "text",
+              "s": "選択",
+              "box": [1208.6, 72.8, 56.6, 25.6],
+              "font": "jpm",
+              "color": "eef3fb"
+            },
+            {
+              "t": "text",
+              "s": "17:26:40",
+              "box": [390.7, 26.9, 223.7, 26.9],
+              "font": "enr",
+              "color": "f2f5ff"
+            },
+            {
+              "t": "text",
+              "s": "0km/h",
+              "box": [530.9, 62.0, 83.5, 22.9],
+              "font": "enr",
+              "color": "f2f5ff"
+            },
+            {
+              "t": "text",
+              "s": "km",
+              "box": [584.8, 94.3, 26.9, 18.9],
+              "font": "enr",
+              "color": "f2f5ff"
+            },
+            {
+              "t": "rect",
+              "box": [531, 104, 22, 3],
+              "color": "f2f5ff"
+            },
+            {
+              "t": "rect",
+              "box": [808, 32, 283, 20],
+              "color": "1b2850"
+            },
+            {
+              "t": "rect",
+              "box": [808, 57, 283, 20],
+              "color": "1b2850"
+            },
+            {
+              "t": "rect",
+              "box": [808, 81, 283, 20],
+              "color": "1b2850"
+            },
+            {
+              "t": "text",
+              "s": "車掌情報",
+              "box": [161.7, 132.0, 215.6, 26.9],
+              "font": "jpm",
+              "color": "4fe0a8"
+            },
+            {
+              "t": "text",
+              "s": "無線 02ch",
+              "box": [831.3, 130.7, 145.5, 22.9],
+              "font": "jpm",
+              "color": "e6ecf6"
+            },
+            {
+              "t": "text",
+              "s": "外気温",
+              "box": [1013.2, 130.7, 88.9, 22.9],
+              "font": "jpm",
+              "color": "e6ecf6"
+            },
+            {
+              "t": "text",
+              "s": "34.4℃",
+              "box": [1134.5, 130.7, 134.7, 22.9],
+              "font": "jpm",
+              "color": "e6ecf6"
+            },
+            {
+              "t": "rect",
+              "box": [379, 167, 16, 30],
+              "color": "e6ecf6"
+            },
+            {
+              "t": "rect",
+              "box": [381, 170, 11, 24],
+              "color": "33437a"
+            },
+            {
+              "t": "text",
+              "s": "閉",
+              "box": [424.4, 169.8, 22.9, 22.9],
+              "font": "jpm",
+              "color": "e6ecf6"
+            },
+            {
+              "t": "text",
+              "s": ":",
+              "box": [406.9, 175.2, 5.4, 14.8],
+              "font": "jpm",
+              "color": "e6ecf6"
+            },
+            {
+              "t": "rect",
+              "box": [468, 167, 16, 30],
+              "color": "e6ecf6"
+            },
+            {
+              "t": "rect",
+              "box": [470, 170, 11, 24],
+              "color": "f0b45c"
+            },
+            {
+              "t": "text",
+              "s": "開",
+              "box": [513.3, 169.8, 22.9, 22.9],
+              "font": "jpm",
+              "color": "e6ecf6"
+            },
+            {
+              "t": "text",
+              "s": ":",
+              "box": [495.8, 175.2, 5.4, 14.8],
+              "font": "jpm",
+              "color": "e6ecf6"
+            },
+            {
+              "t": "rect",
+              "box": [555, 167, 16, 30],
+              "color": "e6ecf6"
+            },
+            {
+              "t": "rect",
+              "box": [558, 170, 11, 24],
+              "color": "e0483c"
+            },
+            {
+              "t": "text",
+              "s": "故障",
+              "box": [600.9, 169.8, 53.9, 22.9],
+              "font": "jpm",
+              "color": "e6ecf6"
+            },
+            {
+              "t": "text",
+              "s": ":",
+              "box": [583.4, 175.2, 5.4, 14.8],
+              "font": "jpm",
+              "color": "e6ecf6"
+            },
+            {
+              "t": "rect",
+              "box": [676, 167, 16, 30],
+              "color": "e6ecf6"
+            },
+            {
+              "t": "rect",
+              "box": [679, 170, 11, 24],
+              "color": "4a2a50"
+            },
+            {
+              "t": "text",
+              "s": "ドアバックアップ中",
+              "box": [722.2, 169.8, 256.0, 22.9],
+              "font": "jpm",
+              "color": "e6ecf6"
+            },
+            {
+              "t": "text",
+              "s": ":",
+              "box": [704.7, 175.2, 5.4, 14.8],
+              "font": "jpm",
+              "color": "e6ecf6"
+            },
+            {
+              "t": "text",
+              "s": "【332側】",
+              "box": [48.5, 215.6, 94.3, 26.9],
+              "font": "jpm",
+              "color": "e6ecf6"
+            },
+            {
+              "t": "text",
+              "s": "【333側】",
+              "box": [51.2, 361.1, 94.3, 26.9],
+              "font": "jpm",
+              "color": "e6ecf6"
+            },
+            {
+              "t": "rect",
+              "box": [49, 323, 94, 32],
+              "color": "2f7fe0"
+            },
+            {
+              "t": "text",
+              "s": "運転台",
+              "box": [56.6, 328.8, 75.5, 21.6],
+              "font": "jpm",
+              "color": "e6ecf6"
+            },
+            {
+              "t": "rect",
+              "box": [485, 213, 43, 38],
+              "color": "e6ecf6"
+            },
+            {
+              "t": "rect",
+              "box": [488, 216, 11, 32],
+              "color": "2a3768"
+            },
+            {
+              "t": "rect",
+              "box": [501, 216, 11, 32],
+              "color": "2a3768"
+            },
+            {
+              "t": "rect",
+              "box": [515, 216, 11, 32],
+              "color": "2a3768"
+            },
+            {
+              "t": "rect",
+              "box": [485, 356, 43, 38],
+              "color": "e6ecf6"
+            },
+            {
+              "t": "rect",
+              "box": [488, 358, 11, 32],
+              "color": "2a3768"
+            },
+            {
+              "t": "rect",
+              "box": [501, 358, 11, 32],
+              "color": "2a3768"
+            },
+            {
+              "t": "rect",
+              "box": [515, 358, 11, 32],
+              "color": "2a3768"
+            },
+            {
+              "t": "round",
+              "box": [480, 286, 62, 32],
+              "radius": 8,
+              "color": "2f8fe8"
+            },
+            {
+              "t": "text",
+              "s": "1",
+              "box": [501.2, 291.0, 12.1, 20.2],
+              "font": "enr",
+              "color": "bfe0ff"
+            },
+            {
+              "t": "disc",
+              "at": [490, 325],
+              "d": 12,
+              "color": "5b6a9c"
+            },
+            {
+              "t": "disc",
+              "at": [528, 325],
+              "d": 12,
+              "color": "5b6a9c"
+            },
+            {
+              "t": "rect",
+              "box": [550, 213, 43, 38],
+              "color": "e6ecf6"
+            },
+            {
+              "t": "rect",
+              "box": [553, 216, 11, 32],
+              "color": "2a3768"
+            },
+            {
+              "t": "rect",
+              "box": [566, 216, 11, 32],
+              "color": "2a3768"
+            },
+            {
+              "t": "rect",
+              "box": [580, 216, 11, 32],
+              "color": "2a3768"
+            },
+            {
+              "t": "rect",
+              "box": [550, 356, 43, 38],
+              "color": "e6ecf6"
+            },
+            {
+              "t": "rect",
+              "box": [553, 358, 11, 32],
+              "color": "2a3768"
+            },
+            {
+              "t": "rect",
+              "box": [566, 358, 11, 32],
+              "color": "2a3768"
+            },
+            {
+              "t": "rect",
+              "box": [580, 358, 11, 32],
+              "color": "2a3768"
+            },
+            {
+              "t": "round",
+              "box": [545, 286, 62, 32],
+              "radius": 8,
+              "color": "2f8fe8"
+            },
+            {
+              "t": "text",
+              "s": "2",
+              "box": [566.4, 291.0, 12.1, 20.2],
+              "font": "enr",
+              "color": "bfe0ff"
+            },
+            {
+              "t": "disc",
+              "at": [556, 325],
+              "d": 12,
+              "color": "f2f5ff"
+            },
+            {
+              "t": "disc",
+              "at": [593, 325],
+              "d": 12,
+              "color": "f2f5ff"
+            },
+            {
+              "t": "rect",
+              "box": [615, 213, 43, 38],
+              "color": "e6ecf6"
+            },
+            {
+              "t": "rect",
+              "box": [618, 216, 11, 32],
+              "color": "2a3768"
+            },
+            {
+              "t": "rect",
+              "box": [632, 216, 11, 32],
+              "color": "2a3768"
+            },
+            {
+              "t": "rect",
+              "box": [645, 216, 11, 32],
+              "color": "2a3768"
+            },
+            {
+              "t": "rect",
+              "box": [615, 356, 43, 38],
+              "color": "e6ecf6"
+            },
+            {
+              "t": "rect",
+              "box": [618, 358, 11, 32],
+              "color": "2a3768"
+            },
+            {
+              "t": "rect",
+              "box": [632, 358, 11, 32],
+              "color": "2a3768"
+            },
+            {
+              "t": "rect",
+              "box": [645, 358, 11, 32],
+              "color": "2a3768"
+            },
+            {
+              "t": "round",
+              "box": [610, 286, 62, 32],
+              "radius": 8,
+              "color": "2f8fe8"
+            },
+            {
+              "t": "text",
+              "s": "3",
+              "box": [631.6, 291.0, 12.1, 20.2],
+              "font": "enr",
+              "color": "bfe0ff"
+            },
+            {
+              "t": "disc",
+              "at": [621, 325],
+              "d": 12,
+              "color": "f2f5ff"
+            },
+            {
+              "t": "disc",
+              "at": [659, 325],
+              "d": 12,
+              "color": "f2f5ff"
+            },
+            {
+              "t": "rect",
+              "box": [681, 213, 43, 38],
+              "color": "e6ecf6"
+            },
+            {
+              "t": "rect",
+              "box": [683, 216, 11, 32],
+              "color": "2a3768"
+            },
+            {
+              "t": "rect",
+              "box": [697, 216, 11, 32],
+              "color": "2a3768"
+            },
+            {
+              "t": "rect",
+              "box": [710, 216, 11, 32],
+              "color": "2a3768"
+            },
+            {
+              "t": "rect",
+              "box": [681, 356, 43, 38],
+              "color": "e6ecf6"
+            },
+            {
+              "t": "rect",
+              "box": [683, 358, 11, 32],
+              "color": "2a3768"
+            },
+            {
+              "t": "rect",
+              "box": [697, 358, 11, 32],
+              "color": "2a3768"
+            },
+            {
+              "t": "rect",
+              "box": [710, 358, 11, 32],
+              "color": "2a3768"
+            },
+            {
+              "t": "round",
+              "box": [675, 286, 62, 32],
+              "radius": 8,
+              "color": "2f8fe8"
+            },
+            {
+              "t": "text",
+              "s": "4",
+              "box": [696.9, 291.0, 12.1, 20.2],
+              "font": "enr",
+              "color": "bfe0ff"
+            },
+            {
+              "t": "disc",
+              "at": [686, 325],
+              "d": 12,
+              "color": "5b6a9c"
+            },
+            {
+              "t": "disc",
+              "at": [724, 325],
+              "d": 12,
+              "color": "5b6a9c"
+            },
+            {
+              "t": "rect",
+              "box": [746, 213, 43, 38],
+              "color": "e6ecf6"
+            },
+            {
+              "t": "rect",
+              "box": [749, 216, 11, 32],
+              "color": "2a3768"
+            },
+            {
+              "t": "rect",
+              "box": [762, 216, 11, 32],
+              "color": "2a3768"
+            },
+            {
+              "t": "rect",
+              "box": [776, 216, 11, 32],
+              "color": "2a3768"
+            },
+            {
+              "t": "rect",
+              "box": [746, 356, 43, 38],
+              "color": "e6ecf6"
+            },
+            {
+              "t": "rect",
+              "box": [749, 358, 11, 32],
+              "color": "2a3768"
+            },
+            {
+              "t": "rect",
+              "box": [762, 358, 11, 32],
+              "color": "2a3768"
+            },
+            {
+              "t": "rect",
+              "box": [776, 358, 11, 32],
+              "color": "2a3768"
+            },
+            {
+              "t": "round",
+              "box": [741, 286, 62, 32],
+              "radius": 8,
+              "color": "2f8fe8"
+            },
+            {
+              "t": "text",
+              "s": "5",
+              "box": [762.1, 291.0, 12.1, 20.2],
+              "font": "enr",
+              "color": "bfe0ff"
+            },
+            {
+              "t": "disc",
+              "at": [751, 325],
+              "d": 12,
+              "color": "5b6a9c"
+            },
+            {
+              "t": "disc",
+              "at": [789, 325],
+              "d": 12,
+              "color": "5b6a9c"
+            },
+            {
+              "t": "rect",
+              "box": [811, 213, 43, 38],
+              "color": "e6ecf6"
+            },
+            {
+              "t": "rect",
+              "box": [814, 216, 11, 32],
+              "color": "2a3768"
+            },
+            {
+              "t": "rect",
+              "box": [827, 216, 11, 32],
+              "color": "2a3768"
+            },
+            {
+              "t": "rect",
+              "box": [841, 216, 11, 32],
+              "color": "2a3768"
+            },
+            {
+              "t": "rect",
+              "box": [811, 356, 43, 38],
+              "color": "e6ecf6"
+            },
+            {
+              "t": "rect",
+              "box": [814, 358, 11, 32],
+              "color": "2a3768"
+            },
+            {
+              "t": "rect",
+              "box": [827, 358, 11, 32],
+              "color": "2a3768"
+            },
+            {
+              "t": "rect",
+              "box": [841, 358, 11, 32],
+              "color": "2a3768"
+            },
+            {
+              "t": "round",
+              "box": [806, 286, 62, 32],
+              "radius": 8,
+              "color": "2f8fe8"
+            },
+            {
+              "t": "text",
+              "s": "6",
+              "box": [827.3, 291.0, 12.1, 20.2],
+              "font": "enr",
+              "color": "bfe0ff"
+            },
+            {
+              "t": "disc",
+              "at": [817, 325],
+              "d": 12,
+              "color": "f2f5ff"
+            },
+            {
+              "t": "disc",
+              "at": [854, 325],
+              "d": 12,
+              "color": "f2f5ff"
+            },
+            {
+              "t": "rect",
+              "box": [876, 213, 43, 38],
+              "color": "e6ecf6"
+            },
+            {
+              "t": "rect",
+              "box": [879, 216, 11, 32],
+              "color": "2a3768"
+            },
+            {
+              "t": "rect",
+              "box": [892, 216, 11, 32],
+              "color": "2a3768"
+            },
+            {
+              "t": "rect",
+              "box": [906, 216, 11, 32],
+              "color": "2a3768"
+            },
+            {
+              "t": "rect",
+              "box": [876, 356, 43, 38],
+              "color": "e6ecf6"
+            },
+            {
+              "t": "rect",
+              "box": [879, 358, 11, 32],
+              "color": "2a3768"
+            },
+            {
+              "t": "rect",
+              "box": [892, 358, 11, 32],
+              "color": "2a3768"
+            },
+            {
+              "t": "rect",
+              "box": [906, 358, 11, 32],
+              "color": "2a3768"
+            },
+            {
+              "t": "round",
+              "box": [871, 286, 62, 32],
+              "radius": 8,
+              "color": "2f8fe8"
+            },
+            {
+              "t": "text",
+              "s": "7",
+              "box": [892.5, 291.0, 12.1, 20.2],
+              "font": "enr",
+              "color": "bfe0ff"
+            },
+            {
+              "t": "disc",
+              "at": [882, 325],
+              "d": 12,
+              "color": "f2f5ff"
+            },
+            {
+              "t": "disc",
+              "at": [919, 325],
+              "d": 12,
+              "color": "f2f5ff"
+            },
+            {
+              "t": "rect",
+              "box": [942, 213, 43, 38],
+              "color": "e6ecf6"
+            },
+            {
+              "t": "rect",
+              "box": [944, 216, 11, 32],
+              "color": "2a3768"
+            },
+            {
+              "t": "rect",
+              "box": [958, 216, 11, 32],
+              "color": "2a3768"
+            },
+            {
+              "t": "rect",
+              "box": [971, 216, 11, 32],
+              "color": "2a3768"
+            },
+            {
+              "t": "rect",
+              "box": [942, 356, 43, 38],
+              "color": "e6ecf6"
+            },
+            {
+              "t": "rect",
+              "box": [944, 358, 11, 32],
+              "color": "2a3768"
+            },
+            {
+              "t": "rect",
+              "box": [958, 358, 11, 32],
+              "color": "2a3768"
+            },
+            {
+              "t": "rect",
+              "box": [971, 358, 11, 32],
+              "color": "2a3768"
+            },
+            {
+              "t": "round",
+              "box": [936, 286, 62, 32],
+              "radius": 8,
+              "color": "2f8fe8"
+            },
+            {
+              "t": "text",
+              "s": "8",
+              "box": [957.7, 291.0, 12.1, 20.2],
+              "font": "enr",
+              "color": "bfe0ff"
+            },
+            {
+              "t": "disc",
+              "at": [947, 325],
+              "d": 12,
+              "color": "f2f5ff"
+            },
+            {
+              "t": "disc",
+              "at": [985, 325],
+              "d": 12,
+              "color": "f2f5ff"
+            },
+            {
+              "t": "rect",
+              "box": [1007, 213, 43, 38],
+              "color": "e6ecf6"
+            },
+            {
+              "t": "rect",
+              "box": [1009, 216, 11, 32],
+              "color": "2a3768"
+            },
+            {
+              "t": "rect",
+              "box": [1023, 216, 11, 32],
+              "color": "2a3768"
+            },
+            {
+              "t": "rect",
+              "box": [1036, 216, 11, 32],
+              "color": "2a3768"
+            },
+            {
+              "t": "rect",
+              "box": [1007, 356, 43, 38],
+              "color": "e6ecf6"
+            },
+            {
+              "t": "rect",
+              "box": [1009, 358, 11, 32],
+              "color": "2a3768"
+            },
+            {
+              "t": "rect",
+              "box": [1023, 358, 11, 32],
+              "color": "2a3768"
+            },
+            {
+              "t": "rect",
+              "box": [1036, 358, 11, 32],
+              "color": "2a3768"
+            },
+            {
+              "t": "round",
+              "box": [1001, 286, 62, 32],
+              "radius": 8,
+              "color": "2f8fe8"
+            },
+            {
+              "t": "text",
+              "s": "9",
+              "box": [1022.9, 291.0, 12.1, 20.2],
+              "font": "enr",
+              "color": "bfe0ff"
+            },
+            {
+              "t": "disc",
+              "at": [1012, 325],
+              "d": 12,
+              "color": "f2f5ff"
+            },
+            {
+              "t": "disc",
+              "at": [1050, 325],
+              "d": 12,
+              "color": "f2f5ff"
+            },
+            {
+              "t": "rect",
+              "box": [1072, 213, 43, 38],
+              "color": "e6ecf6"
+            },
+            {
+              "t": "rect",
+              "box": [1075, 216, 11, 32],
+              "color": "2a3768"
+            },
+            {
+              "t": "rect",
+              "box": [1088, 216, 11, 32],
+              "color": "2a3768"
+            },
+            {
+              "t": "rect",
+              "box": [1102, 216, 11, 32],
+              "color": "2a3768"
+            },
+            {
+              "t": "rect",
+              "box": [1072, 356, 43, 38],
+              "color": "e6ecf6"
+            },
+            {
+              "t": "rect",
+              "box": [1075, 358, 11, 32],
+              "color": "2a3768"
+            },
+            {
+              "t": "rect",
+              "box": [1088, 358, 11, 32],
+              "color": "2a3768"
+            },
+            {
+              "t": "rect",
+              "box": [1102, 358, 11, 32],
+              "color": "2a3768"
+            },
+            {
+              "t": "round",
+              "box": [1067, 286, 62, 32],
+              "radius": 8,
+              "color": "2f8fe8"
+            },
+            {
+              "t": "text",
+              "s": "10",
+              "box": [1088.1, 291.0, 24.3, 20.2],
+              "font": "enr",
+              "color": "bfe0ff"
+            },
+            {
+              "t": "disc",
+              "at": [1077, 325],
+              "d": 12,
+              "color": "5b6a9c"
+            },
+            {
+              "t": "disc",
+              "at": [1115, 325],
+              "d": 12,
+              "color": "5b6a9c"
+            },
+            {
+              "t": "text",
+              "s": "放送",
+              "box": [43.1, 423.1, 86.2, 26.9],
+              "font": "jpm",
+              "color": "e6ecf6"
+            },
+            {
+              "t": "rect",
+              "box": [485, 420, 61, 32],
+              "color": "eef3fb"
+            },
+            {
+              "t": "rect",
+              "box": [488, 423, 55, 27],
+              "color": "f4c6c8"
+            },
+            {
+              "t": "text",
+              "s": "入",
+              "box": [503.9, 425.8, 21.6, 21.6],
+              "font": "jpm",
+              "color": "b0303c"
+            },
+            {
+              "t": "rect",
+              "box": [550, 420, 61, 32],
+              "color": "eef3fb"
+            },
+            {
+              "t": "rect",
+              "box": [553, 423, 55, 27],
+              "color": "f4c6c8"
+            },
+            {
+              "t": "text",
+              "s": "入",
+              "box": [569.1, 425.8, 21.6, 21.6],
+              "font": "jpm",
+              "color": "b0303c"
+            },
+            {
+              "t": "rect",
+              "box": [615, 420, 61, 32],
+              "color": "eef3fb"
+            },
+            {
+              "t": "rect",
+              "box": [618, 423, 55, 27],
+              "color": "f4c6c8"
+            },
+            {
+              "t": "text",
+              "s": "入",
+              "box": [634.3, 425.8, 21.6, 21.6],
+              "font": "jpm",
+              "color": "b0303c"
+            },
+            {
+              "t": "rect",
+              "box": [681, 420, 61, 32],
+              "color": "eef3fb"
+            },
+            {
+              "t": "rect",
+              "box": [683, 423, 55, 27],
+              "color": "f4c6c8"
+            },
+            {
+              "t": "text",
+              "s": "入",
+              "box": [699.6, 425.8, 21.6, 21.6],
+              "font": "jpm",
+              "color": "b0303c"
+            },
+            {
+              "t": "rect",
+              "box": [746, 420, 61, 32],
+              "color": "eef3fb"
+            },
+            {
+              "t": "rect",
+              "box": [749, 423, 55, 27],
+              "color": "f4c6c8"
+            },
+            {
+              "t": "text",
+              "s": "入",
+              "box": [764.8, 425.8, 21.6, 21.6],
+              "font": "jpm",
+              "color": "b0303c"
+            },
+            {
+              "t": "rect",
+              "box": [811, 420, 61, 32],
+              "color": "eef3fb"
+            },
+            {
+              "t": "rect",
+              "box": [814, 423, 55, 27],
+              "color": "f4c6c8"
+            },
+            {
+              "t": "text",
+              "s": "入",
+              "box": [830.0, 425.8, 21.6, 21.6],
+              "font": "jpm",
+              "color": "b0303c"
+            },
+            {
+              "t": "rect",
+              "box": [876, 420, 61, 32],
+              "color": "eef3fb"
+            },
+            {
+              "t": "rect",
+              "box": [879, 423, 55, 27],
+              "color": "f4c6c8"
+            },
+            {
+              "t": "text",
+              "s": "入",
+              "box": [895.2, 425.8, 21.6, 21.6],
+              "font": "jpm",
+              "color": "b0303c"
+            },
+            {
+              "t": "rect",
+              "box": [942, 420, 61, 32],
+              "color": "eef3fb"
+            },
+            {
+              "t": "rect",
+              "box": [944, 423, 55, 27],
+              "color": "f4c6c8"
+            },
+            {
+              "t": "text",
+              "s": "入",
+              "box": [960.4, 425.8, 21.6, 21.6],
+              "font": "jpm",
+              "color": "b0303c"
+            },
+            {
+              "t": "rect",
+              "box": [1007, 420, 61, 32],
+              "color": "eef3fb"
+            },
+            {
+              "t": "rect",
+              "box": [1009, 423, 55, 27],
+              "color": "f4c6c8"
+            },
+            {
+              "t": "text",
+              "s": "入",
+              "box": [1025.6, 425.8, 21.6, 21.6],
+              "font": "jpm",
+              "color": "b0303c"
+            },
+            {
+              "t": "rect",
+              "box": [1072, 420, 61, 32],
+              "color": "eef3fb"
+            },
+            {
+              "t": "rect",
+              "box": [1075, 423, 55, 27],
+              "color": "f4c6c8"
+            },
+            {
+              "t": "text",
+              "s": "入",
+              "box": [1090.8, 425.8, 21.6, 21.6],
+              "font": "jpm",
+              "color": "b0303c"
+            },
+            {
+              "t": "text",
+              "s": "室内灯",
+              "box": [43.1, 458.6, 86.2, 26.9],
+              "font": "jpm",
+              "color": "e6ecf6"
+            },
+            {
+              "t": "rect",
+              "box": [485, 456, 61, 32],
+              "color": "eef3fb"
+            },
+            {
+              "t": "rect",
+              "box": [488, 459, 55, 27],
+              "color": "f4c6c8"
+            },
+            {
+              "t": "text",
+              "s": "入",
+              "box": [503.9, 461.3, 21.6, 21.6],
+              "font": "jpm",
+              "color": "b0303c"
+            },
+            {
+              "t": "rect",
+              "box": [550, 456, 61, 32],
+              "color": "eef3fb"
+            },
+            {
+              "t": "rect",
+              "box": [553, 459, 55, 27],
+              "color": "f4c6c8"
+            },
+            {
+              "t": "text",
+              "s": "入",
+              "box": [569.1, 461.3, 21.6, 21.6],
+              "font": "jpm",
+              "color": "b0303c"
+            },
+            {
+              "t": "rect",
+              "box": [615, 456, 61, 32],
+              "color": "eef3fb"
+            },
+            {
+              "t": "rect",
+              "box": [618, 459, 55, 27],
+              "color": "f4c6c8"
+            },
+            {
+              "t": "text",
+              "s": "入",
+              "box": [634.3, 461.3, 21.6, 21.6],
+              "font": "jpm",
+              "color": "b0303c"
+            },
+            {
+              "t": "rect",
+              "box": [681, 456, 61, 32],
+              "color": "eef3fb"
+            },
+            {
+              "t": "rect",
+              "box": [683, 459, 55, 27],
+              "color": "f4c6c8"
+            },
+            {
+              "t": "text",
+              "s": "入",
+              "box": [699.6, 461.3, 21.6, 21.6],
+              "font": "jpm",
+              "color": "b0303c"
+            },
+            {
+              "t": "rect",
+              "box": [746, 456, 61, 32],
+              "color": "eef3fb"
+            },
+            {
+              "t": "rect",
+              "box": [749, 459, 55, 27],
+              "color": "f4c6c8"
+            },
+            {
+              "t": "text",
+              "s": "入",
+              "box": [764.8, 461.3, 21.6, 21.6],
+              "font": "jpm",
+              "color": "b0303c"
+            },
+            {
+              "t": "rect",
+              "box": [811, 456, 61, 32],
+              "color": "eef3fb"
+            },
+            {
+              "t": "rect",
+              "box": [814, 459, 55, 27],
+              "color": "f4c6c8"
+            },
+            {
+              "t": "text",
+              "s": "入",
+              "box": [830.0, 461.3, 21.6, 21.6],
+              "font": "jpm",
+              "color": "b0303c"
+            },
+            {
+              "t": "rect",
+              "box": [876, 456, 61, 32],
+              "color": "eef3fb"
+            },
+            {
+              "t": "rect",
+              "box": [879, 459, 55, 27],
+              "color": "f4c6c8"
+            },
+            {
+              "t": "text",
+              "s": "入",
+              "box": [895.2, 461.3, 21.6, 21.6],
+              "font": "jpm",
+              "color": "b0303c"
+            },
+            {
+              "t": "rect",
+              "box": [942, 456, 61, 32],
+              "color": "eef3fb"
+            },
+            {
+              "t": "rect",
+              "box": [944, 459, 55, 27],
+              "color": "f4c6c8"
+            },
+            {
+              "t": "text",
+              "s": "入",
+              "box": [960.4, 461.3, 21.6, 21.6],
+              "font": "jpm",
+              "color": "b0303c"
+            },
+            {
+              "t": "rect",
+              "box": [1007, 456, 61, 32],
+              "color": "eef3fb"
+            },
+            {
+              "t": "rect",
+              "box": [1009, 459, 55, 27],
+              "color": "f4c6c8"
+            },
+            {
+              "t": "text",
+              "s": "入",
+              "box": [1025.6, 461.3, 21.6, 21.6],
+              "font": "jpm",
+              "color": "b0303c"
+            },
+            {
+              "t": "rect",
+              "box": [1072, 456, 61, 32],
+              "color": "eef3fb"
+            },
+            {
+              "t": "rect",
+              "box": [1075, 459, 55, 27],
+              "color": "f4c6c8"
+            },
+            {
+              "t": "text",
+              "s": "入",
+              "box": [1090.8, 461.3, 21.6, 21.6],
+              "font": "jpm",
+              "color": "b0303c"
+            },
+            {
+              "t": "text",
+              "s": "空調",
+              "box": [43.1, 494.2, 86.2, 26.9],
+              "font": "jpm",
+              "color": "e6ecf6"
+            },
+            {
+              "t": "rect",
+              "box": [485, 492, 61, 32],
+              "color": "eef3fb"
+            },
+            {
+              "t": "rect",
+              "box": [488, 494, 55, 27],
+              "color": "8fdcc0"
+            },
+            {
+              "t": "text",
+              "s": "自",
+              "box": [503.9, 496.9, 21.6, 21.6],
+              "font": "jpm",
+              "color": "1c6a50"
+            },
+            {
+              "t": "rect",
+              "box": [550, 492, 61, 32],
+              "color": "eef3fb"
+            },
+            {
+              "t": "rect",
+              "box": [553, 494, 55, 27],
+              "color": "8fdcc0"
+            },
+            {
+              "t": "text",
+              "s": "自",
+              "box": [569.1, 496.9, 21.6, 21.6],
+              "font": "jpm",
+              "color": "1c6a50"
+            },
+            {
+              "t": "rect",
+              "box": [615, 492, 61, 32],
+              "color": "eef3fb"
+            },
+            {
+              "t": "rect",
+              "box": [618, 494, 55, 27],
+              "color": "8fdcc0"
+            },
+            {
+              "t": "text",
+              "s": "自",
+              "box": [634.3, 496.9, 21.6, 21.6],
+              "font": "jpm",
+              "color": "1c6a50"
+            },
+            {
+              "t": "rect",
+              "box": [681, 492, 61, 32],
+              "color": "eef3fb"
+            },
+            {
+              "t": "rect",
+              "box": [683, 494, 55, 27],
+              "color": "8fdcc0"
+            },
+            {
+              "t": "text",
+              "s": "自",
+              "box": [699.6, 496.9, 21.6, 21.6],
+              "font": "jpm",
+              "color": "1c6a50"
+            },
+            {
+              "t": "rect",
+              "box": [746, 492, 61, 32],
+              "color": "eef3fb"
+            },
+            {
+              "t": "rect",
+              "box": [749, 494, 55, 27],
+              "color": "8fdcc0"
+            },
+            {
+              "t": "text",
+              "s": "自",
+              "box": [764.8, 496.9, 21.6, 21.6],
+              "font": "jpm",
+              "color": "1c6a50"
+            },
+            {
+              "t": "rect",
+              "box": [811, 492, 61, 32],
+              "color": "eef3fb"
+            },
+            {
+              "t": "rect",
+              "box": [814, 494, 55, 27],
+              "color": "8fdcc0"
+            },
+            {
+              "t": "text",
+              "s": "自",
+              "box": [830.0, 496.9, 21.6, 21.6],
+              "font": "jpm",
+              "color": "1c6a50"
+            },
+            {
+              "t": "rect",
+              "box": [876, 492, 61, 32],
+              "color": "eef3fb"
+            },
+            {
+              "t": "rect",
+              "box": [879, 494, 55, 27],
+              "color": "8fdcc0"
+            },
+            {
+              "t": "text",
+              "s": "自",
+              "box": [895.2, 496.9, 21.6, 21.6],
+              "font": "jpm",
+              "color": "1c6a50"
+            },
+            {
+              "t": "rect",
+              "box": [942, 492, 61, 32],
+              "color": "eef3fb"
+            },
+            {
+              "t": "rect",
+              "box": [944, 494, 55, 27],
+              "color": "8fdcc0"
+            },
+            {
+              "t": "text",
+              "s": "自",
+              "box": [960.4, 496.9, 21.6, 21.6],
+              "font": "jpm",
+              "color": "1c6a50"
+            },
+            {
+              "t": "rect",
+              "box": [1007, 492, 61, 32],
+              "color": "eef3fb"
+            },
+            {
+              "t": "rect",
+              "box": [1009, 494, 55, 27],
+              "color": "8fdcc0"
+            },
+            {
+              "t": "text",
+              "s": "自",
+              "box": [1025.6, 496.9, 21.6, 21.6],
+              "font": "jpm",
+              "color": "1c6a50"
+            },
+            {
+              "t": "rect",
+              "box": [1072, 492, 61, 32],
+              "color": "eef3fb"
+            },
+            {
+              "t": "rect",
+              "box": [1075, 494, 55, 27],
+              "color": "8fdcc0"
+            },
+            {
+              "t": "text",
+              "s": "自",
+              "box": [1090.8, 496.9, 21.6, 21.6],
+              "font": "jpm",
+              "color": "1c6a50"
+            },
+            {
+              "t": "text",
+              "s": "送風",
+              "box": [43.1, 529.8, 86.2, 26.9],
+              "font": "jpm",
+              "color": "e6ecf6"
+            },
+            {
+              "t": "rect",
+              "box": [485, 527, 61, 32],
+              "color": "eef3fb"
+            },
+            {
+              "t": "rect",
+              "box": [488, 530, 55, 27],
+              "color": "8fdcc0"
+            },
+            {
+              "t": "text",
+              "s": "自",
+              "box": [503.9, 532.5, 21.6, 21.6],
+              "font": "jpm",
+              "color": "1c6a50"
+            },
+            {
+              "t": "rect",
+              "box": [550, 527, 61, 32],
+              "color": "eef3fb"
+            },
+            {
+              "t": "rect",
+              "box": [553, 530, 55, 27],
+              "color": "8fdcc0"
+            },
+            {
+              "t": "text",
+              "s": "自",
+              "box": [569.1, 532.5, 21.6, 21.6],
+              "font": "jpm",
+              "color": "1c6a50"
+            },
+            {
+              "t": "rect",
+              "box": [615, 527, 61, 32],
+              "color": "eef3fb"
+            },
+            {
+              "t": "rect",
+              "box": [618, 530, 55, 27],
+              "color": "8fdcc0"
+            },
+            {
+              "t": "text",
+              "s": "自",
+              "box": [634.3, 532.5, 21.6, 21.6],
+              "font": "jpm",
+              "color": "1c6a50"
+            },
+            {
+              "t": "rect",
+              "box": [681, 527, 61, 32],
+              "color": "eef3fb"
+            },
+            {
+              "t": "rect",
+              "box": [683, 530, 55, 27],
+              "color": "8fdcc0"
+            },
+            {
+              "t": "text",
+              "s": "自",
+              "box": [699.6, 532.5, 21.6, 21.6],
+              "font": "jpm",
+              "color": "1c6a50"
+            },
+            {
+              "t": "rect",
+              "box": [746, 527, 61, 32],
+              "color": "eef3fb"
+            },
+            {
+              "t": "rect",
+              "box": [749, 530, 55, 27],
+              "color": "8fdcc0"
+            },
+            {
+              "t": "text",
+              "s": "自",
+              "box": [764.8, 532.5, 21.6, 21.6],
+              "font": "jpm",
+              "color": "1c6a50"
+            },
+            {
+              "t": "rect",
+              "box": [811, 527, 61, 32],
+              "color": "eef3fb"
+            },
+            {
+              "t": "rect",
+              "box": [814, 530, 55, 27],
+              "color": "8fdcc0"
+            },
+            {
+              "t": "text",
+              "s": "自",
+              "box": [830.0, 532.5, 21.6, 21.6],
+              "font": "jpm",
+              "color": "1c6a50"
+            },
+            {
+              "t": "rect",
+              "box": [876, 527, 61, 32],
+              "color": "eef3fb"
+            },
+            {
+              "t": "rect",
+              "box": [879, 530, 55, 27],
+              "color": "8fdcc0"
+            },
+            {
+              "t": "text",
+              "s": "自",
+              "box": [895.2, 532.5, 21.6, 21.6],
+              "font": "jpm",
+              "color": "1c6a50"
+            },
+            {
+              "t": "rect",
+              "box": [942, 527, 61, 32],
+              "color": "eef3fb"
+            },
+            {
+              "t": "rect",
+              "box": [944, 530, 55, 27],
+              "color": "8fdcc0"
+            },
+            {
+              "t": "text",
+              "s": "自",
+              "box": [960.4, 532.5, 21.6, 21.6],
+              "font": "jpm",
+              "color": "1c6a50"
+            },
+            {
+              "t": "rect",
+              "box": [1007, 527, 61, 32],
+              "color": "eef3fb"
+            },
+            {
+              "t": "rect",
+              "box": [1009, 530, 55, 27],
+              "color": "8fdcc0"
+            },
+            {
+              "t": "text",
+              "s": "自",
+              "box": [1025.6, 532.5, 21.6, 21.6],
+              "font": "jpm",
+              "color": "1c6a50"
+            },
+            {
+              "t": "rect",
+              "box": [1072, 527, 61, 32],
+              "color": "eef3fb"
+            },
+            {
+              "t": "rect",
+              "box": [1075, 530, 55, 27],
+              "color": "8fdcc0"
+            },
+            {
+              "t": "text",
+              "s": "自",
+              "box": [1090.8, 532.5, 21.6, 21.6],
+              "font": "jpm",
+              "color": "1c6a50"
+            },
+            {
+              "t": "text",
+              "s": "タンク水量",
+              "box": [43.1, 565.4, 142.8, 26.9],
+              "font": "jpm",
+              "color": "e6ecf6"
+            },
+            {
+              "t": "rect",
+              "box": [485, 563, 61, 32],
+              "color": "eef3fb"
+            },
+            {
+              "t": "rect",
+              "box": [488, 565, 55, 27],
+              "color": "5fe0d0"
+            },
+            {
+              "t": "rect",
+              "box": [746, 563, 61, 32],
+              "color": "eef3fb"
+            },
+            {
+              "t": "rect",
+              "box": [749, 565, 55, 27],
+              "color": "5fe0d0"
+            },
+            {
+              "t": "rect",
+              "box": [811, 563, 61, 32],
+              "color": "eef3fb"
+            },
+            {
+              "t": "rect",
+              "box": [814, 565, 55, 27],
+              "color": "5fe0d0"
+            },
+            {
+              "t": "rect",
+              "box": [1072, 563, 61, 32],
+              "color": "eef3fb"
+            },
+            {
+              "t": "rect",
+              "box": [1075, 565, 55, 27],
+              "color": "5fe0d0"
+            },
+            {
+              "t": "text",
+              "s": "室温(℃)",
+              "box": [43.1, 603.6, 113.2, 26.9],
+              "font": "jpm",
+              "color": "e6ecf6"
+            },
+            {
+              "t": "rect",
+              "box": [485, 601, 63, 32],
+              "color": "cfd6e4"
+            },
+            {
+              "t": "rect",
+              "box": [488, 604, 58, 27],
+              "color": "06070c"
+            },
+            {
+              "t": "text",
+              "s": "25.2",
+              "box": [494.5, 607.7, 45.8, 18.9],
+              "font": "enr",
+              "color": "e6ecf6"
+            },
+            {
+              "t": "rect",
+              "box": [550, 601, 63, 32],
+              "color": "cfd6e4"
+            },
+            {
+              "t": "rect",
+              "box": [553, 604, 58, 27],
+              "color": "06070c"
+            },
+            {
+              "t": "text",
+              "s": "25.6",
+              "box": [559.7, 607.7, 45.8, 18.9],
+              "font": "enr",
+              "color": "e6ecf6"
+            },
+            {
+              "t": "rect",
+              "box": [615, 601, 63, 32],
+              "color": "cfd6e4"
+            },
+            {
+              "t": "rect",
+              "box": [618, 604, 58, 27],
+              "color": "06070c"
+            },
+            {
+              "t": "text",
+              "s": "25.6",
+              "box": [624.9, 607.7, 45.8, 18.9],
+              "font": "enr",
+              "color": "e6ecf6"
+            },
+            {
+              "t": "rect",
+              "box": [681, 601, 63, 32],
+              "color": "cfd6e4"
+            },
+            {
+              "t": "rect",
+              "box": [683, 604, 58, 27],
+              "color": "06070c"
+            },
+            {
+              "t": "text",
+              "s": "25.4",
+              "box": [690.1, 607.7, 45.8, 18.9],
+              "font": "enr",
+              "color": "e6ecf6"
+            },
+            {
+              "t": "rect",
+              "box": [746, 601, 63, 32],
+              "color": "cfd6e4"
+            },
+            {
+              "t": "rect",
+              "box": [749, 604, 58, 27],
+              "color": "06070c"
+            },
+            {
+              "t": "text",
+              "s": "25.0",
+              "box": [755.3, 607.7, 45.8, 18.9],
+              "font": "enr",
+              "color": "e6ecf6"
+            },
+            {
+              "t": "rect",
+              "box": [811, 601, 63, 32],
+              "color": "cfd6e4"
+            },
+            {
+              "t": "rect",
+              "box": [814, 604, 58, 27],
+              "color": "06070c"
+            },
+            {
+              "t": "text",
+              "s": "25.2",
+              "box": [820.5, 607.7, 45.8, 18.9],
+              "font": "enr",
+              "color": "e6ecf6"
+            },
+            {
+              "t": "rect",
+              "box": [876, 601, 63, 32],
+              "color": "cfd6e4"
+            },
+            {
+              "t": "rect",
+              "box": [879, 604, 58, 27],
+              "color": "06070c"
+            },
+            {
+              "t": "text",
+              "s": "25.6",
+              "box": [885.8, 607.7, 45.8, 18.9],
+              "font": "enr",
+              "color": "e6ecf6"
+            },
+            {
+              "t": "rect",
+              "box": [942, 601, 63, 32],
+              "color": "cfd6e4"
+            },
+            {
+              "t": "rect",
+              "box": [944, 604, 58, 27],
+              "color": "06070c"
+            },
+            {
+              "t": "text",
+              "s": "25.6",
+              "box": [951.0, 607.7, 45.8, 18.9],
+              "font": "enr",
+              "color": "e6ecf6"
+            },
+            {
+              "t": "rect",
+              "box": [1007, 601, 63, 32],
+              "color": "cfd6e4"
+            },
+            {
+              "t": "rect",
+              "box": [1009, 604, 58, 27],
+              "color": "06070c"
+            },
+            {
+              "t": "text",
+              "s": "25.4",
+              "box": [1016.2, 607.7, 45.8, 18.9],
+              "font": "enr",
+              "color": "e6ecf6"
+            },
+            {
+              "t": "rect",
+              "box": [1072, 601, 63, 32],
+              "color": "cfd6e4"
+            },
+            {
+              "t": "rect",
+              "box": [1075, 604, 58, 27],
+              "color": "06070c"
+            },
+            {
+              "t": "text",
+              "s": "25.0",
+              "box": [1081.4, 607.7, 45.8, 18.9],
+              "font": "enr",
+              "color": "e6ecf6"
+            },
+            {
+              "t": "text",
+              "s": "湿度(%)",
+              "box": [43.1, 638.7, 113.2, 26.9],
+              "font": "jpm",
+              "color": "e6ecf6"
+            },
+            {
+              "t": "rect",
+              "box": [485, 636, 63, 32],
+              "color": "cfd6e4"
+            },
+            {
+              "t": "rect",
+              "box": [488, 639, 58, 27],
+              "color": "06070c"
+            },
+            {
+              "t": "text",
+              "s": "47",
+              "box": [514.7, 642.7, 25.6, 18.9],
+              "font": "enr",
+              "color": "e6ecf6"
+            },
+            {
+              "t": "rect",
+              "box": [550, 636, 63, 32],
+              "color": "cfd6e4"
+            },
+            {
+              "t": "rect",
+              "box": [553, 639, 58, 27],
+              "color": "06070c"
+            },
+            {
+              "t": "text",
+              "s": "48",
+              "box": [579.9, 642.7, 25.6, 18.9],
+              "font": "enr",
+              "color": "e6ecf6"
+            },
+            {
+              "t": "rect",
+              "box": [615, 636, 63, 32],
+              "color": "cfd6e4"
+            },
+            {
+              "t": "rect",
+              "box": [618, 639, 58, 27],
+              "color": "06070c"
+            },
+            {
+              "t": "text",
+              "s": "52",
+              "box": [645.1, 642.7, 25.6, 18.9],
+              "font": "enr",
+              "color": "e6ecf6"
+            },
+            {
+              "t": "rect",
+              "box": [681, 636, 63, 32],
+              "color": "cfd6e4"
+            },
+            {
+              "t": "rect",
+              "box": [683, 639, 58, 27],
+              "color": "06070c"
+            },
+            {
+              "t": "text",
+              "s": "51",
+              "box": [710.3, 642.7, 25.6, 18.9],
+              "font": "enr",
+              "color": "e6ecf6"
+            },
+            {
+              "t": "rect",
+              "box": [746, 636, 63, 32],
+              "color": "cfd6e4"
+            },
+            {
+              "t": "rect",
+              "box": [749, 639, 58, 27],
+              "color": "06070c"
+            },
+            {
+              "t": "text",
+              "s": "47",
+              "box": [775.5, 642.7, 25.6, 18.9],
+              "font": "enr",
+              "color": "e6ecf6"
+            },
+            {
+              "t": "rect",
+              "box": [811, 636, 63, 32],
+              "color": "cfd6e4"
+            },
+            {
+              "t": "rect",
+              "box": [814, 639, 58, 27],
+              "color": "06070c"
+            },
+            {
+              "t": "text",
+              "s": "47",
+              "box": [840.8, 642.7, 25.6, 18.9],
+              "font": "enr",
+              "color": "e6ecf6"
+            },
+            {
+              "t": "rect",
+              "box": [876, 636, 63, 32],
+              "color": "cfd6e4"
+            },
+            {
+              "t": "rect",
+              "box": [879, 639, 58, 27],
+              "color": "06070c"
+            },
+            {
+              "t": "text",
+              "s": "48",
+              "box": [906.0, 642.7, 25.6, 18.9],
+              "font": "enr",
+              "color": "e6ecf6"
+            },
+            {
+              "t": "rect",
+              "box": [942, 636, 63, 32],
+              "color": "cfd6e4"
+            },
+            {
+              "t": "rect",
+              "box": [944, 639, 58, 27],
+              "color": "06070c"
+            },
+            {
+              "t": "text",
+              "s": "52",
+              "box": [971.2, 642.7, 25.6, 18.9],
+              "font": "enr",
+              "color": "e6ecf6"
+            },
+            {
+              "t": "rect",
+              "box": [1007, 636, 63, 32],
+              "color": "cfd6e4"
+            },
+            {
+              "t": "rect",
+              "box": [1009, 639, 58, 27],
+              "color": "06070c"
+            },
+            {
+              "t": "text",
+              "s": "51",
+              "box": [1036.4, 642.7, 25.6, 18.9],
+              "font": "enr",
+              "color": "e6ecf6"
+            },
+            {
+              "t": "rect",
+              "box": [1072, 636, 63, 32],
+              "color": "cfd6e4"
+            },
+            {
+              "t": "rect",
+              "box": [1075, 639, 58, 27],
+              "color": "06070c"
+            },
+            {
+              "t": "text",
+              "s": "47",
+              "box": [1101.6, 642.7, 25.6, 18.9],
+              "font": "enr",
+              "color": "e6ecf6"
+            },
+            {
+              "t": "text",
+              "s": "乗車率(%)",
+              "box": [43.1, 673.7, 142.8, 26.9],
+              "font": "jpm",
+              "color": "e6ecf6"
+            },
+            {
+              "t": "rect",
+              "box": [485, 671, 63, 32],
+              "color": "cfd6e4"
+            },
+            {
+              "t": "rect",
+              "box": [488, 674, 58, 27],
+              "color": "06070c"
+            },
+            {
+              "t": "text",
+              "s": "0",
+              "box": [528.2, 677.7, 12.1, 18.9],
+              "font": "enr",
+              "color": "e6ecf6"
+            },
+            {
+              "t": "rect",
+              "box": [550, 671, 63, 32],
+              "color": "cfd6e4"
+            },
+            {
+              "t": "rect",
+              "box": [553, 674, 58, 27],
+              "color": "06070c"
+            },
+            {
+              "t": "text",
+              "s": "0",
+              "box": [593.4, 677.7, 12.1, 18.9],
+              "font": "enr",
+              "color": "e6ecf6"
+            },
+            {
+              "t": "rect",
+              "box": [615, 671, 63, 32],
+              "color": "cfd6e4"
+            },
+            {
+              "t": "rect",
+              "box": [618, 674, 58, 27],
+              "color": "06070c"
+            },
+            {
+              "t": "text",
+              "s": "0",
+              "box": [658.6, 677.7, 12.1, 18.9],
+              "font": "enr",
+              "color": "e6ecf6"
+            },
+            {
+              "t": "rect",
+              "box": [681, 671, 63, 32],
+              "color": "cfd6e4"
+            },
+            {
+              "t": "rect",
+              "box": [683, 674, 58, 27],
+              "color": "06070c"
+            },
+            {
+              "t": "text",
+              "s": "0",
+              "box": [723.8, 677.7, 12.1, 18.9],
+              "font": "enr",
+              "color": "e6ecf6"
+            },
+            {
+              "t": "rect",
+              "box": [746, 671, 63, 32],
+              "color": "cfd6e4"
+            },
+            {
+              "t": "rect",
+              "box": [749, 674, 58, 27],
+              "color": "06070c"
+            },
+            {
+              "t": "text",
+              "s": "0",
+              "box": [789.0, 677.7, 12.1, 18.9],
+              "font": "enr",
+              "color": "e6ecf6"
+            },
+            {
+              "t": "rect",
+              "box": [811, 671, 63, 32],
+              "color": "cfd6e4"
+            },
+            {
+              "t": "rect",
+              "box": [814, 674, 58, 27],
+              "color": "06070c"
+            },
+            {
+              "t": "text",
+              "s": "0",
+              "box": [854.2, 677.7, 12.1, 18.9],
+              "font": "enr",
+              "color": "e6ecf6"
+            },
+            {
+              "t": "rect",
+              "box": [876, 671, 63, 32],
+              "color": "cfd6e4"
+            },
+            {
+              "t": "rect",
+              "box": [879, 674, 58, 27],
+              "color": "06070c"
+            },
+            {
+              "t": "text",
+              "s": "0",
+              "box": [919.4, 677.7, 12.1, 18.9],
+              "font": "enr",
+              "color": "e6ecf6"
+            },
+            {
+              "t": "rect",
+              "box": [942, 671, 63, 32],
+              "color": "cfd6e4"
+            },
+            {
+              "t": "rect",
+              "box": [944, 674, 58, 27],
+              "color": "06070c"
+            },
+            {
+              "t": "text",
+              "s": "0",
+              "box": [984.7, 677.7, 12.1, 18.9],
+              "font": "enr",
+              "color": "e6ecf6"
+            },
+            {
+              "t": "rect",
+              "box": [1007, 671, 63, 32],
+              "color": "cfd6e4"
+            },
+            {
+              "t": "rect",
+              "box": [1009, 674, 58, 27],
+              "color": "06070c"
+            },
+            {
+              "t": "text",
+              "s": "0",
+              "box": [1049.9, 677.7, 12.1, 18.9],
+              "font": "enr",
+              "color": "e6ecf6"
+            },
+            {
+              "t": "rect",
+              "box": [1072, 671, 63, 32],
+              "color": "cfd6e4"
+            },
+            {
+              "t": "rect",
+              "box": [1075, 674, 58, 27],
+              "color": "06070c"
+            },
+            {
+              "t": "text",
+              "s": "0",
+              "box": [1115.1, 677.7, 12.1, 18.9],
+              "font": "enr",
+              "color": "e6ecf6"
+            },
+            {
+              "t": "text",
+              "s": "乗車人員(人)",
+              "box": [43.1, 708.7, 172.5, 26.9],
+              "font": "jpm",
+              "color": "e6ecf6"
+            },
+            {
+              "t": "rect",
+              "box": [485, 706, 63, 32],
+              "color": "cfd6e4"
+            },
+            {
+              "t": "rect",
+              "box": [488, 709, 58, 27],
+              "color": "06070c"
+            },
+            {
+              "t": "text",
+              "s": "0",
+              "box": [528.2, 712.8, 12.1, 18.9],
+              "font": "enr",
+              "color": "e6ecf6"
+            },
+            {
+              "t": "rect",
+              "box": [550, 706, 63, 32],
+              "color": "cfd6e4"
+            },
+            {
+              "t": "rect",
+              "box": [553, 709, 58, 27],
+              "color": "06070c"
+            },
+            {
+              "t": "text",
+              "s": "0",
+              "box": [593.4, 712.8, 12.1, 18.9],
+              "font": "enr",
+              "color": "e6ecf6"
+            },
+            {
+              "t": "rect",
+              "box": [615, 706, 63, 32],
+              "color": "cfd6e4"
+            },
+            {
+              "t": "rect",
+              "box": [618, 709, 58, 27],
+              "color": "06070c"
+            },
+            {
+              "t": "text",
+              "s": "0",
+              "box": [658.6, 712.8, 12.1, 18.9],
+              "font": "enr",
+              "color": "e6ecf6"
+            },
+            {
+              "t": "rect",
+              "box": [681, 706, 63, 32],
+              "color": "cfd6e4"
+            },
+            {
+              "t": "rect",
+              "box": [683, 709, 58, 27],
+              "color": "06070c"
+            },
+            {
+              "t": "text",
+              "s": "4",
+              "box": [723.8, 712.8, 12.1, 18.9],
+              "font": "enr",
+              "color": "e6ecf6"
+            },
+            {
+              "t": "rect",
+              "box": [746, 706, 63, 32],
+              "color": "cfd6e4"
+            },
+            {
+              "t": "rect",
+              "box": [749, 709, 58, 27],
+              "color": "06070c"
+            },
+            {
+              "t": "text",
+              "s": "10",
+              "box": [775.5, 712.8, 25.6, 18.9],
+              "font": "enr",
+              "color": "e6ecf6"
+            },
+            {
+              "t": "rect",
+              "box": [811, 706, 63, 32],
+              "color": "cfd6e4"
+            },
+            {
+              "t": "rect",
+              "box": [814, 709, 58, 27],
+              "color": "06070c"
+            },
+            {
+              "t": "text",
+              "s": "0",
+              "box": [854.2, 712.8, 12.1, 18.9],
+              "font": "enr",
+              "color": "e6ecf6"
+            },
+            {
+              "t": "rect",
+              "box": [876, 706, 63, 32],
+              "color": "cfd6e4"
+            },
+            {
+              "t": "rect",
+              "box": [879, 709, 58, 27],
+              "color": "06070c"
+            },
+            {
+              "t": "text",
+              "s": "0",
+              "box": [919.4, 712.8, 12.1, 18.9],
+              "font": "enr",
+              "color": "e6ecf6"
+            },
+            {
+              "t": "rect",
+              "box": [942, 706, 63, 32],
+              "color": "cfd6e4"
+            },
+            {
+              "t": "rect",
+              "box": [944, 709, 58, 27],
+              "color": "06070c"
+            },
+            {
+              "t": "text",
+              "s": "0",
+              "box": [984.7, 712.8, 12.1, 18.9],
+              "font": "enr",
+              "color": "e6ecf6"
+            },
+            {
+              "t": "rect",
+              "box": [1007, 706, 63, 32],
+              "color": "cfd6e4"
+            },
+            {
+              "t": "rect",
+              "box": [1009, 709, 58, 27],
+              "color": "06070c"
+            },
+            {
+              "t": "text",
+              "s": "4",
+              "box": [1049.9, 712.8, 12.1, 18.9],
+              "font": "enr",
+              "color": "e6ecf6"
+            },
+            {
+              "t": "rect",
+              "box": [1072, 706, 63, 32],
+              "color": "cfd6e4"
+            },
+            {
+              "t": "rect",
+              "box": [1075, 709, 58, 27],
+              "color": "06070c"
+            },
+            {
+              "t": "text",
+              "s": "10",
+              "box": [1101.6, 712.8, 25.6, 18.9],
+              "font": "enr",
+              "color": "e6ecf6"
+            },
+            {
+              "t": "rect",
+              "box": [32, 830, 135, 100],
+              "color": "dfe6f4"
+            },
+            {
+              "t": "rect",
+              "box": [38, 835, 129, 94],
+              "color": "121d4a"
+            },
+            {
+              "t": "rect",
+              "box": [38, 835, 124, 89],
+              "color": "1c2c6c"
+            },
+            {
+              "t": "text",
+              "s": "車掌",
+              "box": [44.5, 842.1, 56.6, 33.7],
+              "font": "jpm",
+              "color": "eef3fb"
+            },
+            {
+              "t": "text",
+              "s": "メニュー",
+              "box": [44.5, 883.9, 113.2, 33.7],
+              "font": "jpm",
+              "color": "eef3fb"
+            },
+            {
+              "t": "rect",
+              "box": [189, 830, 137, 100],
+              "color": "dfe6f4"
+            },
+            {
+              "t": "rect",
+              "box": [194, 835, 132, 94],
+              "color": "121d4a"
+            },
+            {
+              "t": "rect",
+              "box": [194, 835, 127, 89],
+              "color": "1c2c6c"
+            },
+            {
+              "t": "text",
+              "s": "車掌情報",
+              "box": [200.8, 842.1, 113.2, 33.7],
+              "font": "jpm",
+              "color": "eef3fb"
+            },
+            {
+              "t": "text",
+              "s": "画面",
+              "box": [200.8, 883.9, 56.6, 33.7],
+              "font": "jpm",
+              "color": "eef3fb"
+            },
+            {
+              "t": "rect",
+              "box": [674, 843, 458, 32],
+              "color": "151f42"
+            },
+            {
+              "t": "rect",
+              "box": [674, 881, 458, 32],
+              "color": "151f42"
+            },
+            {
+              "t": "rect",
+              "box": [674, 919, 458, 32],
+              "color": "151f42"
+            },
+            {
+              "t": "rect",
+              "box": [1134, 849, 51, 113],
+              "color": "dfe6f4"
+            },
+            {
+              "t": "rect",
+              "box": [1140, 854, 46, 108],
+              "color": "121d4a"
+            },
+            {
+              "t": "rect",
+              "box": [1140, 854, 40, 102],
+              "color": "1c2c6c"
+            },
+            {
+              "t": "rect",
+              "box": [1223, 849, 51, 113],
+              "color": "dfe6f4"
+            },
+            {
+              "t": "rect",
+              "box": [1229, 854, 46, 108],
+              "color": "121d4a"
+            },
+            {
+              "t": "rect",
+              "box": [1229, 854, 40, 102],
+              "color": "1c2c6c"
+            },
+            {
+              "t": "poly",
+              "points": [1148, 905, 1170, 889, 1170, 922],
+              "color": "eef3fb"
+            },
+            {
+              "t": "rect",
+              "box": [22, 951, 593, 19],
+              "color": "c8242c"
+            }
+          ]
+        }
+      }
+    },
+    "cabRight": {
+      "nodes": ["cab_mfd_aux"],
+      "material": "monitor_aux",
+      "kind": "lcd",
+      "canvas": [1280, 960],
+      "default": "dark",
+      "rotation": ["dark"],
+      "rotationNote": "",
+      "frames": {
+        "dark": {
+          "content": {},
+          "seconds": null,
+          "source": ["cab"],
+          "elements": [
+            {
+              "t": "rect",
+              "box": [0, 0, 1280, 960],
+              "color": "15181c",
+              "to": "1c2024"
+            }
+          ]
+        }
+      }
+    },
+    "greenSaloon": {
+      "nodes": ["saloon_lcd_walls"],
+      "material": "green_led",
+      "kind": "led",
+      "dots": [96, 32],
+      "dotPx": 10,
+      "counted": "Two lines of 16 dots; six characters of 16 dots fill the width on the photo of the lower deck.",
+      "default": "destination",
+      "rotation": ["destination", "next"],
+      "rotationNote": "The lower line runs from right to left; speed and order not found.",
+      "frames": {
+        "destination": {
+          "content": {
+            "type": "普通",
+            "destination": "小金井",
+            "scroll": "この電車は、湘南新宿ライン宇都宮線直通、普通、小金井行きです。"
+          },
+          "seconds": null,
+          "source": ["green-upper"],
+          "composed": "Layout and colours of the photo with the destination of 2548Y; first six characters of the running text.",
+          "dots": [
+            "...........O.......................O....................O.....O.................................",
+            "...........O......................O.O...................O.....O.................................",
+            "...........O.....................O...O..................O.....O.................................",
+            "......O....O....O...............O.....O..............OOOOOOOOOOOOO..................G...........",
+            "......O....O....O..............O.......O................O.....O....................G...GGGGG....",
+            "......O....O.....O............O.........O...............O.....O...................G.............",
+            "......O....O.....O..........OO..OOOOOOO..OO.............O.....O......................G..........",
+            ".....O.....O.....O.................O....................O.....O.....................G.GGGGGGG...",
+            ".....O.....O......O................O................OOOOOOOOOOOOOOO................GG.....G.....",
+            ".....O.....O......O..........OOOOOOOOOOOOO..............O.....O...................G.G.....G.....",
+            "....O......O......O................O....................O.....O.....................G.....G.....",
+            "...........O...................O...O...O...............O......O.....................G.....G.....",
+            "...........O....................O..O...O...............O......O.....................G.....G.....",
+            "...........O....................O..O..O...............O.......O.....................G...GGG.....",
+            ".........OOO................OOOOOOOOOOOOOOO..........O........O.................................",
+            "................................................................................................",
+            ".................................GGGGGGGGGGGGG.........G........................................",
+            ".......................................G...............G..........G........G....................",
+            "....GGGGGGGG.........GGGGG......GGGGGGGGGGGGGGG..GGGGGGGGGGGGG....G........G....................",
+            "...................GG.G...GG....G......G......G........G.........G....GGGGGGGG..................",
+            "..................G...G.....G...G.GGGG.G.GGGG.G........G.........G.........G....................",
+            ".................G....G.....G..........G..........GGGGGGGGGGG....G.........G....................",
+            ".................G....G......G....GGGG.G.GGGG.....G....G....G....G.........G....................",
+            "................G....G.......G....................GGGGGGGGGGG....G.........G....................",
+            "...G............G....G.......G....GGGGGGGGGGG.....G....G....G....G.........G....................",
+            "..G.............G....G.......G....G....G....G.....GGGGGGGGGGG....G.........G....................",
+            "..G.............G...G.......G.....GGGGGGGGGGG..........G.........G.....GGGGG....................",
+            "..G..............G..G.......G.....G....G....G..........G.........G....G....GG...................",
+            "...G..............GG......GG......GGGGGGGGGGG.G.GGGGGGGGGGGGGGG...G...G....G.G..G...............",
+            "....GGGGGGGGG...........GG.............G......G........G..........G....GGGG......G..............",
+            ".......................................GGGGGGGG........G..........................G.............",
+            "................................................................................................"
+          ]
+        },
+        "next": {
+          "content": {
+            "next": "恵比寿",
+            "scroll": "この電車は、湘南新宿ライン宇都宮線直通、普通、小金井行きです。"
+          },
+          "seconds": null,
+          "source": ["green-end", "green-lower"],
+          "composed": "Layout and colours of the English page on the photo, set in Japanese.",
+          "dots": [
+            ".......G...............................................O..........O......O............O.........",
+            ".G.....G..........G........G....................OOOOOOOOOOOOOOO...O......O............O.........",
+            "..G....G..........G........G...........................O..........O......O.......OOOOOOOOOOOOO..",
+            "...G..GGGGGGGGG..G....GGGGGGGG....................OOOOOOOOOOO.....O......O............O.........",
+            "......G..G....G..G.........G......................O....O....O.....O......O....O...OOOOOOOOOOO...",
+            ".....G...G...G...G.........G......................O....O....O.....OOOOO..O..OO........O.........",
+            ".....G...G..G....G.........G......................OOOOOOOOOOO.....O......OOO....OOOOOOOOOOOOOOO.",
+            ".........G.......G.........G......................O....O....O.....O......O...........O......O...",
+            "........G.G......G.........G......................O....O....O.....O......O...........O......O...",
+            "...G....G.G......G.........G......................OOOOOOOOOOO.....O......O.......OOOOOOOOOOOOOO.",
+            "..G....G...G.....G.....GGGGG............................O.........O......O..........O.......O...",
+            ".G.....G...G.....G....G....GG.......................O....O........O......O.........O..O.....O...",
+            "G.....G.....G.....G...G....G.G...................O..O......O.O....O..OO..O....O...O....O....O...",
+            ".....G.......G....G....GGGG......................O..O......O..O...OOO....O....O.OO..........O...",
+            "....G.........G.................................O....OOOOOOO..O.OOO.......OOOOO...........OOO...",
+            "................................................................................................",
+            ".................................OOOOOOOOOOOOO.........O........................................",
+            ".......................................O...............O..........O........O....................",
+            "....OOOOOOOO.........OOOOO......OOOOOOOOOOOOOOO..OOOOOOOOOOOOO....O........O....................",
+            "...................OO.O...OO....O......O......O........O.........O....OOOOOOOO..................",
+            "..................O...O.....O...O.OOOO.O.OOOO.O........O.........O.........O....................",
+            ".................O....O.....O..........O..........OOOOOOOOOOO....O.........O....................",
+            ".................O....O......O....OOOO.O.OOOO.....O....O....O....O.........O....................",
+            "................O....O.......O....................OOOOOOOOOOO....O.........O....................",
+            "...O............O....O.......O....OOOOOOOOOOO.....O....O....O....O.........O....................",
+            "..O.............O....O.......O....O....O....O.....OOOOOOOOOOO....O.........O....................",
+            "..O.............O...O.......O.....OOOOOOOOOOO..........O.........O.....OOOOO....................",
+            "..O..............O..O.......O.....O....O....O..........O.........O....O....OO...................",
+            "...O..............OO......OO......OOOOOOOOOOO.O.OOOOOOOOOOOOOOO...O...O....O.O..O...............",
+            "....OOOOOOOOO...........OO.............O......O........O..........O....OOOO......O..............",
+            ".......................................OOOOOOOO........O..........................O.............",
+            "................................................................................................"
+          ]
+        }
+      }
+    }
+  }
+}

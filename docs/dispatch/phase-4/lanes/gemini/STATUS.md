@@ -1,22 +1,30 @@
-# Gemini 线状态 · 2026-12-27 12:40
+# Gemini 线状态 · 2026-12-27 12:50
 
-本线 HEAD：`07d3d2e6`（本状态提交前；已合入 `origin/integration/phase-4` 至 `12c9f94`）；已并入 integration/phase-4：`66b3abf`（5h 额度重置自动续工定时已设 16:22 +08:00）
+本线 HEAD：`1d65cfe3`（本状态提交前；已合入 `origin/integration/phase-4` 至 `12c9f94`）；已并入 integration/phase-4：`66b3abf`（5h 额度重置自动续工定时已设 16:22 +08:00）
 
 | 单号 | 状态 | 会话 | 分支 HEAD | 合入本线 | 检查结果 | 未核实 |
 |---|---|---|---|---|---|---|
-| `P4-S5-G`（全部 21 款席位图 + 近铁 80000 订正 + 14 条目录补录） | **全单已合入本线** | 独立会话 `a2c514a0`（`E:\Workteree\SENKIRO\gm-seat-layouts`，`gm/p4-seat-layouts`） | `5f54337b` | `e1113d6` / `4a4a3495` / `07d3d2e6` | 本线实跑 `rolling-stock test` 退出 0（8 文件 106 项全过）、`pnpm check` 退出 0（1,663 文件 + 28/28）、`pnpm build` 退出 0（28/28）；3 批共 135 张（36+39+60）浅/深/390px 截图全验；`catalog.ts` `18 → 32`（避开 `P4-S8` 4 款） | 未跑浏览器 e2e 与真实读屏软件；`apps/web` 总数断言（`18→32`）与 `fonts:check` 缺 31 字待汇合由 Claude 统一处理 |
-| `P4-S5-D1`（探路：JR 西日本 323） | 施工中（视觉修复/审片/LOD） | 独立会话 `12ee1f85`（`E:\Workteree\SENKIRO\gm-d1-323`，`gm/p4-d1-323`） | `862a69d5`+ | — | 已修 LED/LCD 清晰度、鼻端长度与吊环净空，推进复审出图与 LOD | 待回交与本线复核 |
-| `P4-S5-D2`（探路：阪急 2300 + 9300 PRiVACE 2359） | 施工中（复审出图/LOD） | 独立会话 `8c1b704d`（`E:\Workteree\SENKIRO\gm-d2-hankyu-2300`，`gm/p4-d2-hankyu-2300`） | `bb0e5598`+ | — | 已修视觉 QA 问题与 LOD 信号白名单材质名，正在渲染复审图 | 待回交与本线复核 |
+| `P4-S5-G`（全部 21 款席位图 + 近铁 80000 订正 + 14 条目录补录） | **全单已合入本线** | 独立会话 `a2c514a0`（`gm/p4-seat-layouts`） | `5f54337b` | `e1113d6` / `4a4a3495` / `07d3d2e6` | 本线实跑 `rolling-stock test` 退出 0（8 文件 106 项）、`pnpm check` 退出 0、`pnpm build` 退出 0；135 张截图全验；`catalog.ts` `18 → 32` | 未跑浏览器 e2e 与真实读屏；`apps/web` 总数断言与 `fonts:check` 缺 31 字待汇合由 Claude 统一处理 |
+| `P4-S5-D2`（探路：阪急 2300 + 9300 PRiVACE 2359） | **已合入本线** | 独立会话 `8c1b704d`（`gm/p4-d2-hankyu-2300`） | `6e5b5d0a` | `fa68a959` | `audit.py` 退出 0、`compare.py --strict` 5/5 IDENTICAL、`gltf-validator` 12/12 0 错 0 警；两轮 40-sample 审片 0 P0/P1；本线 `SENKIRO_PACKS_DIR` 实跑全过 | 未在浏览器实测帧率与显存；`2300/08-saloon.png` 未第二轮复渲（详见报告 §7） |
+| `P4-S5-D1`（探路：JR 西日本 323） | **已合入本线** | 独立会话 `12ee1f85`（`gm/p4-d1-323`） | `554301b4` | `1d65cfe3` | `audit.py` 6/6 OK、`gltf-validator` 原车 6/6 0 错 0 警；三轮 40-sample 审片（28 张）0 BLOCKER/MAJOR；本线 `SENKIRO_PACKS_DIR` 实跑 `rail-3d-assets` `npx vitest run` **14 文件 / 320 项全过（0 跳过）**；`pnpm check`（1,671 文件 + 28/28）与 `pnpm build`（28/28）退出 0 | 未在浏览器实测加载、帧率、显存及 `side_led` 运行时车号绑定；`mid` LOD 附测带既有 `fleet-lod` 的切线生成警告 |
+| `P4-S5-D1`（#2：横滨高速 Y500） | 施工中 | 独立会话 `be67c900`（`E:\Workteree\SENKIRO\gm-d1-y500`，`gm/p4-d1-y500`） | `1d65cfe3`（基线） | — | 已放行 | 全部待施工与审片 |
+| `P4-S5-D2`（#2：京阪 8000 系） | 施工中 | 独立会话 `69582cad`（`E:\Workteree\SENKIRO\gm-d2-keihan-8000`，`gm/p4-d2-keihan-8000`） | `fa68a959`（基线） | — | 已放行 | 全部待施工与审片 |
 | `P4-S5-D3`（探路：JR 东日本 E353） | 施工中（构建/审片/LOD） | 独立会话 `4e82ee4b`（`E:\Workteree\SENKIRO\gm-d3-e353`，`gm/p4-d3-e353`） | `1989edf2`+ | — | Blender 构建与验证进行中 | 待回交与本线复核 |
 
 ## 待汇合
 
-- **`P4-S5-G` 已全单完工并合入本线**（合并提交 `e1113d6`、`4a4a3495`、`07d3d2e6`）：28 款席位图全部齐备（补齐 21 款 + 近铁 80000 `サ80300` 41 席订正），`catalog.ts` 补录 14 条非主打车型（`18 → 32`，`CATALOG_PENDING_IDS` 仅留 Claude `P4-S8` 的 `E235-1000`、`E233-0`、`E233-3000`、`E259` 四款）。代表截图：
+（当前已合入本线：`P4-S5-G` 全单 + 车模 2 款 `hankyu-2300` 含 `9300 PRiVACE`、`jr-west-323`；待 D3 探路车 `jr-east-e353` 合入凑满 3 款车模，即标「待汇合」）
+
+- **`P4-S5-G`**（`e1113d6`、`4a4a3495`、`07d3d2e6`）：28 款席位图全齐 + 14 条非主打 `catalog.ts` 补录。代表图：
   - `E:\Workteree\SENKIRO-evidence\2026-12-26\p4-seat-layouts-kansai\light\hankyu-2300-car4.png`
   - `E:\Workteree\SENKIRO-evidence\2026-12-26\p4-seat-layouts-kansai\light\osaka-metro-400-car4.png`
   - `E:\Workteree\SENKIRO-evidence\2026-12-26\p4-seat-layouts-other\light\jr-hokkaido-733-3000-car4.png`
   - `E:\Workteree\SENKIRO-evidence\2026-12-27\p4-seat-layouts-kanto\light\odakyu-70000-car1.png`
-- 车模方面：待首批 3 款探路车（323、阪急 2300 + 9300 PRiVACE、E353）合入本线后，一并标为首批车模「待汇合」。
+- **`P4-S5-D2` 阪急 2300 + 9300 PRiVACE `2359`**（`fa68a959`，`2026.12.27-3` GLB 与 LOD 双包）：
+  - `hankyu-2300` 代表图：`E:\Workteree\SENKIRO-evidence\2026-12-26\p4-fleet-hankyu-2300\{01-front,07-cab,20-panto-side,42-privace-lcd}.png`
+  - `hankyu-9300` PRiVACE 代表图：`E:\Workteree\SENKIRO-evidence\2026-12-26\p4-fleet-hankyu-9300-privace\{40-privace-side,41-privace-quarter,42-privace-door,43-privace-lcd}.png`
+- **`P4-S5-D1` JR 西日本 323**（`1d65cfe3`，`2026.12.27-1` GLB 与 LOD 双包）：
+  - 代表图：`E:\Workteree\SENKIRO-evidence\2026-12-27\p4-fleet-323\plates\{01-front,02-quarter,22-women-side,75-lamps-head}.png`
 
 ## 请求
 
@@ -29,8 +37,8 @@
 
 ## 下一步
 
-1. 等待 D1（323）、D2（阪急 2300 + 9300 PRiVACE）、D3（E353）三款探路车回交，逐单复核（范围、署名、实跑 `SENKIRO_PACKS_DIR` 下的 `npx vitest run` 含 `p4-fleet-glb` 与 `p4-fleet-lod`、40-sample 审片对照实拍、`pnpm check`、`pnpm build`）并 `--no-ff` 合入本线、推送、标「待汇合」。
-2. 探路合格后依次放行其余 13 款车：
-   - **D1**：Y500 → 315 → 东京地铁 17000 → 18000 → 东急 2020
-   - **D2**：京阪 8000 → 阪神 1000（双涂装默认朱红）→ 281 → 名铁 2000
-   - **D3**：大阪地铁 400 → 丸之内 2000 → 733-3000 → 函馆 9600
+1. 等待 D3 探路（E353）回交复核合入，凑齐首批 3 款车模即整体标为「待汇合」并放行 D3 #2（大阪地铁 400）；同时等待 D1 #2（Y500）与 D2 #2（京阪 8000）回交。
+2. 其余车系队列（共 16 款，已完成 2 款、施工中 3 款、待开 11 款）：
+   - **D1**：~~323~~ → Y500（施工中）→ 315 → 东京地铁 17000 → 18000 → 东急 2020
+   - **D2**：~~阪急 2300 + 9300 PRiVACE~~ → 京阪 8000（施工中）→ 阪神 1000（双涂装默认朱红）→ 281 → 名铁 2000
+   - **D3**：E353（施工中）→ 大阪地铁 400 → 丸之内 2000 → 733-3000 → 函馆 9600

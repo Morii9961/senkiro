@@ -122,3 +122,22 @@ Chromium 全部 200 条分两组跑（B 组 170 条，3D 组 30 条）。两组�
 - B 组没有在同步总线之后重跑；同步带来的变化只涉及 3D 实景与素材包。主控会在合入后的总线上补跑全部用例。
 - Firefox、WebKit、`chromium-software`。
 - 真机触屏与读屏软件；键盘顺序只在 Chromium 里验证。
+
+## 8. 续：图鉴条数与字体（2026-12-27）
+
+席位图和两款车合入总线（`67352ac`）后，目录从 18 条变成 32 条，网页有两处不过。
+
+- `02749266`：`vehicles-catalog.test.tsx` 改为按 `ROLLING_STOCK_CATALOG.length` 计数，整个文件与 S8 分支的 `83d8325` 相同，该提交的其他改动没有带进来。
+- `bdb5c54e`：重新生成字体子集，补 31 个汉字，2485 → 2516。
+
+原工作树已不完整，这次在 `E:\Workteree\SENKIRO\p4-fix1-catalog-fonts` 用同一分支完成。在 `bdb5c54e` 上运行：
+
+| 命令 | 结果 |
+|---|---|
+| `pnpm check` | 退出 0，1,679 个文件 |
+| `pnpm build` | 退出 0，入口首包 187.1 KiB gzip |
+| `fonts:check` | 退出 0 |
+| `pnpm --filter @senkiro/web test` | **退出 1**：427 过、2 条超时 |
+| 超时的两个文件单独重跑 | 都退出 0（21 条、4 条） |
+
+超时的是 `atlas-real-data`（30 秒）和 `hub-world-bridge`（20 秒）各一条，单独跑整个文件只要 6.5 秒和 9.6 秒。时限没有改。没有跑 e2e。日志在 `E:\Workteree\SENKIRO-evidence\2026-12-27\P4-FIX1\followup\`。
