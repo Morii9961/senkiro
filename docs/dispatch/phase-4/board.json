@@ -5,7 +5,7 @@
   "integration_branch": "integration/phase-4",
   "integration_worktree": "E:/SENKIRO/worktrees/integration-phase-4",
   "fork": "38ba910",
-  "updated_at": "2026-12-27T10:14:33+08:00",
+  "updated_at": "2026-12-27T10:20:31+08:00",
   "units": [
     {
       "id": "P4-W0-S1",
@@ -427,7 +427,7 @@
         "apps/web/tests/{rail-3d,world-3d}/**"
       ],
       "status": "in_progress",
-      "note": "分级已接入，正在构建与补拍，接着跑全部浏览器用例",
+      "note": "分级已接入，正在跑全部浏览器用例",
       "lane": "claude",
       "launch": "95061a0",
       "session": "local_39dd0901-c55c-4aac-a2f1-b1a3cb78bcce"
@@ -1197,11 +1197,13 @@
         "packages/rail-3d-assets/tools/fleet-lod/**",
         "packages/rail-3d-assets/src/manifests/p4-fleet-lod.ts"
       ],
-      "status": "in_progress",
+      "status": "merged",
       "lane": "claude",
-      "note": "四款已合入 174a679，正在补 E259 的分级包",
+      "note": "五款分级包都已合入",
       "launch": "9855a4c",
-      "session": "local_fc37c836-c4c5-4d3b-9a69-9edc38b4bea1"
+      "session": "local_fc37c836-c4c5-4d3b-9a69-9edc38b4bea1",
+      "head": "8e9ac6a",
+      "merge": "e2b9fd3"
     },
     {
       "id": "P4-S5-H",
