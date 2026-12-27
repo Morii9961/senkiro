@@ -389,7 +389,8 @@ export interface AppSearchParams {
 ### 11.1 `P4-S11`（2026-12-27）
 
 - **`StationHubDataset.paidAreaWays?: SourcedFact<StationPaidAreaWay>[]`**：官方图从检票口到检票口连续画出、供其他公司乘客借道的付费区走法，也就是「不穿过第三家公司付费区」已确认的例外。`StationPaidAreaWay` 是 `{ fareZone, gateIds }`，`gateIds` 至少两道，都必须是该付费区的检票口。目前池袋（西武、东武）和品川（JR 东日本）共三条。
-- **`StationRouteViaPaidArea.drawnWay?: SourcedFact<{ gateIds }>`**：路线从上述检票口进、从另一道出时，附上那张图的来源与说明。没有这个字段，表示只是模型里找不到别的路。两种情况都不说明需要什么车票。
+- **`StationRouteViaPaidArea.reason?: StationPaidAreaReason`**：为什么借道。`'drawn_on_operator_plan'` 是官方图画出；`'only_way_in_model'` 是模型里没有别的路，模型没有收录全部站外道路，不代表现实中必须进站；`'only_confirmed_way'` 只用于「已核实走法」，表示另有不借道的路但含未核实段。寻路器总会填写。
+- **`StationRouteViaPaidArea.drawnWay?: SourcedFact<{ gateIds }>`**：路线从上述检票口进、从另一道出时，附上那张图的来源与说明，只与 `'drawn_on_operator_plan'` 同时出现。两个字段都不说明需要什么车票。
 - 寻路规则不变：先比较「不借道第三家」，只有别的路都走不通时才借道，并写进 `viaPaidAreas`。
 
 ### 11.2 `P4-S6-F` 已实施、当时没有登记的字段（2026-12-24，`360f35e`）
