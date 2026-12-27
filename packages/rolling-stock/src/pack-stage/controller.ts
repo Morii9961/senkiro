@@ -6,6 +6,7 @@ import {
   type Object3D,
   PerspectiveCamera,
   Scene,
+  Vector3,
   WebGLRenderer,
 } from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
@@ -118,6 +119,7 @@ export class PackStageController {
   /** True until the reader has moved the exterior camera, so that a resize may frame it again. */
   private framed = true;
 
+  private readonly heading = new Vector3();
   private frame: number | null = null;
   private framesRendered = 0;
   private disposed = false;
@@ -696,6 +698,10 @@ export class PackStageController {
       }
       this.placeOutside(pose);
     }
+    // The page behind the canvas is the studio wall: keep it on the line where the floor ends.
+    const slope = Math.tan(Math.asin(this.camera.getWorldDirection(this.heading).y));
+    const horizon = 0.5 + (0.5 * slope) / Math.tan(MathUtils.degToRad(this.camera.fov) / 2);
+    this.host.style.setProperty('--pack-horizon', `${Math.round(horizon * 100)}%`);
     this.studio?.render(this.camera);
     this.framesRendered += 1;
   };

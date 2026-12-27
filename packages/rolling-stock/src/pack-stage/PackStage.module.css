@@ -11,17 +11,23 @@
   position: relative;
   width: 100%;
   aspect-ratio: 16 / 9;
-  background: linear-gradient(#f8f6f1 8%, #dedbd0 62%);
   overflow: hidden;
 }
 
-[data-theme="dark"] .viewport {
-  background: linear-gradient(#0c0e11 8%, #1a1d23 62%);
-}
-
 .canvas {
+  --pack-wall: #f8f6f1;
+  --pack-floor: #dedbd0;
   position: absolute;
   inset: 0;
+  background: linear-gradient(
+    var(--pack-wall) calc(var(--pack-horizon, 16%) - 8%),
+    var(--pack-floor) calc(var(--pack-horizon, 16%) + 46%)
+  );
+}
+
+[data-theme="dark"] .canvas {
+  --pack-wall: #0c0e11;
+  --pack-floor: #1a1d23;
 }
 
 .canvas canvas:focus-visible {
