@@ -247,11 +247,11 @@ Write-Centered '弱冷房車' 684 28 360 56 '1c222a'
 Write-Centered 'Y512' 672 172 384 96 'f2f6fa'
 Write-Centered 'Y502' 672 332 384 96 'f2f6fa'
 
-# Pink-bordered white capsule "8 CARS" windscreen sticker (bold large 8 on left, per quarter_y502.jpg) [672, 480, 512, 160]
+# Pink-bordered white capsule "8 CARS" windscreen sticker (bold large 8 + chunky CARS, per quarter_y502.jpg) [672, 480, 512, 160]
 Add-Round 676 484 504 152 76 'd8467a'
 Add-Round 696 504 464 112 56 'ffffff'
-Write-Centered '8' 728 492 130 106 '10141a'
-Write-Centered 'CARS' 838 530 280 56 '10141a'
+Write-Centered '8' 716 490 132 108 '0c1018'
+Write-Centered 'CARS' 832 518 308 72 '0c1018'
 
 # Blue vertical wheelchair bar with uniform white outer border on all 4 sides [1216, 0, 256, 768]
 Add-Block 1216 0 256 768 'f4f8fc'
@@ -367,7 +367,7 @@ $clipBL.AddBezier(
 )
 $clipBL.AddLine([Drawing.PointF]::new(1715,2048), [Drawing.PointF]::new(1536,2048))
 $clipBL.CloseFigure()
-Add-WaveRibbon $clipBL 1948 2030 1100 1790 1860 1810
+Add-WaveRibbon $clipBL 1948 2030 1024 1790 1860 1810
 $g.SetClip($clipBL)
 Add-WaveGradientRect 1536 1024 512 1024
 $g.ResetClip(); $clipBL.Dispose()

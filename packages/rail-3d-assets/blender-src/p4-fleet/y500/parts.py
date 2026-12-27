@@ -299,17 +299,18 @@ def _wipers(f):
         base = pt(pz, py - .04, .003)
         top_p = pt(pz, py - .01, .042)
         tip = pt(tz, ty, .036)
-        # Solid pivot housing + thicker twin-bar arm + solid blade holder (clean from both outside and cab)
         w.rod("rubber", base, top_p, .022, 14)
         w.box("cast", base.x, base.y - .012, base.z, .040, .036, .046, .008, 2)
+        # Main arm connects solidly into blade center bracket; blade leans cleanly along arm
         w.rod("frit", top_p, tip, .012, 10)
         mid_a = (top_p + tip) * .5 + V((0, .014, -.016))
         w.rod("frit", top_p + V((0, .012, -.014)), mid_a, .007, 8)
         w.rod("frit", mid_a, tip, .007, 8)
         bl = item["blade"]
-        a = pt(tz + bl[0] * .5, ty - bl[1] * .5, .024)
-        b = pt(tz - bl[0] * .5, ty + bl[1] * .5, .024)
+        a = pt(tz - bl[0] * .5, ty - bl[1] * .5, .024)
+        b = pt(tz + bl[0] * .5, ty + bl[1] * .5, .024)
         w.rod("rubber", a, b, .014, 10)
+        w.rod("frit", top_p, a, .007, 8)
         w.box("cast", tip.x, tip.y, tip.z, .022, .032, .028, .005)
         w.emit("cab_wiper_" + item["name"], tuple(base))
 
@@ -546,16 +547,16 @@ def _panto_y500(car):
     hv.lathe("insulator", (ax, ya + .08, .38), (0, 1, 0),
              [(0, .13), (.26, .13), (.28, .12), (.29, .09)], 32)
     hv.rod("cast", (ax, ya + .37, .38), (ax, ya + .40, .38), .028, 12)
-    # Twin medium-grey junction boxes with lid seam + corner latches (neutral grey matching panto_roof.jpg)
+    # Twin neutral medium-grey junction boxes with lid seam + corner latches (panto_roof.jpg)
     bx = sgn * 8.75
     yb = camber(car, .38)
     for sz in (-.38, .38):
         hv.box("cantrail_navy", bx, yb + .02, sz, .62, .05, .52, .010, 2)
-        hv.box("hvac", bx, yb + .15, sz, .54, .22, .42, .022, 4)
+        hv.box("jbox", bx, yb + .15, sz, .54, .22, .42, .022, 4)
         hv.box("alloy", bx, yb + .25, sz, .56, .018, .44, .006, 2)
         for dx in (-.20, .20):
             hv.box("cast", bx + dx, yb + .19, sz + (.22 if sz > 0 else -.22), .035, .06, .02, .004)
-    # Busbar cables supported by roof cleats running smoothly OVER the roof edge down to gangway end fascia
+    # Busbar cables supported by roof cleats running smoothly OVER the rolled roof edge down the gangway end fascia
     hv.tube("rubber", [(ax, ya + .39, .38), (sgn * 6.32, yc + .24, .44), (sgn * 6.50, yc + .18, .50)], .015, 8)
     for sz in (-.38, .38):
         c_pts = [
@@ -566,12 +567,14 @@ def _panto_y500(car):
         hv.tube("rubber", c_pts, .015, 8)
         end_pts = [
             (bx + sgn * .26, yb + .16, sz),
-            (sgn * 9.32, yb + .11, sz),
-            (sgn * 9.68, yb + .04, sz),
-            (sgn * 9.76, 3.24, sz),
+            (sgn * 9.25, yb + .09, sz),
+            (sgn * 9.62, yb + .07, sz),
+            (sgn * 9.72, yb + .02, sz),
+            (sgn * 9.732, 3.48, sz),
+            (sgn * 9.732, 3.05, sz),
         ]
         hv.tube("rubber", end_pts, .015, 8)
-        for cx_cleat in (sgn * 8.34, sgn * 9.32, sgn * 9.58):
+        for cx_cleat in (sgn * 8.34, sgn * 9.26, sgn * 9.62):
             hv.box("alloy", cx_cleat, camber(car, sz) + .05, sz, .055, .07, .09, .006)
     hv.emit("roof_hv_details")
 
