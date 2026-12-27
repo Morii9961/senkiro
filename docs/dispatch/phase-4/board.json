@@ -5,7 +5,7 @@
   "integration_branch": "integration/phase-4",
   "integration_worktree": "E:/SENKIRO/worktrees/integration-phase-4",
   "fork": "38ba910",
-  "updated_at": "2026-12-27T21:04:16+08:00",
+  "updated_at": "2026-12-27T21:08:45+08:00",
   "units": [
     {
       "id": "P4-W0-S1",
@@ -1230,8 +1230,8 @@
       "note": "十款都有分级包；整列帧时与显存待机器恢复后测",
       "launch": "9855a4c",
       "session": "local_fc37c836-c4c5-4d3b-9a69-9edc38b4bea1",
-      "head": "29dc79c",
-      "merge": "44fec5a"
+      "head": "6bea930",
+      "merge": "48c9c42"
     },
     {
       "id": "P4-S5-H",
@@ -1282,7 +1282,7 @@
       ],
       "status": "in_progress",
       "lane": "claude",
-      "note": "寻路与界面说明已合入；在补新宿的站外连接",
+      "note": "新宿站外连接已做完，20 条只走电梯的换乘有了路线；待走廊用例对照后合入",
       "launch": "23310c7",
       "session": "local_889f2538-9a9e-46d5-88e4-9062d258fb77"
     },
@@ -1307,7 +1307,7 @@
       ],
       "status": "in_progress",
       "lane": "claude",
-      "note": "布光已改完，在出五款车对照图；合入前等 S6-B",
+      "note": "十款车都已接入图鉴，席位图有滚动提示；待跑整套检查，合入前等 S6-B",
       "launch": "653dd85",
       "session": "local_02cc4571-123c-48f8-9d0b-e88fbe095a3e"
     },

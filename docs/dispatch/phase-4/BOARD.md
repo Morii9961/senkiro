@@ -2,7 +2,7 @@
 
 > 由 `render-board.mjs` 从 `board.json` 生成，不要手改本文件。
 
-更新时间：2026-12-27 21:04 · 集成线：`integration/phase-4` · 主控：P4-Coord (Claude Opus 5.6)
+更新时间：2026-12-27 21:08 · 集成线：`integration/phase-4` · 主控：P4-Coord (Claude Opus 5.6)
 
 共 50 单：等前置 3 · 进行中 11 · 已合入 36
 
@@ -85,8 +85,8 @@
 | [P4-S6-I](codex-compute.md) | 编译器分块流式化，两条全环 | Codex | Codex GPT-6.3 Astra · High | `cx/p4-city-loops` | P4-S6-B1 | 进行中 | 分块编译已合入，京都与梅田逐字节一致；大阪全环已编出，山手线未编 |
 | [P4-S9](codex-compute.md) | 真实时刻表进路线搜索 | Codex | Codex GPT-6.3 Astra · High | `cx/p4-timetables` | P4-S1 | 进行中 | 四家公开数据已转换并抽查；补同线不同停站的重叠段 |
 | [P4-S10](codex-compute.md) | 全国 JR 营业公里 | Claude | Sonnet 5.6 · High | `claude/p4-operating-km-6cd3f6` | P4-S1、P4-S3 | 已合入 `3bc399f` | 没有现行且可再分发的站间营业公里，不录数据 |
-| [P4-S5-F](codex-compute.md) | 车模细节分级与显存控制 | Claude | Opus 5.6 · High | `claude/p4-fleet-lod-0db41d` | P4-S5-C、P4-S5-A-R1 | 已合入 `44fec5a` | 十款都有分级包；整列帧时与显存待机器恢复后测 |
+| [P4-S5-F](codex-compute.md) | 车模细节分级与显存控制 | Claude | Opus 5.6 · High | `claude/p4-fleet-lod-0db41d` | P4-S5-C、P4-S5-A-R1 | 已合入 `48c9c42` | 十款都有分级包；整列帧时与显存待机器恢复后测 |
 | [P4-S5-H](s5-h-e233-3000.md) | E233 系 3000 番台 | Claude | Opus 5.6 · High | `claude/p4-fleet-e233-3000-b2d400` | P4-S5-C、P4-W0-R7 | 已合入 `ada300f` | 十五辆编组、十三件车体 |
-| [P4-S11](codex-compute.md) | 站内寻路：付费区规则与坡道 | Claude | Opus 5.6 · High | `claude/p4-hub-router-3b96fd` | P4-FIX1 | 进行中 | 寻路与界面说明已合入；在补新宿的站外连接 |
-| [P4-S8](s8-vehicle-gallery.md) | 车型图鉴页接入新车模与展示台 | Claude | Opus 5.6 · High | `claude/p4-vehicle-gallery-cb8a99` | P4-S5-C、P4-S5-C3 | 进行中 | 布光已改完，在出五款车对照图；合入前等 S6-B |
+| [P4-S11](codex-compute.md) | 站内寻路：付费区规则与坡道 | Claude | Opus 5.6 · High | `claude/p4-hub-router-3b96fd` | P4-FIX1 | 进行中 | 新宿站外连接已做完，20 条只走电梯的换乘有了路线；待走廊用例对照后合入 |
+| [P4-S8](s8-vehicle-gallery.md) | 车型图鉴页接入新车模与展示台 | Claude | Opus 5.6 · High | `claude/p4-vehicle-gallery-cb8a99` | P4-S5-C、P4-S5-C3 | 进行中 | 十款车都已接入图鉴，席位图有滚动提示；待跑整套检查，合入前等 S6-B |
 | P4-EXIT | 全国制霸统计、全栈联调与 Exit Gate 4 | Claude | Opus 5.6 · XHigh | `feat/p4-exit` | P4-FIX1、P4-S6-B、P4-S6-H、P4-S5-C2、P4-S5-C3、P4-S5-D1、P4-S5-D2、P4-S5-D3、P4-S5-E1、P4-S5-E2、P4-S5-E3、P4-S5-G、P4-S5-H、P4-S6-I、P4-S9、P4-S10、P4-S5-F、P4-S11、P4-S8 | 等前置 |  |
