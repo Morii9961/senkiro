@@ -6,20 +6,20 @@
 
 | 主控 | 负责 | 单号 | 集成分支与工作树 |
 |---|---|---|---|
-| **Claude**（P4-Coord，总汇合） | 六城实景接线、225 系与 E259、网页端（含车型图鉴）、修补、总集成线、看板与指令盘、Phase 4 收官 | `P4-FIX1`、`P4-S6-B`、`P4-S5-C3`、`P4-S8`、`P4-EXIT` | `integration/phase-4`<br>`E:\SENKIRO\worktrees\integration-phase-4` |
+| **Claude**（P4-Coord，总汇合） | 六城实景接线、225 系与 E259、E233-3000、全景车头、E5/H5、站内寻路、神户与函馆、网页端（含车型图鉴）、修补、总集成线、看板与指令盘、Phase 4 收官 | `P4-FIX1`、`P4-S6-B`、`P4-S5-C3`、`P4-S5-F`、`P4-S5-H`、`P4-S8`、`P4-S5-E1`、`P4-S5-E2`、`P4-S11`、`P4-S6-H`、`P4-EXIT` | `integration/phase-4`<br>`E:\SENKIRO\worktrees\integration-phase-4` |
 | **Gemini**（P4-GM-Coord） | 16 款车批产，其余 21 款席位图 | `P4-S5-D1`、`P4-S5-D2`、`P4-S5-D3`、`P4-S5-G` | `integration/phase-4-gemini`<br>`E:\SENKIRO\worktrees\integration-phase-4-gemini` |
-| **Codex**（P4-CX-Coord，GPT-6.3 Astra） | 自由曲面与全景车头、走行装置；全环城市编译、时刻表、站内寻路、神户与函馆 | 车模 `P4-S5-C2`、`P4-S5-E1`、`P4-S5-E2`、`P4-S5-E3`；计算 `P4-S6-I`、`P4-S9`、`P4-S11`、`P4-S6-H` | `integration/phase-4-codex`<br>`E:\SENKIRO\worktrees\integration-phase-4-codex` |
+| **Codex**（P4-CX-Coord，GPT-6.3 Astra）<br>**做完这四单就收线，不再派新单**（Morii，2026-12-27） | N700S 车头、走行装置；全环城市编译、时刻表 | 车模 `P4-S5-C2`、`P4-S5-E3`；计算 `P4-S6-I`、`P4-S9` | `integration/phase-4-codex`<br>`E:\SENKIRO\worktrees\integration-phase-4-codex` |
 
 车系归属，一款车只属于一条线：
 
 | 线 | 车系 |
 |---|---|
-| Claude | 225 系 100 番台、E259 |
+| Claude | 225 系 100 番台、E259；近铁 80000、小田急 70000、E5/H5（2026-12-27 从 Codex 转来） |
 | Gemini D1 | 323、Y500、315、东京地铁 17000、18000、东急 2020 |
 | Claude S5-H | E233-3000（2026-12-26 18:25 从 D1 转来） |
 | Gemini D2 | 阪急 2300（含 9300 的 PRiVACE 车 2359）、京阪 8000、阪神 1000、281、名铁 2000 |
 | Gemini D3 | E353、大阪地铁 400、丸之内 2000、733-3000、函馆 9600 |
-| Codex | N700S、E5/H5、近铁 80000、小田急 70000；另做 E235-1000 的转向架与车底设备 |
+| Codex | N700S；另做 E235-1000 的转向架与车底设备 |
 
 ## 2. 每个主控都全权自托管
 
@@ -103,13 +103,13 @@
 
    | 主控 | 用 Blender | 不用 Blender |
    |---|---|---|
-   | Claude | S5-H | FIX1、S6-B、S5-F → S8 → EXIT |
+   | Claude | S5-H、E2 → E1 | FIX1、S6-B、S5-F、S8、S11 → S6-H → EXIT |
    | Gemini | D1、D2、D3 | S5-G |
-   | Codex | C2、E3 → E1 → E2 | S6-I、S9 → S11 → S6-H |
+   | Codex（做完收线） | C2、E3 | S6-I、S9 |
 
 2. **额度窗口用尽不等于收工**。5 小时窗口用到约 90% 时，让各会话提交并写好 `STATUS.md`；窗口一重置就在原会话续工，不等第二天。应用有定时或自动化工具的，给自己排一次续工；没有的，在 `STATUS.md` 第一行写明几点重置，由 Morii 叫一声。
 3. **省额度**：主控用中档推理，施工会话只在自由曲面和难算法上用最高档。同时开的会话数按剩余额度定。
-4. **队列剩不到两单时**，在 `STATUS.md` 的「请求」里提议三个候选，写清范围、写区和好处。等答复期间，可以直接认领下面的待领项，认领时在 `STATUS.md` 写一行：
+4. **队列剩不到两单时**（只对 Gemini；Codex 已定收线，不用提），在 `STATUS.md` 的「请求」里提议三个候选，写清范围、写区和好处。等答复期间，可以直接认领下面的待领项，认领时在 `STATUS.md` 写一行：
    - Firefox 与 WebKit 跑一遍全量 e2e，只查明原因，不改产品代码。
    - 在真实浏览器里测各城走廊与各车模的帧率和显存，出一份数据表。
    - 互相审片：拿实拍核对另一条线已合入的车，只写意见，不改文件。

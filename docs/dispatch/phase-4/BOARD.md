@@ -2,7 +2,7 @@
 
 > 由 `render-board.mjs` 从 `board.json` 生成，不要手改本文件。
 
-更新时间：2026-12-27 10:06 · 集成线：`integration/phase-4` · 主控：P4-Coord (Claude Opus 5.6)
+更新时间：2026-12-27 10:15 · 集成线：`integration/phase-4` · 主控：P4-Coord (Claude Opus 5.6)
 
 共 49 单：等前置 5 · 进行中 13 · 已合入 31
 
@@ -63,7 +63,7 @@
 | [P4-S6-G4](s6-g-hubs.md) | 涩谷站内 3D | Claude | Opus 5.6 · XHigh | `claude/p4-hub-shibuya-aee380` | P4-S6-D1、P4-W0-R6 | 已合入 `69dd2a1` | B2F 与 B3F 之间的坡道和动く歩道缺契约类型，没有建模；公共录入工具的两个转出文件已删除 |
 | P4-W0-R7 | 二十款车的照片与参数缺口 | Gemini | Gemini Helium · High | `feat/p4-w0-fleet-d-gaps` | P4-W0-R4、P4-W0-R5 | 已合入 `95611ac` |  |
 | [P4-FIX1](fix1-station-close.md) | 站内 3D 关闭按钮被遮挡与字体缺字 | Claude | Opus 5.6 · High | `claude/p4-fix1-station-close-6b0a87` | P4-S6-F、P4-S7 | 进行中 | 来电后重跑 3D 用例，0 失败就合入 |
-| [P4-S6-H](codex-compute.md) | 神户与函馆城市包（没有 PLATEAU） | Codex | Codex GPT-6.3 Astra · High | `cx/p4-city-no-plateau` | P4-S6-I | 等前置 | 神户 DSM 许可不明确就不用，改按 OSM 层数估高并标注 |
+| [P4-S6-H](codex-compute.md) | 神户与函馆城市包（没有 PLATEAU） | Claude | Opus 5.6 · High | `claude/p4-city-no-plateau` | P4-S6-I | 等前置 | 从 Codex 转来；等 S6-I 合入。神户 DSM 许可不明确就不用，改按 OSM 层数估高并标注 |
 
 ## W5 · 三主控并行
 
@@ -72,8 +72,8 @@
 | [P4-S5-D1](s5-d-fleet-batch-3.md) | 323、Y500、315、17000、18000、东急 2020 | Gemini | Gemini 4 Neon · High | `gm/p4-d1-323` | P4-W0-R7 | 进行中 | 先用 323 探路，合格后再放后面六款 |
 | [P4-S5-D2](s5-d-fleet-batch-3.md) | 阪急 2300、京阪 8000、阪神 1000、281、名铁 2000 | Gemini | Gemini 4 Neon · High | `gm/p4-d2-hankyu-2300` | P4-W0-R7 | 进行中 | 先用阪急 2300 与 9300 系 PRiVACE 车探路 |
 | [P4-S5-D3](s5-d-fleet-batch-3.md) | E353、大阪地铁 400、丸之内 2000、733、函馆 9600 | Gemini | Gemini 4 Neon · High | `gm/p4-d3-e353` | P4-W0-R7 | 进行中 | 先用 E353 探路 |
-| [P4-S5-E1](s5-e-codex-heavy.md) | E5 与 H5 | Codex | Codex GPT-6.3 Astra · XHigh | `cx/p4-e5-h5` | P4-S5-C2 | 等前置 | 复用 N700S 的车头曲面工具与高速转向架 |
-| [P4-S5-E2](s5-e-codex-heavy.md) | 近铁 80000 与小田急 70000 | Codex | Codex GPT-6.3 Astra · XHigh | `cx/p4-panorama` | P4-W0-R7 | 等前置 |  |
+| [P4-S5-E1](s5-e-codex-heavy.md) | E5 与 H5 | Claude | Opus 5.6 · XHigh | `claude/p4-e5-h5` | P4-S5-C2 | 等前置 | 从 Codex 转来；等 N700S 的车头曲面工具合入 |
+| [P4-S5-E2](s5-e-codex-heavy.md) | 近铁 80000 与小田急 70000 | Claude | Opus 5.6 · XHigh | `claude/p4-panorama` | P4-W0-R7 | 等前置 | 从 Codex 转来；先做近铁 80000 |
 | [P4-S5-E3](s5-e-codex-heavy.md) | 通勤车转向架与车底设备部件 | Codex | Codex GPT-6.3 Astra · High | `cx/p4-running-gear` | P4-S5-A-R1 | 进行中 | F-01 五车参数与轮箱间隔已提交（79e70f7），轻量检查过；等内存出图与跨车比对 |
 | [P4-S5-G](s5-g-seat-layouts.md) | 其余 21 款车的席位图 | Gemini | Gemini 4 Neon · High | `gm/p4-seat-layouts` | P4-S5-B | 进行中 | 第一批关西 5 款与近铁 80000 已进 Gemini 线（e1113d6），第二批进行中 |
 
@@ -86,6 +86,6 @@
 | [P4-S10](codex-compute.md) | 全国 JR 营业公里 | Claude | Sonnet 5.6 · High | `claude/p4-operating-km-6cd3f6` | P4-S1、P4-S3 | 已合入 `3bc399f` | 没有现行且可再分发的站间营业公里，不录数据 |
 | [P4-S5-F](codex-compute.md) | 车模细节分级与显存控制 | Claude | Opus 5.6 · High | `claude/p4-fleet-lod-0db41d` | P4-S5-C、P4-S5-A-R1 | 进行中 | 四款已合入 174a679，正在补 E259 的分级包 |
 | [P4-S5-H](s5-h-e233-3000.md) | E233 系 3000 番台 | Claude | Opus 5.6 · High | `claude/p4-fleet-e233-3000-b2d400` | P4-S5-C、P4-W0-R7 | 进行中 | 十三种车体已做好，待重新导出、打包、合入 |
-| [P4-S11](codex-compute.md) | 站内寻路：付费区规则与坡道 | Codex | Codex GPT-6.3 Astra · High | `cx/p4-hub-router` | P4-FIX1 | 等前置 |  |
+| [P4-S11](codex-compute.md) | 站内寻路：付费区规则与坡道 | Claude | Opus 5.6 · High | `claude/p4-hub-router` | P4-FIX1 | 等前置 | 从 Codex 转来；合入前等 FIX1 |
 | [P4-S8](s8-vehicle-gallery.md) | 车型图鉴页接入新车模与展示台 | Claude | Opus 5.6 · High | `claude/p4-vehicle-gallery-cb8a99` | P4-S5-C、P4-S5-C3 | 进行中 | 先做展示台与详情页，合入前等 FIX1、S6-B |
 | P4-EXIT | 全国制霸统计、全栈联调与 Exit Gate 4 | Claude | Opus 5.6 · XHigh | `feat/p4-exit` | P4-FIX1、P4-S6-B、P4-S6-H、P4-S5-C2、P4-S5-C3、P4-S5-D1、P4-S5-D2、P4-S5-D3、P4-S5-E1、P4-S5-E2、P4-S5-E3、P4-S5-G、P4-S5-H、P4-S6-I、P4-S9、P4-S10、P4-S5-F、P4-S11、P4-S8 | 等前置 |  |
