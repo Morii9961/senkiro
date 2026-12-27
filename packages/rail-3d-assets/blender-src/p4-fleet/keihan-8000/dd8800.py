@@ -188,10 +188,24 @@ def _dd_seat_pair(m, x, y_floor, z_center, d, s):
         m.box("velour", x + d * 0.02, h - 0.05, zc, 0.46, 0.12, sw - 0.01, 0.04, 4)
         m.box("velour", x - d * 0.17, (h + top - 0.08) / 2, zc, 0.11, top - h - 0.06, sw - 0.02, 0.04, 4, -d * 0.14)
         m.box("head_red", x - d * 0.21, top - 0.07, zc, 0.09, 0.20, sw - 0.08, 0.03, 3, -d * 0.14)
-        # Signature orange-red circular grab hoop on top back of DD seats
-        z_hoop = zc + (sw / 2 - 0.05) * (1 if i == 1 else -1)
-        hoop = [(x - d * 0.26, top + 0.03 + 0.08 * sin(t), z_hoop - 0.08 * cos(t)) for t in (k * pi / 8 for k in range(17))]
-        m.tube("hoop_red", hoop, 0.012, 8)
+    # Signature orange-red closed circular grab hoop mounted above the aisle-side headrest corner
+    z_h = z_center - s * (total / 2 - 0.07)
+    x_h = x - d * 0.224
+    cy_h, r_maj, r_min = top + 0.132, 0.072, 0.012
+    m.rod("hoop_red", (x_h, top + 0.024, z_h), (x_h, cy_h - r_maj + 0.004, z_h), 0.013, 16)
+    rings = [
+        [
+            (
+                x_h + r_min * cos(2 * pi * j / 12),
+                cy_h + (r_maj + r_min * sin(2 * pi * j / 12)) * sin(2 * pi * k / 24),
+                z_h - (r_maj + r_min * sin(2 * pi * j / 12)) * cos(2 * pi * k / 24),
+            )
+            for j in range(12)
+        ]
+        for k in range(24)
+    ]
+    for k in range(24):
+        m.join("hoop_red", rings[k - 1], rings[k])
     for az in (z_center - total / 2 - 0.015, z_center + total / 2 + 0.015, z_center):
         m.box("graphite", x + d * 0.02, h + 0.17, az, 0.32, 0.038, 0.042, 0.01, 2)
 
