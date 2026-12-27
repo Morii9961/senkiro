@@ -136,6 +136,33 @@ const e259End: CarInside = {
 const e259Mid: CarInside = {
   saloon: [saloon([3.95, 2.7, 0], [-2.5, 2.05, 0], 20, [-6.4, 6.4], 3.42)],
 };
+const e353Mid: CarInside = {
+  saloon: [saloon([4.2, 2.55, 0], [-7, 1.92, 0], 21, [-6, 8.6], 3.33)],
+};
+const e353Lead: CarInside = {
+  saloon: [saloon([4.2, 2.55, 0], [-7, 1.92, 0], 21, [-8.6, 4.4], 3.33)],
+  cab: cab([8.96, 3.4, -0.44], [9.52, 3.22, -0.34], 18, 3.87),
+};
+const keihanMid: CarInside = {
+  saloon: [saloon([3.8, 2.55, 0], [-5, 1.95, 0], 22, [-8, 8], 3.37)],
+};
+const keihanLead: CarInside = {
+  saloon: [saloon([3.8, 2.55, 0], [-5, 1.95, 0], 22, [-8, 6.6], 3.37)],
+  cab: cab([7.82, 2.5, -0.78], [8.6, 1.98, -0.82], 22, 3.42),
+};
+const keihanDoubleDeck: CarInside = {
+  saloon: [
+    {
+      ...saloon([-3.2, 3.25, 0], [3.2, 2.85, 0], 20, [-3.4, 3.4], 3.81),
+      id: 'upper',
+      label: UPPER,
+    },
+    { ...saloon([-3, 1.55, 0], [3, 1.25, 0], 20, [-3.2, 3.2], 1.99), id: 'lower', label: LOWER },
+  ],
+};
+const keihanPremium: CarInside = {
+  saloon: [saloon([-6.5, 2.45, 0], [4, 2, 0], 22, [-7.5, 5], 3.38)],
+};
 
 const SHARED_LETTERING = say(
   '同型的车厢共用一个车模，车身上写的是被借用那一节的车号。',
@@ -483,6 +510,96 @@ export const FLEET_TRAINS: Readonly<Record<string, FleetTrain>> = {
         '3、4、5 号车的车号取自其他编成的照片，不是 LS21 里的真实车号。',
         '3・4・5号車の番号は別の編成の写真によるもので、LS21の実際の番号ではありません。',
         'The numbers of cars 3, 4 and 5 are those of other photographed sets, not the ones in LS21.',
+      ),
+      SHARED_LETTERING,
+    ],
+  },
+  'sk:vehicle:jp:jr-east-e353': {
+    pack: 'jr-east-e353',
+    set: say(
+      'S102 编成，“梓”“甲斐路”的基本编成 9 辆（4 至 12 号车）',
+      'S102編成、「あずさ」「かいじ」の基本編成9両（4〜12号車）',
+      'Set S102, the 9-car basic set of the Azusa and Kaiji (cars 4 to 12)',
+    ),
+    gaugeM: 1.067,
+    lampColor: '#fff5e0',
+    ends: [
+      say('东京、新宿', '東京・新宿', 'Tokyo, Shinjuku'),
+      say('松本、南小谷', '松本・南小谷', 'Matsumoto, Minami-Otari'),
+    ],
+    cars: [
+      {
+        no: 4,
+        number: 'クハE353-2',
+        model: 'lead',
+        otherType: true,
+        differs: say(
+          '实车每侧比车模多一扇客门，少一扇窗。',
+          '実車は片側の客用扉がモデルより1か所多く、窓が1枚少なくなっています。',
+          'The real car has one more passenger door and one window less on each side than the model.',
+        ),
+      },
+      { no: 5, number: 'モハE353-502', model: 'mid-pantograph-twin' },
+      { no: 6, number: 'モハE352-500', model: 'mid', otherType: true },
+      { no: 7, number: 'モハE353-2002', model: 'mid-pantograph' },
+      { no: 8, number: 'サハE353-2', model: 'mid' },
+      { no: 9, number: 'サロE353-2', model: 'green' },
+      { no: 10, number: 'モハE353-2', model: 'mid-pantograph' },
+      { no: 11, number: 'モハE352-0', model: 'mid', otherType: true },
+      { no: 12, number: 'クハE352-2', model: 'lead' },
+    ],
+    inside: {
+      lead: e353Lead,
+      mid: e353Mid,
+      'mid-pantograph': e353Mid,
+      'mid-pantograph-twin': e353Mid,
+      green: { saloon: [saloon([-2.5, 2.55, 0], [7.5, 1.92, 0], 21, [-3, 8.6], 3.33)] },
+    },
+    seatFormationId: 'e353-9car',
+    notes: [
+      say(
+        '6、11 号车的真实车号没有查到，写的是所属的番台。',
+        '6・11号車の実際の番号は未確認のため、番台で示しています。',
+        'The real numbers of cars 6 and 11 were not found; their subseries is given.',
+      ),
+      SHARED_LETTERING,
+    ],
+  },
+  'sk:vehicle:jp:keihan-8000': {
+    pack: 'keihan-8000',
+    set: say(
+      '8001 编成，8 辆，4 号车是双层车，6 号车是 Premium Car',
+      '8001編成8両、4号車は2階建て車両、6号車はプレミアムカー',
+      'Set 8001 of 8 cars, car 4 is the double-decker and car 6 the Premium Car',
+    ),
+    gaugeM: 1.435,
+    lampColor: '#fff5e4',
+    ends: [say('出町柳', '出町柳', 'Demachiyanagi'), say('淀屋桥', '淀屋橋', 'Yodoyabashi')],
+    cars: [
+      { no: 1, number: '8001', model: 'lead' },
+      { no: 2, number: '8101', model: 'mid-siv' },
+      { no: 3, number: '8501', model: 'mid' },
+      { no: 4, number: '8801', model: 'dd' },
+      { no: 5, number: '8750', model: 'mid', otherType: true },
+      { no: 6, number: '8551', model: 'premium' },
+      { no: 7, number: '8151', model: 'mid-pantograph' },
+      { no: 8, number: '8051', model: 'lead-rear' },
+    ],
+    inside: {
+      lead: keihanLead,
+      'lead-rear': keihanLead,
+      mid: keihanMid,
+      'mid-siv': keihanMid,
+      'mid-pantograph': keihanMid,
+      dd: keihanDoubleDeck,
+      premium: keihanPremium,
+    },
+    seatFormationId: 'keihan-8000-8car',
+    notes: [
+      say(
+        '5 号车的真实车号没有核实，写的是所属的形式。',
+        '5号車の実際の番号は未確認のため、形式で示しています。',
+        'The real number of car 5 was not confirmed; its type is given.',
       ),
       SHARED_LETTERING,
     ],

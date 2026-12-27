@@ -323,6 +323,98 @@ const STATEMENTS: Readonly<Record<string, readonly [Basis, zh: string, ja: strin
       '前窗与侧面没有画 JR 标志，也没有画大阪环状线的标志。',
       '前面窓と側面のJRマーク、大阪環状線のロゴは描いていません。',
     ],
+  // E353
+  'Wheelbase (2.10 m) and wheel diameter (0.86 m): no published value found for DT81/TR265; scaled on RailFile S102 side elevations (+/- 0.03 m) and consistent with standard JR East narrow-gauge bogies.':
+    [
+      'measured',
+      '轴距 2.10 米、车轮直径 0.86 米：没有找到 DT81、TR265 的公开数值，在 S102 编成的侧面图上量出，误差约 0.03 米。',
+      '軸距2.10 m、車輪径0.86 m：DT81・TR265の公表値は見つからず、S102編成の側面図から算出。誤差約0.03 m。',
+    ],
+  'Passenger single-leaf door width (0.96 m opening / 0.96 m leaf) and height (1.88 m, y=1.10-2.98 m): scaled on RailFile S102 elevations (measured seam span 0.95-0.98 m).':
+    [
+      'measured',
+      '客门宽 0.96 米、高 1.88 米：在 S102 编成的侧面图上量出。',
+      '客用扉の幅0.96 m、高さ1.88 m：S102編成の側面図から算出。',
+    ],
+  'Window band bounds (y=1.69-2.56 m), Azusa Violet eave stripe (y=3.17-3.46 m), lower skirt edge (y=0.80 m) and lower tumblehome (0.068 m inset at y=0.80 m): measured on RailFile S102 elevations at 55.71 px/m.':
+    [
+      'measured',
+      '车窗带、紫色顶带、下裙下缘的高度和车身下部的内收：在 S102 编成的侧面图上量出。',
+      '窓帯、紫の帯、裾の下端の高さと車体下部の絞り：S102編成の側面図から測定。',
+    ],
+  'Lead car bogie centres (-7.85 m, +6.30 m; spacing 14.15 m exact): scaled on RailFile tc_e352-2/tc_e353-2 elevations.':
+    [
+      'measured',
+      '头车的转向架中心位置（相距 14.15 米）：在 S102 编成的侧面图上量出。',
+      '先頭車の台車中心の位置（間隔14.15 m）：S102編成の側面図から算出。',
+    ],
+  'High-cab nose contour, diagonal Azusa Violet chevron sweep, dark gunmetal mask, 5-unit vertical headlamp channel and 3-panel tail-lamp brow: scaled from front_s107.jpg, front_s116.jpg, tail_azusa33.jpg and RailFile tc_e352-2.':
+    [
+      'measured',
+      '车头轮廓、紫色斜带、深灰面罩、前照灯与尾灯：按正面照片和侧面图的比例算出。',
+      '前頭部の輪郭、紫の斜めの帯、濃い灰色のマスク、前照灯と尾灯：正面写真と側面図の比率から算出。',
+    ],
+  'Side LED bezel 0.574 x 0.162 m (ratio 3.54, matches measured 3.532-3.591) enclosing square-dot 128 x 32 active matrix 0.520 x 0.130 m (ratio 4.000).':
+    [
+      'measured',
+      '侧面显示器外框 0.574 × 0.162 米，点阵 128 × 32：按照片比例算出。',
+      '側面表示器の枠0.574×0.162 m、128×32ドット：写真の比率から算出。',
+    ],
+  'Raised pantograph contact height 5.10 m (standard JR East DC overhead wire height); folded spare height 3.950 m is published.':
+    [
+      'assumed',
+      '升起的受电弓接触高 5.10 米：按 JR 东日本直流区间接触网的通常高度；折叠时的 3.950 米是公开数值。',
+      '上昇時のパンタグラフの接触高さ5.10 m：JR東日本の直流区間で一般的な架線高さによる。折りたたみ時の3.950 mは公表値です。',
+    ],
+  'Alpin White (#e4e7eb) and Azusa Violet raw median (#5060b8) normalized from RailFile S102 elevations (shifted to #243288 in shader to avoid clearcoat glare washout on cant-rail); no official Munsell/sRGB paint code published.':
+    [
+      'assumed',
+      '白色与紫色：从 S102 编成的侧面图取色，紫色为避免反光发白调深了；没有找到公开的涂料色号。',
+      '白と紫：S102編成の側面図から採色し、紫は反射で白くならないよう濃くしています。塗料の色番号は公表されていません。',
+    ],
+  'High-floor driving cab desk (floor y=2.48 m, published +1.35 m over saloon) built from Response 2015-08-02 textual preview (no Commons cab photo).':
+    [
+      'assumed',
+      '高位驾驶室的操纵台：按 2015 年的文字报道做成，没有找到驾驶室照片。',
+      '高運転台の運転席：2015年の記事の文章をもとに作成。運転台の写真は見つかっていません。',
+    ],
+  // Keihan 8000
+  'Bogie centres ±6.25 m (12.50 m span): measured from RailFile 8001F wheel dark bands (±6.20..±6.29 m, no published direct figure).':
+    [
+      'measured',
+      '转向架中心距 12.50 米：在 8001 编成的侧面图上量出，没有找到公开数值。',
+      '台車中心間距離12.50 m：8001編成の側面図から測定。公表値は見つかっていません。',
+    ],
+  'Floor height 1.15 m, ordinary roof crown 3.70 m, HVAC cowling height 4.05 m, double-decker floor heights 0.59 m (1F) / 2.15 m (2F) and crescent lower edge curve: measured on RailFile 8001F at 60.04 px/m (~20 mm uncertainty).':
+    [
+      'measured',
+      '地板高、车顶高、空调高度，双层车一层与二层的地板高和车身下缘弧线：在 8001 编成的侧面图上量出，误差约 20 毫米。',
+      '床・屋根・冷房装置の高さ、2階建て車両の1階・2階の床高さと裾の曲線：8001編成の側面図から測定。誤差約20 mm。',
+    ],
+  'Pantograph contact height 5.10 m and centres ±6.10 m on cars 1 and 7: measured from RailFile 8001F dark base frames; folded height 4.205 m is published.':
+    [
+      'assumed',
+      '1、7 号车受电弓的位置在侧面图上量出，接触高 5.10 米是推定；折叠高 4.205 米是公开数值。',
+      '1・7号車のパンタグラフの位置は側面図から測定。接触高さ5.10 mは推定、折りたたみ高さ4.205 mは公表値です。',
+    ],
+  'Front curved plan outline, black mask crescent sweep, headlight/taillight pod sizes, skirt pocket and brown analog driving desk depth: scaled from front_8051.jpg, quarter_8057.jpg and cab_8059.jpg (~20-30 mm uncertainty).':
+    [
+      'measured',
+      '车头弧面、黑色面罩、灯具、下裙与操纵台的尺寸：按照片比例算出，误差约 20 至 30 毫米。',
+      '前面の曲面、黒いマスク、灯具、スカート、運転台の寸法：写真の比率から算出。誤差約20〜30 mm。',
+    ],
+  'Ordinary car regular 特急 side LED and Premium Car reserved 1205号 side LED frames: synthesized on the measured 4.000:1 dot-matrix housing (128x32 and 160x40 square dots) because no straight-on ordinary 特急 side LED photo exists on Commons.':
+    [
+      'assumed',
+      '侧面显示器的内容是按点阵重画的：没有找到正对普通车特急显示的照片。',
+      '側面表示器の表示はドットから描き起こしたものです。一般車の「特急」表示を正面から写した写真は見つかっていません。',
+    ],
+  'Underfloor cabinet layouts approximated from RailFile 8001F silhouette (no close-up individual box photos available). Corporate logos, dove/pigeon emblem and Premium Car commercial trademarks are strictly omitted.':
+    [
+      'assumed',
+      '车底设备箱：按侧面图的轮廓近似，没有近照。公司标志、鸽子标志与 Premium Car 商标没有画。',
+      '床下機器箱：側面図の輪郭からの近似で、近接写真はありません。社章、鳩のマーク、プレミアムカーのロゴは描いていません。',
+    ],
 };
 
 export type FleetEstimates = Readonly<Record<Basis, readonly string[]>>;

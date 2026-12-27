@@ -7,21 +7,16 @@ import { join } from 'node:path';
 import { expect, type Page } from '@playwright/test';
 import { p4Fleet } from '@senkiro/rail-3d-assets/p4-fleet';
 import { FLEET_MESSAGES } from '../../src/features/vehicles/fleet-messages.ts';
+import { FLEET_TRAINS } from '../../src/features/vehicles/fleet-models.ts';
 import { DETAILED_CARS, withoutDetailedCars } from './pack-models.ts';
 import { testForSpecFile } from './windows-spec-isolation.ts';
 
 const test = testForSpecFile(import.meta.url);
 
 const packs = process.env.SENKIRO_PACKS_DIR ?? 'E:/Workteree/SENKIRO-packs';
-const trains = {
-  'sk:vehicle:jp:jr-east-e235-1000': 'jr-east-e235-1000',
-  'sk:vehicle:jp:jr-east-e233-0': 'jr-east-e233-0',
-  'sk:vehicle:jp:hankyu-9300': 'hankyu-9300',
-  'sk:vehicle:jp:jr-west-225': 'jr-west-225-100',
-  'sk:vehicle:jp:jr-east-e259': 'jr-east-e259',
-};
+const trains = Object.values(FLEET_TRAINS).map((train) => train.pack);
 const e235 = 'sk:vehicle:jp:jr-east-e235-1000';
-const missing = Object.values(trains).filter(
+const missing = trains.filter(
   (pack) => !existsSync(join(packs, 'p4-fleet', pack, p4Fleet[pack]?.version ?? '-')),
 );
 const NEEDS_PACKS = `no pack of ${missing.join(', ')} in ${packs}`;
@@ -98,11 +93,10 @@ test('the stage and its models load only when a modelled train is opened', async
   expect(seen.errors).toEqual([]);
 });
 
-test('every modelled train shows its outside, saloon and cab', async ({ page }) => {
-  test.skip(missing.length > 0, NEEDS_PACKS);
-  test.setTimeout(240_000);
-  const seen = watch(page);
-  for (const id of Object.keys(trains)) {
+for (const [id, { pack }] of Object.entries(FLEET_TRAINS)) {
+  test(`${pack} shows its outside, saloon and cab`, async ({ page }) => {
+    test.skip(missing.includes(pack), NEEDS_PACKS);
+    const seen = watch(page);
     await page.goto(url(id));
     await expect(stage(page)).toHaveAttribute('data-pack-stage', 'original', { timeout: 45_000 });
     for (const name of ['saloon', 'cab', 'exterior']) {
@@ -110,9 +104,9 @@ test('every modelled train shows its outside, saloon and cab', async ({ page }) 
       await expect(stage(page)).toHaveAttribute('data-pack-view', name);
       await expect(stage(page).locator('canvas')).toBeVisible();
     }
-  }
-  expect(seen.errors).toEqual([]);
-});
+    expect(seen.errors).toEqual([]);
+  });
+}
 
 test('the formation, the views and the camera work from the keyboard', async ({ page }) => {
   test.skip(missing.length > 0, NEEDS_PACKS);
