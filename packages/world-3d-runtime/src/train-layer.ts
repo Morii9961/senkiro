@@ -17,9 +17,16 @@ import {
 } from '@senkiro/world-3d-renderer';
 import * as THREE from 'three';
 import type { FleetSpec } from './fleet.ts';
+import { betterLevels, type FleetLevels, type FleetLodLevel, isFiner } from './fleet-levels.ts';
 import { applyPlateSwaps, FleetPlates, LETTERING } from './fleet-plates.ts';
 import { FleetScreens } from './fleet-screens.ts';
-import { type MergedPart, type ModelSource, readSurfaceAttribute, trackParts } from './glb-kit.ts';
+import {
+  freeParts,
+  type MergedPart,
+  type ModelSource,
+  readSurfaceAttribute,
+  trackParts,
+} from './glb-kit.ts';
 import { applyLedDots } from './led-surface.ts';
 import type { FleetPackRef } from './rail-alignment.ts';
 import { DETAIL_LAYER } from './reflection-buffers.ts';
@@ -59,18 +66,45 @@ const REFLECTED = new Set([
 const INTERIOR_DISTANCE_M = 70;
 /** Cars of the pack hold up to 700,000 triangles, two thirds of them inside. */
 const PACK_INTERIOR_DISTANCE_M = 40;
+/** Vertices handed to the graphics card per frame before a finer level is shown; a texture counts
+ * as much. */
+const UPLOAD_STEP = 60_000;
 /** Signs of a pack car: lit panels, so daylight and lamps hardly change their colours. */
 const PACK_SIGNS = /^mat_v3_(?:destination|side_led|(?:front|side)_(?:dest|type))$/;
 
+/** The plan of a car without the model it began with, which may have been given back since. */
+type CarPlace = Omit<TrainCarPlan, 'model'>;
+
 interface Car {
+  readonly plan: CarPlace;
   readonly number: number;
+  /** Place in the train, the leading car first. */
+  readonly index: number;
   /** Turned half round against the direction of travel. */
   readonly flipped: boolean;
   readonly group: THREE.Group;
-  readonly interior: THREE.Group;
   readonly rests: readonly DoorLeafRest[];
   readonly doorDx: { value: Float32Array };
   readonly inverse: { value: THREE.Matrix4 };
+  /** Length, floor, ceiling and walls of the space the saloon lamps light. */
+  readonly lamps: { readonly value: THREE.Matrix3 };
+  /** Middles of the destination signs of a pack car, in the car's own axes. */
+  readonly signPlaces: CarModel['signs'];
+  /** What is on show. */
+  skin: CarSkin;
+  /** The level that will replace it, hidden until the graphics card has all of it. */
+  next: CarSkin | null;
+}
+
+/** A car's own meshes and materials at one level of detail. */
+interface CarSkin {
+  /** Null for a train without levels. */
+  readonly level: FleetLodLevel | null;
+  readonly body: Body;
+  readonly root: THREE.Group;
+  readonly interior: THREE.Group;
+  readonly meshes: THREE.Mesh[];
+  readonly materials: Set<THREE.Material>;
   readonly headLights: THREE.MeshStandardMaterial[];
   readonly tailLights: THREE.MeshStandardMaterial[];
   readonly cabGlass: THREE.MeshStandardMaterial[];
@@ -78,21 +112,28 @@ interface Car {
   /** Printed film on the outside of the door leaves. */
   readonly doorFilm: THREE.MeshStandardMaterial[];
   readonly signs: THREE.MeshStandardMaterial[];
-  /** Length, floor, ceiling and walls of the space the saloon lamps light. */
-  readonly lamps: { readonly value: THREE.Matrix3 };
-  /** Middles of the destination signs of a pack car, in the car's own axes. */
-  readonly signPlaces: CarModel['signs'];
-  readonly bogies: BogieSet;
-  readonly bogieX: number;
-  /** Which of the bogies of its set are this car's: two from here on. */
-  readonly bogieSlot: number;
+  compiled: boolean;
 }
 
-/** All bogies of one kind; motor and trailer bogies of a pack differ. */
+/** What all cars drawn with one model share. */
+interface Body {
+  readonly model: CarModel;
+  readonly bogies: BogieSet;
+  /** The graphics card has all of it. */
+  uploaded: boolean;
+  /** The one car whose meshes take it there, and those still to come. */
+  uploader: CarSkin | null;
+  waiting: THREE.Mesh[];
+}
+
+/** All bogies of one kind; motor and trailer bogies of a pack differ, and so do its levels. */
 interface BogieSet {
   readonly model: BogieModel;
+  readonly group: THREE.Group;
   readonly frames: THREE.InstancedMesh[];
   readonly wheels: THREE.InstancedMesh[];
+  /** Bogies placed in this frame. */
+  used: number;
 }
 
 export interface TrainLayerOptions {
@@ -127,13 +168,23 @@ export class TrainLayer {
   readonly headlight = new THREE.SpotLight(0xfff1dc, 0, 190, 0.36, 1, 1.4);
   readonly #registry: GpuResourceRegistry;
   readonly #cabinLight = { value: new THREE.Color(1.5, 1.42, 1.28) };
-  readonly #bogies: BogieSet[] = [];
+  readonly #options: TrainLayerOptions;
+  readonly #sunUniforms: ReturnType<typeof createSunOcclusionUniforms>;
+  readonly #bogies = new Map<string, BogieSet>();
+  readonly #bodies = new Map<CarModel, Body>();
+  readonly #levels: FleetLevels | null;
   readonly #plates: FleetPlates | null;
-  readonly #set: TrainSet;
+  readonly #set: Omit<TrainSet, 'cars' | 'middle' | 'levels'>;
+  /** Cars that ride on the same bogies: by file where these come in levels, else by their shape. */
+  readonly #riders = new Map<string, number>();
   readonly #scratch = new THREE.Matrix4();
   readonly #spin = new THREE.Matrix4();
   /** Bogie pivots of these cars, metres from the middle. */
   readonly bogieX: number;
+  /** Has the driver build the shaders of something hidden; without it they are built when drawn. */
+  compile: ((object: THREE.Object3D) => Promise<unknown>) | null = null;
+  /** Every car is on show at the level its distance asks for, or that level cannot be had. */
+  settled = false;
 
   static async load(options: TrainLayerOptions): Promise<TrainLayer> {
     return new TrainLayer(options, await loadTrainSet(options));
@@ -142,8 +193,15 @@ export class TrainLayer {
   private constructor(options: TrainLayerOptions, set: TrainSet) {
     const { registry } = options;
     const carCount = set.cars.length;
+    this.#options = options;
     this.#registry = registry;
-    this.#set = set;
+    const { cars, middle, levels, ...rest } = set;
+    this.#set = rest;
+    this.#levels = levels;
+    for (const { model, ...plan } of cars) {
+      const key = this.#ride(plan, model);
+      this.#riders.set(key, (this.#riders.get(key) ?? 0) + 1);
+    }
     this.group.name = 'senk-train';
     const { spec } = set;
     if (typeof document === 'undefined') {
@@ -163,53 +221,18 @@ export class TrainLayer {
       this.displays = track(gauges ? new TrainDisplays() : null);
       this.signs = track(own ? new TrainSigns() : null);
       this.screens = track(own ? null : new FleetScreens(spec));
-      this.#plates = track(own ? null : new FleetPlates(spec, set.lettering));
+      this.#plates = track(own ? null : new FleetPlates(spec, middle.lettering));
     }
     this.sun = new SunOcclusionTracker(carCount, options.occluders);
-    const sunUniforms = createSunOcclusionUniforms(this.sun);
+    this.#sunUniforms = createSunOcclusionUniforms(this.sun);
 
-    const bogies = new Map<string, { set: BogieSet; count: number }>();
-    for (const { model } of set.cars) {
-      const { bogie } = model;
-      const known = bogies.get(bogie.key);
-      if (known) {
-        known.count += 1;
-      } else {
-        bogies.set(bogie.key, { set: { model: bogie, frames: [], wheels: [] }, count: 1 });
-      }
-    }
-    const lit = (parts: readonly MergedPart[], count: number, name: string) => {
-      trackParts(parts, registry);
-      return parts.map((p) => {
-        applyWorldLighting(p.material, options.lighting, options.gi.uniforms, {
-          stationProbe: true,
-        });
-        const mesh = new THREE.InstancedMesh(p.geometry, p.material, count);
-        mesh.name = name;
-        mesh.frustumCulled = false;
-        mesh.castShadow = true;
-        mesh.receiveShadow = true;
-        registry.trackDisposable(mesh);
-        this.group.add(mesh);
-        return mesh;
-      });
-    };
-    for (const { set: b, count } of bogies.values()) {
-      b.frames.push(...lit(b.model.frame, count * 2, 'senk-bogies'));
-      b.wheels.push(...lit(b.model.wheelset, count * 2 * b.model.axles.length, 'senk-wheelsets'));
-      this.#bogies.push(b);
-    }
-
-    const used = new Map<BogieSet, number>();
     for (let i = 0; i < carCount; i += 1) {
       const number = consistIndexOfCar(i + 1, options.headCarNumber, carCount);
-      const plan = set.cars[number] as TrainCarPlan;
-      const own = bogies.get(plan.model.bogie.key)?.set as BogieSet;
-      const slot = used.get(own) ?? 0;
-      used.set(own, slot + 2);
-      this.cars.push(this.#buildCar(plan, i, options, sunUniforms, own, slot));
+      const car = this.#buildCar(cars[number] as TrainCarPlan, i);
+      this.cars.push(car);
+      this.group.add(car.group);
     }
-    const { rests, bogie } = set.middle;
+    const { rests, bogie } = middle;
     const foundDoors = [1, 2, 3, 4]
       .map((n) => rests.find((r) => r.name === `door_L${n}_b`)?.x0)
       .filter((x): x is number => x !== undefined);
@@ -224,51 +247,147 @@ export class TrainLayer {
     this.group.add(this.headlight, this.headlight.target);
   }
 
-  #buildCar(
-    plan: TrainCarPlan,
-    index: number,
-    options: TrainLayerOptions,
-    sunUniforms: ReturnType<typeof createSunOcclusionUniforms>,
-    bogies: BogieSet,
-    bogieSlot: number,
-  ): Car {
-    const { registry, lighting, gi } = options;
-    const { number, model, flipped } = plan;
-    const { spec, wallM } = this.#set;
+  #ride({ file }: CarPlace, { bogie }: CarModel): string {
+    return (this.#levels && file) ?? bogie.key;
+  }
+
+  #buildCar({ model, ...plan }: TrainCarPlan, index: number): Car {
+    const { number, flipped } = plan;
+    const { wallM, partitionM } = this.#set;
     const group = new THREE.Group();
     group.name = `senk-car-${number}`;
     group.matrixAutoUpdate = false;
-    const interior = new THREE.Group();
-    interior.name = 'interior';
-    group.add(interior);
-    const car: Car = {
+    const car: Omit<Car, 'skin'> = {
+      plan,
       number,
+      index,
       flipped,
       group,
-      interior,
       rests: model.rests,
       doorDx: { value: new Float32Array(DOOR_LEAF_NAMES.length + 1) },
       inverse: { value: new THREE.Matrix4() },
-      headLights: [],
-      tailLights: [],
-      cabGlass: [],
-      noseGreen: [],
-      doorFilm: [],
-      signs: [],
       lamps: {
         value: new THREE.Matrix3().fromArray([
           model.halfLengthM,
           ...plan.lampsM,
           ...wallM,
           0,
-          ...this.#set.partitionM,
+          ...partitionM,
           0,
         ]),
       },
       signPlaces: model.signs,
-      bogies,
-      bogieX: model.bogie.x,
-      bogieSlot,
+      next: null,
+    };
+    const skin = this.#buildSkin(car, model, this.#levels ? 'mid' : null);
+    skin.body.uploaded = true;
+    skin.root.visible = true;
+    skin.body.bogies.group.visible = true;
+    return Object.assign(car, { skin });
+  }
+
+  /** Bogies of one kind stand in one instanced mesh, as many as are drawn at that level. */
+  #bogiesOf(plan: CarPlace, model: CarModel): BogieSet {
+    const { bogie } = model;
+    const known = this.#bogies.get(bogie.key);
+    if (known) {
+      return known;
+    }
+    const { registry, lighting, gi } = this.#options;
+    const count = (this.#riders.get(this.#ride(plan, model)) as number) * 2;
+    const group = new THREE.Group();
+    group.visible = false;
+    const lit = (parts: readonly MergedPart[], instances: number, name: string) => {
+      trackParts(parts, registry);
+      return parts.map((p) => {
+        applyWorldLighting(p.material, lighting, gi.uniforms, { stationProbe: true });
+        const mesh = new THREE.InstancedMesh(p.geometry, p.material, instances);
+        mesh.name = name;
+        mesh.count = 0;
+        mesh.frustumCulled = false;
+        mesh.castShadow = true;
+        mesh.receiveShadow = true;
+        registry.trackDisposable(mesh);
+        group.add(mesh);
+        return mesh;
+      });
+    };
+    const set: BogieSet = {
+      model: bogie,
+      group,
+      frames: lit(bogie.frame, count, 'senk-bogies'),
+      wheels: lit(bogie.wheelset, count * bogie.axles.length, 'senk-wheelsets'),
+      used: 0,
+    };
+    this.group.add(group);
+    this.#bogies.set(bogie.key, set);
+    return set;
+  }
+
+  #bodyOf(plan: CarPlace, model: CarModel): Body {
+    let body = this.#bodies.get(model);
+    if (!body) {
+      const bogies = this.#bogiesOf(plan, model);
+      body = { model, bogies, uploaded: false, uploader: null, waiting: [] };
+      this.#bodies.set(model, body);
+      this.#plates?.sharpen(model.lettering);
+    }
+    return body;
+  }
+
+  /** A model nobody shows any more leaves the graphics card with everything it brought. */
+  #freeBody(model: CarModel): void {
+    const body = this.#bodies.get(model);
+    if (!body) {
+      return;
+    }
+    this.#bodies.delete(model);
+    const { bogies } = body;
+    this.#bogies.delete(bogies.model.key);
+    bogies.group.removeFromParent();
+    for (const mesh of [...bogies.frames, ...bogies.wheels]) {
+      this.#registry.untrackAndDispose(mesh);
+    }
+    freeParts(
+      [...model.exterior, ...model.interior, ...bogies.model.frame, ...bogies.model.wheelset],
+      this.#registry,
+    );
+  }
+
+  #freeSkin(skin: CarSkin): void {
+    skin.root.removeFromParent();
+    this.screens?.unmount(skin.materials);
+    for (const m of skin.materials) {
+      this.#registry.untrackAndDisposeMaterial(m);
+    }
+  }
+
+  #buildSkin(car: Omit<Car, 'skin'>, model: CarModel, level: FleetLodLevel | null): CarSkin {
+    const { registry, lighting, gi } = this.#options;
+    const { plan, number, index } = car;
+    const { spec } = this.#set;
+    const body = this.#bodyOf(plan, model);
+    const root = new THREE.Group();
+    root.name = level ?? 'body';
+    root.visible = false;
+    const interior = new THREE.Group();
+    interior.name = 'interior';
+    root.add(interior);
+    car.group.add(root);
+    const skin: CarSkin = {
+      level,
+      body,
+      root,
+      interior,
+      meshes: [],
+      materials: new Set(),
+      headLights: [],
+      tailLights: [],
+      cabGlass: [],
+      noseGreen: [],
+      doorFilm: [],
+      signs: [],
+      compiled: false,
     };
     const own = new Map<THREE.Material, THREE.Material>();
     const material = (source: THREE.Material): THREE.Material => {
@@ -281,6 +400,7 @@ export class TrainLayer {
         ? createClearcoatPaint(source as THREE.MeshStandardMaterial)
         : (source.clone() as THREE.MeshStandardMaterial);
       own.set(source, m);
+      skin.materials.add(m);
       const gauge = spec?.gauges[source.name];
       if (gauge && this.displays) {
         const live = this.displays.textures[gauge === 'speed' ? 'cab_mfd_left' : 'cab_mfd_right'];
@@ -290,7 +410,7 @@ export class TrainLayer {
       this.screens?.mount(source.name, m);
       if (spec && PACK_SIGNS.test(source.name)) {
         m.color.setScalar(0.1);
-        car.signs.push(m);
+        skin.signs.push(m);
       }
       if (this.signs && (source.name === NOSE_SIGN || source.name === SIDE_SIGN)) {
         const role = source.name === SIDE_SIGN ? 'side' : index === 0 ? 'front' : 'rear';
@@ -300,11 +420,11 @@ export class TrainLayer {
         m.emissive.setHex(0xffffff);
         m.emissiveMap = this.signs.texture(role);
         m.emissiveIntensity = 1.5;
-        car.signs.push(m);
+        skin.signs.push(m);
       }
       // Sun occlusion replaces the compile hook, so it goes first and the others chain onto it.
-      applyRailV4SunOcclusion(m, sunUniforms, index);
-      if (!spec && car.signs.includes(m)) {
+      applyRailV4SunOcclusion(m, this.#sunUniforms, index);
+      if (!spec && skin.signs.includes(m)) {
         applyLedDots(m, source.name === SIDE_SIGN ? SIGN_DOTS.side : SIGN_DOTS.front);
       }
       if (source.name === PAINT) {
@@ -325,16 +445,16 @@ export class TrainLayer {
       this.#applyCar(m, car);
       registry.trackMaterial(m);
       if (source.name === 'mat_v3_head') {
-        car.headLights.push(m);
+        skin.headLights.push(m);
       } else if (source.name === 'mat_v3_tail') {
         m.emissive.setRGB(1, 0.06, 0.03);
-        car.tailLights.push(m);
+        skin.tailLights.push(m);
       } else if (source.name === 'mat_v3_cab_glass') {
-        car.cabGlass.push(m);
+        skin.cabGlass.push(m);
       } else if (source.name === NOSE_GREEN && !spec) {
-        car.noseGreen.push(m);
+        skin.noseGreen.push(m);
       } else if (source.name === 'mat_v3_door') {
-        car.doorFilm.push(m);
+        skin.doorFilm.push(m);
       }
       return m;
     };
@@ -349,12 +469,13 @@ export class TrainLayer {
           mesh.layers.set(DETAIL_LAYER);
         }
         parent.add(mesh);
+        skin.meshes.push(mesh);
       }
     };
-    add(group, model.exterior, true);
+    add(root, model.exterior, true);
     add(interior, model.interior, false);
     if (plan.pantograph) {
-      add(group, model.pantograph, true);
+      add(root, model.pantograph, true);
     }
     for (const { node, parts } of model.screens) {
       trackParts(parts, registry);
@@ -373,14 +494,131 @@ export class TrainLayer {
             side: THREE.DoubleSide,
           });
           registry.trackMaterial(m);
+          skin.materials.add(m);
           mesh.material = m;
         }
         mesh.layers.set(DETAIL_LAYER);
         interior.add(mesh);
+        skin.meshes.push(mesh);
       }
     }
-    this.group.add(group);
-    return car;
+    return skin;
+  }
+
+  /**
+   * Brings a car closer to the level of its distance. What is on show stays until the other level is
+   * loaded, compiled and uploaded; then one takes the place of the other between two frames.
+   */
+  #chooseSkin(car: Car, distanceM: number, mayBuild: boolean): 'settled' | 'waiting' | 'built' {
+    const levels = this.#levels as FleetLevels;
+    const file = car.plan.file as string;
+    const shown = car.skin.level as FleetLodLevel;
+    const better = betterLevels(distanceM, shown, car.next?.level ?? shown);
+    levels.want(file, shown);
+    if (car.next && !better.includes(car.next.level as FleetLodLevel)) {
+      this.#abandon(car.next);
+      car.next = null;
+    }
+    let found: { level: FleetLodLevel; model: CarModel } | null = null;
+    let hopeless = true;
+    for (const level of better) {
+      const model = levels.want(file, level);
+      if (model) {
+        found ??= { level, model };
+      }
+      if (!levels.failed(file, level)) {
+        hopeless = false;
+        // Coming nearer, the middle level is worth showing while the original is on its way. Going
+        // away, what is on show is good enough until then.
+        if (!isFiner(level, shown)) {
+          break;
+        }
+      }
+    }
+    if (hopeless) {
+      return 'settled';
+    }
+    if (car.next) {
+      if (this.#uploaded(car.next)) {
+        this.#freeSkin(car.skin);
+        car.skin = car.next;
+        car.next = null;
+      }
+      return 'waiting';
+    }
+    if (!found || !mayBuild) {
+      return 'waiting';
+    }
+    const next = this.#buildSkin(car, found.model, found.level);
+    car.next = next;
+    const compiled = () => {
+      next.compiled = true;
+    };
+    void Promise.all(
+      [next.root, next.body.bogies.group].map((o) => this.compile?.(o) ?? null),
+    ).then(compiled, compiled);
+    return 'built';
+  }
+
+  /**
+   * Shows the new meshes to the graphics card a few at a time without drawing a triangle of them:
+   * all at once, the buffers and pictures of a car would hold up a frame.
+   */
+  #uploaded(skin: CarSkin): boolean {
+    const { root, meshes, body } = skin;
+    const { bogies } = body;
+    if (!skin.compiled || (body.uploader && body.uploader !== skin)) {
+      return false;
+    }
+    if (!body.uploaded) {
+      if (!body.uploader) {
+        body.uploader = skin;
+        body.waiting = [...meshes, ...bogies.frames, ...bogies.wheels];
+        for (const mesh of body.waiting) {
+          mesh.visible = false;
+        }
+      } else if (body.waiting.length === 0) {
+        this.#endUpload(body);
+        body.uploaded = true;
+      }
+    }
+    root.visible = true;
+    bogies.group.visible = true;
+    const step = this.#levels?.live ? UPLOAD_STEP : Number.POSITIVE_INFINITY;
+    for (let load = 0; load < step && body.waiting.length > 0; ) {
+      const mesh = body.waiting.pop() as THREE.Mesh;
+      mesh.visible = true;
+      if (!(mesh instanceof THREE.InstancedMesh)) {
+        mesh.frustumCulled = false;
+        mesh.geometry.setDrawRange(0, 0);
+      }
+      const { map } = mesh.material as THREE.MeshStandardMaterial;
+      load += mesh.geometry.getAttribute('position').count + (map ? UPLOAD_STEP : 0);
+    }
+    return body.uploaded;
+  }
+
+  #endUpload(body: Body): void {
+    const { uploader, bogies } = body;
+    body.uploader = null;
+    body.waiting = [];
+    for (const mesh of uploader?.meshes ?? []) {
+      mesh.visible = true;
+      mesh.frustumCulled = true;
+      mesh.geometry.setDrawRange(0, Number.POSITIVE_INFINITY);
+    }
+    for (const mesh of [...bogies.frames, ...bogies.wheels]) {
+      mesh.visible = true;
+    }
+  }
+
+  /** Takes back a level that is not wanted any more before it was shown. */
+  #abandon(skin: CarSkin): void {
+    if (skin.body.uploader === skin) {
+      this.#endUpload(skin.body);
+      skin.body.bogies.group.visible = false;
+    }
+    this.#freeSkin(skin);
   }
 
   /**
@@ -405,7 +643,10 @@ export class TrainLayer {
   }
 
   /** Door leaves slide in the vertex stage; saloon lamps light only what is inside this car. */
-  #applyCar(material: THREE.Material, car: Car): void {
+  #applyCar(
+    material: THREE.Material,
+    car: Pick<Car, 'number' | 'doorDx' | 'inverse' | 'lamps'>,
+  ): void {
     const previous = material.onBeforeCompile;
     const previousKey = material.customProgramCacheKey.call(material);
     const cabin = this.#cabinLight;
@@ -469,7 +710,7 @@ export class TrainLayer {
       `${previousKey}|senk-car-${this.#hasCab(car) ? 'cab' : 'saloon'}`;
   }
 
-  #hasCab(car: Car): boolean {
+  #hasCab(car: Pick<Car, 'number'>): boolean {
     return car.number === 1 || car.number === this.#carCount;
   }
 
@@ -516,6 +757,11 @@ export class TrainLayer {
     // The lamps of the pack are flat discs in their true size; the built-in ones need more.
     const tail = this.#set.spec ? 2 : 5;
     const reach = this.#set.spec ? PACK_INTERIOR_DISTANCE_M : INTERIOR_DISTANCE_M;
+    for (const set of this.#bogies.values()) {
+      set.used = 0;
+    }
+    let mayBuild = true;
+    this.settled = true;
     poses.forEach((pose, i) => {
       const car = this.cars[i];
       if (!car) {
@@ -532,36 +778,48 @@ export class TrainLayer {
       });
       const e = pose.matrix.elements;
       const d = Math.hypot(e[12] - eye.x, e[13] - eye.y, e[14] - eye.z);
-      car.interior.visible =
-        d < reach || (input.insideIndex !== null && Math.abs(input.insideIndex - i) <= 1);
+      if (this.#levels) {
+        const state = this.#chooseSkin(car, d, mayBuild);
+        // Building materials takes a few milliseconds a car; one car a frame is soon enough.
+        mayBuild &&= state !== 'built' || !this.#levels.live;
+        this.settled &&= state === 'settled';
+      }
+      const { skin } = car;
+      // The coarser levels have little inside, made to be seen from where they are shown.
+      skin.interior.visible =
+        d < reach ||
+        (skin.level !== null && skin.level !== 'near') ||
+        (input.insideIndex !== null && Math.abs(input.insideIndex - i) <= 1);
       const front = i === 0;
       const rear = i === poses.length - 1;
-      for (const h of car.headLights) {
+      for (const h of skin.headLights) {
         h.emissiveIntensity = front ? 8 : 0;
       }
-      for (const t of car.tailLights) {
+      for (const t of skin.tailLights) {
         t.emissiveIntensity = rear ? tail : 0;
       }
       // From a cab or a door one looks past the inside of the shell: dark trim, not the livery.
-      for (const g of car.noseGreen) {
+      for (const g of skin.noseGreen) {
         g.color.copy(front && input.cabView ? CAB_TRIM : NOSE_PAINT);
       }
-      for (const sign of car.signs) {
+      for (const sign of skin.signs) {
         sign.emissiveIntensity = this.#set.spec ? 2.2 - 1.2 * input.night : 2.6 - 1.2 * input.night;
       }
-      for (const f of car.doorFilm) {
+      for (const f of skin.doorFilm) {
         f.color.setScalar(input.doorView && input.insideIndex === i ? 0.04 : 1);
       }
-      for (const g of car.cabGlass) {
+      for (const g of skin.cabGlass) {
         g.opacity = front && input.cabView ? 0.06 : 0.61;
       }
-      const { model, frames, wheels } = car.bogies;
+      const set = skin.body.bogies;
+      const { model, frames, wheels } = set;
       const { axles, wheelY } = model;
-      [
-        [car.bogieX, pose.frontBogieYawRad] as const,
-        [-car.bogieX, pose.rearBogieYawRad] as const,
-      ].forEach(([x, yaw], k) => {
-        const slot = car.bogieSlot + k;
+      for (const [x, yaw] of [
+        [model.x, pose.frontBogieYawRad],
+        [-model.x, pose.rearBogieYawRad],
+      ] as const) {
+        const slot = set.used;
+        set.used += 1;
         m.copy(pose.matrix)
           .multiply(this.#spin.makeTranslation(x, 0, 0))
           .multiply(this.#spin.makeRotationY(yaw));
@@ -577,12 +835,20 @@ export class TrainLayer {
             mesh.setMatrixAt(slot * axles.length + n, w);
           }
         });
-      });
+      }
     });
-    for (const { frames, wheels } of this.#bogies) {
-      for (const mesh of [...frames, ...wheels]) {
+    for (const { frames, wheels, used, model } of this.#bogies.values()) {
+      for (const mesh of frames) {
+        mesh.count = used;
         mesh.instanceMatrix.needsUpdate = true;
       }
+      for (const mesh of wheels) {
+        mesh.count = used * model.axles.length;
+        mesh.instanceMatrix.needsUpdate = true;
+      }
+    }
+    for (const model of this.#levels?.sweep(input.dt) ?? []) {
+      this.#freeBody(model);
     }
     this.sun.update(poses, input.sunDirection, input.dt);
     const head = poses[0];
@@ -594,7 +860,20 @@ export class TrainLayer {
     this.#cabinLight.value.setRGB(1.5, 1.42, 1.28).multiplyScalar(0.55 + 0.45 * input.night);
   }
 
+  /** Level on show in each car, the leading one first; null for a train without levels. */
+  get levels(): readonly FleetLodLevel[] | null {
+    return this.#levels && this.cars.map((c) => c.skin.level as FleetLodLevel);
+  }
+
+  /** From now on models are prepared a little at a time, beside the running picture. */
+  goLive(): void {
+    if (this.#levels) {
+      this.#levels.live = true;
+    }
+  }
+
   dispose(): void {
+    this.#levels?.dispose();
     this.group.removeFromParent();
     this.headlight.dispose();
     for (const own of [this.displays, this.signs, this.screens, this.#plates]) {

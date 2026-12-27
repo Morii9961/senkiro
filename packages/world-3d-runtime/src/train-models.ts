@@ -13,15 +13,19 @@ import {
   loadFleetSpec,
   packCarFlipped,
 } from './fleet.ts';
+import { FleetLevels } from './fleet-levels.ts';
 import { LETTERING } from './fleet-plates.ts';
 import {
   disposeTemplateGeometry,
+  finish,
   type ImagePool,
   type MergedPart,
   type ModelSource,
   mergeByMaterial,
   mergePlainPaints,
+  mergeSteps,
   requireNode,
+  type Steps,
 } from './glb-kit.ts';
 import type { FleetPackRef } from './rail-alignment.ts';
 
@@ -84,10 +88,15 @@ export interface CarModel {
   readonly halfLengthM: number;
   /** Where the destination signs sit, for a look at them; only cars of a pack say so. */
   readonly signs: { readonly front: THREE.Vector3 | null; readonly side: THREE.Vector3 | null };
+  /** Picture with the lettering of all cars, for the plates of cars that share a file. */
+  readonly lettering: CanvasImageSource | null;
 }
 
 export interface TrainCarPlan {
   readonly number: number;
+  /** Model file of a pack car, without extension. */
+  readonly file: string | null;
+  /** What the car is drawn with first, and for good where the train has no levels. */
   readonly model: CarModel;
   readonly flipped: boolean;
   readonly pantograph: boolean;
@@ -106,8 +115,8 @@ export interface TrainSet {
   readonly noseM: number;
   readonly partitionM: readonly [number, number];
   readonly wallM: readonly [number, number];
-  /** Picture with the lettering of all cars, for the plates of cars that share a file. */
-  readonly lettering: CanvasImageSource | null;
+  /** The same cars nearer by and farther off; null where only the originals are there. */
+  readonly levels: FleetLevels | null;
 }
 
 export interface TrainSetOptions {
@@ -128,7 +137,7 @@ async function loadOwnTrain({ carCount, headCarNumber, models }: TrainSetOptions
   const roots = await Promise.all(keys.map((k) => models.load(`v3-fleet/e235-v3-${k}.glb`)));
   const bogie = readBogie(roots[1] as THREE.Object3D, 'e235-v3-mid.glb');
   const [lead, mid, car10] = keys.map((k, i) =>
-    bakeCar(roots[i] as THREE.Object3D, `e235-v3-${k}.glb`, { screens: true, bogie }),
+    finish(bakeCar(roots[i] as THREE.Object3D, `e235-v3-${k}.glb`, { screens: true, bogie })),
   ) as [CarModel, CarModel, CarModel];
   roots.forEach(disposeTemplateGeometry);
   const travelIsUp = headCarNumber !== 1;
@@ -136,6 +145,7 @@ async function loadOwnTrain({ carCount, headCarNumber, models }: TrainSetOptions
     const number = i + 1;
     return {
       number,
+      file: null,
       model: number === 1 || number === carCount ? lead : number === carCount - 1 ? car10 : mid,
       // Models point towards the car with the highest number, except car 1, which faces outwards.
       flipped: number === 1 ? travelIsUp : !travelIsUp,
@@ -151,7 +161,7 @@ async function loadOwnTrain({ carCount, headCarNumber, models }: TrainSetOptions
     noseM: 9.8,
     partitionM: [7.5, 7.75],
     wallM: [1.41, 1.44],
-    lettering: null,
+    levels: null,
   } satisfies TrainSet;
 }
 
@@ -168,25 +178,28 @@ async function loadPackTrain(
     );
   }
   const files = [...new Set(spec.cars.map((c) => c.file))];
-  const pool: ImagePool = new Map();
-  const roots = await Promise.all(files.map((f) => models.load(fleetModelPath(pack, f), pool)));
-  const lettering = findImage(roots, LETTERING);
-  const baked = new Map(
-    files.map((f, i) => {
-      const root = roots[i] as THREE.Object3D;
-      const file = `${pack.series}/${f}.glb`;
-      const singleLeafM = spec.cars.find((c) => c.file === f)?.singleLeafM;
-      const bogie = readBogie(root, file);
-      return [
-        f,
-        bakeCar(root, file, { screens: false, bogie, ...(singleLeafM ? { singleLeafM } : {}) }),
-      ];
-    }),
-  );
-  roots.forEach(disposeTemplateGeometry);
+  const levels = await FleetLevels.open({
+    pack,
+    files,
+    models,
+    bake: (file, root, level) => bakePackCar(spec, file, root, level),
+  });
+  const baked = new Map<string, CarModel>();
+  if (levels) {
+    for (const file of files) {
+      baked.set(file, levels.want(file, 'mid') as CarModel);
+    }
+  } else {
+    const pool: ImagePool = new Map();
+    const roots = await Promise.all(files.map((f) => models.load(fleetModelPath(pack, f), pool)));
+    files.forEach((f, i) => {
+      baked.set(f, finish(bakePackCar(spec, f, roots[i] as THREE.Object3D)));
+    });
+  }
   const cars = spec.cars.map(
     (c, i): TrainCarPlan => ({
       number: i + 1,
+      file: c.file,
       model: baked.get(c.file) as CarModel,
       flipped: packCarFlipped(i + 1, carCount, headCarNumber),
       pantograph: false,
@@ -203,23 +216,37 @@ async function loadPackTrain(
     noseM: spec.noseM,
     partitionM: spec.partitionM,
     wallM: spec.wallM,
-    lettering,
+    levels,
   };
 }
 
-function findImage(
-  roots: readonly THREE.Object3D[],
-  materialName: string,
-): CanvasImageSource | null {
+/** A car of a pack, at any level; its template is used up. `level` keeps bogies of levels apart. */
+function* bakePackCar(
+  spec: FleetSpec,
+  file: string,
+  root: THREE.Object3D,
+  level?: string,
+): Steps<CarModel> {
+  const name = `${spec.series}/${file}.glb`;
+  const singleLeafM = spec.cars.find((c) => c.file === file)?.singleLeafM;
+  const bogie = readBogie(root, name);
+  const model = yield* bakeCar(root, name, {
+    screens: false,
+    bogie: level ? { ...bogie, key: `${level}/${file}` } : bogie,
+    ...(singleLeafM ? { singleLeafM } : {}),
+  });
+  disposeTemplateGeometry(root);
+  return model;
+}
+
+function findImage(root: THREE.Object3D, materialName: string): CanvasImageSource | null {
   let image: CanvasImageSource | null = null;
-  for (const root of roots) {
-    root.traverse((node) => {
-      const m = node instanceof THREE.Mesh ? (node.material as THREE.MeshStandardMaterial) : null;
-      if (!image && m?.name === materialName && m.map) {
-        image = m.map.image as CanvasImageSource;
-      }
-    });
-  }
+  root.traverse((node) => {
+    const m = node instanceof THREE.Mesh ? (node.material as THREE.MeshStandardMaterial) : null;
+    if (!image && m?.name === materialName && m.map) {
+      image = m.map.image as CanvasImageSource;
+    }
+  });
   return image;
 }
 
@@ -259,7 +286,7 @@ function middleOf(root: THREE.Object3D, name: RegExp): THREE.Vector3 | null {
   return box.isEmpty() ? null : box.getCenter(new THREE.Vector3());
 }
 
-export function bakeCar(
+function* bakeCar(
   root: THREE.Object3D,
   file: string,
   options: {
@@ -268,7 +295,7 @@ export function bakeCar(
     readonly bogie: BogieModel;
     readonly singleLeafM?: number;
   },
-): CarModel {
+): Steps<CarModel> {
   const closed: Record<string, number> = {};
   let doorsPerSide = 0;
   for (const name of DOOR_LEAF_NAMES) {
@@ -299,20 +326,16 @@ export function bakeCar(
     name === NOSE_GREEN || name === 'mat_v3_head' || name === 'mat_v3_tail';
   const body = root.getObjectByName('body_shell');
   const box = body ? new THREE.Box3().setFromObject(body) : null;
+  const outer = yield* mergeSteps(root, {
+    include: (n) => !skip(n) && (n === root || !inside(n)),
+    partIndex,
+  });
+  const inner = yield* mergeSteps(root, {
+    include: (n) => !skip(n) && (n === root || inside(n)),
+  });
   const baked: CarModel = {
-    exterior: mergePlainPaints(
-      mergeByMaterial(root, {
-        include: (n) => !skip(n) && (n === root || !inside(n)),
-        partIndex,
-      }),
-      PAINT,
-      special,
-    ),
-    interior: mergePlainPaints(
-      mergeByMaterial(root, { include: (n) => !skip(n) && (n === root || inside(n)) }),
-      PAINT,
-      special,
-    ),
+    exterior: yield* mergePlainPaints(outer, PAINT, special),
+    interior: yield* mergePlainPaints(inner, PAINT, special),
     pantograph:
       options.screens && root.getObjectByName('pantograph_main')
         ? mergeByMaterial(root, { include: (n) => n === root || top(n) === 'pantograph_main' })
@@ -343,6 +366,7 @@ export function bakeCar(
       front: options.screens ? null : middleOf(root, /^sign_\w+_front$/),
       side: options.screens ? null : middleOf(root, /^sign_\w+_side_R$/),
     },
+    lettering: options.screens ? null : findImage(root, LETTERING),
   };
   if (baked.exterior.length === 0 || (options.screens && baked.screens.length < 2)) {
     throw new Error(`${file} has no body or no saloon displays.`);

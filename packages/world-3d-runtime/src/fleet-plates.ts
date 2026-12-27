@@ -111,7 +111,8 @@ function drawMark(
         c.save();
         c.translate(mark.at[0] + w / 2, mark.at[1] + h / 2);
         c.rotate(mark.turned ? Math.PI : 0);
-        c.drawImage(sheet, sx, sy, w, h, -w / 2, -h / 2, w, h);
+        const k = sheetWidth(sheet) / SHEET_PX;
+        c.drawImage(sheet, sx * k, sy * k, w * k, h * k, -w / 2, -h / 2, w, h);
         c.restore();
       }
       return;
@@ -134,16 +135,38 @@ function drawMark(
   }
 }
 
+const sheetWidth = (sheet: CanvasImageSource): number =>
+  (sheet as { readonly width?: number }).width || SHEET_PX;
+
 /** The sheet of plates of one train, and which of them each car shows where. */
 export class FleetPlates {
   readonly texture: THREE.CanvasTexture;
   readonly #plan: PlatePlan;
+  readonly #ctx: CanvasRenderingContext2D;
+  #drawnFromPx = 0;
 
   /** `lettering` is the picture of the models' own sheet; digits are taken from it. */
   constructor(spec: FleetSpec, lettering: CanvasImageSource | null) {
     this.#plan = planPlates(spec);
-    const { width, height, plates } = this.#plan;
+    const { width, height } = this.#plan;
     const { texture, ctx } = signSurface(width, Math.max(1, height), false);
+    this.texture = texture;
+    this.#ctx = ctx;
+    this.#draw(lettering);
+  }
+
+  /** Coarser levels carry a smaller sheet: the figures are copied again from the first full one. */
+  sharpen(lettering: CanvasImageSource | null): void {
+    if (lettering && sheetWidth(lettering) > this.#drawnFromPx) {
+      this.#draw(lettering);
+    }
+  }
+
+  #draw(lettering: CanvasImageSource | null): void {
+    const { width, height, plates } = this.#plan;
+    const ctx = this.#ctx;
+    this.#drawnFromPx = lettering ? sheetWidth(lettering) : 0;
+    ctx.clearRect(0, 0, width, height);
     // Nearly invisible white, so that filtering does not draw a dark rim round light figures.
     ctx.fillStyle = 'rgba(255,255,255,0.004)';
     ctx.fillRect(0, 0, width, height);
@@ -158,8 +181,7 @@ export class FleetPlates {
       p.draw(ctx, lettering);
       ctx.restore();
     }
-    this.texture = texture;
-    texture.needsUpdate = true;
+    this.texture.needsUpdate = true;
   }
 
   swaps(carNumber: number, material: string): PlateSwap[] {

@@ -12,6 +12,7 @@
  *   /world-3d/packs/<city>/**                              <dir>/<city>
  *   /world-3d/models/p4-station-kit/underground/<version>  <dir>/p4-station-kit/underground/<version>
  *   /world-3d/models/p4-fleet/<series>/<version>           <dir>/p4-fleet/<series>/<version>
+ *   /world-3d/models/p4-fleet-lod/<series>/<version>       <dir>/p4-fleet-lod/<series>/<version>
  *
  * `vite dev` and `vite preview` stream them through a middleware; `vite build` emits the
  * repository's own files unchanged under `dist/world-3d/` and never the external ones: a site
@@ -79,6 +80,7 @@ export function externalWorld3dMounts(
       ...EXTERNAL_PACKS.map((id) => [`packs/${id}`, join(packsDir, id)] as const),
       ['models/p4-station-kit', join(packsDir, 'p4-station-kit')] as const,
       ['models/p4-fleet', join(packsDir, 'p4-fleet')] as const,
+      ['models/p4-fleet-lod', join(packsDir, 'p4-fleet-lod')] as const,
     ].filter(([, dir]) => existsSync(dir)),
   );
 }

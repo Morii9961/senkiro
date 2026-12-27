@@ -100,6 +100,15 @@ test('travels from Tokyo through three cities and back to the exact map', async 
       await expect.poll(async () => (await snapshot(page)).nearestHubId).toBe(hub);
       expect((await snapshot(page)).viewMode).toBe('platform_walk');
     }
+    if (train) {
+      // Cars beside the eye at full detail, the far end of the train coarser.
+      await expect
+        .poll(async () => new Set((await snapshot(page)).trainLevels).size)
+        .toBeGreaterThan(1);
+      expect((await snapshot(page)).trainLevels).toContain('near');
+    } else {
+      expect(now.trainLevels).toBeNull();
+    }
     await expectSquareHud(page);
     await expectNoOverflow(page, corridor);
   }

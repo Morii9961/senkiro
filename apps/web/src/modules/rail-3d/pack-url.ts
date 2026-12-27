@@ -5,6 +5,7 @@
  *
  *   <base>/<cityId>/                              tiles of a city
  *   <base>/p4-station-kit/, <base>/p4-fleet/      models of stations and trains
+ *   <base>/p4-fleet-lod/                          the same trains for farther away
  *
  * and has to allow cross-origin reads (CORS).
  */

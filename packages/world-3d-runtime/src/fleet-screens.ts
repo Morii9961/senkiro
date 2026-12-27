@@ -415,6 +415,23 @@ export class FleetScreens {
     for (const s of this.#live) {
       if (s.screen.material === sourceName) {
         s.mounted.push({ material, map: material.map, emissiveMap: material.emissiveMap });
+        // A car that comes nearer gets new materials while the screen already shows another page.
+        const drawn = s.drawn.get(s.shown);
+        if (drawn && !s.screen.frames.find((f) => f.id === s.shown)?.baked) {
+          material.map = drawn.texture;
+          material.emissiveMap = drawn.texture;
+        }
+      }
+    }
+  }
+
+  /** Forgets materials that are about to be disposed of. */
+  unmount(materials: ReadonlySet<THREE.Material>): void {
+    for (const { mounted } of this.#live) {
+      for (let i = mounted.length - 1; i >= 0; i -= 1) {
+        if (materials.has((mounted[i] as Mounted).material)) {
+          mounted.splice(i, 1);
+        }
       }
     }
   }

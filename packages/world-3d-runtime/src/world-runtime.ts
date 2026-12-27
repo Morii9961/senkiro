@@ -111,6 +111,8 @@ export interface WorldSnapshot {
   readonly telemetry: CabTelemetry;
   /** False where the trains of the line are not modelled: only the station can be visited. */
   readonly trainModelled: boolean;
+  /** Detail each car is drawn with, the leading one first; null for a train without levels. */
+  readonly trainLevels: readonly ('near' | 'mid' | 'far')[] | null;
   readonly rollingStock: SignText | null;
   readonly board: {
     readonly trackRef: string | null;
@@ -254,6 +256,9 @@ type PlatformPoint = readonly [alongM: number, upM: number, rightM: number];
 
 export type InspectionSubject = 'board' | 'name_sign' | 'front_sign' | 'rear_sign' | 'side_sign';
 
+/** Longest wait for cars at full detail before the world is shown with what is there. */
+const TRAIN_WAIT_S = 8;
+
 /** The running world: owns the renderer, the frame loop and every GPU object. */
 export class WorldRuntime {
   readonly hubs: readonly HubPlace[];
@@ -315,6 +320,8 @@ export class WorldRuntime {
   #lastDoorProgress = 0;
   #ready = false;
   #tilesReady = false;
+  /** How long the curtain has waited for the cars nearby to get their full detail. */
+  #trainWaitS = 0;
   /** Remaining duration (s) of the gentle first-load camera settle (0 when reducedMotion). */
   #introSettleS = 0;
   #running = false;
@@ -561,6 +568,10 @@ export class WorldRuntime {
     this.#applyQuality();
     this.#listen();
 
+    if (this.#world.train) {
+      this.#world.train.compile = (object) =>
+        this.#toFrameTarget(() => renderer.compileAsync(object, camera, scene));
+    }
     this.#hubId = options.startHubId ?? this.hubs[0]?.hubId ?? '';
     this.#sky = this.#updateSky();
     this.#world.run.jumpTo(this.#hubId);
@@ -1000,11 +1011,18 @@ export class WorldRuntime {
       return;
     }
     this.#compiledTiles = tiles;
+    this.#toFrameTarget(() => this.#renderer.compile(this.#world.scene, this.#six.camera));
+  }
+
+  /** Programs differ between the screen and a linear target; frames are drawn to the latter. */
+  #toFrameTarget<T>(compile: () => T): T {
     const previous = this.#renderer.getRenderTarget();
-    // Programs differ between the screen and a linear target; frames are drawn to the latter.
     this.#renderer.setRenderTarget(this.#frameTarget ?? null);
-    this.#renderer.compile(this.#world.scene, this.#six.camera);
-    this.#renderer.setRenderTarget(previous);
+    try {
+      return compile();
+    } finally {
+      this.#renderer.setRenderTarget(previous);
+    }
   }
 
   /**
@@ -1029,6 +1047,7 @@ export class WorldRuntime {
     if (this.#sinceCity < 0.4 && eye.distanceTo(this.#cullEye) < 12) {
       return;
     }
+    const waitedS = this.#sinceCity;
     this.#sinceCity = 0;
     this.#cullEye.copy(eye);
     city.update(eye);
@@ -1056,6 +1075,12 @@ export class WorldRuntime {
       if (!this.#tilesReady) {
         this.#tilesReady = true;
       } else if (!this.#ready) {
+        const { train } = this.#world;
+        this.#trainWaitS += waitedS;
+        if (train?.settled === false && this.#trainWaitS < TRAIN_WAIT_S) {
+          return;
+        }
+        train?.goLive();
         this.#ready = true;
         if (!this.#o.reducedMotion) {
           this.#introSettleS = 0.85;
@@ -1422,6 +1447,7 @@ export class WorldRuntime {
       footprintSpans: footprints.spans.length,
       telemetry: run.telemetry(),
       trainModelled: train !== null,
+      trainLevels: train?.levels ?? null,
       rollingStock: this.#world.service.rollingStock ?? null,
       board: {
         trackRef: run.stops.find((s) => s.anchorId === approach.anchorId)?.trackRef ?? null,

@@ -102,6 +102,7 @@ describe('packs outside the repository', () => {
     for (const file of [
       'osaka-namba/pack-manifest.json',
       'p4-fleet/some-series/1/lead.glb',
+      'p4-fleet-lod/some-series/2/lead.mid.glb',
       'p4-station-kit/underground/1/kit.glb',
       'private/notes.txt',
     ]) {
@@ -113,6 +114,7 @@ describe('packs outside the repository', () => {
 
   it('mounts the known ones that are there, and nothing else in that folder', () => {
     expect([...listWorld3dFiles(externalWorld3dMounts(dir)).keys()].sort()).toEqual([
+      'models/p4-fleet-lod/some-series/2/lead.mid.glb',
       'models/p4-fleet/some-series/1/lead.glb',
       'models/p4-station-kit/underground/1/kit.glb',
       'packs/osaka-namba/pack-manifest.json',

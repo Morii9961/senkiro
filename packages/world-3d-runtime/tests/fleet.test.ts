@@ -1,5 +1,6 @@
 /** Trains of the Phase 4 pack: the written documents, the screens and the formation. */
 
+import { p4FleetLod } from '@senkiro/rail-3d-assets/p4-fleet-lod';
 import type { CabTelemetry } from '@senkiro/world-3d-motion';
 import * as THREE from 'three';
 import { afterEach, describe, expect, it, vi } from 'vitest';
@@ -17,7 +18,7 @@ import { applyPlateSwaps, LETTERING, planPlates } from '../src/fleet-plates.ts';
 import { ELEMENT_KINDS, FleetScreens, frameOf, screenPixels } from '../src/fleet-screens.ts';
 import { createGlbSource } from '../src/glb-kit.ts';
 import type { AlignmentService } from '../src/rail-alignment.ts';
-import { loadTrainSet } from '../src/train-models.ts';
+import { type CarModel, loadTrainSet } from '../src/train-models.ts';
 import { GlbSkeletonSource, packsInstalled, stubDocument } from './helpers.ts';
 
 // A plain script without types.
@@ -127,6 +128,48 @@ describe.each(FLEET_SERIES)('%s', (series) => {
         }),
       ).rejects.toMatchObject({ code: 'ALIGNMENT_INVALID' });
     },
+  );
+
+  const lod = p4FleetLod[series];
+  it.skipIf(
+    !packsInstalled(`p4-fleet/${series}/${VERSIONS[series]}`, `${lod?.packId}/${lod?.version}`),
+  )(
+    'has the doors and bogies of the original in the same place at every level',
+    async () => {
+      const spec = await loadFleetSpec(series);
+      const { levels, middle } = await loadTrainSet({
+        carCount: spec.cars.length,
+        headCarNumber: 1,
+        models: new GlbSkeletonSource(),
+        fleetPack: { series, version: VERSIONS[series] as string },
+      });
+      expect(middle.rests.length).toBeGreaterThanOrEqual(12);
+      const get = (file: string, level: 'near' | 'mid' | 'far') =>
+        vi.waitFor(() => {
+          const model = levels?.want(file, level);
+          expect([levels?.failed(file, level), !model]).toEqual([false, false]);
+          return model as CarModel;
+        }, 20_000);
+      for (const file of new Set(spec.cars.map((c) => c.file))) {
+        const [near, mid, far] = await Promise.all([
+          get(file, 'near'),
+          get(file, 'mid'),
+          get(file, 'far'),
+        ]);
+        expect(mid.rests, file).toEqual(near.rests);
+        expect(mid.halfLengthM, file).toBeCloseTo(near.halfLengthM, 2);
+        expect([far.rests, far.interior], file).toEqual([[], []]);
+        expect(new Set([near, mid, far].map((m) => m.bogie.key)).size, file).toBe(3);
+        for (const { bogie } of [mid, far]) {
+          expect(bogie.x, file).toBeCloseTo(near.bogie.x, 4);
+          expect(bogie.wheelY, file).toBeCloseTo(near.bogie.wheelY, 4);
+          expect(bogie.axles, file).toEqual(near.bogie.axles);
+        }
+      }
+      levels?.dispose();
+      // Up to eleven cars at three levels: seconds on a busy machine.
+    },
+    60_000,
   );
 });
 
