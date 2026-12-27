@@ -15,15 +15,17 @@ def _seat_pair_express(m, x, s, pitch_dir, is_green):
     z_out = s * 1.335
     z_mid = s * (1.335 - w_pair / 2.0)
     d = pitch_dir
-    m.box("cast", x, fy + 0.16, z_mid, 0.24, 0.32, 0.22, 0.015)
+    m.box("alloy", x, fy + 0.02, z_mid, 0.22, 0.04, 0.32, 0.01)
+    m.box("cast", x, fy + 0.18, z_mid, 0.16, 0.30, 0.18, 0.015)
     m.box("seat_shell", x, fy + 0.34, z_mid, 0.44, 0.06, w_pair - 0.04, 0.015)
     for sub in (-0.25, 0.25):
         zc = z_mid + s * sub * (w_pair - 0.04)
         sw = w_pair * 0.46
         m.box(moq, x + d * 0.06, fy + 0.43, zc, 0.48, 0.12, sw, 0.04, 4)
-        m.box(moq, x - d * 0.18, fy + 0.80, zc, 0.13, 0.64, sw, 0.04, 4, tilt=d * 0.20)
-        m.box("seat_shell", x - d * 0.24, fy + 0.80, zc, 0.05, 0.60, sw - 0.02, 0.02, 3, tilt=d * 0.20)
-        m.box(head, x - d * 0.20, fy + 1.04, zc, 0.09, 0.24, sw * 0.72, 0.02, 3, tilt=d * 0.20)
+        m.box(moq, x - d * 0.18, fy + 0.80, zc, 0.14, 0.64, sw, 0.04, 4, tilt=d * 0.20)
+        m.box("seat_shell", x - d * 0.25, fy + 0.56, zc, 0.03, 0.22, sw - 0.04, 0.015, 2, tilt=d * 0.20)
+        m.box("seat_shell", x - d * 0.24, fy + 0.76, zc, 0.016, 0.16, sw - 0.10, 0.006, 2, tilt=d * 0.20)
+        m.box(head, x - d * 0.20, fy + 1.03, zc, 0.11, 0.25, sw * 0.76, 0.03, 4, tilt=d * 0.20)
     for za in (z_out - s * 0.03, z_mid, z_out - s * (w_pair - 0.02)):
         m.box("seat_shell", x + d * 0.02, fy + 0.62, za, 0.38, 0.07, 0.055, 0.015)
         m.box("seat_shell", x - d * 0.14, fy + 0.50, za, 0.10, 0.24, 0.05, 0.01)
@@ -43,6 +45,11 @@ def build(car):
         aw = 0.28 if is_green else 0.25
         fl.face(aisle_mat, [(x0, fy + 0.004, aw), (x1, fy + 0.004, aw), (x1, fy + 0.004, -aw), (x0, fy + 0.004, -aw)],
                 [(x * 0.8, z * 0.8) for x, z in ((x0, aw), (x1, aw), (x1, -aw), (x0, -aw))])
+        if not is_green:
+            tx = x0 + 0.35
+            while tx < x1 - 0.35:
+                fl.box("seat_shell", tx, fy + 0.005, 0.0, 0.22, 0.002, aw * 1.92)
+                tx += 0.56
         fl.emit("saloon_floor")
 
         seats = Batch()
@@ -71,7 +78,7 @@ def build(car):
                 rack.box(lamp_mat, lx, 2.713, s * 1.04, 0.045, 0.004, 0.016, 0.001)
                 lx += pitch
                 idx += 1
-        ceil.box("frit", (x0 + x1) / 2, 3.405, 0.0, x1 - x0 - 0.10, 0.02, 0.18)
+        ceil.box("carpet_red" if is_green else "alloy", (x0 + x1) / 2, 3.395, 0.0, x1 - x0 - 0.10, 0.02, 0.54)
         ceil.emit("saloon_ceiling")
         rack.emit("luggage_racks")
 
@@ -88,7 +95,8 @@ def build(car):
                 em.box("alloy", ex + 0.036, 2.15, 0.88, 0.016, 0.44, 0.62, 0.005)
                 em.panel("poster1", (ex + 0.046, 2.15, 0.88), (0, 0, -1), UP, 0.58, 0.40)
             for s in BOTH:
-                em.box("alloy", ex, 2.04, s * 0.42, 0.085, 1.88, 0.03)
+                em.box("carpet_red" if is_green else "alloy", ex, 2.04, s * 0.42, 0.095, 1.90, 0.045)
+            em.box("carpet_red" if is_green else "alloy", ex, 2.98, 0.0, 0.095, 0.045, 0.88)
             name = "front" if d > 0 else "rear"
             em.emit("saloon_end_" + name)
 

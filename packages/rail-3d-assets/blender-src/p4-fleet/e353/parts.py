@@ -5,7 +5,7 @@ high-floor driving cab and 2+2 reclining limited-express saloons (ordinary & Gre
 All dimensions are true glTF metres (+X nose, +Y up, +Z right, rail top Y=0) measured on
 RailFile S102 side elevations and Wikimedia Commons photographs; zero commercial or JR logos.
 """
-from math import atan2
+from math import atan2, sqrt
 
 import kit
 from kit import BOTH, SIDES, UP, Batch, V, cos, outline, pi, rounded, sin, spline
@@ -42,7 +42,7 @@ def _nose_x_center(y):
         (0.80, 10.65),
         (1.00, 10.675),
         (1.45, 10.706),
-        (1.95, 10.712),
+        (1.95, 10.715),
         (2.45, 10.678),
         (2.85, 10.585),
         (3.08, 10.485),
@@ -128,27 +128,27 @@ def _surface_x_at_z(y, z_abs):
     return pts[-1][0]
 
 
-def _bullet_cap(m, x_edge, direction, y_mid, z_out, band_h=0.87, stripe_h=0.044, cap_len=0.38):
-    """Signature E353 chamfered/rounded black end cap transitioning window band to thin horizontal pinstripe."""
+def _bullet_cap(m, x_edge, direction, y_mid, z_out, band_h=0.87, stripe_h=0.044, cap_len=0.26):
+    """Signature E353 rounded elliptical black end cap transitioning window band to thin horizontal pinstripe."""
     s = 1.0 if z_out > 0 else -1.0
     hb = band_h / 2.0
     hs = stripe_h / 2.0
-    # Smooth tapered profile from band edge into the pinstripe
+    # Smooth elliptical curve (matches RailFile S102 capsule ends, not a sharp arrowhead)
     pts_2d = []
-    n = 12
+    n = 16
     for i in range(n + 1):
         t = i / n
         dx = direction * cap_len * t
-        hy = _lerp(hb, hs, t ** 0.72)
+        hy = hs + (hb - hs) * sqrt(max(0.0, 1.0 - t * t))
         pts_2d.append((x_edge + dx, y_mid + hy))
     for i in range(n, -1, -1):
         t = i / n
         dx = direction * cap_len * t
-        hy = _lerp(hb, hs, t ** 0.72)
+        hy = hs + (hb - hs) * sqrt(max(0.0, 1.0 - t * t))
         pts_2d.append((x_edge + dx, y_mid - hy))
     # Extrude slightly proud of the white skin (1.460 m)
-    z0 = s * 1.4585
-    z1 = s * 1.4622
+    z0 = s * 1.4590
+    z1 = s * 1.4618
     front = [(x, y, z1) for x, y in pts_2d]
     back = [(x, y, z0) for x, y in pts_2d]
     if s > 0:
@@ -157,36 +157,64 @@ def _bullet_cap(m, x_edge, direction, y_mid, z_out, band_h=0.87, stripe_h=0.044,
         m.solid("band_black", front, back)
 
 
-def body_extra(car, m, windows):
-    """Add E353 bullet-pointed black window-band caps, horizontal side pinstripe and door pilot lamps."""
+def _side_trim(car):
+    """Emit E353 rounded window-band caps, pinstripe, pilot lamps, doorway header/skirt seals and crew window."""
+    spec = car.get("e353Band")
+    if not spec:
+        return
+    m = Batch()
+    taper = car["body"].get("taper") or [(0.80, 0.0), (3.46, 0.0)]
+    d_xs = car.get("doors", {}).get("x", [])
+    d_hw = car.get("doors", {}).get("leaf", 0.96) / 2.0 + 0.004
+    crew = car.get("crewDoor")
     with kit.plain():
-        spec = car.get("e353Band")
-        if spec:
-            y_mid = spec["y"]
-            band_h = spec["h"]
-            stripe_h = spec["stripeH"]
-            cap_len = spec.get("capLen", 0.36)
-            for s, side in SIDES:
-                x0, x1 = spec["x"]
-                _bullet_cap(m, x0, -1, y_mid, s * 1.460, band_h, stripe_h, cap_len)
-                _bullet_cap(m, x1, 1, y_mid, s * 1.460, band_h, stripe_h, cap_len)
-                # Horizontal black pinstripe spans between body end/door and bullet cap tips
-                for sa, sb in spec.get("stripes", []):
-                    m.box("band_black", (sa + sb) / 2, y_mid, s * 1.4605, sb - sa, stripe_h, 0.0032, 0.001)
-                # Door-side pilot indicator lamps (2 small circular lamps visible near side LED on RailFile)
-                for px in spec.get("pilots", []):
-                    for py in (2.82, 2.94):
-                        m.rod("frit", (px, py, s * 1.460), (px, py, s * 1.4635), 0.022, 18)
-                        m.rod("amber" if py > 2.88 else "red", (px, py, s * 1.463), (px, py, s * 1.4648), 0.015, 16)
-        # Car number, wheelchair and generic four-leaf clover decals (no JR or E353 marks)
-        if spec and spec.get("bandBacking"):
+        y_mid = spec["y"]
+        band_h = spec["h"]
+        stripe_h = spec["stripeH"]
+        cap_len = spec.get("capLen", 0.26)
+        for s, _ in SIDES:
             x0, x1 = spec["x"]
+            _bullet_cap(m, x0, -1, y_mid, s * 1.460, band_h, stripe_h, cap_len)
+            _bullet_cap(m, x1, 1, y_mid, s * 1.460, band_h, stripe_h, cap_len)
+            # Horizontal black pinstripe spans between body end/door and bullet cap tips
+            for sa, sb in spec.get("stripes", []):
+                m.box("band_black", (sa + sb) / 2, y_mid, s * 1.4605, sb - sa, stripe_h, 0.0026, 0.001)
+            # Door-side pilot indicator lamps (2 small circular lamps visible near side LED on RailFile)
+            for px in spec.get("pilots", []):
+                for py in (2.82, 2.94):
+                    m.rod("frit", (px, py, s * 1.4595), (px, py, s * 1.4635), 0.022, 18)
+                    m.rod("amber" if py > 2.88 else "red", (px, py, s * 1.463), (px, py, s * 1.4648), 0.015, 16)
+            # Seal doorway header (continuous white frieze + Azusa Violet cant-rail stripe) and lower skirt
+            for dx in d_xs:
+                xa, xb = dx - d_hw, dx + d_hw
+                # White header (y = 2.985..3.17)
+                z_w = s * 1.4585
+                m.face("alpin_white", [(xa, 2.985, z_w), (xb, 2.985, z_w), (xb, 3.17, z_w), (xa, 3.17, z_w)] if s > 0 else [(xb, 2.985, z_w), (xa, 2.985, z_w), (xa, 3.17, z_w), (xb, 3.17, z_w)])
+                m.box("alpin_white", dx, 3.0775, s * 1.454, xb - xa, 0.185, 0.016)
+                # Azusa Violet cant-rail stripe (y = 3.17..3.46, following upper taper to 1.424)
+                z_vb = s * (1.460 - _interp_pts(taper, 3.17))
+                z_vt = s * (1.460 - _interp_pts(taper, 3.46))
+                q_v = [(xa, 3.17, z_vb), (xb, 3.17, z_vb), (xb, 3.46, z_vt), (xa, 3.46, z_vt)]
+                m.face("azusa_violet", q_v if s > 0 else q_v[::-1])
+                q_vi = [(xa, 3.17, z_vb - s * 0.02), (xb, 3.17, z_vb - s * 0.02), (xb, 3.46, z_vt - s * 0.02), (xa, 3.46, z_vt - s * 0.02)]
+                m.face("wall_cream", q_vi[::-1] if s > 0 else q_vi)
+                # Lower skirt below door sill (y = 0.80..1.08, following tumblehome)
+                z_sb = s * (1.460 - _interp_pts(taper, 0.80))
+                z_st = s * (1.460 - _interp_pts(taper, 1.08))
+                q_s = [(xa, 0.80, z_sb), (xb, 0.80, z_sb), (xb, 1.08, z_st), (xa, 1.08, z_st)]
+                m.face("alpin_white", q_s if s > 0 else q_s[::-1])
+            # Vertical dark framed window on lead-car painted crew door (trim.crew_painted draws no window)
+            if crew:
+                cx = crew["x"]
+                m.box("rubber", cx, 2.38, s * 1.4602, 0.31, 0.56, 0.004, 0.015)
+                m.box("lens_dark", cx, 2.38, s * 1.4622, 0.25, 0.50, 0.002, 0.010)
+        if spec.get("bandBacking"):
             y_mid = spec["y"]
             band_h = spec["h"]
-            # Solid black backing between window band bottom/top if any bay had blank black luggage section
             for bx0, bx1 in spec.get("blackBlanks", []):
                 for s in BOTH:
                     m.box("band_black", (bx0 + bx1) / 2, y_mid, s * 1.4595, bx1 - bx0, band_h, 0.004)
+        m.emit("e353_side_trim")
 
 
 def _nose_surface(m, glass):
@@ -194,7 +222,7 @@ def _nose_surface(m, glass):
     # Y rows from lower skirt bottom (0.24 m) up to top of front mask / bottom of windscreen (3.08 m)
     ys = [
         0.24, 0.34, 0.46, 0.60, 0.78, 0.94, 1.08, 1.24, 1.44,
-        1.64, 1.84, 2.04, 2.24, 2.44, 2.64, 2.84, 2.96, 3.08,
+        1.64, 1.84, 1.95, 2.04, 2.24, 2.44, 2.64, 2.84, 2.96, 3.08,
     ]
     # Build side wall -> violet -> mask in a crisp dense grid so the diagonal chevron boundary is razor sharp!
     for s in BOTH:
@@ -270,16 +298,24 @@ def _nose_surface(m, glass):
                 quad = [a[i], a[i + 1], b[i + 1], b[i]]
                 m.face(mat, quad if s > 0 else quad[::-1])
 
-        # Subtle vertical center gangway-prep seam on the front mask (no JR/E353 logos!)
-        if s > 0:
-            seam_pts = [(_nose_x_center(y) - 0.001, y, 0.0) for y in [y for y in ys if 0.96 <= y <= 3.06]]
-            m.tube("rubber", seam_pts, 0.004, 6)
-            # Horizontal bottom lip trim of the dark front mask (y = 0.94)
-            lip_pts = [(p[0] + 0.002, 0.95, p[2]) for p in mask_rows[5][3:]]
-            m.tube("rubber", lip_pts, 0.005, 6)
-        else:
-            lip_pts = [(p[0] + 0.002, 0.95, p[2]) for p in mask_rows[5][3:]]
-            m.tube("rubber", lip_pts, 0.005, 6)
+        # Horizontal bottom lip trim of the dark front mask (y = 0.94); smooth seamless center mask
+        lip_pts = [(p[0] + 0.002, 0.95, p[2]) for p in mask_rows[5][3:]]
+        m.tube("rubber", lip_pts, 0.005, 6)
+
+        # Upper nose cheek transition from mask top (y=3.08) up to violet cant-rail & dome shoulder (y=3.46)
+        u_pts = [(8.65, 3.08, s * _side_w(3.08)), (8.65, 3.17, s * _side_w(3.17)), (8.65, 3.46, s * _side_w(3.46))]
+        m.face("alpin_white", [u_pts[0], (_violet_back_x(3.08), 3.08, s * _lerp(_side_w(3.08), _mask_half_z(3.08), 0.55)),
+                               (_violet_back_x(3.17), 3.17, s * _lerp(_side_w(3.17), 0.84, 0.52)), u_pts[1]] if s > 0
+               else [u_pts[1], (_violet_back_x(3.17), 3.17, s * _lerp(_side_w(3.17), 0.84, 0.52)),
+                     (_violet_back_x(3.08), 3.08, s * _lerp(_side_w(3.08), _mask_half_z(3.08), 0.55)), u_pts[0]])
+        vq = [u_pts[1], (_violet_back_x(3.17), 3.17, s * _lerp(_side_w(3.17), 0.84, 0.52)),
+              (_violet_back_x(3.46), 3.46, s * 1.16), u_pts[2]]
+        m.face("azusa_violet", vq if s > 0 else vq[::-1])
+        vq2 = [(_violet_back_x(3.17), 3.17, s * _lerp(_side_w(3.17), 0.84, 0.52)),
+               (_violet_front_x(3.17), 3.17, s * 0.90),
+               (_violet_front_x(3.46), 3.46, s * 0.98),
+               (_violet_back_x(3.46), 3.46, s * 1.16)]
+        m.face("azusa_violet", vq2 if s > 0 else vq2[::-1])
 
         # Back-close skirt underside (y=0.24) and lower cheek rear wall (x=8.65, y=0.24..0.80)
         sk_bot = [(p[0], 0.24, p[2]) for p in white_rows[0] + violet_rows[0][1:] + mask_rows[0][1:7]]
@@ -350,34 +386,33 @@ def _lamp_clusters(m):
             # Thin horizontal silver divider bar below each unit
             m.box("alloy", xc - 0.002, yc - unit_h * 0.51, s * zc, 0.016, 0.008, 0.072, 0.002)
 
-        # Angled eyebrow above the vertical column: 3 rectangular red LED tail-lamp modules!
-        # Starts near top-inner of column (z=0.58, y=2.92) angling outward-up to (z=0.92, y=2.84)
+        # Angled eyebrow tucked flush over the vertical headlamp channel (stays within mask width, no overhanging tabs)
         brow_pts = [
-            (0.56, 2.94),
-            (0.70, 2.905),
-            (0.84, 2.865),
-            (0.96, 2.825),
+            (0.58, 2.895),
+            (0.665, 2.878),
+            (0.750, 2.860),
+            (0.835, 2.842),
         ]
-        # Dark housing band behind the 3 tail panels
+        # Dark housing band recessed closely against mask_paint behind the 3 tail panels
         b_top, b_bot = [], []
         for z_val, y_val in brow_pts:
-            xx = _surface_x_at_z(y_val, z_val) + 0.011
-            b_top.append((xx - 0.006, y_val + 0.044, s * z_val))
-            b_bot.append((xx + 0.004, y_val - 0.034, s * z_val))
+            xx = _surface_x_at_z(y_val, z_val) + 0.004
+            b_top.append((xx - 0.003, y_val + 0.032, s * z_val))
+            b_bot.append((xx + 0.002, y_val - 0.026, s * z_val))
         m.strip("frit", b_bot if s > 0 else b_top, b_top if s > 0 else b_bot)
-        m.tube("chrome", [(p[0] + 0.006, p[1], p[2]) for p in b_top], 0.007, 8)
+        m.tube("chrome", [(p[0] + 0.002, p[1], p[2]) for p in b_top], 0.0035, 8)
         for k in range(3):
             za, ya = brow_pts[k]
             zb, yb = brow_pts[k + 1]
             zc, yc = (za + zb) / 2, (ya + yb) / 2
-            xc = _surface_x_at_z(yc, zc) + 0.019
-            xa = _surface_x_at_z(ya, za) + 0.019
-            xb = _surface_x_at_z(yb, zb) + 0.019
+            xc = _surface_x_at_z(yc, zc) + 0.007
+            xa = _surface_x_at_z(ya, za) + 0.007
+            xb = _surface_x_at_z(yb, zb) + 0.007
             u_vec = V((xb - xa, yb - ya, s * (zb - za)))
             w_pan = u_vec.length * 0.80
             u_dir = u_vec.normalized()
             v_dir = V((-0.18, 0.98, 0.0)).normalized()
-            tb.panel("tail", V((xc, yc + 0.004, s * zc)), u_dir, v_dir, w_pan, 0.048)
+            tb.panel("tail", V((xc, yc + 0.002, s * zc)), u_dir, v_dir, w_pan, 0.042)
 
     head_l.emit("light_head_L")
     head_r.emit("light_head_R")
@@ -426,12 +461,21 @@ def _cab_dome_and_windscreen(m, glass):
             zz = s * (_side_w(yy) if xx <= 8.65 else abs(p[2]))
             bot_edge.append((xx, yy, zz))
         m.strip("cab_grey", top_edge if s < 0 else bot_edge, bot_edge if s < 0 else top_edge)
-        # Small rectangular cab side window at x=8.70..9.28, y=3.36..3.66
-        m.box("rubber", 8.99, 3.51, s * 1.32, 0.56, 0.30, 0.04, 0.015)
-        glass.panel("cab_glass", (8.99, 3.51, s * 1.342), (s, 0, 0), UP, 0.50, 0.24)
-        # Triangular upper corner panel connecting side wall to windscreen edge
-        tri_pts = [(9.32, 3.24, s * 1.24), (9.95, 3.10, s * 0.96), (9.88, 3.68, s * 0.90), (9.35, 3.74, s * 1.18)]
-        m.face("cab_grey", tri_pts if s > 0 else tri_pts[::-1])
+        # Flush curved cab side window lying directly on the lofted dome skin (zero protrusion!)
+        wf = [(8.72, 3.44, s * 1.345), (9.20, 3.40, s * 1.205), (9.20, 3.63, s * 0.960), (8.72, 3.66, s * 1.105)]
+        wg = [(8.75, 3.465, s * 1.325), (9.17, 3.425, s * 1.190), (9.17, 3.605, s * 0.985), (8.75, 3.635, s * 1.125)]
+        m.face("frit", wf if s > 0 else wf[::-1])
+        m.face("lens_dark", [(x, y, z + s * 0.006) for x, y, z in (wg if s > 0 else wg[::-1])])
+        # Seal lower wedge between curved windscreen A-pillar edge and dome side wall (using dome contour, zero detached plate)
+        w_edge_bot = (10.285, 3.10, s * 0.80)
+        w_edge_top = (9.820, 3.68, s * 0.72)
+        side_ring_935 = rings[6][-1 if s > 0 else 0]
+        side_ring_988 = rings[7][-1 if s > 0 else 0]
+        m.face("cab_grey", [side_ring_935, (9.88, 3.16, s * 1.00), w_edge_bot, w_edge_top, side_ring_988] if s > 0
+               else [side_ring_988, w_edge_top, w_edge_bot, (9.88, 3.16, s * 1.00), side_ring_935])
+        # Seal horizontal shoulder strip between violet top (y=3.46) and dome eave
+        m.face("cab_grey", [side_ring_935, (9.35, 3.24, s * 1.18), (9.88, 3.12, s * 1.00), side_ring_988] if s > 0
+               else [side_ring_988, (9.88, 3.12, s * 1.00), (9.35, 3.24, s * 1.18), side_ring_935])
 
     # Curved front windscreen glass spanning between mask top (y=3.08, x=10.485) and dome brow (y=3.67, x=10.06)
     ws_n = 16
@@ -444,9 +488,11 @@ def _cab_dome_and_windscreen(m, glass):
         x_t = 10.060 - 0.24 * (t * t)
         w_bot.append((x_b, 3.10, z_b))
         w_top.append((x_t, 3.68, z_t))
-    # Rubber bezel around windscreen
+    # Rubber bezel around windscreen (top, bottom, and both A-pillars)
     m.strip("frit", w_bot, [(p[0] - 0.03, p[1] + 0.06, p[2]) for p in w_bot])
     m.strip("frit", [(p[0] + 0.04, p[1] - 0.06, p[2]) for p in w_top], w_top)
+    m.tube("frit", [w_bot[0], w_top[0]], 0.042, 8)
+    m.tube("frit", [w_bot[-1], w_top[-1]], 0.042, 8)
     glass.strip("cab_glass", w_bot, w_top)
 
     # Outer glossy transition apron bridging mask top (y=3.08) to windscreen bottom & corners
@@ -458,16 +504,17 @@ def _cab_dome_and_windscreen(m, glass):
         else:
             m.strip("mask_paint", pts_w, pts_m)
 
-    # Twin wipers matching front_crops.jpg:
-    # Wide driver-side wiper low across lower-left, shorter wiper angled up on right flank
+    # Twin wipers with pivot cowls seated flush on curved windscreen
     w1 = Batch()
-    w1.tube("rubber", [(10.50, 3.13, -0.45), (10.51, 3.18, -0.18), (10.45, 3.24, 0.22)], 0.011, 8)
-    w1.box("rubber", 10.46, 3.24, -0.02, 0.018, 0.026, 0.56, 0.004)
+    w1.rod("frit", (10.44, 3.11, -0.45), (10.48, 3.13, -0.45), 0.022, 12)
+    w1.tube("rubber", [(10.47, 3.13, -0.45), (10.45, 3.19, -0.18), (10.42, 3.24, 0.20)], 0.010, 8)
+    w1.box("rubber", 10.42, 3.23, -0.02, 0.016, 0.022, 0.50, 0.004)
     w1.emit("cab_wiper_left")
 
     w2 = Batch()
-    w2.tube("rubber", [(10.36, 3.13, 0.68), (10.22, 3.40, 0.62), (10.08, 3.63, 0.56)], 0.010, 8)
-    w2.box("rubber", 10.21, 3.41, 0.61, 0.018, 0.42, 0.022, 0.004, tilt=0.45)
+    w2.rod("frit", (10.36, 3.11, 0.64), (10.40, 3.13, 0.64), 0.022, 12)
+    w2.tube("rubber", [(10.39, 3.13, 0.64), (10.22, 3.38, 0.57), (10.09, 3.60, 0.51)], 0.010, 8)
+    w2.box("rubber", 10.22, 3.38, 0.56, 0.016, 0.40, 0.020, 0.004, tilt=0.52)
     w2.emit("cab_wiper_right")
 
     # Small roof train-radio antenna behind the high cab dome
@@ -484,12 +531,16 @@ def _skirt_and_coupler(m):
         m.box("under_dark", 10.32, 0.58, s * 0.48, 0.62, 0.68, 0.08, 0.01)
     # Floor shelf inside coupler recess
     m.box("under_dark", 10.32, 0.27, 0.0, 0.64, 0.06, 0.98, 0.01)
-    # Shibata tight-lock coupler (sits below y=1.13 so audit.length ignores protrusion!)
-    m.box("cast", 10.24, 0.62, 0.0, 0.58, 0.18, 0.22, 0.02)
-    m.box("coupler", 10.56, 0.62, 0.0, 0.24, 0.24, 0.30, 0.03, 3)
-    m.box("rubber", 10.67, 0.62, 0.0, 0.06, 0.20, 0.24, 0.02)
+    # Shibata tight-lock coupler with side horns & air hoses (sits below y=1.13 so audit.length ignores protrusion!)
+    m.box("cast", 10.24, 0.62, 0.0, 0.58, 0.16, 0.20, 0.02)
+    m.box("coupler", 10.54, 0.62, 0.0, 0.24, 0.22, 0.28, 0.03, 3)
+    m.box("coupler", 10.65, 0.62, -0.06, 0.09, 0.18, 0.11, 0.02, 2)
+    m.box("coupler", 10.65, 0.62, 0.06, 0.08, 0.14, 0.09, 0.02, 2)
+    m.box("rubber", 10.68, 0.62, 0.0, 0.04, 0.16, 0.20, 0.015)
+    for s in BOTH:
+        m.tube("rubber", [(10.18, 0.54, s * 0.28), (10.36, 0.36, s * 0.30), (10.50, 0.38, s * 0.24)], 0.016, 8)
     # Electric coupler box below main coupler (representing S102 non-gangway cover)
-    m.box("graphite", 10.48, 0.43, 0.0, 0.18, 0.12, 0.26, 0.015)
+    m.box("graphite", 10.48, 0.42, 0.0, 0.18, 0.11, 0.24, 0.015)
     # Subtle snowplow blades behind lower skirt wings
     for s in BOTH:
         m.box("cast", 9.62, 0.30, s * 0.78, 0.28, 0.22, 0.36, 0.015, tilt=-0.25)
@@ -508,20 +559,21 @@ def _nose(car):
 
 
 def _high_cab_interior():
-    """High-floor driving cab (floor Y = 2.48 m, +1.35 m above saloon) with twin glass-cockpit monitors."""
+    """High-floor driving cab (floor Y = 2.48 m, +1.35 m above saloon) fitted strictly inside the tapered cab dome."""
     with kit.plain():
         cab = Batch()
         fy = 2.48
-        # Elevated cab floor slab & angled front wall backing
-        cab.box("under_dark", 9.05, fy - 0.06, 0.0, 2.30, 0.12, 2.50, 0.01)
-        # Side dark walls up to roof
+        # Elevated cab floor slab & interior walls kept strictly inside nose/dome envelope (no protruding ears!)
+        cab.box("under_dark", 8.75, fy - 0.05, 0.0, 1.70, 0.10, 1.76, 0.01)
         for s in BOTH:
-            cab.box("cab_wall", 9.05, fy + 0.60, s * 1.24, 2.00, 1.20, 0.06)
+            cab.box("cab_wall", 8.55, fy + 0.50, s * 0.90, 1.30, 1.00, 0.05)
+        # Small recessed dome light tucked behind windscreen brow (lights console without appearing as a white bar in front view)
+        cab.box("cove_light", 8.45, 3.74, 0.0, 0.18, 0.02, 0.28, 0.005)
         # Driving desk shell across cab front
-        cab.box("console", 9.85, fy + 0.42, 0.0, 0.56, 0.36, 2.05, 0.03, 3)
-        cab.box("console", 9.75, fy + 0.66, -0.35, 0.42, 0.22, 1.15, 0.03, 3)
+        cab.box("console", 9.68, fy + 0.36, 0.0, 0.48, 0.34, 1.56, 0.03, 3)
+        cab.box("console", 9.62, fy + 0.56, -0.32, 0.36, 0.18, 0.96, 0.03, 3)
         # Center red emergency stop button (Response 2015-08-02 description)
-        cab.rod("red", (9.54, fy + 0.68, -0.02), (9.50, fy + 0.72, -0.02), 0.026, 16)
+        cab.rod("red", (9.42, fy + 0.66, -0.02), (9.38, fy + 0.70, -0.02), 0.026, 16)
         cab.emit("cab_interior")
 
         # Partition wall behind cab separating from passenger saloon
@@ -529,31 +581,34 @@ def _high_cab_interior():
         part.box("wall_cream", 7.82, 2.28, 0.0, 0.08, 2.30, 2.74)
         part.emit("cab_partition")
 
-        # Twin glass-cockpit LCD monitors
+        # Twin glass-cockpit LCD monitors cleanly proud of the console facing driver (-X) with dark backing
         ml = Batch()
-        ml.panel("cab_mfd_l", (9.62, fy + 0.74, -0.58), (0, 0, 1), (0.38, 0.92, 0), 0.28, 0.20)
+        ml.box("console", 9.364, fy + 0.78, -0.50, 0.012, 0.22, 0.30, 0.004, tilt=-0.39)
+        ml.panel("cab_mfd_l", (9.355, fy + 0.78, -0.50), (0, 0, 1), (0.38, 0.92, 0), 0.28, 0.20)
         ml.emit("cab_mfd_left")
 
         mr = Batch()
-        mr.panel("cab_mfd_r", (9.62, fy + 0.74, -0.18), (0, 0, 1), (0.38, 0.92, 0), 0.28, 0.20)
+        mr.box("console", 9.364, fy + 0.78, -0.14, 0.012, 0.22, 0.30, 0.004, tilt=-0.39)
+        mr.panel("cab_mfd_r", (9.355, fy + 0.78, -0.14), (0, 0, 1), (0.38, 0.92, 0), 0.28, 0.20)
         mr.emit("cab_mfd_right")
 
         # Left-hand master controller
         ctrl = Batch()
-        ctrl.box("rubber", 9.60, fy + 0.60, -0.82, 0.06, 0.14, 0.08, 0.015)
-        ctrl.rod("rubber", (9.60, fy + 0.68, -0.90), (9.60, fy + 0.68, -0.74), 0.022, 16)
-        ctrl.emit("cab_master_controller", (9.60, fy + 0.56, -0.82), axis="Z")
+        ctrl.box("rubber", 9.42, fy + 0.60, -0.74, 0.06, 0.14, 0.08, 0.015)
+        ctrl.rod("rubber", (9.42, fy + 0.68, -0.82), (9.42, fy + 0.68, -0.66), 0.022, 16)
+        ctrl.emit("cab_master_controller", (9.42, fy + 0.56, -0.74), axis="Z")
 
         # Driver seat
         seat = Batch()
-        seat.box("cast", 9.18, fy + 0.18, -0.50, 0.34, 0.36, 0.34, 0.02)
-        seat.box("seat_shell", 9.18, fy + 0.42, -0.50, 0.48, 0.12, 0.46, 0.03)
-        seat.box("seat_shell", 8.95, fy + 0.78, -0.50, 0.12, 0.62, 0.44, 0.03)
+        seat.box("cast", 9.02, fy + 0.18, -0.42, 0.30, 0.36, 0.30, 0.02)
+        seat.box("seat_shell", 9.02, fy + 0.42, -0.42, 0.46, 0.12, 0.44, 0.03)
+        seat.box("seat_shell", 8.80, fy + 0.78, -0.42, 0.12, 0.60, 0.42, 0.03)
         seat.emit("cab_seat")
 
 
 def build(car):
     """Emit all bespoke E353 geometry for the current car (saloon is in saloon_e353.py)."""
+    _side_trim(car)
     if car.get("nose"):
         _nose(car)
         _high_cab_interior()
