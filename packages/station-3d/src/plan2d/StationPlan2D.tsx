@@ -104,7 +104,7 @@ const CHIP_ALONG = [
 /** Offsets of a half-level mark along the edge it stands on, px, until it is clear. */
 const HALF_LEVEL_SHIFTS = [0, 18, -18, 36, -36, 54, -54];
 /** Offsets across the platform, px: on it first, then just beside it. */
-const CHIP_ACROSS = [0, -20, 20, -38, 38];
+const CHIP_ACROSS = [0, -20, 20, -38, 38, -56, 56];
 
 /** Symbols of a link: its kind, or the ways a passage climbs. */
 function linkMarks({ kind, ways }: StationLink): readonly AccessKind[] {

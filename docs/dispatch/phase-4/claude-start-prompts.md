@@ -89,35 +89,40 @@ SENKIRO 是日本铁路网页应用（AGPL-3.0，数据必须有出处与许可�
 >
 > 额度按 5 小时窗口算，查完一家就提交一次。完工或卡住时用 `SendMessage` 发给主控 `local_67448231-5a02-4f92-818a-d35f7119e113`，写明分支 HEAD、合并哈希、结论和没核实的地方。
 
-## P4-S5-E1 E5 系与 H5 系车模
+## 接手 Codex 三单（2026-12-27 21:20）
 
-- 模型：Opus 5.6 · XHigh；分支短名 `p4-e5-h5`；会话短名 `p4-s5-e1`；从 `integration/phase-4` 切出。前置已满足，等 Morii 发话就开。
+顺序是 S9、S6-I、C2：先收离合入最近的，再收后面的单在等的。三单都从原 Codex 分支切出新分支。
 
-**背景**
+> 共同规则：先读 `docs/dispatch/phase-4/README.md` §3、§7 与 `lanes/README.md` §5、§6。Codex 的交接写在 `docs/dispatch/phase-4/lanes/codex/STATUS.md`，先核对再接着做，它写「未取退出码」「未运行」的都要重跑。原 `cx/*` 分支和工作树只读。每做完一步就提交，只带一行 `Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>`，纯合并不带；已有的 Codex 提交保留原署名。不用子代理。整套测试和计时先取锁，断市电时不测耗时。做完同步总线、重跑检查，`--no-ff` 合入 `integration/phase-4`，不推送，用 `SendMessage` 向主控汇报提交号、真实退出码、图路径和未核实项。5 小时额度用到约 90% 时先提交，写明从哪里接着做。
 
-SENKIRO 是开源的日本铁路网页应用，正在做 Phase 4。每单一个独立会话、独立工作树，施工会话自己检查并合入 `integration/phase-4`，不碰 main、不推送，再向主控汇报。车模对照实车高清照片 1:1 复刻，灯组、方向幕、用语逐项核对，不画商标。本单原定等 N700S 的车头曲面工具，`section_loft.py` 已于 2026-12-27 合入总线。
+### P4-S9 真实时刻表
 
-**提示词**
+- 模型：Opus 5.6 · High；从 `cx/p4-timetables`（`4a1c8c9c`）切出，短名 `p4-timetables`；会话短名 `p4-s9`
 
-> 你是 P4-S5-E1 的施工会话（Claude Opus 5.6 · XHigh），做新干线 E5 系与 H5 系车模，各 10 辆编组。
->
-> 先读：
-> 1. `docs/dispatch/phase-4/s5-e-codex-heavy.md` §1、§2、§4。
-> 2. `docs/dispatch/phase-4/README.md` §3（机器与锁）、§7.1（写实质感）；`docs/dispatch/phase-4/lanes/README.md` §5。
-> 3. `packages/rail-3d-assets/blender-src/p4-fleet/common/README.md`、`common/section_loft.py`（车头曲面，`from section_loft import Loft`）、`common/saloon_reclining.py`（回转躺椅客室）。N700S 的用法可只读参考 `E:\Workteree\SENKIRO\cx-n700s`，不要改它。
-> 4. `docs/dispatch/phase-4/research/` 里 E5/H5 的条目，E259 与 E233-3000 两份车模报告的写法。座位数与特殊座位以 `packages/rolling-stock/src/seat-layout/data/shinkansen-e5-h5.ts` 为准。
->
-> 要做的：
-> - 一套车体与车头，E5 与 H5 用配色和内装参数区分。GranClass、绿色车、普通车三种客室和驾驶室都做。侧面的列车图案属于标识，不画；社名与商标也不画。
-> - 开工先搜实车高清照片并量尺寸：车头正面、侧面、四分之三、俯视，前照灯与尾灯点亮，侧面方向幕，车内屏，三种客室，驾驶室，受电弓与转向架。照片只存 `E:\Workteree\SENKIRO-evidence\<日期>\p4-fleet-e5-h5\`，记作者、许可、链接、日期，不进 Git。
-> - 方向幕和车内屏各选一趟真实列车，写明车次与来源。看不清或查不到的写「未核实」或「推定」。
-> - 第一阶段只做车头：长鼻曲面、挡风玻璃、灯组、色带。出正面、侧面、四分之三、俯视、斑马纹五张图，与实拍并排拼成一张，把路径发给主控，不停下等，接着做其余部分。
-> - 涂装按 §7.1 用清漆层，与实车照片比对取值。
->
-> 写区：`packages/rail-3d-assets/blender-src/p4-fleet/e5-h5/**`、新文件 `src/manifests/p4-fleet-e5-h5.ts`、`src/manifests/p4-fleet.ts` 的导入与展开各一行、`src/manifests/p4-fleet-lod.ts` 的本车段落、报告 `docs/dispatch/reports/p4-fleet-e5-h5.md`。`common/` 由 P4-S5-C2 在改，不要动；缺能力就在自己目录里写模块，并在报告里说明。
->
-> 完成标准：
-> - 每节车体审计通过，GLB 校验 0 错误；设 `SENKIRO_PACKS_DIR=E:\Workteree\SENKIRO-packs`，在 `packages/rail-3d-assets` 里直接跑 `npx vitest run` 全过、0 跳过；`pnpm check`、`pnpm build` 退出 0；分级包用 `tools/fleet-lod/build.ts` 补上。
-> - 每做完一步就提交，每笔只带一行 `Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>`，纯合并不带。
-> - 全部通过后同步总线、重跑检查，`--no-ff` 合入 `integration/phase-4`，不推送，用 `SendMessage` 汇报：提交号、检查结果、总览拼图路径、未核实项。
-> - 5 小时额度用到约 90% 时先提交再停，写明从哪里接着做。
+> 你接手 P4-S9（派单书 `docs/dispatch/phase-4/codex-compute.md` 的 S9 一节）。四家时刻表已经转换并抽查，剩下收尾：
+> 1. 合进最新总线。上次带资源包的测试有 1 条失败，是因为 E235-1000 的分级清单还指向旧包，总线已更新，要在同步后实跑确认。
+> 2. 重跑并记录退出码：`contracts`、`domain`、`data-japan`、`route-engine`、`@senkiro/web` 的单元测试，带资源包的资产测试，`pnpm check`、`pnpm build`。
+> 3. 核对两处语义：快车跳过的小站会不会被误屏蔽；名古屋的结果能不能看出只有发车时刻。有错就修并加用例。
+> 4. 市营各家没有截止日，名古屋部分旧表是否现行没有核实，写进报告，不猜。
+> 网页接线不在这一单，合入后由主控另开。
+
+### P4-S6-I 两条全环与水面处理
+
+- 模型：Opus 5.6 · High；从 `cx/p4-city-loops`（`ee94ff35`）切出，短名 `p4-city-loops`；会话短名 `p4-s6-i`
+
+> 你接手 P4-S6-I（派单书 `docs/dispatch/phase-4/codex-compute.md` 的 S6-I 一节，报告 `docs/dispatch/reports/p4-city-loops.md` §9–10）。按这个顺序：
+> 1. **M4 横滨水面**：提交 `66bde4bd`。核对新包 `2026.12.27-1`、索引和原 1,557 个碎片的回补，取得 `verify` 的真实退出码，出水面与跨水桥段的审片图。通过就**先单独合入**，神户与函馆在等；不带上没验收的全环登记。
+> 2. **M2 大阪全环**：484 块已编出，补取校验退出码，看三维画面，跑登记与连续运行测试，合入。
+> 3. **M3 山手线全环**：平面已通过，还没编译。编译前核对提交内存与磁盘，不和计时跑重叠。
+> 4. **M5** 不用编译，范围定为方案 A：千代田、中央、港、新宿、涩谷、文京、台东。
+
+### P4-S5-C2 N700S
+
+- 模型：Opus 5.6 · XHigh；从 `cx/p4-n700s`（`8704d28f`）切出，短名 `p4-n700s`；会话短名 `p4-s5-c2x`
+
+> 你接手 P4-S5-C2（派单书 `docs/dispatch/phase-4/s5-e-codex-heavy.md` §2，报告 `docs/dispatch/reports/p4-fleet-n700s.md` §13）。J27 的 16 辆已出包 `2026.12.27-1`，审计与校验通过，还没有终审：
+> 1. 合进最新总线，核对包内每件的哈希与清单。
+> 2. 逐张对照实车照片：车头五角度、灯组、整列侧面、三类客室、驾驶室、侧屏与车内屏。每组实车与模型并排成一张，一眼看得出差别就改，改了就升版本重出。11 号车不能启动 Blender 审片的问题先查清。
+> 3. 用 `tools/fleet-lod/build.ts` 出分级包。上次在没有 Git 仓库的目录里跑报错，要在工作树里跑。
+> 4. 跑带资源包的资产测试、`pnpm check`、`pnpm build`。
+> 代表图发给主控转 Morii 终审，不停下等。

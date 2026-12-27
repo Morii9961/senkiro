@@ -32,9 +32,12 @@ export const INSIDE = /^(?:saloon_(?!lcd_)|tsurikawa|luggage_(?:racks|storage)|t
 
 /** Outer skin with everything that sits flush in it. */
 export const SKIN =
-  /^(?:body_(?:shell|decals)|side_glazing|deck_(?:shell|glazing)|door_[LR]\d_[ab]|door_headers_and_sills|cab_(?:front|chin|fender)\w*|roof_covers|sign_\w+)$/;
+  /^(?:body_(?:shell|decals)|side_glazing|deck_(?:shell|glazing)|door_[LR]\d_[ab]|door_headers_and_sills|cab_(?:front|chin|fender)\w*|roof_covers|sign_\w+|\w+_side_trim|pocket_glazing|door_frieze_caps)$/;
 
 const UNDERLAY_SINK_M = 0.005;
+
+/** Paint that lies on the sheet of a door instead of taking its place. */
+export const DOOR_PAINT = /^mat_v3_(?:stripe(?:_\w+)?|film_\w+|yellow)$/;
 
 /**
  * How far a layer sinks into the car because another one lies only 0.4 to 1.5 mm above it: the
@@ -49,13 +52,14 @@ export function sinkM(source: string, material: string, striped: boolean): numbe
   if (material === 'mat_v3_alloy') {
     return UNDERLAY_SINK_M * (striped ? 2 : 1);
   }
-  return striped && /^mat_v3_(?:brushed|dull)$/.test(material) ? UNDERLAY_SINK_M : 0;
+  return striped && /^mat_v3_(?:brushed|dull|red)$/.test(material) ? UNDERLAY_SINK_M : 0;
 }
 
 /**
  * Nodes on which `mat_v3_labels` are stickers on the outside of the car. They keep their picture
- * like decals do; the labels of the other trains are inside, on the doors.
+ * under the name `STICKERS`; the labels of the other trains are inside, on the doors.
  */
+export const STICKERS = 'mat_v3_stickers';
 export const LABELS_OUTSIDE = /^(?:door_header_stripes|side_glazing)$/;
 
 /** Pictures, lamps and lettering: never pruned away. */
@@ -72,7 +76,7 @@ export const RULES: Readonly<Record<LodLevel, LevelRule>> = {
     drop: /^(?:tsurikawa|luggage_(?:racks|storage)|saloon_(?!lcd_|floor|ceiling|benches|boxes|seats|end_seat)|toilet_|washroom_)/,
     doorsOpen: true,
     pictures: [
-      [/_(?:decals|front)$/, 1024],
+      [/_(?:decals|front|stickers)$/, 1024],
       [/_(?:destination|side_led|service_id|\w+_dest|\w+_type)$/, 768],
       [/_(?:lcd\w*|speed|monitor\w*)$/, 256],
       [/_(?:brushed|dull)$/, 512],
@@ -91,6 +95,7 @@ export const RULES: Readonly<Record<LodLevel, LevelRule>> = {
     doorsOpen: false,
     pictures: [
       [/_(?:decals|front)$/, 512],
+      [/_stickers$/, 256],
       [/_head$/, 64],
       [/_(?:destination|side_led|\w+_dest|\w+_type)$/, 384],
     ],
