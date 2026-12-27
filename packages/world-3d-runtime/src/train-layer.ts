@@ -32,6 +32,7 @@ import type { FleetPackRef } from './rail-alignment.ts';
 import { DETAIL_LAYER } from './reflection-buffers.ts';
 import { TrainDisplays } from './train-displays.ts';
 import {
+  BOGIE_PAINT,
   type BogieModel,
   type CarModel,
   loadTrainSet,
@@ -300,6 +301,9 @@ export class TrainLayer {
     const lit = (parts: readonly MergedPart[], instances: number, name: string) => {
       trackParts(parts, registry);
       return parts.map((p) => {
+        if (p.materialName === BOGIE_PAINT) {
+          readSurfaceAttribute(p.material);
+        }
         applyWorldLighting(p.material, lighting, gi.uniforms, { stationProbe: true });
         const mesh = new THREE.InstancedMesh(p.geometry, p.material, instances);
         mesh.name = name;

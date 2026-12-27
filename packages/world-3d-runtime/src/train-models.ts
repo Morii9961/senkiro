@@ -31,6 +31,8 @@ import type { FleetPackRef } from './rail-alignment.ts';
 
 /** All untextured paints and bare metals of a car, joined into one draw. */
 export const PAINT = 'senk-car-paint';
+/** All paints of a bogie of a pack in one, colour by colour in its vertices. */
+export const BOGIE_PAINT = 'senk-bogie-paint';
 /** The outer green of the nose is recoloured in the driver's view, so it stays on its own. */
 export const NOSE_GREEN = 'mat_v3_green';
 
@@ -230,9 +232,12 @@ function* bakePackCar(
   const name = `${spec.series}/${file}.glb`;
   const singleLeafM = spec.cars.find((c) => c.file === file)?.singleLeafM;
   const bogie = readBogie(root, name);
+  // Eight plain paints: one draw instead of eight for every kind of bogie, in every pass.
+  const frame = yield* mergePlainPaints(bogie.frame, BOGIE_PAINT, () => false);
+  const wheelset = yield* mergePlainPaints(bogie.wheelset, BOGIE_PAINT, () => false);
   const model = yield* bakeCar(root, name, {
     screens: false,
-    bogie: level ? { ...bogie, key: `${level}/${file}` } : bogie,
+    bogie: { ...bogie, frame, wheelset, key: level ? `${level}/${file}` : bogie.key },
     ...(singleLeafM ? { singleLeafM } : {}),
   });
   disposeTemplateGeometry(root);

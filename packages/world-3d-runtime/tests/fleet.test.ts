@@ -160,6 +160,9 @@ describe.each(FLEET_SERIES)('%s', (series) => {
         expect(mid.halfLengthM, file).toBeCloseTo(near.halfLengthM, 2);
         expect([far.rests, far.interior], file).toEqual([[], []]);
         expect(new Set([near, mid, far].map((m) => m.bogie.key)).size, file).toBe(3);
+        for (const { bogie } of [near, mid, far]) {
+          expect([bogie.frame.length, bogie.wheelset.length], file).toEqual([1, 1]);
+        }
         for (const { bogie } of [mid, far]) {
           expect(bogie.x, file).toBeCloseTo(near.bogie.x, 4);
           expect(bogie.wheelY, file).toBeCloseTo(near.bogie.wheelY, 4);
