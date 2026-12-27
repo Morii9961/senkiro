@@ -283,8 +283,10 @@ foreach($q in @(1,1),@(1,-1)){Add-Stroke (1152-80*$q[0]) (448-80*$q[1]) (1152+80
 Write-Label '八トタ' 1290 326 56 '33373b'
 Write-Label 'T24' 1290 396 40 '33373b'
 # Green window sticker for the priority seats.
-Add-Round 1360 164 456 152 10 '2c8a3c'; Write-Centered '優先席' 1360 166 456 84 $paper
-foreach($i in 0..3){Add-Disc (1430+105*$i) 262 22 $paper; Add-Stroke (1430+105*$i) 280 (1430+105*$i) 300 24 $paper}
+Add-Round 1560 322 456 310 8 '23803a'; Write-Centered '優先席' 1560 326 456 96 $paper
+Add-Block 1560 432 456 118 '8fd0c4'
+foreach($i in 0..4){$x=1606+90*$i; Add-Disc $x 454 28 '1d6a35'; Add-Stroke $x 474 ($x-10) 506 24 '1d6a35'; Add-Stroke ($x-10) 508 ($x+18) 512 14 '1d6a35'; Add-Stroke ($x+18) 512 ($x+18) 538 10 '1d6a35'}
+Write-Centered 'Priority Seat' 1560 564 456 44 $paper
 Add-Wheelchair 1024 640 512 'ffffff' 'clear'
 Add-Pram 1536 640 512 'ffffff' 'clear'
 Write-Centered 'T24' 1024 1262 512 150 'f4f6f8'

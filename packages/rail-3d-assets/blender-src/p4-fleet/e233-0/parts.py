@@ -634,6 +634,15 @@ def straps(m, car):
 common_straps, sm.straps = sm.straps, straps
 
 
+def body_extra(car, m, windows):
+    """Outline of the window sheeted over beside the toilet."""
+    b = car.get("blank")
+    if b:
+        s = -1 if b["side"] == "L" else 1
+        loop = [(b["x"] + u, b["y"] + v, s * 1.4702) for u, v in outline(b["w"], b["h"], b["r"], 10)]
+        m.tube("seam", loop + loop[:1], .0028, 6)
+
+
 def build(car):
     if car.get("aerials"):
         aerials(car)

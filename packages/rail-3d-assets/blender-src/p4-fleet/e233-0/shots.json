@@ -496,5 +496,41 @@
     "eye": [12.6, 4.6, -4.2],
     "look": [8.2, 3.7, 0],
     "lens": 60
+  },
+  "26-toilet-side": {
+    "cars": {
+      "mid-toilet": 0
+    },
+    "eye": [0, 2.04, -53],
+    "look": [0, 2.04, 0],
+    "lens": 88,
+    "size": [3840, 960]
+  },
+  "27-toilet-side-r": {
+    "cars": {
+      "mid-toilet": 0
+    },
+    "eye": [0, 2.04, 53],
+    "look": [0, 2.04, 0],
+    "lens": 88,
+    "size": [3840, 960]
+  },
+  "28-lead-side-l": {
+    "cars": {
+      "lead": 0
+    },
+    "eye": [0, 2.04, -53],
+    "look": [0, 2.04, 0],
+    "lens": 88,
+    "size": [3840, 960]
+  },
+  "29-panto-side-l": {
+    "cars": {
+      "mid-pantograph": 0
+    },
+    "eye": [0, 2.04, -53],
+    "look": [0, 2.04, 0],
+    "lens": 88,
+    "size": [3840, 960]
   }
 }
