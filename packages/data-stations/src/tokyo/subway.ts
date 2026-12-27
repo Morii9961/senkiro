@@ -544,7 +544,7 @@ open.walk(
   upperPassage,
   aLobby,
   false,
-  {},
+  { ways: ['steps', 'escalator'] },
   'Stairs and an escalator lead up to the lobby. Both ends are counted as B1F.',
 );
 open.walk(
@@ -560,7 +560,7 @@ open.walk(
   westLobby,
   steps,
   false,
-  {},
+  { ways: ['steps'] },
   'Steps at both ends of this passage.',
 );
 open.walk(
@@ -568,7 +568,7 @@ open.walk(
   steps,
   centralLobby,
   false,
-  {},
+  { ways: ['steps'] },
   'Steps at both ends of this passage.',
 );
 open.walk('otemachi-central-east', centralLobby, eastLobby);
@@ -810,7 +810,7 @@ open.walk(
   kamakurabashi,
   marunouchiPlatforms['1'],
   false,
-  {},
+  { ways: ['steps'] },
   'Stairs only.',
 );
 open.walk(
@@ -818,7 +818,7 @@ open.walk(
   kamakurabashi,
   marunouchiPlatforms['2'],
   false,
-  {},
+  { ways: ['steps'] },
   'Stairs only.',
 );
 

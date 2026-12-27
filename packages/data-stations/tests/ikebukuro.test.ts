@@ -7,6 +7,7 @@ import {
   validateStationHubDataset,
 } from '@senkiro/station-3d';
 import { describe, expect, it } from 'vitest';
+import { seibuMap, tobuMap } from '../src/ikebukuro/sources.ts';
 import { doorSync, unconfirmedConnections } from '../src/ikebukuro/unconfirmed.ts';
 import { ikebukuroHubDataset as barrelData, ikebukuroHub as barrelHub } from '../src/index.ts';
 
@@ -491,6 +492,17 @@ describe('Ikebukuro Station', () => {
               : [],
           );
           expect([...third].toSorted(), label).toEqual([...allowed].toSorted());
+          // Each area is named in the result, with the plan that draws the way through it.
+          const via = result.viaPaidAreas ?? [];
+          expect(via.map(({ fareZone }) => fareZone).toSorted(), label).toEqual(
+            [...third].toSorted(),
+          );
+          for (const { fareZone, reason, drawnWay } of via) {
+            expect(reason, label).toBe('drawn_on_operator_plan');
+            expect(drawnWay?.sourceIds, label).toEqual([
+              fareZone === 'paid:seibu' ? seibuMap.id : tobuMap.id,
+            ]);
+          }
           routed += 1;
         }
       }

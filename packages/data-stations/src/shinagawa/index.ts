@@ -66,6 +66,7 @@ export const shinagawaHubDataset: StationHubDataset = {
     '站内示意模型。平面位置、墙体和设备均为示意，不能用来量距离。京急站台和天桥没有官方层号，这里用模型自己的名称表示。商场和施工区域不在模型内。最新通行及无台阶信息请向各运营方确认。',
   ),
   planNorth,
+  paidAreaWays: keikyu.paidAreaWays,
 };
 
 export const shinagawaHub = { dataset: shinagawaHubDataset, planNorth } as const;
