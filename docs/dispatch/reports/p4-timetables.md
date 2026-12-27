@@ -1,6 +1,6 @@
 # Dispatch Report — P4-S9
 
-- **Status** PAUSED_QUOTA，新窗口接近 90%，M3 代码 1bf89f1。
+- **Status** PAUSED_QUOTA，89%，待复核同线不同 pattern 的估算回退。
 - **Branch** cx/p4-timetables
 - **Base Commit** 8b2f3a65015bf5e6653e68268f92e92c254a1176
 - **Head Commit** 本报告所在提交，M1 为 d5df4c3861a4dcb27d9e776f871e6b80c743e5d8
@@ -21,8 +21,8 @@ YES。仅 contracts 的 service、resource-pack 及测试，domain-core 的 serv
 ## 3. Verification Results (Real Runs Only)
 
 - Node 取 service.ts 的纯函数做日历和 25 时制独立断言 8 项，exit 0。M1 git diff --cached --check 0，署名一行。
-- 下节 Python 转换 exit 0，校验输入 SHA、ID 唯一、时序及最少两站。未验证独立抽样。
-- 初次内存检查提交量为负，前置脚本 exit 88。余量恢复后 pnpm install --frozen-lockfile --prefer-offline --ignore-scripts exit 0，city compiler 未构建有 bin 警告。contracts/domain-core/data-japan/route-engine 的 pnpm exec vitest run --maxWorkers=2 各 exit 0（267/48/94/50），route-engine tsc、出包及测速 exit 0。pnpm check、pnpm build、rail-3d-assets 带包 npx vitest run 未运行。Chromium e2e 未运行，当前未触及适用目录。
+- 下节 Python 转换 exit 0，校验输入 SHA、ID 唯一、时序及最少两站。见下表。
+- 初次内存检查提交量为负，前置脚本 exit 88。余量恢复后 pnpm install --frozen-lockfile --prefer-offline --ignore-scripts exit 0，city compiler 未构建有 bin 警告。contracts/domain-core/data-japan/route-engine 的 pnpm exec vitest run --maxWorkers=2 各 exit 0（267/48/94/50），route-engine tsc、出包及测速 exit 0。pnpm check 0，pnpm build 首次 2（缺 DOM 类型），补声明后 0，均 28 项。rail-3d-assets 带包 npx vitest run 0，183/183 无跳过。Chromium e2e 未运行，当前未触及适用目录。
 
 ## 4. Contract Requests
 
@@ -40,4 +40,16 @@ AppRegion 当前只有 kansai/kanto。福冈与名古屋不可伪挂区域，接
 python -B -X utf8 packages/data-japan/timetables/convert.py E:\Workteree\SENKIRO-evidence\2026-12-26\P4-S9
 ```
 
-运行 node packages/data-japan/timetables/build.mjs <证据目录> 和 node packages/route-engine/scripts/bench-timetables.mjs。继续逐家 5 趟逐站独立核验（名古屋仅发车）、实图混合检查及 lanes §6。
+运行 node packages/data-japan/timetables/build.mjs <证据目录> 和 node packages/route-engine/scripts/bench-timetables.mjs。
+### 12 月 27 日 M4 验收
+
+python -B packages/data-japan/timetables/audit.py <证据目录> 退出 0。逐站比对原表与实包，含空值、顺序和秒数。Excel 共用底层单元格读取，独立选列核对。audit.json 保存各站明细。
+
+|来源|样本|结果|
+|---|---|---|
+|都营|112418T0、202371T0、300460K0、400501B0、512486B0、60005900|111 站次一致|
+|神户|kobe0-3、1-188、3-161、4-2、7-111|70 站次一致|
+|福冈|空港箱崎 1-1-4、2-27-3、5-1-5，七隈 1-1-3、6-24-4|77 站次一致|
+|名古屋|高畑、金山、日比野、上小田井、太閤通、上飯田|逐站平日首发与标记 6/6，不能串车|
+
+node packages/route-engine/scripts/audit-timetables.mjs 退出 0。关东实图浅草线泉岳寺 12:13 至三田 12:14 为真实班次，仅测试中将三田至芝公园按五班车折为 6 分间隔，逐段标记正确。100 次混搜 P50/P95 41.764/53.164 ms（mixed.json）。押上至浅草橋 24:22 末班，24:23 无车。神户新神戸 24:32 至西神中央 25:07，24:33 无车。实图末班未叠加同线估算，原单测仅证明同 pattern 不回退。续工补不同 pattern 情形。
