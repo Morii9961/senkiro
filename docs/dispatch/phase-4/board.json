@@ -5,7 +5,7 @@
   "integration_branch": "integration/phase-4",
   "integration_worktree": "E:/SENKIRO/worktrees/integration-phase-4",
   "fork": "38ba910",
-  "updated_at": "2026-12-27T10:48:52+08:00",
+  "updated_at": "2026-12-27T20:50:39+08:00",
   "units": [
     {
       "id": "P4-W0-S1",
@@ -427,7 +427,7 @@
         "apps/web/tests/{rail-3d,world-3d}/**"
       ],
       "status": "in_progress",
-      "note": "正在跑全部浏览器用例，通过后合入",
+      "note": "其余 170 条用例全过；3D 组还差走廊往返 4 条，等处理器不再限频后重跑",
       "lane": "claude",
       "launch": "95061a0",
       "session": "local_39dd0901-c55c-4aac-a2f1-b1a3cb78bcce"
@@ -627,6 +627,30 @@
       "lane": "claude"
     },
     {
+      "id": "P4-S5-R3",
+      "wave": "P4-W2",
+      "title": "E233-0 对照实拍复查",
+      "executor": "Claude Opus 5.6",
+      "effort": "high",
+      "trailer": "Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
+      "branch": "claude/p4-fleet-e233-3000-b2d400",
+      "worktree": "E:/Workteree/SENKIRO/p4-fleet-e233-3000-b2d400",
+      "brief": "docs/dispatch/phase-4/README.md",
+      "report": "docs/dispatch/reports/p4-fleet-e233-0-recheck.md",
+      "depends_on": [
+        "P4-S5-C",
+        "P4-S5-H"
+      ],
+      "owned_paths": [
+        "packages/rail-3d-assets/blender-src/p4-fleet/e233-0/**"
+      ],
+      "status": "in_progress",
+      "lane": "claude",
+      "note": "车门橙带、色带高度、尾灯等逐项对照，确认不符才改",
+      "launch": "ada300f",
+      "session": "local_fad6bbfa-aacd-4cb3-8eca-d2a482fb5f0d"
+    },
+    {
       "id": "P4-S4",
       "wave": "P4-W2",
       "title": "通票地图、回本工作台、账户同步界面，行李与通票优先路线",
@@ -674,7 +698,7 @@
         "packages/rail-3d-assets/src/manifests/p4-fleet-cx.ts"
       ],
       "status": "in_progress",
-      "note": "车顶与鼻端法线、门板蓝带已改（b2ee2d8）；额度 15:00 重置后重审全编",
+      "note": "车头曲面工具已合入；普通车 2 与无障碍车 11 审计过，待整编出图",
       "launch": "974c6d3",
       "lane": "codex"
     },
@@ -908,8 +932,8 @@
       "note": "3D 组 30 条全过后合入",
       "launch": "8525b5e",
       "session": "local_68c60ce4-603c-4dd1-8200-bf2680e5acb3",
-      "head": "9c6657b",
-      "merge": "23310c7"
+      "head": "9acd14e",
+      "merge": "2263630"
     },
     {
       "id": "P4-S6-H",
@@ -931,7 +955,7 @@
       ],
       "status": "planned",
       "lane": "claude",
-      "note": "从 Codex 转来；等 S6-I 合入。神户 DSM 许可不明确就不用，改按 OSM 层数估高并标注"
+      "note": "等 S6-I 的水面处理合入。神户 DSM 许可不明确就不用，改按 OSM 层数估高并标注"
     },
     {
       "id": "P4-S5-D1",
@@ -958,7 +982,7 @@
       "status": "in_progress",
       "lane": "gemini",
       "launch": "66b3abf",
-      "note": "先用 323 探路，合格后再放后面六款"
+      "note": "323 已合入，车头外观返修；在做横滨高速 Y500"
     },
     {
       "id": "P4-S5-D2",
@@ -984,7 +1008,7 @@
       ],
       "status": "in_progress",
       "lane": "gemini",
-      "note": "先用阪急 2300 与 9300 系 PRiVACE 车探路",
+      "note": "阪急 2300、PRiVACE、京阪 8000 已合入，外观返修；在做阪神 1000",
       "launch": "66b3abf"
     },
     {
@@ -1011,7 +1035,7 @@
       "status": "in_progress",
       "lane": "gemini",
       "launch": "66b3abf",
-      "note": "先用 E353 探路"
+      "note": "E353 已合入，外观返修；在做大阪地铁 400"
     },
     {
       "id": "P4-S5-E1",
@@ -1032,7 +1056,7 @@
       ],
       "status": "planned",
       "lane": "claude",
-      "note": "从 Codex 转来；等 N700S 的车头曲面工具合入"
+      "note": "车头曲面工具已合入，前置满足，等开工"
     },
     {
       "id": "P4-S5-E2",
@@ -1054,7 +1078,7 @@
       ],
       "status": "in_progress",
       "lane": "claude",
-      "note": "在量近铁 80000 的尺寸，14:50 后续做",
+      "note": "近铁 80000 车头已解出，在做外观",
       "launch": "23310c7",
       "session": "local_31503e64-3be3-485d-9ff0-0dda3160f30b"
     },
@@ -1077,10 +1101,12 @@
         "packages/rail-3d-assets/blender-src/p4-fleet/common/<新文件>",
         "packages/rail-3d-assets/blender-src/p4-fleet/e235-1000/**"
       ],
-      "status": "in_progress",
+      "status": "merged",
       "lane": "codex",
-      "note": "F-01 五车参数与轮箱间隔已提交（79e70f7），轻量检查过；等内存出图与跨车比对",
-      "launch": "f9ee2d5"
+      "note": "E235-1000 换新包 2026.12.27-1，分级包已重出",
+      "launch": "f9ee2d5",
+      "head": "60a486d",
+      "merge": "67352ac"
     },
     {
       "id": "P4-S5-G",
@@ -1099,10 +1125,12 @@
       "owned_paths": [
         "packages/rolling-stock/src/seat-layout/**"
       ],
-      "status": "in_progress",
+      "status": "merged",
       "lane": "gemini",
-      "note": "第一批关西 5 款与近铁 80000 已进 Gemini 线（e1113d6），第二批进行中",
-      "launch": "66b3abf"
+      "note": "席位图共 28 款，目录 32 条",
+      "launch": "66b3abf",
+      "head": "bc0b00a",
+      "merge": "2d4ec46"
     },
     {
       "id": "P4-S6-I",
@@ -1125,7 +1153,7 @@
       ],
       "status": "in_progress",
       "lane": "codex",
-      "note": "分桶落盘 M1 已提交（f0c383a），195 条用例过；接着做京都、梅田逐字节回归和全环",
+      "note": "分块编译已合入，京都与梅田逐字节一致；大阪全环已编出，山手线未编",
       "launch": "8b2f3a6"
     },
     {
@@ -1149,7 +1177,7 @@
       ],
       "status": "in_progress",
       "lane": "codex",
-      "note": "四家公开数据已转换，名古屋只有逐站发车、对不上车次",
+      "note": "四家公开数据已转换并抽查；补同线不同停站的重叠段",
       "launch": "8b2f3a6"
     },
     {
@@ -1199,11 +1227,11 @@
       ],
       "status": "merged",
       "lane": "claude",
-      "note": "五款分级包都已合入",
+      "note": "八款都有分级包；323 与两款阪急要按新规则重出",
       "launch": "9855a4c",
       "session": "local_fc37c836-c4c5-4d3b-9a69-9edc38b4bea1",
-      "head": "8e9ac6a",
-      "merge": "e2b9fd3"
+      "head": "872ef45",
+      "merge": "0ea6cf8"
     },
     {
       "id": "P4-S5-H",
@@ -1224,11 +1252,13 @@
         "packages/rail-3d-assets/blender-src/p4-fleet/e233-3000/**",
         "packages/rail-3d-assets/src/manifests/p4-fleet-e233-3000.ts"
       ],
-      "status": "in_progress",
+      "status": "merged",
       "lane": "claude",
-      "note": "十三种车体已做好，待重新导出、打包、合入",
+      "note": "十五辆编组、十三件车体",
       "launch": "9855a4c",
-      "session": "local_fad6bbfa-aacd-4cb3-8eca-d2a482fb5f0d"
+      "session": "local_fad6bbfa-aacd-4cb3-8eca-d2a482fb5f0d",
+      "head": "7b4c573",
+      "merge": "ada300f"
     },
     {
       "id": "P4-S11",
@@ -1252,7 +1282,7 @@
       ],
       "status": "in_progress",
       "lane": "claude",
-      "note": "寻路已合入；还差界面说明与新宿站外连接，14:50 后续做",
+      "note": "寻路与界面说明已合入；在补新宿的站外连接",
       "launch": "23310c7",
       "session": "local_889f2538-9a9e-46d5-88e4-9062d258fb77"
     },
@@ -1277,7 +1307,7 @@
       ],
       "status": "in_progress",
       "lane": "claude",
-      "note": "展示台能看真车；在改布光，14:50 后续做",
+      "note": "布光已改完，在出五款车对照图；合入前等 S6-B",
       "launch": "653dd85",
       "session": "local_02cc4571-123c-48f8-9d0b-e88fbe095a3e"
     },
