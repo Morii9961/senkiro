@@ -1874,8 +1874,8 @@ export const p4FleetLod: Readonly<Record<string, FleetLodSeries>> = {
   // keihan-8000
   'keihan-8000': {
     packId: 'p4-fleet-lod/keihan-8000',
-    version: '2026.12.27-2',
-    sourceVersion: '2026.12.27-2',
+    version: '2026.12.27-3',
+    sourceVersion: '2026.12.27-3',
     droppedNodes: {
       mid: ['luggage_racks', 'saloon_end_front', 'saloon_end_rear', 'saloon_fittings', 'tsurikawa'],
       far: [
@@ -2018,22 +2018,22 @@ export const p4FleetLod: Readonly<Record<string, FleetLodSeries>> = {
         },
       },
       dd: {
-        sourceSha256: 'ae508e3a337098c9b50637e4f36101c6cd800a82435eefc811b21af45e876ad5',
+        sourceSha256: '8d41ab6803a2eeb9796117d26084a1a62e648ab1cc14965085365fbc7025665a',
         near: {
-          triangles: 205668,
+          triangles: 209388,
           draws: 133,
           mergedDraws: 26,
-          vertices: 224877,
+          vertices: 231597,
           textureBytes: 38819108,
         },
         mid: {
           file: 'dd.mid.glb',
-          bytes: 526424,
-          sha256: 'f25bb765d084e61fc6e60af681c69532b2416e50f8ea791ff0800056c8eb1ab4',
-          triangles: 25179,
+          bytes: 525364,
+          sha256: '9d3e385233a1fea6d16a1490bc5162feb7512765be3b21dc1fcbeca01d3e1322',
+          triangles: 25115,
           draws: 128,
           mergedDraws: 24,
-          vertices: 32030,
+          vertices: 31866,
           textureBytes: 7776924,
         },
         far: {

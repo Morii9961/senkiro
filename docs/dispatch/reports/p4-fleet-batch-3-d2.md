@@ -144,14 +144,14 @@
 - **Status**: `READY_FOR_MERGE`
 - **Worktree**: `E:\Workteree\SENKIRO\gm-d2-keihan-8000`
 - **Branch**: `gm/p4-d2-keihan-8000`
-- **Source Commit (packed `2026.12.27-2`)**: `c4a3d48e223d63348c7c9f716d6799ff064945dc`
+- **Source Commit (packed `2026.12.27-3`)**: `33d71da2a777a5657db7e8e86aa5ac723cb191f3`
 - **Scope**: 仅新增 `keihan-8000`（8 辆编组 `8001F` 对应 7 个 GLB 车体键），保留既有 `hankyu-2300` 与 `hankyu-9300` 章节及 manifest 数据未动；未触碰 `common/`、`v3-*`、`tests/p4-fleet-{spec,glb,lod}.test.ts`、`tools/fleet-lod/rules.ts`、`packages/rolling-stock/`、`p4-fleet.ts`、`pnpm-lock.yaml` 与根目录配置。
 
 ## 8. `keihan-8000` Owned Paths Check
 
 - `packages/rail-3d-assets/blender-src/p4-fleet/keihan-8000/**`（9 文件：`art.ps1`、`dd8800.py`、`desk.py`、`displays.json`、`panto.py`、`parts.py`、`premium8550.py`、`shots.json`、`spec.json`）
 - `packages/rail-3d-assets/src/manifests/p4-fleet-d2.ts`（经 `common/pack.py` 在 `// new series go above` 上方追加/更新 `keihan-8000` 段）
-- `packages/rail-3d-assets/src/manifests/p4-fleet-lod.ts`（经 `node tools/fleet-lod/build.ts --series keihan-8000 --version 2026.12.27-2` 更新 `keihan-8000` 段；既有 `jr-east-e235-1000` 等条目未改）
+- `packages/rail-3d-assets/src/manifests/p4-fleet-lod.ts`（经 `node tools/fleet-lod/build.ts --series keihan-8000 --version 2026.12.27-3` 更新 `keihan-8000` 段；既有 `jr-east-e235-1000` 等条目未改）
 - `docs/dispatch/reports/p4-fleet-batch-3-d2.md`（仅追加本节，保留 §1–§7 原文）
 
 ## 9. `keihan-8000` 实拍量测与关键设计
@@ -190,19 +190,19 @@
   - `doorLcd`（`lcd_info`）：`1024×600`，`特急 | 3号車 | 淀屋橋 よどやばし ゆき | 祇園四条-京橋-淀屋橋 | 12:30`（经 `framesheet_keihan8000.png` 核验）。
   - `premiumDoorLcd`（`lcd_premium`）：`1280×720`，`特急 | 淀屋橋 ゆき | 6号車 12:30 | KH39 停車中 祇園四条 次は 七条` + 楼梯/电梯图标 + `8–1` 编组（高亮 `6`），无运营商标。
 
-## 11. `keihan-8000` 编组与 `2026.12.27-2` 仓外包清单
+## 11. `keihan-8000` 编组与 `2026.12.27-3` 仓外包清单
 
-`2026.12.27-1` 为首轮审片中间包（其 `p4-fleet` 目录随后在重跑脚本时覆盖，但 `p4-fleet-lod` 保持不可变未改）；最终发布与 manifest 均指向全新不可变版本 **`2026.12.27-2`**（源码提交 `c4a3d48e223d63348c7c9f716d6799ff064945dc`）：
+`2026.12.27-1` 为首轮审片中间包，`2026.12.27-2` 为二轮整车定稿包（commit `c4a3d48e`）；最终发布与 manifest 均指向 **`2026.12.27-3`**（仅返修 `dd8800.py` `hoop_red`，源码提交 `33d71da2a777a5657db7e8e86aa5ac723cb191f3`，其余 6 节 SHA-256 与 `2026.12.27-2` 完全一致）：
 
-- 主包目录：`E:\Workteree\SENKIRO-packs\p4-fleet\keihan-8000\2026.12.27-2\`
-- 分级包目录：`E:\Workteree\SENKIRO-packs\p4-fleet-lod\keihan-8000\2026.12.27-2\`
+- 主包目录：`E:\Workteree\SENKIRO-packs\p4-fleet\keihan-8000\2026.12.27-3\`
+- 分级包目录：`E:\Workteree\SENKIRO-packs\p4-fleet-lod\keihan-8000\2026.12.27-3\`
 
 | 车体键 | 实车 | 号车 | 大小 (B) | 三角面 | 节点 | SHA-256 前 12 位 | LOD mid / far (B) |
 |---|---|---:|---:|---:|---:|---|---|
 | `lead` | 8001（Mc） | 1 | 4,262,924 | 556,368 | 55 | `c3b81b75f91c` | 908,632 / 269,280 |
 | `mid-siv` | 8101（M） | 2 | 3,737,544 | 512,394 | 34 | `c9d1eb0da738` | 511,600 / 151,056 |
 | `mid` | 8501（T，复用 3/5 号车） | 3 | 3,713,820 | 505,866 | 34 | `d8cb94af5646` | 501,828 / 145,400 |
-| `dd` | 8801（T · 双层） | 4 | 2,479,448 | 205,668 | 27 | `ae508e3a3370` | 526,424 / 147,448 |
+| `dd` | 8801（T · 双层） | 4 | 2,527,224 | 209,388 | 27 | `8d41ab6803a2` | 525,364 / 147,448 |
 | `premium` | 8551（T · Premium Car） | 6 | 2,578,548 | 191,940 | 25 | `5617f98a0aa1` | 680,708 / 145,672 |
 | `mid-pantograph` | 8151（M） | 7 | 3,818,888 | 528,842 | 37 | `6a8bc271dce2` | 535,852 / 155,324 |
 | `lead-rear` | 8051（Mc） | 8 | 4,181,584 | 539,920 | 52 | `194f2e790b93` | 884,388 / 265,020 |
@@ -216,7 +216,7 @@
 | `01-front.png`, `02-quarter.png`, `04-front-detail.png`, `70-sign-front.png`, `75-lamps-head.png` | `front_8051`, `quarter_8057` | 弧形亮黑面罩平滑下探；红/金腰带顺接两侧；`特急 / Limited Exp.` 与 `淀屋橋 / Yodoyabashi` 正置锐利；上排白 LED 前照灯点亮、下排银框尾灯熄灭；无鸠标与 `KEIHAN` 字标；深灰蓝排障器 `#686f76` 贴合自然 | **PASS**（P2：排障器转角略方；顶红眉上方灰顶脊微露） |
 | `05-rear-lamps.png`, `76-lamps-tail.png` | `front_8051` | 尾端前照灯全熄、下排双红尾灯点亮；`8051` 清晰无裁切 | **PASS** |
 | `03-side.png`, `20-panto-side.png`, `30-panto-quarter.png` | RailFile `8001F` | 门上红额墙 `door_frieze_caps` 无白漏；`1`/`7` 车标居中于红柱净空；双下枠交差形受电弓完整入镜无裁切；空心 `戸袋窓` 玻璃通透；红黄清漆高光自然 | **PASS** |
-| `40-dd-side.png`, `41-dd-quarter.png`, `42-dd-1f.png`, `43-dd-2f.png` | RailFile `8801`, `dd_side`, `dd_1f`, `dd_2f` | 橄榄金新月弧 `0.80→1.80 m` 饱满顺滑、零 Z-fighting；`4` 车标与 `8801` 正置净空；1F 与 2F 均明亮通透（顶罩镂空后 2F 双灯带完整照亮珊瑚头枕与橘红圆环扶手） | **PASS** |
+| `40-dd-side.png`, `41-dd-quarter.png`, `42-dd-1f.png`, `43-dd-2f.png` | RailFile `8801`, `dd_side`, `dd_1f`, `dd_2f` | 橄榄金新月弧 `0.80→1.80 m` 饱满顺滑、零 Z-fighting；`4` 车标与 `8801` 正置净空；1F/2F 明亮通透；第 3 轮返修（`33d71da2`）已将 `hoop_red` 移至过道侧椅背外角顶、圆心抬至 `top+0.132 m` 并加短立柱衔接、改为 24×12 无缝闭合圆环，`42-dd-1f`/`43-dd-2f` 全高清复核零穿模零断缝 | **PASS** |
 | `50-prem-side.png`, `51-prem-door.png`, `52-prem-inside.png`, `53-prem-lcd.png` | RailFile `8551`, `premium_8551`, `premium_seat`, `lcd_premium_2` | 全红车体配三金细线；45° 金色菱格单开拉门配竖椭圆窗、无商业标志；`6` 车标居中红柱净空；2+1 黑绒高背席配金球扶手、同心米毯；`53-prem-lcd` 已修正正置可读（`KH39 祇園四条`、`8–1` 高亮 `6`） | **PASS**（P2：金菱格尺寸可再细化） |
 | `07-cab.png`, `08-saloon.png` | `cab_8059`, `saloon_8505` | 棕色驾驶台配双圆形白底模拟表盘（`SPEED`、`MR / BC`）、T 型手柄与换向柄；普通客室浅灰白壁面、珊瑚红头枕、金色褶帘、灰地砖 | **PASS**（P2：右黑色听筒在棕台上对比偏低） |
 | `60-consist.png` | — | 4 节代表编组（`lead`+`dd`+`premium`+`lead-rear`）齐平连挂、色带连续 | **PASS / P2**（`common/review.py` 未自动将 `lead-rear` 绕 Y 旋 180°，尾车驾驶室朝内；单车尾端见 `05`/`76`） |
@@ -232,11 +232,12 @@
 | `art.ps1` + `FrameSheet` | 0 | 全部贴图与 `framesheet_keihan8000.png` 生成成功（目视核验 6 帧） |
 | `build.py`（第二轮全部 7 车） | 0 | 7/7 导出成功（51s 含 `audit.py`） |
 | `audit.py`（第二轮全部 7 车逐车） | 0 | 7/7 OK（`lead`/`lead-rear` `width 2.7801, length 18.3030, cab_mfd 63/63`；其余 `2.7799, 18.2400`；门扫掠、通道、玻璃射线全过） |
-| `pack.py`（`2026.12.27-2`，commit `c4a3d48e`） | 0 | 7/7 打包并更新 `p4-fleet-d2.ts` |
-| `node tools/fleet-lod/build.ts --series keihan-8000 --version 2026.12.27-2` | 0 | 7/7 分级并更新 `p4-fleet-lod.ts` |
-| Khronos `gltf-validator@2.0.0-dev.3.10`（`2026.12.27-2` 全部 7 `.glb`） | 0 | 7/7 `err=0 warn=0 hint=0` |
+| `build.py --car dd` & `audit.py --car dd`（第 3 轮抓手返修） | 0 | `dd` 导出 4.4s，`AUDIT dd OK: 27 meshes, 4 door sweeps, 2 walkway boxes, 3 glazing rays` |
+| `pack.py`（`2026.12.27-3`，commit `33d71da2`） | 0 | 7/7 打包并更新 `p4-fleet-d2.ts`（仅 `dd` 哈希变更） |
+| `node tools/fleet-lod/build.ts --series keihan-8000 --version 2026.12.27-3` | 0 | 7/7 分级并更新 `p4-fleet-lod.ts` |
+| Khronos `gltf-validator@2.0.0-dev.3.10`（`2026.12.27-3` 全部 7 `.glb`） | 0 | 7/7 `err=0 warn=0 hint=0` |
 | `SENKIRO_PACKS_DIR=E:\Workteree\SENKIRO-packs` 下 `packages/rail-3d-assets` `npx vitest run` | 1 | **13/14 文件、368/369 用例通过，0 跳过**；`keihan-8000` 全过（`p4-fleet-spec` 48/48、`p4-fleet-glb` 84/84、`p4-fleet-lod` 中 `keihan-8000` 15/15）；唯一失败为既有分支遗留：`jr-east-e235-1000` LOD `sourceVersion` `'2026.12.26-1'` vs manifest `'2026.12.27-1'`（非本单写区，未改动） |
-| `pnpm check` & `pnpm build`（最终提交前复跑） | 0 / 0 | `biome check --error-on-warnings .`（1682 文件 0 错 0 警）+ 28/28 typecheck + 28/28 build（5.031s） |
+| `pnpm check` & `pnpm build`（最终提交前复跑） | 0 / 0 | `biome check --error-on-warnings .`（1682 文件 0 错 0 警）+ 28/28 typecheck（8.491s）+ 28/28 build（8.837s） |
 
 ## 14. `keihan-8000` 未核实 / 遗留说明
 

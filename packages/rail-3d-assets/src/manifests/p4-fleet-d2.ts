@@ -1012,7 +1012,7 @@ export const p4FleetD2: Readonly<Record<string, P4FleetSeries>> = {
   // keihan-8000
   'keihan-8000': {
     packId: 'p4-fleet/keihan-8000',
-    version: '2026.12.27-2',
+    version: '2026.12.27-3',
     title:
       'Keihan 8000 series (set 8001F, 8 cars including double-decker 8801 and Premium Car 8551)',
     sources: [
@@ -1271,9 +1271,9 @@ export const p4FleetD2: Readonly<Record<string, P4FleetSeries>> = {
         file: 'dd.glb',
         number: '8801',
         position: 4,
-        bytes: 2479448,
-        sha256: 'ae508e3a337098c9b50637e4f36101c6cd800a82435eefc811b21af45e876ad5',
-        triangles: 205668,
+        bytes: 2527224,
+        sha256: '8d41ab6803a2eeb9796117d26084a1a62e648ab1cc14965085365fbc7025665a',
+        triangles: 209388,
         bodyLengthM: 18.24,
         couplingLengthM: 18.7,
         bodyWidthM: 2.78,
