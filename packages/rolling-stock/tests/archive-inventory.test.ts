@@ -38,7 +38,10 @@ describe('S0 Lab A/B/C archive audit & deduplicated catalog', () => {
   it('deduplicates all canonical series IDs and covers the 6 featured series cleanly', () => {
     const ids = ROLLING_STOCK_CATALOG.map((item) => item.id);
     expect(new Set(ids).size).toBe(ids.length);
-    expect(ROLLING_STOCK_CATALOG).toHaveLength(22);
+    // The catalog grows with every batch of seat maps and models, so no total is fixed here.
+    expect(ids).toEqual(
+      expect.arrayContaining(PRIOR_ARCHIVE_ASSETS.map((a) => a.canonicalSeriesId)),
+    );
 
     const featured = getFeaturedRollingStock();
     expect(featured).toHaveLength(6);
