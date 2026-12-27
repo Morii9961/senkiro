@@ -139,6 +139,16 @@ export interface StationGraph {
   links: StationLink[];
 }
 
+/**
+ * A way through one company's paid area that an operator's plan draws from gate to gate, for people
+ * who have no other business in it: the confirmed exceptions to "never through a third company".
+ */
+export interface StationPaidAreaWay {
+  fareZone: FareZone;
+  /** The gates on the drawn line. Entering by one and leaving by another follows it. */
+  gateIds: SkId<'link'>[];
+}
+
 /** Self-contained export of one hub (e.g. Umeda, Shinjuku). */
 export interface StationHubDataset {
   complex: StationComplex;
@@ -156,6 +166,8 @@ export interface StationHubDataset {
    * the orientation has not been verified; consumers must not draw a north arrow then.
    */
   planNorth?: PlatformSide;
+  /** Absent = no plan is recorded as drawing such a way. */
+  paidAreaWays?: SourcedFact<StationPaidAreaWay>[];
 }
 
 export type StationRouteMode = 'standard' | 'step_free';
@@ -188,6 +200,11 @@ export interface StationRouteViaPaidArea {
   fareZone: FareZone;
   /** Companies running the area; empty when the dataset does not say. */
   operatorIds: SkId<'operator'>[];
+  /**
+   * Present when an operator's plan draws this way from gate to gate (`paidAreaWays`). Absent = the
+   * model merely knows no other way. Neither says which ticket is needed.
+   */
+  drawnWay?: SourcedFact<{ gateIds: SkId<'link'>[] }>;
 }
 
 export interface StationRouteFound {

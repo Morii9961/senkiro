@@ -344,6 +344,25 @@ export function validateHubDataset(dataset: StationHubDataset): ValidationIssue[
     }
   }
 
+  // --- ways through a paid area ---------------------------------------------------------
+  const linkById = new Map(dataset.links.map((l) => [l.id, l]));
+  for (const way of dataset.paidAreaWays ?? []) {
+    const what = `way through ${way.fareZone}`;
+    sourced(complexId, way.sourceIds, what);
+    if (!isPaidFareZone(way.fareZone) || new Set(way.gateIds).size < 2) {
+      push('paid-area-way', complexId, `${what}: name a paid area and at least two of its gates`);
+    }
+    for (const id of way.gateIds) {
+      const gate = linkById.get(id);
+      const sides = [gate?.fromPlaceId, gate?.toPlaceId].map(
+        (place) => place && placeById.get(place)?.fareZone,
+      );
+      if (gate?.kind !== 'gate' || !sides.includes(way.fareZone)) {
+        push('paid-area-way', id, `not a gate of ${way.fareZone}`);
+      }
+    }
+  }
+
   // --- external links ------------------------------------------------------------------
   for (const external of dataset.externalLinks ?? []) {
     if (!/^https:\/\//.test(external.url)) {

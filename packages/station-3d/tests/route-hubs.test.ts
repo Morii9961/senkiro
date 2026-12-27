@@ -3,10 +3,13 @@ import type { SkId, StationHubDataset, StationRouteMode } from '@senkiro/contrac
 import { describe, expect, it } from 'vitest';
 import {
   hakataHubDataset,
+  ikebukuroHubDataset,
   kyotoHubDataset,
   nambaHubDataset,
   shibuyaHubDataset,
+  shinagawaHubDataset,
   shinjukuHubDataset,
+  tokyoHubDataset,
   umedaHubDataset,
   yokohamaHubDataset,
 } from '../../data-stations/src/index.ts';
@@ -77,5 +80,37 @@ describe('the first three hubs follow the same rule', () => {
     const jr = route(umedaHubDataset, 'jr-3-4', 'jr-5-6', 'step_free');
     expect(jr.levelChanges).toBe(2);
     expect(jr.unconfirmedStepFreeCount).toBeGreaterThan(0);
+  });
+});
+
+describe('half-level steps, ramps and moving walkways', () => {
+  it.each([
+    ['tokyo', tokyoHubDataset],
+    ['shibuya', shibuyaHubDataset],
+    ['ikebukuro', ikebukuroHubDataset],
+    ['shinagawa', shinagawaHubDataset],
+  ] as const)('%s: a passage known to have steps says how it climbs', (_hub, data) => {
+    const silent = data.links.filter(
+      ({ kind, hasSteps, ways }) => kind === 'passage' && hasSteps === true && !ways?.length,
+    );
+    expect(silent.map(({ id }) => id)).toEqual([]);
+  });
+
+  it('counts a slope without a published gradient as unconfirmed, never as step-free', () => {
+    const slopes = shibuyaHubDataset.links.filter(({ id }) => id.includes(':tokyu-slope-'));
+    const vertical = slopes.filter(({ ways }) => ways);
+    expect(vertical).toHaveLength(3);
+    for (const { stepFree, hasSteps } of vertical) {
+      expect([stepFree, hasSteps]).toEqual([null, false]);
+    }
+    const graph = buildIndoorGraph({
+      ...shibuyaHubDataset,
+      links: shibuyaHubDataset.links.filter(({ kind }) => kind !== 'elevator'),
+    });
+    const id = (slug: string): SkId<'place'> => `sk:place:shibuya:${slug}`;
+    const down = routesFrom(graph, id('tokyu-b2f-west'), 'step_free').to(
+      id('tokyu-slope-west-lower'),
+    );
+    expect(down).toMatchObject({ levelChanges: 1, unconfirmedStepFreeCount: 1 });
   });
 });
