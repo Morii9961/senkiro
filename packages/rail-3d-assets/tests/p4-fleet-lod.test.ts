@@ -15,7 +15,7 @@ import {
 } from '../src/manifests/p4-fleet-lod.ts';
 import { makeLevel, measure, readGlb } from '../tools/fleet-lod/lod.ts';
 import { decodePng, encodePng, shrink } from '../tools/fleet-lod/png.ts';
-import { CONTRACT_NODES, RULES, SKIN, sinkM } from '../tools/fleet-lod/rules.ts';
+import { CONTRACT_NODES, DOOR_PAINT, RULES, SKIN, sinkM } from '../tools/fleet-lod/rules.ts';
 
 // Packs live outside Git. Without them the tests that read them are reported as skipped.
 const packs =
@@ -256,6 +256,10 @@ describe('fleet LOD tool', () => {
       );
     };
     leaf(doc)?.addPrimitive(sheet);
+    for (const name of ['mat_v3_stripe', 'mat_v3_film_blue', 'mat_v3_yellow']) {
+      expect(DOOR_PAINT.test(name), name).toBe(true);
+    }
+    expect(DOOR_PAINT.test('mat_v3_amber_yellow')).toBe(false);
     expect(sinkM('door_L1_a', 'mat_v3_red', true)).toBeGreaterThan(0);
     expect(sinkM('door_L1_a', 'mat_v3_red', false)).toBe(0);
     // Without stripes the sheet is the outermost layer and stays.
