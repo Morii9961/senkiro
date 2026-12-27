@@ -59,6 +59,21 @@ describe('validateHubDataset', () => {
     expect(rules(hub)).toEqual(['level-change', 'passage-ways', 'passage-ways']);
   });
 
+  it('wants a source and two gates of the area for a way through it', () => {
+    const hub = fixtureHub();
+    const sourceIds = [hub.sources[0]?.id ?? ''];
+    hub.links.push(link('a-gate-2', 'gate', 'a-hall', 'hall', { gateKind: 'ticket' }));
+    const way = { fareZone: 'paid:a' as const, sourceIds, note: 'synthetic' };
+    hub.paidAreaWays = [{ ...way, gateIds: [lk('a-gate'), lk('a-gate-2')] }];
+    expect(rules(hub)).toEqual([]);
+    hub.paidAreaWays = [
+      { ...way, gateIds: [lk('a-gate'), lk('a-gate')] },
+      { ...way, gateIds: [lk('a-gate'), lk('entrance-hall')] },
+      { ...way, gateIds: [lk('a-gate'), lk('a-gate-2')], sourceIds: [] },
+    ];
+    expect(rules(hub)).toEqual(['paid-area-way', 'paid-area-way', 'provenance']);
+  });
+
   it('checks shared stations, single track ends and tracks with two faces', () => {
     const hub = fixtureHub();
     const platform = (slug: string) => {

@@ -13,9 +13,8 @@ import {
 /**
  * Public floors below the street, B1F to B3F. North is z−, east x+.
  *
- * Two public ways between B2F and the B3F ring are left out: the slopes on both sides of the paid hall
- * and the moving walkway beside the western one. They cross a floor without a stair or a lift, and the
- * contract has no link for that (see unconfirmed.ts). The two floors still meet through B1F.
+ * Slopes on both sides of the paid hall, the western one with a moving walkway, join B2F and the B3F
+ * ring. No source gives a gradient, so their step-free state is unknown (see unconfirmed.ts).
  */
 export const underground = sector([tokyuMap.id, metroMap.id, goodStream.id]);
 const { area, bank, entrance, lift, slope, walk } = underground;
@@ -109,10 +108,10 @@ const shibuchika = area(
     [-42, -7, -28, 8],
   ],
 );
-walk('tokyu-b1f-west-a2', b1fWest, b1fA2, false, steps);
+walk('tokyu-b1f-west-a2', b1fWest, b1fA2, false, steps, { ways: ['steps'] });
 walk('tokyu-b1f-west-a6', b1fWest, b1fA6);
 walk('tokyu-b1f-a6-shibuchika', b1fA6, shibuchika);
-walk('tokyu-b1f-west-shibuchika', b1fWest, shibuchika, false, steps);
+walk('tokyu-b1f-west-shibuchika', b1fWest, shibuchika, false, steps, { ways: ['steps'] });
 
 /** B1F, east part: exits B2 to B4. The passage in the middle goes up a few steps and down again. */
 const b1fB2 = area(
@@ -134,7 +133,7 @@ const b1fB3 = area(
     [34, -2, 45, 16],
   ],
 );
-walk('tokyu-b1f-b2-b3', b1fB2, b1fB3, false, steps);
+walk('tokyu-b1f-b2-b3', b1fB2, b1fB3, false, steps, { ways: ['steps'] });
 
 /** B1F, below the East Exit: exits B6 and B7. */
 const b1fEastExit = area(

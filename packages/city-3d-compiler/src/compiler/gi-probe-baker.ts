@@ -33,7 +33,7 @@ import type { TerrainField } from './geometry/terrain-field.ts';
 import type { OverheadFeature } from './osm/osm-features.ts';
 
 const RASTER_M = 2;
-const APRON_M = 128;
+export const GI_APRON_M = 128;
 const RAY_MAX_M = 128;
 const SLAB_ALBEDO = 0.25;
 /** Height above the street at which a wall's sky view no longer depends on the street canyon. */
@@ -105,9 +105,9 @@ class OccluderRaster {
   maxZ = Number.NEGATIVE_INFINITY;
 
   constructor(tile: TileIndex) {
-    this.originE = tile.tx * CITY_TILE_SIZE_M - APRON_M;
-    this.originN = tile.ty * CITY_TILE_SIZE_M - APRON_M;
-    this.size = (CITY_TILE_SIZE_M + 2 * APRON_M) / RASTER_M;
+    this.originE = tile.tx * CITY_TILE_SIZE_M - GI_APRON_M;
+    this.originN = tile.ty * CITY_TILE_SIZE_M - GI_APRON_M;
+    this.size = (CITY_TILE_SIZE_M + 2 * GI_APRON_M) / RASTER_M;
     const n = this.size * this.size;
     this.top = new Float32Array(n).fill(Number.NaN);
     this.albedo = new Float32Array(n);
