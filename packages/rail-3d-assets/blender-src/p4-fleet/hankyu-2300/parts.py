@@ -93,15 +93,18 @@ def face(car, f):
     inner = offset(window, -w)
     clear = n["window"]["clear"]
 
-    # Fill left and right outer panels from u = u_door to edge, plus brow bridge above door
+    # Single continuous curved maroon sheet for seamless normals across the entire front face.
+    full_poly = [(-edge, foot), (edge, foot)] + brow[::-1] + [(-u, y) for u, y in brow[1:]]
+    holes = [opening, offset(hl_outer, -0.004)]
     for s in BOTH:
         def on(points):
             return points if s > 0 else mirrored(points)
-        # Side maroon face (from z=door edge to body side)
-        side = [(u_door, foot), (edge, foot)] + [(u, y) for u, y in brow if u >= u_door - 1e-4][::-1]
-        if side[-1][0] > u_door + 0.005:
-            side.append((u_door, side[-1][1]))
-        fill(m, "maroon", plan, on(side), [on(offset(window, -0.006)), on(dish)], 0.055)
+        holes += [on(offset(window, -0.006)), on(dish)]
+    fill(m, "maroon", plan, full_poly, holes, 0.045)
+
+    for s in BOTH:
+        def on(points):
+            return points if s > 0 else mirrored(points)
         # Silver rounded frame around side windscreen
         frame(m, "sash", plan, on(window), w, t)
         zone = offset(inner, -0.004)
@@ -111,13 +114,6 @@ def face(car, f):
         fill(f.glass, "cab_glass", plan, on(lower), step=0.06, lift=-0.004)
         m.join("rubber", ring(plan, on(zone), -0.0045), ring(plan, on(inner), 0))
         lower_lamp(f, on, dish, s)
-
-    # Center brow above gangway door (between -u_door and +u_door, y from door top to brow)
-    brow_mid = [(u, y) for u, y in brow if u <= u_door + 1e-4]
-    center_poly = [(-u_door, d["y1"]), (u_door, d["y1"])] + brow_mid[::-1] + [(-u, y) for u, y in brow_mid[1:]]
-    fill(m, "maroon", plan, center_poly, [offset(hl_outer, -0.004)], 0.045)
-    # Strip below gangway door between foot (0.93) and door bottom (d["y0"])
-    fill(m, "maroon", plan, [(-u_door, foot), (u_door, foot), (u_door, d["y0"]), (-u_door, d["y0"])], step=0.04)
 
     # Top central headlight bezel & 2x4 LED matrices
     headlight_box(f, hl, hl_outer)
@@ -308,9 +304,12 @@ def hood(car, f):
     n, m, plan = f.n, f.m, f.plan
     h = n["dome"]
     rear = n["roofEnd"]
-    n1, n2 = 16, 26
+    n1, n2 = 16, 20
     d0, d1 = curve(h["front"], n1), curve(h["rear"], n1)
-    b0, b1 = curve(n["brow"], n2), curve([(z, y) for y, z in h["shoulder"]], n2)
+    # Split brow at dome outer edge (z = 0.80) and reverse shoulder so z runs 0.80 -> 1.4681 (avoids twisting).
+    b0_pts = [(h["front"][-1][0], h["front"][-1][1])] + [(z, y) for z, y in n["brow"] if z > h["front"][-1][0] + 1e-3]
+    b1_pts = [(z, y) for y, z in h["shoulder"][::-1]]
+    b0, b1 = curve(b0_pts, n2), curve(b1_pts, n2)
 
     def quick(d):
         return 1 - (1 - min(1, max(0, d / h["run"]))) ** 2.2

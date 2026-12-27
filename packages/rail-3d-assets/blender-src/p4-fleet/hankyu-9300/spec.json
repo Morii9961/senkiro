@@ -6090,7 +6090,7 @@
       "body": {
         "front": 9.1485,
         "beads": {
-          "main": [["gold", 1.417, 1.4687, 0.022, 0.0016]]
+          "main": []
         }
       },
       "sides": {
@@ -6203,7 +6203,13 @@
           "pattern": "velour_dot",
           "edge": 0.06,
           "middle": 0.06,
-          "arm": { "panel": [[0, 0]], "t": 0.04, "band": "alloy", "cap": "wood_light", "capL": 0.3 },
+          "arm": {
+            "panel": [[0, 0]],
+            "t": 0.04,
+            "band": "alloy",
+            "cap": "wood_light",
+            "capL": 0.3
+          },
           "pedestal": { "material": "graphite", "r": 0.05 }
         },
         "rows": [],
@@ -6229,7 +6235,15 @@
         },
         "rack": { "y": 1.85, "front": 0.9, "t": 0.02, "cheek": 0.1, "material": "walnut" },
         "racks": [],
-        "straps": { "y": 1.8, "z": 0.4, "pitch": 0.3, "drop": 0.2, "ring": 0.05, "hang": 0.3, "spans": [] },
+        "straps": {
+          "y": 1.8,
+          "z": 0.4,
+          "pitch": 0.3,
+          "drop": 0.2,
+          "ring": 0.05,
+          "hang": 0.3,
+          "spans": []
+        },
         "trim": { "w": 0.02, "low": 0.7 },
         "poles": [],
         "hangers": [],

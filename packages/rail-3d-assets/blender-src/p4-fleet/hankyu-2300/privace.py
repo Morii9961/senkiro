@@ -105,7 +105,7 @@ def side_lcd(car):
         b_frame.box("frit", x, y - h / 2 - 0.028, z - s * 0.008, w + 0.05, 0.018, 0.032, 0.004, 2)
         b_frame.emit(f"privace_lcd_frame_{side}")
         pane = Batch()
-        pane.panel(mat, (x, y, z + s * 0.003), (-s, 0, 0), UP, w, h)
+        pane.panel(mat, (x, y, z + s * 0.003), (s, 0, 0), UP, w, h)
         pane.emit(f"sign_dest_side_{side}")
 
 
@@ -158,7 +158,7 @@ def saloon_privace(car):
         px = d * 1.15
         for s in BOTH:
             m_shell.box("walnut", px, FLOOR + 0.56, s * 0.84, 0.05, 1.12, 0.84, 0.008, 2)
-            m_shell.box("walnut", px, FLOOR + 1.98, s * 1.18, 0.05, 1.92, 0.16, 0.006, 2)
+            m_shell.box("walnut", px, FLOOR + 1.68, s * 1.18, 0.05, 1.12, 0.16, 0.006, 2)
             m_shell.box("alloy", px, FLOOR + 1.13, s * 0.84, 0.06, 0.025, 0.84, 0.004)
             m_shell.box("alloy", px, FLOOR + 1.66, s * 0.44, 0.055, 1.10, 0.030, 0.006)
             m_shell.face("glass_door", [(px, FLOOR + 1.14, s * 0.455), (px, FLOOR + 1.14, s * 1.10), (px, FLOOR + 2.18, s * 1.10), (px, FLOOR + 2.18, s * 0.455)])
@@ -211,8 +211,11 @@ def saloon_privace(car):
     rect_end = car["privace"]["endNumberRect"]
     m_decals = Batch()
     for s, _ in SIDES:
-        m_decals.plate((-s * 4.55, 1.56, s * (1.4712 - INSET)), (-s, 0, 0), 0.62, 0.145, rect_num, k="decals")
-        m_decals.plate((s * 8.38, 3.09, s * (1.4712 - INSET)), (-s, 0, 0), 0.44, 0.103, rect_end, k="decals")
+        m_decals.plate((-s * 4.55, 1.56, s * (1.4712 - INSET)), (s, 0, 0), 0.62, 0.145, rect_num, k="decals")
+        m_decals.plate((s * 8.38, 3.09, s * (1.4712 - INSET)), (s, 0, 0), 0.44, 0.103, rect_end, k="decals")
+        # Continuous gold lower pinstripe proud of maroon skin (avoids z-fighting with 1.4695 wall face).
+        for x0, x1 in ((-9.148, -0.655), (0.655, 9.148)):
+            m_decals.box("gold", (x0 + x1) / 2, 1.417, s * (1.4704 - INSET), x1 - x0, 0.022, 0.0014)
     m_decals.emit("body_decals")
     m_seats.emit("saloon_seats")
     m_shell.emit("saloon_end_front")

@@ -25,17 +25,17 @@ def desk_console(car):
     m = Batch()
     # Main console body under windscreen (driver sits on L = -Z side, centred near z = -0.85)
     m.box("desk", 8.62, 1.56, -0.84, 0.44, 0.80, 0.86, 0.02, 4)
-    # Upper sloped binnacle facing driver (-X, slightly tilted up)
-    m.box("desk", 8.70, 2.02, -0.84, 0.34, 0.28, 0.86, 0.025, 4, 0.28)
+    # Upper sloped binnacle facing driver (-X, top leaned back toward +X)
+    m.box("desk", 8.70, 2.02, -0.84, 0.34, 0.28, 0.86, 0.025, 4, -0.28)
     # Flat worktop shelf with rounded front edge
-    m.box("desk", 8.50, 1.88, -0.84, 0.32, 0.04, 0.88, 0.015, 3)
+    m.box("desk", 8.48, 1.88, -0.84, 0.34, 0.04, 0.88, 0.015, 3)
     # Right-side raised housing for radio & brake valves
     m.box("desk_side", 8.62, 1.98, -0.34, 0.38, 0.36, 0.22, 0.02, 3)
     # Lower switch cabinet on right side
     m.box("desk_side", 8.56, 1.48, -0.36, 0.34, 0.66, 0.22, 0.015, 3)
-    # White radio handset + coiled cord on right shelf
-    m.box("switch_white", 8.50, 1.92, -0.44, 0.19, 0.055, 0.055, 0.016, 4)
-    m.box("bezel", 8.50, 1.90, -0.44, 0.22, 0.022, 0.075, 0.008, 3)
+    # White radio handset + coiled cord on right shelf (pulled clear of binnacle lip)
+    m.box("switch_white", 8.43, 1.93, -0.44, 0.19, 0.055, 0.055, 0.016, 4)
+    m.box("bezel", 8.43, 1.905, -0.44, 0.22, 0.022, 0.075, 0.008, 3)
     # Small indicator strip between the two LCDs
     m.box("bezel", 8.54, 2.06, -0.84, 0.02, 0.10, 0.06, 0.004, 2)
     m.box("felt", 8.53, 2.07, -0.84, 0.006, 0.03, 0.04, 0.002)
@@ -52,17 +52,16 @@ def desk_console(car):
         m.box("switch_white" if abs(z + 0.60) < 0.01 else "red" if z < -1.1 else "frit", 8.44, 1.918, z, 0.022, 0.010, 0.022, 0.002)
     m.emit("cab_partition_desk_seat")
 
-    # Twin wide rectangular LCD screens (tilted facing driver eye)
+    # Twin wide rectangular LCD screens proud of binnacle front face (8.53), tilted facing driver eye
     tilt = 0.28
-    normal = V((-cos(tilt), sin(tilt), 0)).normalized()
     up = V((sin(tilt), cos(tilt), 0)).normalized()
     for name, mat, zc, w, h in (
         ("cab_mfd_left", "monitor", -1.06, 0.24, 0.18),
         ("cab_mfd_right", "speed", -0.64, 0.24, 0.18),
     ):
-        c = V((8.532, 2.04, zc))
+        c = V((8.488, 2.04, zc))
         bz = Batch()
-        bz.box("bezel", c.x + 0.012, c.y, c.z, 0.026, h + 0.038, w + 0.038, 0.008, 3, -tilt)
+        bz.box("bezel", c.x + 0.016, c.y, c.z, 0.022, h + 0.036, w + 0.036, 0.008, 3, -tilt)
         bz.emit(name.replace("cab_mfd_", "cab_bezel_"))
         sc = Batch()
         sc.panel(mat, c, (0, 0, 1), up, w, h)

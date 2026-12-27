@@ -40,7 +40,7 @@
     "look": [8.65, 1.98, -0.84],
     "lens": 20,
     "size": [1920, 1200],
-    "exposure": 1.6
+    "exposure": 2.2
   },
   "08-saloon": {
     "cars": { "lead": 0 },
@@ -58,9 +58,9 @@
   },
   "20-panto-side": {
     "cars": { "mid-pantograph": 0 },
-    "eye": [0, 2.35, -53],
-    "look": [0, 2.35, 0],
-    "lens": 92,
+    "eye": [0, 2.65, -53],
+    "look": [0, 2.65, 0],
+    "lens": 78,
     "size": [3840, 960]
   },
   "30-panto-quarter": {
@@ -93,8 +93,8 @@
   },
   "43-privace-inside": {
     "cars": { "privace": 0 },
-    "eye": [1.55, 2.6, 0.0],
-    "look": [8.5, 2.1, 0.1],
+    "eye": [-0.6, 2.55, 0.0],
+    "look": [8.5, 2.0, 0.0],
     "lens": 20,
     "exposure": 1.6
   },
