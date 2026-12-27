@@ -1,4 +1,4 @@
-# 派单书 · Codex 计算与数据四单（另两单已转 Claude 线）
+# 派单书 · 计算与数据六单（Codex 两单，Claude 四单）
 
 - **主控**：P4-CX-Coord（Codex），规则见[三主控并行规则](lanes/README.md)
 - **模型**：`gpt-6.3-astra` · `high`；算法卡住再升 `xhigh`
@@ -10,8 +10,8 @@
 | 1 | **P4-S6-I** | 编译器分块流式化，编出大阪环状线与山手线两条全环 | 无 | `cx/p4-city-loops` | `p4-city-loops.md` |
 | 2 | **P4-S9** | 真实时刻表：五家公开数据进路线搜索 | 无 | `cx/p4-timetables` | `p4-timetables.md` |
 | — | **P4-S5-F** | 车模细节分级与显存控制：**2026-12-26 18:25 起归 Claude 线** | 无 | `claude/p4-fleet-lod-*` | `p4-fleet-lod.md` |
-| 4 | **P4-S11** | 站内寻路：付费区规则、坡道与动く歩道 | P4-FIX1 合入 | `cx/p4-hub-router` | `p4-hub-router.md` |
-| 5 | **P4-S6-H** | 神户与函馆城市包（没有 PLATEAU） | S6-I | `cx/p4-city-no-plateau` | `p4-city-no-plateau.md` |
+| — | **P4-S11** | 站内寻路：付费区规则、坡道与动く歩道：**2026-12-27 起归 Claude 线** | 合入前等 P4-FIX1 | `claude/p4-hub-router-*` | `p4-hub-router.md` |
+| — | **P4-S6-H** | 神户与函馆城市包（没有 PLATEAU）：**2026-12-27 起归 Claude 线** | S6-I 合入总线 | `claude/p4-city-no-plateau-*` | `p4-city-no-plateau.md` |
 | — | **P4-S10** | 全国 JR 营业公里：Claude 线已查完，没有可用来源，不做 M2、M3 | 无 | `claude/p4-operating-km-*` | `p4-operating-km.md` |
 
 报告都放 `docs/dispatch/reports/`。
@@ -67,6 +67,8 @@
 
 ## P4-S11 · 站内寻路
 
+> 归 Claude 线：Opus 5.6 · High，署名行 `Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>`。P4-FIX1 也在 `packages/station-3d/tests/**` 里改过用例，先写寻路与契约，合入前等它进总线再同步。界面上的提示文字与图例不在本单，需要的字段写进报告。
+
 现状见 [README](README.md) §6 遗留事项 21、22、27、29，以及各枢纽报告的「Contract Requests」。
 
 **写区**：`packages/station-3d/src/{graph,route}/**`、`src/route-core.ts`、`packages/station-3d/tests/**`、`packages/contracts/src/station*.ts`、`packages/data-stations/src/{shibuya,tokyo,ikebukuro,shinagawa}/**`。`station-3d/src/ui/**` 不碰。
@@ -76,6 +78,8 @@
 - **M3** 十三座枢纽逐对跑「一般」与「只走电梯」，列出改动前后的路线差异，逐条说明是修正还是退化。
 
 ## P4-S6-H · 神户与函馆
+
+> 归 Claude 线：Opus 5.6 · High，署名行 `Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>`。它与 S6-I 改同一批编译器文件，等 S6-I 合入总线后再开工。
 
 资料见[城市资料](research/cities.md) §1.6、§1.7。两城没有 PLATEAU，现行格式要求至少一项。
 

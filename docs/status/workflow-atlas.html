@@ -622,8 +622,8 @@ h1 { font-size: clamp(32px, 3.8vw, 59px); line-height: 1.12; letter-spacing: .06
   </dialog>
   <script id="atlas-data" type="application/json">{
   "snapshot": {
-    "hash": "5dda2b9809d1e4903c0b2918a0a4b4e8b8852dbc",
-    "date": "2026-12-26T23:54:08+08:00",
+    "hash": "ccd747e2b773ac599d6b94e2855977215bb54ae5",
+    "date": "2026-12-27T10:14:48+08:00",
     "at": "2026-12-17T21:29:56+08:00",
     "summary": "Phase 3.5 第二轮 15 单已合入集成线，E1、E3、E4、E7、E10 已修复。余 7 个 E 项，另列 WebKit 图库风险与发布前验收。main 仍为 a489c20。",
     "path": "docs/status/project-status.json"
@@ -679,7 +679,7 @@ h1 { font-size: clamp(32px, 3.8vw, 59px); line-height: 1.12; letter-spacing: .06
     }
   ],
   "phaseFour": {
-    "updatedAt": "2026-12-26T23:54:06+08:00",
+    "updatedAt": "2026-12-27T10:14:33+08:00",
     "branch": "integration/phase-4"
   },
   "environment": "Blender 5.3.1 已装好并核对（E:\\Program Files\\Blender Foundation\\Blender 5.3）",
@@ -29751,14 +29751,126 @@ h1 { font-size: clamp(32px, 3.8vw, 59px); line-height: 1.12; letter-spacing: .06
             "insertions": 34,
             "deletions": 20
           }
+        },
+        {
+          "hash": "310cb6ef26076377305e6e4b95d25f50fc249973",
+          "parents": [
+            "5dda2b9809d1e4903c0b2918a0a4b4e8b8852dbc"
+          ],
+          "date": "2026-12-26T23:59:20+08:00",
+          "author": "Morii9961",
+          "subject": "docs(status): show E259, the LOD packs and S10 on the workflow atlas",
+          "shortstat": {
+            "files": 2,
+            "insertions": 3684,
+            "deletions": 1686
+          }
+        },
+        {
+          "hash": "9a76fa76f6d01f19b1ed0b2a209944fb80a538fc",
+          "parents": [
+            "310cb6ef26076377305e6e4b95d25f50fc249973"
+          ],
+          "date": "2026-12-27T00:15:16+08:00",
+          "author": "Morii9961",
+          "subject": "docs(phase-4): keep the 58 JR West operating distances and add no more that way",
+          "shortstat": {
+            "files": 1,
+            "insertions": 2,
+            "deletions": 2
+          }
+        },
+        {
+          "hash": "ab29c5d165139878f57b9c436ccde5818a8069c0",
+          "parents": [
+            "9a76fa76f6d01f19b1ed0b2a209944fb80a538fc"
+          ],
+          "date": "2026-12-27T00:24:00+08:00",
+          "author": "Morii9961",
+          "subject": "docs(phase-4): record the pause for the power cut and how to resume",
+          "shortstat": {
+            "files": 1,
+            "insertions": 8,
+            "deletions": 0
+          }
+        },
+        {
+          "hash": "296e58c5a4d8b4cc33a92c4d7b26136930bfb8f8",
+          "parents": [
+            "ab29c5d165139878f57b9c436ccde5818a8069c0"
+          ],
+          "date": "2026-12-27T10:02:54+08:00",
+          "author": "Morii9961",
+          "subject": "docs(phase-4): resume after the power cut and answer the Codex and Gemini lanes",
+          "shortstat": {
+            "files": 3,
+            "insertions": 14,
+            "deletions": 8
+          }
+        },
+        {
+          "hash": "653dd854286975ec9d1ccbf603eb11e3fd693fe1",
+          "parents": [
+            "296e58c5a4d8b4cc33a92c4d7b26136930bfb8f8"
+          ],
+          "date": "2026-12-27T10:04:46+08:00",
+          "author": "Morii9961",
+          "subject": "docs(phase-4): brief the vehicle gallery unit",
+          "shortstat": {
+            "files": 4,
+            "insertions": 69,
+            "deletions": 4
+          }
+        },
+        {
+          "hash": "2b6addd5e27a2810f7d5c5338c828cad6d2bcafb",
+          "parents": [
+            "653dd854286975ec9d1ccbf603eb11e3fd693fe1"
+          ],
+          "date": "2026-12-27T10:05:35+08:00",
+          "author": "Morii9961",
+          "subject": "docs(phase-4): register the vehicle gallery session",
+          "shortstat": {
+            "files": 2,
+            "insertions": 21,
+            "deletions": 17
+          }
+        },
+        {
+          "hash": "6811f033ea02aeed03fcdb38ce2d351284414cb9",
+          "parents": [
+            "2b6addd5e27a2810f7d5c5338c828cad6d2bcafb"
+          ],
+          "date": "2026-12-27T10:12:35+08:00",
+          "author": "Morii9961",
+          "subject": "docs(phase-4): wind down the Codex lane after its four open units",
+          "shortstat": {
+            "files": 8,
+            "insertions": 70,
+            "deletions": 47
+          }
+        },
+        {
+          "hash": "ccd747e2b773ac599d6b94e2855977215bb54ae5",
+          "parents": [
+            "23310c79c5d81826090b1b58132fdeb954fd9cb3"
+          ],
+          "date": "2026-12-27T10:14:48+08:00",
+          "author": "Morii9961",
+          "subject": "docs(phase-4): record the FIX1 merge and register the panorama and routing sessions",
+          "shortstat": {
+            "files": 6,
+            "insertions": 41,
+            "deletions": 31
+          }
         }
       ],
       "signals": [],
       "milestones": [],
       "shortstat": {
-        "files": 442,
-        "insertions": 57003,
-        "deletions": 12261
+        "files": 469,
+        "insertions": 60912,
+        "deletions": 14056
       },
       "touched": [],
       "packages": [],
@@ -34030,7 +34142,7 @@ h1 { font-size: clamp(32px, 3.8vw, 59px); line-height: 1.12; letter-spacing: .06
           "path": "docs/dispatch/phase-4/board.json"
         },
         {
-          "text": "七城往返与列车已接通，正在接分级；等 FIX1 合入后跑浏览器用例",
+          "text": "分级已接入，正在构建与补拍，接着跑全部浏览器用例",
           "path": "docs/dispatch/phase-4/board.json"
         }
       ],
@@ -36336,7 +36448,7 @@ h1 { font-size: clamp(32px, 3.8vw, 59px); line-height: 1.12; letter-spacing: .06
           "path": "docs/dispatch/phase-4/board.json"
         },
         {
-          "text": "16 辆都已导出，全编审计还差一处座椅扶手净空；车头代表图已交 Morii，接缝与门板蓝带待改",
+          "text": "车顶与鼻端法线、门板蓝带已改（b2ee2d8）；额度 15:00 重置后重审全编",
           "path": "docs/dispatch/phase-4/board.json"
         }
       ],
@@ -38058,11 +38170,11 @@ h1 { font-size: clamp(32px, 3.8vw, 59px); line-height: 1.12; letter-spacing: .06
       "phase": "P4",
       "lane": "parallel-6",
       "wave": "P4-W4",
-      "state": "running",
+      "state": "merged",
       "title": "站内 3D 关闭按钮被遮挡与字体缺字",
       "branch": "claude/p4-fix1-station-close-6b0a87",
       "base": "8525b5e35a459f6a4e21e955460baf0f87f28e78",
-      "declaredBase": null,
+      "declaredBase": "8525b5e35a459f6a4e21e955460baf0f87f28e78",
       "worktree": "E:/Workteree/SENKIRO/p4-fix1-station-close-6b0a87",
       "crew": [
         "Claude"
@@ -38070,16 +38182,182 @@ h1 { font-size: clamp(32px, 3.8vw, 59px); line-height: 1.12; letter-spacing: .06
       "nextCrew": null,
       "relay": null,
       "starts": "8525b5e35a459f6a4e21e955460baf0f87f28e78",
-      "merges": [],
-      "commits": [],
+      "merges": [
+        {
+          "hash": "23310c79c5d81826090b1b58132fdeb954fd9cb3",
+          "parents": [
+            "6811f033ea02aeed03fcdb38ce2d351284414cb9",
+            "9c6657b04b5548f9e9e39acc6a8222f474268166"
+          ],
+          "date": "2026-12-27T10:13:26+08:00",
+          "author": "Morii9961",
+          "subject": "Merge branch 'claude/p4-fix1-station-close-6b0a87' into integration/phase-4 (P4-FIX1 station close button and missing kana)",
+          "kind": "unit",
+          "label": "站内 3D 关闭按钮与字体缺字",
+          "packages": [
+            "web",
+            "station-3d"
+          ]
+        }
+      ],
+      "commits": [
+        {
+          "hash": "ed579657607a2720cd1523acbcd23e1effe9fd53",
+          "parents": [
+            "8525b5e35a459f6a4e21e955460baf0f87f28e78"
+          ],
+          "date": "2026-12-26T13:38:30+08:00",
+          "author": "Morii9961",
+          "subject": "fix(fonts): add the missing kana to the CJK subsets",
+          "shortstat": {
+            "files": 11,
+            "insertions": 67,
+            "deletions": 67
+          }
+        },
+        {
+          "hash": "a3d32ba8386d8a8e12281dff7436c653cc70f473",
+          "parents": [
+            "ed579657607a2720cd1523acbcd23e1effe9fd53"
+          ],
+          "date": "2026-12-26T13:40:40+08:00",
+          "author": "Morii9961",
+          "subject": "fix(station-3d): keep the close button reachable in fullscreen",
+          "shortstat": {
+            "files": 6,
+            "insertions": 236,
+            "deletions": 20
+          }
+        },
+        {
+          "hash": "596805b194d5962809b4c911fa6d6ed8384098b1",
+          "parents": [
+            "a3d32ba8386d8a8e12281dff7436c653cc70f473"
+          ],
+          "date": "2026-12-26T14:06:59+08:00",
+          "author": "Morii9961",
+          "subject": "fix(station-3d): swap the 3D world buttons in one step on fullscreen",
+          "shortstat": {
+            "files": 2,
+            "insertions": 12,
+            "deletions": 1
+          }
+        },
+        {
+          "hash": "c09f5e421f552ed5f1cf604dd1276d5137a62341",
+          "parents": [
+            "596805b194d5962809b4c911fa6d6ed8384098b1",
+            "a8f73186ab0ef4ded7cc26f2f98ee3cfef472ae5"
+          ],
+          "date": "2026-12-26T18:17:45+08:00",
+          "author": "Morii9961",
+          "subject": "Merge branch 'integration/phase-4' into claude/p4-fix1-station-close-6b0a87 (sync before P4-FIX1 merge)",
+          "shortstat": null
+        },
+        {
+          "hash": "31e5bdfa6a5cb679d22f50c03cc320054c1e7f31",
+          "parents": [
+            "c09f5e421f552ed5f1cf604dd1276d5137a62341"
+          ],
+          "date": "2026-12-26T18:31:35+08:00",
+          "author": "Morii9961",
+          "subject": "test(web): wait for the sun to follow the time slider",
+          "shortstat": {
+            "files": 1,
+            "insertions": 1,
+            "deletions": 1
+          }
+        },
+        {
+          "hash": "86c67cbab30cc6b2ef27edca195c0e13914c6f3e",
+          "parents": [
+            "31e5bdfa6a5cb679d22f50c03cc320054c1e7f31",
+            "4e02e74132673d645615f8ce9d4756fd71511eb6"
+          ],
+          "date": "2026-12-26T18:31:36+08:00",
+          "author": "Morii9961",
+          "subject": "Merge branch 'integration/phase-4' into claude/p4-fix1-station-close-6b0a87 (sync before P4-FIX1 merge)",
+          "shortstat": null
+        },
+        {
+          "hash": "133c2aed2061dce1413583108e1bae60e06545ec",
+          "parents": [
+            "86c67cbab30cc6b2ef27edca195c0e13914c6f3e"
+          ],
+          "date": "2026-12-26T19:01:28+08:00",
+          "author": "Morii9961",
+          "subject": "docs(phase-4): draft the P4-FIX1 report",
+          "shortstat": {
+            "files": 1,
+            "insertions": 108,
+            "deletions": 0
+          }
+        },
+        {
+          "hash": "80a3cb09238b33c1fa9e8f52df76bfee73a0aae2",
+          "parents": [
+            "133c2aed2061dce1413583108e1bae60e06545ec"
+          ],
+          "date": "2026-12-26T19:02:19+08:00",
+          "author": "Morii9961",
+          "subject": "docs(phase-4): record the P4-FIX1 log locations",
+          "shortstat": {
+            "files": 1,
+            "insertions": 12,
+            "deletions": 1
+          }
+        },
+        {
+          "hash": "7deb78a66b9afd6c90eeb254022d3a523f1850d2",
+          "parents": [
+            "80a3cb09238b33c1fa9e8f52df76bfee73a0aae2"
+          ],
+          "date": "2026-12-27T00:22:41+08:00",
+          "author": "Morii9961",
+          "subject": "docs(phase-4): rule out a power cut for the slow P4-FIX1 runs",
+          "shortstat": {
+            "files": 1,
+            "insertions": 3,
+            "deletions": 2
+          }
+        },
+        {
+          "hash": "b4a78d794247feef8fb3b27fd27990fd11c49690",
+          "parents": [
+            "7deb78a66b9afd6c90eeb254022d3a523f1850d2",
+            "2b6addd5e27a2810f7d5c5338c828cad6d2bcafb"
+          ],
+          "date": "2026-12-27T10:11:40+08:00",
+          "author": "Morii9961",
+          "subject": "Merge branch 'integration/phase-4' into claude/p4-fix1-station-close-6b0a87 (sync before P4-FIX1 merge)",
+          "shortstat": null
+        },
+        {
+          "hash": "9c6657b04b5548f9e9e39acc6a8222f474268166",
+          "parents": [
+            "b4a78d794247feef8fb3b27fd27990fd11c49690"
+          ],
+          "date": "2026-12-27T10:13:11+08:00",
+          "author": "Morii9961",
+          "subject": "docs(phase-4): report P4-FIX1 ready to merge",
+          "shortstat": {
+            "files": 1,
+            "insertions": 17,
+            "deletions": 13
+          }
+        }
+      ],
       "signals": [],
       "milestones": [],
       "shortstat": {
-        "files": 0,
-        "insertions": 0,
-        "deletions": 0
+        "files": 24,
+        "insertions": 456,
+        "deletions": 105
       },
-      "touched": [],
+      "touched": [
+        "web",
+        "station-3d"
+      ],
       "packages": [],
       "owned": [
         "`packages/station-3d/{src/ui,tests}/**`",
@@ -38095,15 +38373,28 @@ h1 { font-size: clamp(32px, 3.8vw, 59px); line-height: 1.12; letter-spacing: .06
           "path": "docs/dispatch/phase-4/board.json"
         },
         {
-          "text": "代码已完成，等电脑空下来重跑 3D 用例",
+          "text": "3D 组 30 条全过后合入",
           "path": "docs/dispatch/phase-4/board.json"
         }
       ],
-      "evidence": [],
+      "evidence": [
+        {
+          "path": "docs/dispatch/reports/p4-fix1-station-close.md",
+          "text": "| `pnpm check` | 退出 0，28 个任务（24 个命中缓存），1,640 个文件 |"
+        },
+        {
+          "path": "docs/dispatch/reports/p4-fix1-station-close.md",
+          "text": "| 入口首包 | 187.1 KiB gzip（Vite 按千字节计为 193.39 kB），上限 200 KiB |"
+        }
+      ],
       "links": [
         {
           "path": "docs/dispatch/phase-4/fix1-station-close.md",
           "label": "派单书"
+        },
+        {
+          "path": "docs/dispatch/reports/p4-fix1-station-close.md",
+          "label": "交接报告"
         },
         {
           "path": "docs/dispatch/phase-4/BOARD.md",
@@ -38127,12 +38418,12 @@ h1 { font-size: clamp(32px, 3.8vw, 59px); line-height: 1.12; letter-spacing: .06
       "wave": "P4-W4",
       "state": "waiting",
       "title": "神户与函馆城市包（没有 PLATEAU）",
-      "branch": "cx/p4-city-no-plateau",
+      "branch": "claude/p4-city-no-plateau",
       "base": null,
       "declaredBase": null,
-      "worktree": "E:/Workteree/SENKIRO/cx-city-no-plateau",
+      "worktree": "E:/Workteree/SENKIRO/p4-city-no-plateau",
       "crew": [],
-      "nextCrew": "Codex",
+      "nextCrew": "Claude",
       "relay": null,
       "starts": null,
       "merges": [],
@@ -38187,7 +38478,7 @@ h1 { font-size: clamp(32px, 3.8vw, 59px); line-height: 1.12; letter-spacing: .06
           "path": "docs/dispatch/phase-4/board.json"
         },
         {
-          "text": "神户 DSM 许可不明确就不用，改按 OSM 层数估高并标注",
+          "text": "从 Codex 转来；等 S6-I 合入。神户 DSM 许可不明确就不用，改按 OSM 层数估高并标注",
           "path": "docs/dispatch/phase-4/board.json"
         }
       ],
@@ -38208,8 +38499,8 @@ h1 { font-size: clamp(32px, 3.8vw, 59px); line-height: 1.12; letter-spacing: .06
       ],
       "p4Dispatch": {
         "role": "S6-H",
-        "lane": "Codex",
-        "executor": "Codex GPT-6.3 Astra · High"
+        "lane": "Claude",
+        "executor": "Claude Opus 5.6 · High"
       }
     },
     {
@@ -38425,12 +38716,12 @@ h1 { font-size: clamp(32px, 3.8vw, 59px); line-height: 1.12; letter-spacing: .06
       "wave": "P4-W5",
       "state": "waiting",
       "title": "E5 与 H5",
-      "branch": "cx/p4-e5-h5",
+      "branch": "claude/p4-e5-h5",
       "base": null,
       "declaredBase": null,
-      "worktree": "E:/Workteree/SENKIRO/cx-e5-h5",
+      "worktree": "E:/Workteree/SENKIRO/p4-e5-h5",
       "crew": [],
-      "nextCrew": "Codex",
+      "nextCrew": "Claude",
       "relay": null,
       "starts": null,
       "merges": [],
@@ -38484,7 +38775,7 @@ h1 { font-size: clamp(32px, 3.8vw, 59px); line-height: 1.12; letter-spacing: .06
           "path": "docs/dispatch/phase-4/board.json"
         },
         {
-          "text": "复用 N700S 的车头曲面工具与高速转向架",
+          "text": "从 Codex 转来；等 N700S 的车头曲面工具合入",
           "path": "docs/dispatch/phase-4/board.json"
         }
       ],
@@ -38505,8 +38796,8 @@ h1 { font-size: clamp(32px, 3.8vw, 59px); line-height: 1.12; letter-spacing: .06
       ],
       "p4Dispatch": {
         "role": "S5-E1",
-        "lane": "Codex",
-        "executor": "Codex GPT-6.3 Astra · XHigh"
+        "lane": "Claude",
+        "executor": "Claude Opus 5.6 · XHigh"
       }
     },
     {
@@ -38514,16 +38805,18 @@ h1 { font-size: clamp(32px, 3.8vw, 59px); line-height: 1.12; letter-spacing: .06
       "phase": "P4",
       "lane": "parallel-5",
       "wave": "P4-W5",
-      "state": "waiting",
+      "state": "running",
       "title": "近铁 80000 与小田急 70000",
-      "branch": "cx/p4-panorama",
-      "base": null,
+      "branch": "claude/p4-panorama-20856b",
+      "base": "23310c79c5d81826090b1b58132fdeb954fd9cb3",
       "declaredBase": null,
-      "worktree": "E:/Workteree/SENKIRO/cx-panorama",
-      "crew": [],
-      "nextCrew": "Codex",
+      "worktree": "E:/Workteree/SENKIRO/p4-panorama-20856b",
+      "crew": [
+        "Claude"
+      ],
+      "nextCrew": null,
       "relay": null,
-      "starts": null,
+      "starts": "23310c79c5d81826090b1b58132fdeb954fd9cb3",
       "merges": [],
       "commits": [],
       "signals": [],
@@ -38574,6 +38867,10 @@ h1 { font-size: clamp(32px, 3.8vw, 59px); line-height: 1.12; letter-spacing: .06
         {
           "text": "前置：P4-W0-R7",
           "path": "docs/dispatch/phase-4/board.json"
+        },
+        {
+          "text": "从 Codex 转来；先做近铁 80000",
+          "path": "docs/dispatch/phase-4/board.json"
         }
       ],
       "evidence": [],
@@ -38593,8 +38890,8 @@ h1 { font-size: clamp(32px, 3.8vw, 59px); line-height: 1.12; letter-spacing: .06
       ],
       "p4Dispatch": {
         "role": "S5-E2",
-        "lane": "Codex",
-        "executor": "Codex GPT-6.3 Astra · XHigh"
+        "lane": "Claude",
+        "executor": "Claude Opus 5.6 · XHigh"
       }
     },
     {
@@ -39536,7 +39833,7 @@ h1 { font-size: clamp(32px, 3.8vw, 59px); line-height: 1.12; letter-spacing: .06
           "path": "docs/dispatch/phase-4/board.json"
         },
         {
-          "text": "头车前脸已做好，正在做其余车体",
+          "text": "十三种车体已做好，待重新导出、打包、合入",
           "path": "docs/dispatch/phase-4/board.json"
         }
       ],
@@ -39566,16 +39863,18 @@ h1 { font-size: clamp(32px, 3.8vw, 59px); line-height: 1.12; letter-spacing: .06
       "phase": "P4",
       "lane": "parallel-6",
       "wave": "P4-W6",
-      "state": "waiting",
+      "state": "running",
       "title": "站内寻路：付费区规则与坡道",
-      "branch": "cx/p4-hub-router",
-      "base": null,
+      "branch": "claude/p4-hub-router-3b96fd",
+      "base": "23310c79c5d81826090b1b58132fdeb954fd9cb3",
       "declaredBase": null,
-      "worktree": "E:/Workteree/SENKIRO/cx-hub-router",
-      "crew": [],
-      "nextCrew": "Codex",
+      "worktree": "E:/Workteree/SENKIRO/p4-hub-router-3b96fd",
+      "crew": [
+        "Claude"
+      ],
+      "nextCrew": null,
       "relay": null,
-      "starts": null,
+      "starts": "23310c79c5d81826090b1b58132fdeb954fd9cb3",
       "merges": [],
       "commits": [],
       "signals": [],
@@ -39626,6 +39925,10 @@ h1 { font-size: clamp(32px, 3.8vw, 59px); line-height: 1.12; letter-spacing: .06
         {
           "text": "前置：P4-FIX1",
           "path": "docs/dispatch/phase-4/board.json"
+        },
+        {
+          "text": "从 Codex 转来；先存十三座枢纽的改动前基线",
+          "path": "docs/dispatch/phase-4/board.json"
         }
       ],
       "evidence": [],
@@ -39645,8 +39948,8 @@ h1 { font-size: clamp(32px, 3.8vw, 59px); line-height: 1.12; letter-spacing: .06
       ],
       "p4Dispatch": {
         "role": "S11",
-        "lane": "Codex",
-        "executor": "Codex GPT-6.3 Astra · High"
+        "lane": "Claude",
+        "executor": "Claude Opus 5.6 · High"
       }
     },
     {
@@ -39654,20 +39957,51 @@ h1 { font-size: clamp(32px, 3.8vw, 59px); line-height: 1.12; letter-spacing: .06
       "phase": "P4",
       "lane": "parallel-7",
       "wave": "P4-W6",
-      "state": "waiting",
+      "state": "running",
       "title": "车型图鉴页接入新车模与展示台",
-      "branch": "claude/p4-vehicle-gallery",
-      "base": null,
+      "branch": "claude/p4-vehicle-gallery-cb8a99",
+      "base": "653dd854286975ec9d1ccbf603eb11e3fd693fe1",
       "declaredBase": null,
-      "worktree": "E:/Workteree/SENKIRO/claude-vehicle-gallery",
-      "crew": [],
-      "nextCrew": "Claude",
+      "worktree": "E:/Workteree/SENKIRO/p4-vehicle-gallery-cb8a99",
+      "crew": [
+        "Claude"
+      ],
+      "nextCrew": null,
       "relay": null,
-      "starts": null,
+      "starts": "653dd854286975ec9d1ccbf603eb11e3fd693fe1",
       "merges": [],
       "commits": [],
       "signals": [],
-      "milestones": [],
+      "milestones": [
+        {
+          "id": "M1",
+          "label": "展示台**：`pack-stage` 读一节真车模，棚拍式布光（柔和主光、轮廓光、地面反射），能看外观、客室、驾驶室三个机位。外观可以环绕缩放；客室与驾驶室的相机留在车内，不穿墙、不穿座椅。",
+          "path": "docs/dispatch/phase-4/s8-vehicle-gallery.md",
+          "hashes": [],
+          "recorded": false
+        },
+        {
+          "id": "M2",
+          "label": "详情页**：外观、客室、驾驶室、席位图四个视图，加一条编组条：按真实编组列出车号，点哪节看哪节；没有单独建模的车厢写明「与某号车同型」，不冒充。",
+          "path": "docs/dispatch/phase-4/s8-vehicle-gallery.md",
+          "hashes": [],
+          "recorded": false
+        },
+        {
+          "id": "M3",
+          "label": "目录**：补四条目录，写法照现有的「非主打」条目，每条至少一个官方来源，查不到的写 `null`，不估算。225 系的车模是 100 番台，页面要写清楚，不当成 0 番台。",
+          "path": "docs/dispatch/phase-4/s8-vehicle-gallery.md",
+          "hashes": [],
+          "recorded": false
+        },
+        {
+          "id": "M4",
+          "label": "取不到车模时**：网站没有配置资源包地址、断网或文件校验不过，退回参数化车体，用一句平白的话说明，不报错、不留白。手机或省流量模式下不自动下载原件，由用户点一下再取，按钮上写清大小。",
+          "path": "docs/dispatch/phase-4/s8-vehicle-gallery.md",
+          "hashes": [],
+          "recorded": false
+        }
+      ],
       "shortstat": {
         "files": 0,
         "insertions": 0,
@@ -39676,22 +40010,27 @@ h1 { font-size: clamp(32px, 3.8vw, 59px); line-height: 1.12; letter-spacing: .06
       "touched": [],
       "packages": [],
       "owned": [
-        "`apps/web/src/features/vehicles/**`"
+        "`apps/web/src/features/vehicles/**`",
+        "`packages/rolling-stock/src/pack-stage/**`"
       ],
       "phase0Details": [],
       "readOnly": [],
       "decisions": [
         {
-          "text": "前置：P4-S6-B",
+          "text": "前置：P4-S5-C、P4-S5-C3",
           "path": "docs/dispatch/phase-4/board.json"
         },
         {
-          "text": "等 S6-B 装好车模加载后开工",
+          "text": "先做展示台与详情页，合入前等 S6-B",
           "path": "docs/dispatch/phase-4/board.json"
         }
       ],
       "evidence": [],
       "links": [
+        {
+          "path": "docs/dispatch/phase-4/s8-vehicle-gallery.md",
+          "label": "派单书"
+        },
         {
           "path": "docs/dispatch/phase-4/BOARD.md",
           "label": "Phase 4 看板"
@@ -57185,6 +57524,348 @@ h1 { font-size: clamp(32px, 3.8vw, 59px); line-height: 1.12; letter-spacing: .06
         "world-3d-runtime"
       ],
       "validation": null
+    },
+    {
+      "hash": "310cb6ef26076377305e6e4b95d25f50fc249973",
+      "label": "docs(status): show E259, the LOD packs and S10 on the workflow atlas",
+      "phase": "P4",
+      "unitId": "P4-Coord",
+      "date": "2026-12-26T23:59:20+08:00",
+      "workspaces": [
+        "api",
+        "web",
+        "city-3d-compiler",
+        "city-3d-core",
+        "contracts",
+        "data-japan",
+        "data-kansai",
+        "data-pipeline",
+        "data-stations",
+        "data-tokyo-3d",
+        "domain-core",
+        "fare-engine",
+        "journey-store",
+        "local-db",
+        "rail-3d-assets",
+        "rail-3d-core",
+        "rail-3d-pipeline",
+        "rail-3d-scene",
+        "rolling-stock",
+        "route-engine",
+        "station-3d",
+        "sync-client",
+        "ticket-museum",
+        "ui-kit",
+        "world-3d-assets",
+        "world-3d-motion",
+        "world-3d-renderer",
+        "world-3d-runtime"
+      ],
+      "validation": null
+    },
+    {
+      "hash": "9a76fa76f6d01f19b1ed0b2a209944fb80a538fc",
+      "label": "docs(phase-4): keep the 58 JR West operating distances and add no more that way",
+      "phase": "P4",
+      "unitId": "P4-Coord",
+      "date": "2026-12-27T00:15:16+08:00",
+      "workspaces": [
+        "api",
+        "web",
+        "city-3d-compiler",
+        "city-3d-core",
+        "contracts",
+        "data-japan",
+        "data-kansai",
+        "data-pipeline",
+        "data-stations",
+        "data-tokyo-3d",
+        "domain-core",
+        "fare-engine",
+        "journey-store",
+        "local-db",
+        "rail-3d-assets",
+        "rail-3d-core",
+        "rail-3d-pipeline",
+        "rail-3d-scene",
+        "rolling-stock",
+        "route-engine",
+        "station-3d",
+        "sync-client",
+        "ticket-museum",
+        "ui-kit",
+        "world-3d-assets",
+        "world-3d-motion",
+        "world-3d-renderer",
+        "world-3d-runtime"
+      ],
+      "validation": null
+    },
+    {
+      "hash": "ab29c5d165139878f57b9c436ccde5818a8069c0",
+      "label": "docs(phase-4): record the pause for the power cut and how to resume",
+      "phase": "P4",
+      "unitId": "P4-Coord",
+      "date": "2026-12-27T00:24:00+08:00",
+      "workspaces": [
+        "api",
+        "web",
+        "city-3d-compiler",
+        "city-3d-core",
+        "contracts",
+        "data-japan",
+        "data-kansai",
+        "data-pipeline",
+        "data-stations",
+        "data-tokyo-3d",
+        "domain-core",
+        "fare-engine",
+        "journey-store",
+        "local-db",
+        "rail-3d-assets",
+        "rail-3d-core",
+        "rail-3d-pipeline",
+        "rail-3d-scene",
+        "rolling-stock",
+        "route-engine",
+        "station-3d",
+        "sync-client",
+        "ticket-museum",
+        "ui-kit",
+        "world-3d-assets",
+        "world-3d-motion",
+        "world-3d-renderer",
+        "world-3d-runtime"
+      ],
+      "validation": null
+    },
+    {
+      "hash": "296e58c5a4d8b4cc33a92c4d7b26136930bfb8f8",
+      "label": "docs(phase-4): resume after the power cut and answer the Codex and Gemini lanes",
+      "phase": "P4",
+      "unitId": "P4-Coord",
+      "date": "2026-12-27T10:02:54+08:00",
+      "workspaces": [
+        "api",
+        "web",
+        "city-3d-compiler",
+        "city-3d-core",
+        "contracts",
+        "data-japan",
+        "data-kansai",
+        "data-pipeline",
+        "data-stations",
+        "data-tokyo-3d",
+        "domain-core",
+        "fare-engine",
+        "journey-store",
+        "local-db",
+        "rail-3d-assets",
+        "rail-3d-core",
+        "rail-3d-pipeline",
+        "rail-3d-scene",
+        "rolling-stock",
+        "route-engine",
+        "station-3d",
+        "sync-client",
+        "ticket-museum",
+        "ui-kit",
+        "world-3d-assets",
+        "world-3d-motion",
+        "world-3d-renderer",
+        "world-3d-runtime"
+      ],
+      "validation": null
+    },
+    {
+      "hash": "653dd854286975ec9d1ccbf603eb11e3fd693fe1",
+      "label": "docs(phase-4): brief the vehicle gallery unit",
+      "phase": "P4",
+      "unitId": "P4-Coord",
+      "date": "2026-12-27T10:04:46+08:00",
+      "workspaces": [
+        "api",
+        "web",
+        "city-3d-compiler",
+        "city-3d-core",
+        "contracts",
+        "data-japan",
+        "data-kansai",
+        "data-pipeline",
+        "data-stations",
+        "data-tokyo-3d",
+        "domain-core",
+        "fare-engine",
+        "journey-store",
+        "local-db",
+        "rail-3d-assets",
+        "rail-3d-core",
+        "rail-3d-pipeline",
+        "rail-3d-scene",
+        "rolling-stock",
+        "route-engine",
+        "station-3d",
+        "sync-client",
+        "ticket-museum",
+        "ui-kit",
+        "world-3d-assets",
+        "world-3d-motion",
+        "world-3d-renderer",
+        "world-3d-runtime"
+      ],
+      "validation": null
+    },
+    {
+      "hash": "2b6addd5e27a2810f7d5c5338c828cad6d2bcafb",
+      "label": "docs(phase-4): register the vehicle gallery session",
+      "phase": "P4",
+      "unitId": "P4-Coord",
+      "date": "2026-12-27T10:05:35+08:00",
+      "workspaces": [
+        "api",
+        "web",
+        "city-3d-compiler",
+        "city-3d-core",
+        "contracts",
+        "data-japan",
+        "data-kansai",
+        "data-pipeline",
+        "data-stations",
+        "data-tokyo-3d",
+        "domain-core",
+        "fare-engine",
+        "journey-store",
+        "local-db",
+        "rail-3d-assets",
+        "rail-3d-core",
+        "rail-3d-pipeline",
+        "rail-3d-scene",
+        "rolling-stock",
+        "route-engine",
+        "station-3d",
+        "sync-client",
+        "ticket-museum",
+        "ui-kit",
+        "world-3d-assets",
+        "world-3d-motion",
+        "world-3d-renderer",
+        "world-3d-runtime"
+      ],
+      "validation": null
+    },
+    {
+      "hash": "6811f033ea02aeed03fcdb38ce2d351284414cb9",
+      "label": "docs(phase-4): wind down the Codex lane after its four open units",
+      "phase": "P4",
+      "unitId": "P4-Coord",
+      "date": "2026-12-27T10:12:35+08:00",
+      "workspaces": [
+        "api",
+        "web",
+        "city-3d-compiler",
+        "city-3d-core",
+        "contracts",
+        "data-japan",
+        "data-kansai",
+        "data-pipeline",
+        "data-stations",
+        "data-tokyo-3d",
+        "domain-core",
+        "fare-engine",
+        "journey-store",
+        "local-db",
+        "rail-3d-assets",
+        "rail-3d-core",
+        "rail-3d-pipeline",
+        "rail-3d-scene",
+        "rolling-stock",
+        "route-engine",
+        "station-3d",
+        "sync-client",
+        "ticket-museum",
+        "ui-kit",
+        "world-3d-assets",
+        "world-3d-motion",
+        "world-3d-renderer",
+        "world-3d-runtime"
+      ],
+      "validation": null
+    },
+    {
+      "hash": "23310c79c5d81826090b1b58132fdeb954fd9cb3",
+      "label": "站内 3D 关闭按钮与字体缺字",
+      "phase": "P4",
+      "unitId": "P4-FIX1",
+      "date": "2026-12-27T10:13:26+08:00",
+      "workspaces": [
+        "api",
+        "web",
+        "city-3d-compiler",
+        "city-3d-core",
+        "contracts",
+        "data-japan",
+        "data-kansai",
+        "data-pipeline",
+        "data-stations",
+        "data-tokyo-3d",
+        "domain-core",
+        "fare-engine",
+        "journey-store",
+        "local-db",
+        "rail-3d-assets",
+        "rail-3d-core",
+        "rail-3d-pipeline",
+        "rail-3d-scene",
+        "rolling-stock",
+        "route-engine",
+        "station-3d",
+        "sync-client",
+        "ticket-museum",
+        "ui-kit",
+        "world-3d-assets",
+        "world-3d-motion",
+        "world-3d-renderer",
+        "world-3d-runtime"
+      ],
+      "validation": null
+    },
+    {
+      "hash": "ccd747e2b773ac599d6b94e2855977215bb54ae5",
+      "label": "docs(phase-4): record the FIX1 merge and register the panorama and routing sessions",
+      "phase": "P4",
+      "unitId": "P4-Coord",
+      "date": "2026-12-27T10:14:48+08:00",
+      "workspaces": [
+        "api",
+        "web",
+        "city-3d-compiler",
+        "city-3d-core",
+        "contracts",
+        "data-japan",
+        "data-kansai",
+        "data-pipeline",
+        "data-stations",
+        "data-tokyo-3d",
+        "domain-core",
+        "fare-engine",
+        "journey-store",
+        "local-db",
+        "rail-3d-assets",
+        "rail-3d-core",
+        "rail-3d-pipeline",
+        "rail-3d-scene",
+        "rolling-stock",
+        "route-engine",
+        "station-3d",
+        "sync-client",
+        "ticket-museum",
+        "ui-kit",
+        "world-3d-assets",
+        "world-3d-motion",
+        "world-3d-renderer",
+        "world-3d-runtime"
+      ],
+      "validation": null
     }
   ],
   "matrix": [
@@ -57365,8 +58046,8 @@ h1 { font-size: clamp(32px, 3.8vw, 59px); line-height: 1.12; letter-spacing: .06
     }
   ],
   "kpis": {
-    "commits": 1354,
-    "merges": 177,
+    "commits": 1370,
+    "merges": 178,
     "relays": 28,
     "parallelMean": 3,
     "parallelPeak": 4
