@@ -517,7 +517,7 @@ export const FLEET_TRAINS: Readonly<Record<string, FleetTrain>> = {
   'sk:vehicle:jp:jr-east-e353': {
     pack: 'jr-east-e353',
     set: say(
-      'S102 编成，“梓”“甲斐路”的基本编成 9 辆（4 至 12 号车）',
+      'S102 编成，「梓」「甲斐路」的基本编成 9 辆（4 至 12 号车）',
       'S102編成、「あずさ」「かいじ」の基本編成9両（4〜12号車）',
       'Set S102, the 9-car basic set of the Azusa and Kaiji (cars 4 to 12)',
     ),
