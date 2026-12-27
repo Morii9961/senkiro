@@ -34,6 +34,7 @@ import {
   RULES,
   SIGNAL_MATERIALS,
   SKIN,
+  STICKERS,
   sinkM,
 } from './rules.ts';
 
@@ -166,7 +167,7 @@ export async function makeLevel(source: Uint8Array, level: LodLevel): Promise<Ui
       .filter((m) => m?.getName() === 'mat_v3_labels'),
   );
   for (const m of root.listMaterials()) {
-    reducePictures(m, rule, stickers.has(m) ? 'mat_v3_decals' : m.getName());
+    reducePictures(m, rule, stickers.has(m) ? STICKERS : m.getName());
   }
 
   const parts: Part[] = [];
