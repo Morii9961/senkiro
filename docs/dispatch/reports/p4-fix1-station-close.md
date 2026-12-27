@@ -1,11 +1,11 @@
 # Dispatch Report — P4-FIX1 站内 3D 关闭按钮与缺字
 
-- **Status**: `VERIFYING`（只差 3D 组在正常机器速度下 0 失败，尚未合入）
+- **Status**: `READY_FOR_MERGE`
 - **Branch**: `claude/p4-fix1-station-close-6b0a87`
 - **Base Commit**: `8525b5e`
-- **Head Commit**: 本报告所在提交（字体 `ed57965`，代码 `a3d32ba`、`596805b`，用例 `31e5bdf`，同步总线 `c09f5e4`、`86c67cb`）
+- **Head Commit**: 本报告所在提交（字体 `ed57965`，代码 `a3d32ba`、`596805b`，用例 `31e5bdf`，同步总线 `c09f5e4`、`86c67cb`、`b4a78d7`）
 - **Model Used**: Claude Opus 5.6
-- **日期**: 2026-12-26
+- **日期**: 2026-12-26 至 2026-12-27
 
 ## 1. 原因
 
@@ -46,18 +46,18 @@
 
 ## 4. 验证
 
-在同步总线后的 `c09f5e4` 上运行（`86c67cb` 只多了文档与 `31e5bdf` 一行用例）：
+在最后一次同步总线（`ab29c5d`）后的 `b4a78d7` 上运行：
 
 | 命令 | 结果 |
 |---|---|
-| `pnpm check` | 退出 0，28 个任务，1,625 个文件 |
-| `pnpm build` | 退出 0，28 个任务 |
+| `pnpm check` | 退出 0，28 个任务（24 个命中缓存），1,640 个文件 |
+| `pnpm build` | 退出 0，28 个任务（24 个命中缓存） |
 | `pnpm --filter @senkiro/web fonts:check` | 退出 0 |
 | 入口首包 | 187.1 KiB gzip（Vite 按千字节计为 193.39 kB），上限 200 KiB |
 | `packages/station-3d` 内 `npx vitest run` | 退出 0，194 条 |
-| `packages/rail-3d-assets` 内 `npx vitest run`，设 `SENKIRO_PACKS_DIR` | 退出 0，183 条，无跳过 |
+| `packages/rail-3d-assets` 内 `npx vitest run`，设 `SENKIRO_PACKS_DIR` | 退出 0，253 条，无跳过 |
 
-`pnpm check` 第一次退出 1，17 处都在我自己放在 `apps/web/` 下的 Playwright 输出里，移走后通过。
+`pnpm check` 在 12 月 26 日第一次退出 1，17 处都在我自己放在 `apps/web/` 下的 Playwright 输出里，移走后通过。
 
 Chromium 全部 200 条分两组跑（B 组 170 条，3D 组 30 条）。两组没有同时跑：Vite 不允许同一项目开两个预览服务。
 
@@ -70,7 +70,9 @@ Chromium 全部 200 条分两组跑（B 组 170 条，3D 组 30 条）。两组�
 | 3D 组，18:32 | `86c67cb` | 29 过、1 失败（往返 1–5 超时） |
 | 往返 1–5 单独重跑，18:43 | `86c67cb` | 仍超时；同批另外 3 条通过 |
 | `p35-3d-corridor` 整个文件，18:53 | `86c67cb` | 3 过、4 条往返全部超时 |
-| 3D 组，机器恢复后 | | 还没有跑，等机器空闲 |
+| **3D 组，12 月 27 日 10:04，机器恢复后** | `7deb78a` | **30 过、0 失败、0 跳过，6.9 分钟** |
+
+`7deb78a` 用的构建与 `b4a78d7` 的构建逐个文件比对过：626 个文件（不计 source map）全部相同，所以 3D 组的结果对同步后的提交同样有效。
 
 另有一轮因脚本路径写错没有跑到任何用例，一轮因预览服务冲突没有启动，都不算数。
 
@@ -94,11 +96,13 @@ Chromium 全部 200 条分两组跑（B 组 170 条，3D 组 30 条）。两组�
 - 18:43 至 18:51 那段为什么慢，没有查到。可以排除断电：系统日志 Kernel-Power 事件 105 显示，12 月 26 日 12:00 之后第一次断开电源是 22:55，18 点那几轮都接着电源。
 - 12 月 27 日 00:01 起电脑改用电池，处理器性能降到约 23%，重跑因此推迟；重跑脚本已加上「接着电源」这个条件。
 
-往返用例每条做 5 次往返，机器正常时也要 48 至 55 秒，离 90 秒时限不远，速度降到六成就会超时。时限没有改。
+机器恢复后，四条往返分别用了 47.8、45.1、42.5、44.3 秒；那一轮开跑前测速 1.61 秒，没有游戏、Blender 或别的无头浏览器在跑。
+
+往返用例每条做 5 次往返，机器正常时要 42 至 55 秒，离 90 秒时限不算远，机器明显变慢就会超时。时限没有改。
 
 `p35-3d-v2-cockpit` 与垂直切片在 18:02 那轮的失败，之后都已在 `86c67cb` 上通过。
 
-日志都在 `E:\Workteree\SENKIRO-evidence\2026-12-26\P4-FIX1\`，不进 Git：
+日志不进 Git。12 月 26 日的在 `E:\Workteree\SENKIRO-evidence\2026-12-26\P4-FIX1\`，27 日的在 `E:\Workteree\SENKIRO-evidence\2026-12-27\P4-FIX1\`：
 
 | 内容 | 文件 |
 |---|---|
@@ -106,8 +110,8 @@ Chromium 全部 200 条分两组跑（B 组 170 条，3D 组 30 条）。两组�
 | 3D 组 18:02、18:19（中断）、18:32 | `e2e-a-slow-1800.log`、`e2e-a-synced-interrupted-1819.log`、`e2e-a-final.log` |
 | 往返 1–5 单独重跑、`corridor` 重跑与处理器记录 | `e2e-solo1.log`、`e2e-corridor-rerun.log`、`cpu-corridor.txt` |
 | 两份构建的对比 | `ab.mjs`、`ab-1798282367493.json`、`dist-presync\`、`dist-synced\` |
-| 静态检查、构建、两个套件 | `branch-*.log` |
-| 空闲后重跑（`timing-run.ps1`，还没有跑） | `quiet-wait.log`、`timing-wait.log`、`e2e-a-quiet.log`、`cpu-timing-run.txt` |
+| 静态检查、构建、两个套件（27 日目录是最终结果） | `branch-*.log` |
+| 27 日目录：机器恢复后的 3D 组（`timing-run.ps1`） | `timing-wait.log`、`e2e-a-quiet.log`、`cpu-timing-run.txt` |
 
 ## 6. Contract Requests
 
