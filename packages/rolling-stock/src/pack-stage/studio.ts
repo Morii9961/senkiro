@@ -50,8 +50,8 @@ const LOOK = {
     environment: 0.62,
     key: 1.1,
     above: 0.45,
-    side: 30,
-    roof: 7,
+    side: 24,
+    roof: 6,
     sky: '#f4f4f0',
     ground: '#8f8c82',
     outside: 1.15,
@@ -62,7 +62,7 @@ const LOOK = {
     rail: '#747a84',
     groove: '#08090b',
     shadow: 0.6,
-    mirror: 0.32,
+    mirror: 0.15,
     exposure: 1,
     environment: 0.6,
     key: 0.9,
@@ -199,21 +199,21 @@ function studioRoom(theme: AppTheme): Scene {
   const dark = theme === 'dark';
   return room([40, 24, 40], dark ? 0.06 : 0.3, [
     // Floor: what the sills and the underside see.
-    { size: [38, 0.2, 38], at: [0, -11, 0], light: dark ? 0.05 : 0.3, tint: '#f2ecdf' },
+    { size: [38, 0.2, 38], at: [0, -11, 0], light: dark ? 0.05 : 0.2, tint: '#f2ecdf' },
     // Long softbox above, the bright band along the shoulder of the body.
     { size: [34, 0.2, 7], at: [0, 11, 3], light: dark ? 3.4 : 4.2 },
     // Standing light banks on both sides and in front of the cab.
-    { size: [30, 3.4, 0.2], at: [2, 5, 19], light: dark ? 1.9 : 3, tint: '#fffcf6' },
-    { size: [30, 3, 0.2], at: [2, -0.6, 19], light: dark ? 0.3 : 0.75, tint: '#fffaf2' },
+    { size: [30, 3.4, 0.2], at: [2, 5, 19], light: dark ? 1.9 : 4.4, tint: '#fffcf6' },
+    { size: [30, 3, 0.2], at: [2, -0.6, 19], light: dark ? 0.3 : 0.35, tint: '#fffaf2' },
     { size: [24, 2.4, 0.2], at: [-4, 6, -19], light: dark ? 3.6 : 1.5, tint: '#eef3ff' },
     { size: [0.2, 7, 9], at: [19, 3, 7], light: dark ? 1.7 : 2.4 },
     { size: [0.2, 4, 12], at: [-19, 5, -4], light: dark ? 1.6 : 1.1, tint: '#eef3ff' },
     // What bare steel shows when one looks along the side: pale walls behind both ends that stop
     // at the horizon, so the side runs from light at the roof to dark at the sill.
-    { size: [0.2, 7, 15], at: [-18.6, 3, 11.5], light: dark ? 0.8 : 2.6, tint: '#fbf9f4' },
-    { size: [0.2, 7, 15], at: [18.6, 3, 11.5], light: dark ? 0.8 : 2.6, tint: '#fbf9f4' },
-    { size: [0.2, 7, 15], at: [-18.6, -5, 11.5], light: dark ? 0.08 : 0.22, tint: '#f2ecdf' },
-    { size: [0.2, 7, 15], at: [18.6, -5, 11.5], light: dark ? 0.08 : 0.22, tint: '#f2ecdf' },
+    { size: [0.2, 7, 15], at: [-18.6, 3, 11.5], light: dark ? 1.9 : 5, tint: '#fbf9f4' },
+    { size: [0.2, 7, 15], at: [18.6, 3, 11.5], light: dark ? 1.9 : 5, tint: '#fbf9f4' },
+    { size: [0.2, 7, 15], at: [-18.6, -5, 11.5], light: dark ? 0.05 : 0.12, tint: '#f2ecdf' },
+    { size: [0.2, 7, 15], at: [18.6, -5, 11.5], light: dark ? 0.05 : 0.12, tint: '#f2ecdf' },
   ]);
 }
 
@@ -223,17 +223,17 @@ function saloonRoom(): Scene {
     { size: [19.8, 0.02, 2.7], at: [0, 1.17, 0], light: 0.3 },
     { size: [19.8, 0.04, 0.24], at: [0, 1.13, 0.62], light: 2.2 },
     { size: [19.8, 0.04, 0.24], at: [0, 1.13, -0.62], light: 2.2 },
-    { size: [17, 0.8, 0.02], at: [0, 0.25, 1.38], light: 1.7, tint: '#f4f7ff' },
-    { size: [17, 0.8, 0.02], at: [0, 0.25, -1.38], light: 1.7, tint: '#f4f7ff' },
+    { size: [17, 0.8, 0.02], at: [0, 0.25, 1.38], light: 1.4, tint: '#f4f7ff' },
+    { size: [17, 0.8, 0.02], at: [0, 0.25, -1.38], light: 1.4, tint: '#f4f7ff' },
     // The ceiling has no light of its own: it lives on what comes back from below.
-    { size: [19.8, 0.02, 2.7], at: [0, -1.17, 0], light: 1, tint: '#f6efe4' },
+    { size: [19.8, 0.02, 2.7], at: [0, -1.17, 0], light: 0.8, tint: '#f6efe4' },
   ]);
 }
 
 /** Daylight comes in through the windscreen and the side windows, the ceiling is dim. */
 function cabRoom(): Scene {
-  return room([3, 2.4, 2.8], 0.3, [
-    { size: [0.02, 1.1, 2.4], at: [1.48, 0.45, 0], light: 2.4, tint: '#f6f8ff' },
+  return room([3, 2.4, 2.8], 0.36, [
+    { size: [0.02, 1.1, 2.4], at: [1.48, 0.45, 0], light: 1.1, tint: '#f6f8ff' },
     { size: [1.2, 0.8, 0.02], at: [0.4, 0.3, 1.38], light: 1.4, tint: '#f6f8ff' },
     { size: [1.2, 0.8, 0.02], at: [0.4, 0.3, -1.38], light: 1.4, tint: '#f6f8ff' },
     { size: [2.9, 0.02, 2.7], at: [0, -1.17, 0], light: 0.12 },
@@ -418,7 +418,13 @@ export class PhotoStudio implements Studio {
       return;
     }
     this.corners ??= this.darkCorners(camera);
-    this.corners.shade.updateGtaoMaterial({ radius: this.view === 'cab' ? 0.22 : 0.4 });
+    // Thin poles in the saloon must not throw a halo on the wall far behind them; the desk of a cab
+    // has to darken the whole space for the feet.
+    this.corners.shade.updateGtaoMaterial(
+      this.view === 'cab'
+        ? { radius: 0.6, thickness: 0.6, scale: 1.3 }
+        : { radius: 0.4, thickness: 0.12, scale: 1.1 },
+    );
     this.corners.composer.render();
   }
 
@@ -458,8 +464,7 @@ export class PhotoStudio implements Studio {
     // Panels of the cars are single sheets. Without their backs one would see the shading of what
     // lies behind them, such as the seats of the upper deck on the ceiling of the lower one.
     shade.normalMaterial.side = DoubleSide;
-    // Thin poles must not throw a halo on the wall far behind them.
-    shade.updateGtaoMaterial({ distanceExponent: 1.4, thickness: 0.12, scale: 1.1, samples: 24 });
+    shade.updateGtaoMaterial({ distanceExponent: 1.4, samples: 24 });
     shade.updatePdMaterial({
       lumaPhi: 10,
       depthPhi: 2,
@@ -542,18 +547,18 @@ export class PhotoStudio implements Studio {
     const { ceilingY = 3.3, lamp = '#ffffff' } = this.inside ?? {};
     const half = (this.car?.lengthM ?? 20) / 2;
     const y = ceilingY - 0.05;
-    this.renderer.toneMappingExposure = 1;
-    this.scene.environmentIntensity = 0.42;
+    this.renderer.toneMappingExposure = 0.92;
+    this.scene.environmentIntensity = 0.4;
     for (const [light, z] of [
       [this.key, 0.55],
       [this.above, -0.55],
     ] as const) {
       light.color.set(lamp);
-      aim(light, 0.7, [0, y, z], [0, y - 2.4, -z * 0.5], [half, 1.7], 0.02, 3.4);
+      aim(light, 0.45, [0, y, z], [0, y - 2.4, -z * 0.5], [half, 1.7], 0.02, 3.4);
     }
     for (const [index, light] of this.strips.entries()) {
       const z = index === 0 ? 0.6 : -0.6;
-      strip(light, 3.6, lamp, [half * 1.8, 0.22], [0, y, z], [0, y - 1, z * 0.9]);
+      strip(light, 3.2, lamp, [half * 1.8, 0.22], [0, y, z], [0, y - 1, z * 0.9]);
     }
   }
 
@@ -567,8 +572,8 @@ export class PhotoStudio implements Studio {
     aim(this.key, 1.6, [eyeX + 7, ceilingY + 3.2, 3.4], [eyeX, 2, -0.2], [3, 3], 1, 16);
     aim(this.above, 0.2, [eyeX, ceilingY - 0.05, 0], [eyeX, 1, 0], [2.2, 1.6], 0.02, 3.2);
     const [front, top] = this.strips;
-    strip(front, 1.2, '#eef4ff', [2.4, 1], [eyeX + 2.4, 3, 0], [eyeX, 2, 0]);
-    strip(top, 0.3, lamp, [0.8, 0.3], [eyeX - 0.2, ceilingY - 0.04, 0], [eyeX - 0.2, 1, 0]);
+    strip(front, 0.3, '#eef4ff', [2.4, 1], [eyeX + 2.4, 3, 0], [eyeX, 2, 0]);
+    strip(top, 0, lamp, [0.8, 0.3], [eyeX - 0.2, ceilingY - 0.04, 0], [eyeX - 0.2, 1, 0]);
   }
 }
 
