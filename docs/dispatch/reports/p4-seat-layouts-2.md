@@ -1,25 +1,27 @@
-# Dispatch Report — P4-S5-G（Batch 1：关西 5 款 + 近铁 80000 订正）
+# Dispatch Report — P4-S5-G（Batch 1 已合入；Batch 2：其他 5 款 + 目录 8 条补录）
 
-- **Status**：READY_FOR_MERGE（Batch 1：关西 5 款 + 近铁 80000 `サ80300` 订正）
+- **Status**：READY_FOR_MERGE（Batch 2：其他 5 款 + `catalog.ts` 8 条补录；Batch 1 已合入 `integration/phase-4-gemini` `e1113d6`）
 - **Branch**：`gm/p4-seat-layouts`
-- **Base Commit**：`66b3abf`
+- **Base Commit**：`66b3abf`（Batch 1）/ `170aa00`（Batch 2 合入总线基线）
 - **Head Commit**：本报告所在提交（提交前哈希于汇报消息给出）
 - **Model Used**：Gemini 4 Neon · High
 
 ## 1. Owned Paths Check
 
-YES。仅修改或新建以下允许路径内的文件（无 `pnpm-lock.yaml`、根目录配置、`catalog.ts` 或其他包改动）：
+YES。全部改动均限定在授权路径内（无 `pnpm-lock.yaml`、根目录配置、`apps/web/**` 或其他包改动）：
 
-- `packages/rolling-stock/src/seat-layout/data/kintetsu-80000.ts`（订正）
-- `packages/rolling-stock/src/seat-layout/data/jr-west-323.ts`（新增）
-- `packages/rolling-stock/src/seat-layout/data/hankyu-privace.ts`（新增，2300 与 9300 共用 PRiVACE `2350` 形布局）
-- `packages/rolling-stock/src/seat-layout/data/hankyu-9300.ts`（新增）
-- `packages/rolling-stock/src/seat-layout/data/hankyu-2300.ts`（新增）
-- `packages/rolling-stock/src/seat-layout/data/hanshin-1000.ts`（新增）
-- `packages/rolling-stock/src/seat-layout/data/osaka-metro-400.ts`（新增）
-- `packages/rolling-stock/src/seat-layout/index.ts`（注册新增 5 款）
-- `packages/rolling-stock/tests/seat-layout-data.test.ts`（更新近铁 80000 断言并补充关西 5 款校验；对尚未入库 `catalog.ts` 的 3 款显式列于 `CATALOG_PENDING_IDS`）
-- `docs/dispatch/reports/p4-seat-layouts-2.md`（本报告）
+- Batch 1（已合入 `e1113d6`）：`kintetsu-80000.ts`、`jr-west-323.ts`、`hankyu-privace.ts`、`hankyu-9300.ts`、`hankyu-2300.ts`、`hanshin-1000.ts`、`osaka-metro-400.ts`、`index.ts`、`seat-layout-data.test.ts`、`p4-seat-layouts-2.md`
+- Batch 2（本轮）：
+  - `packages/rolling-stock/src/seat-layout/data/shinkansen-e5-h5.ts`（新增）
+  - `packages/rolling-stock/src/seat-layout/data/jr-central-315.ts`（新增）
+  - `packages/rolling-stock/src/seat-layout/data/meitetsu-2000.ts`（新增）
+  - `packages/rolling-stock/src/seat-layout/data/jr-hokkaido-733-3000.ts`（新增，并修 4 号车轮椅空间位置）
+  - `packages/rolling-stock/src/seat-layout/data/hakodate-9600.ts`（新增，并补 `factSource` 导入）
+  - `packages/rolling-stock/src/seat-layout/index.ts`（注册 Batch 2 新增 5 款，合计 17 款）
+  - `packages/rolling-stock/src/catalog.ts`（按主控授权补录 Batch 1 三款 + Batch 2 五款，共 8 条非主打条目；未碰 Claude `P4-S8` 的 `E235-1000`、`E233-0`、`E233-3000`、`E259`）
+  - `packages/rolling-stock/tests/archive-inventory.test.ts`（目录总数断言 `18 → 26`）
+  - `packages/rolling-stock/tests/seat-layout-data.test.ts`（移除 `CATALOG_PENDING_IDS`，补充 Batch 2 五款校验）
+  - `docs/dispatch/reports/p4-seat-layouts-2.md`（本报告）
 
 ## 2. Batch 1 Delivered Scope
 
@@ -69,20 +71,67 @@ YES。仅修改或新建以下允许路径内的文件（无 `pnpm-lock.yaml`、
 
 未运行：其他包单元测试、`pnpm test:e2e`、真实读屏软件（未改 `apps/web` 或 `station-3d` / `world-3d-*`，仅在 jsdom 测过角色与朗读文案）。
 
-## 4. Contract Requests
+## 4. Batch 2 Delivered Scope（其他 5 款 + `catalog.ts` 8 条补录）
 
-请 Claude 主控 / 车型目录负责人将以下 3 款关西车型补录进 `packages/rolling-stock/src/catalog.ts`（本单写区禁改该文件）：
+### 车厢覆盖与核实程度
 
-1. `sk:vehicle:jp:hankyu-2300`（阪急電鉄 2300 系，2 代）
-2. `sk:vehicle:jp:hanshin-1000`（阪神電気鉄道 1000 系）
-3. `sk:vehicle:jp:osaka-metro-400`（Osaka Metro 400 系）
+| 车型 | 覆盖 | 排列 | 席号 | 座席数核对（图上 / 公布） | 特殊车厢与设备 |
+| --- | --- | --- | --- | --- | --- |
+| 新干线 E5 / H5 系 | 10 节全有 | 推定 | 普通车 2–4/6–8 号车与 10 号车官方；1/5/9 号车未查到 | `29/100/85/100/59/100/85/100/55/18`（合 `731`） | 9 号车绿色车厢（`seatClass: 'green'`）；10 号车 Gran Class 2+1 `1A–6C`（复用 `seatClass: 'premium'`）；1/5/9 号车轮椅空间及欠番席号留 `not-found`；注记 723 席行李架改造版与 TRAIN DESK 未另拆编组 |
+| JR 东海 315 系 | 0 番台 8 节 + 3000 番台 4 节 | 推定 | 本车没有 | 8 节 `44/56×6/49`（合 `429`，定员 `1,196`）；4 节 `44/56/56/49`（合 `205`，定员 `580`） | 全长条席（扉间 11 人、车端 4 人、8 处橙色优先席）；8 节 2 号车弱冷房车；`bodyLengthMm` 保留 `null`（公开 20,100 mm 为连结面长） |
+| 名铁 2000 系（ミュースカイ） | 4 节全有（注记重联 8 节） | 推定 | 未查到 | `44/45/48/44`（合 `181`） | 全车特别车；2 号车设厕所、洗手台、轮椅空间及 1 席轮椅优先席（第三方提及 `12D` 未直证故不标席号）；3 号车设两处行李处 |
+| JR 北海道 733 系 3000 番台 | 6 节全有（含 4 号车 u-seat） | 推定 | 普通车无；u-seat 未查到 | `46/52/48/43/52/47`（合 `288`，定员 `821`） | 3 号车大型无障碍厕所；4 号车 u-seat 2+2 11 排减 `11D`（`43` 席）+ 两端行李处 + `x: 15800` 轮椅空间（`1,200 × 980 mm`，已与 `11C` 留出净空）；`roofHeightMm` 保留 `null` |
+| 函馆市电 9600 形（らっくる号） | A/B 两节关节电车全有 | 推定 | 本车没有 | 图上 `16 + 15 = 31`（仅公布整列 `31` 席 / 定员 `62`，分节填 `null`） | 车体 `6,150 × 2,340 mm`；单侧前折门 + 双侧中滑门；驾驶室后前向 2 人席；中央关节转盘连结；`2` 处轮椅空间位置与折叠席未细拆 |
 
-补录后可移除 `packages/rolling-stock/tests/seat-layout-data.test.ts` 中的 `CATALOG_PENDING_IDS` 豁免集合，恢复对全部席位图车型的目录强校验。
+### Batch 2 补录 `catalog.ts`（共 8 条）
 
-## 5. Open-Source & Honesty Self-Check
+按 `INBOX.md`（`2026-12-26 18:20` & `2026-12-27 10:05`）授权追加 8 条非主打条目（`featured: false`、`factConfidence: 'representative'`、`modelNature: 'representative'`、`archiveLinks: []`、`retrievedAt: '2026-12-27'`，主打六款未动）：
+`sk:vehicle:jp:hankyu-2300`、`sk:vehicle:jp:hanshin-1000`、`sk:vehicle:jp:osaka-metro-400`、`sk:vehicle:jp:shinkansen-e5-h5`、`sk:vehicle:jp:jr-central-315`、`sk:vehicle:jp:meitetsu-2000`、`sk:vehicle:jp:jr-hokkaido-733-3000`、`sk:vehicle:jp:hakodate-9600`。
+运营商 ID 均对齐 `packages/data-japan/src/generated/national-rail.ts`（如名铁 `sk:operator:jp:ksj-8fd67facf0`、JR 北海道 `sk:operator:jp:ksj-75fa109132`、函馆市 `sk:operator:jp:ksj-42caba25f8`）。
+
+### Batch 2 缺失与诚实说明（`gaps` 与修复记录）
+
+- **修复记录**：`hakodate-9600.ts` 补导 `factSource`；`jr-hokkaido-733-3000.ts` 将 4 号车 `u-seat` 轮椅空间从 `x: 14730`（与 `row-11C` 重叠）移至 `x: 15800`（`1,200 × 980 mm`），与 `11C` 及右侧行李处完全分离。
+- **E5 / H5**：未直读官方逐车 PDF，1/5/9 号车欠番与 723 席行李架改造版、TRAIN DESK 未拆编组。
+- **JR 东海 315**：`クハ314` 厕所侧精确席数分配与 3000 番台弱冷房车设置未直证。
+- **名铁 2000**：未取得官方 PDF 平面图；正式席号（含 `12D` 提及）与行李架对应车窗常闭排位未直证。
+- **JR 北海道 733-3000**：维基百科记单开门宽 `1,150 mm`，`jrrollingstock`（1000 番台）记 `1,200 mm`；u-seat 官方 PDF 与普通车优先席分布未直证。
+- **函馆 9600**：官网仅公布整列 `31` 席 / 定员 `62`，分节席数、门宽、优先席与折叠轮椅座椅精确坐标均未公开，图中分节 `capacity` 填 `null`。
+
+### Batch 2 视觉自检截图
+
+- 路径：`E:\Workteree\SENKIRO-evidence\2026-12-26\p4-seat-layouts-other\`（不入 Git，不在 C 盘）
+- 覆盖：13 个关键视图（`e5-h5-car1/5/9/10`、`jr-central-315-car1/2/8`、`meitetsu-2000-car2/3`、`jr-hokkaido-733-3000-car1/4`、`hakodate-9600-a/b`）× `light`（1440 px）、`dark`（1440 px）、`narrow`（390 px）= **39 张 PNG**。
+- 实测指标：全部 39 张 `docOverflow: false`、`consoleErrors: []`、`pageerror: 0`，座席数与表头及 `metrics.json` 一致。
+- 目视结论（只读子代理全量检查 39 张 + 主会话直接复核 `light/e5-h5-car1.png`、`light/e5-h5-car10.png`、`light/jr-hokkaido-733-3000-car4.png`）：
+  1. 全部 39 张无元素重叠、无文字裁切、无斜线干扰、无深浅色对比度缺陷、390 px 无页面横向溢出。
+  2. `jr-hokkaido-733-3000-car4` 轮椅空间与 `11C`、右侧行李处及车门之间净空清晰；`meitetsu-2000-car2` 单人轮椅优先席、轮椅空间、厕所与门位分离清晰；`hakodate-9600-a/b` 单侧前折门、双侧中滑门、中央关节及驾驶室后前向 2 人席均准确（图例顺序 A/B 略有差异，因 `seats` 首现顺序不同，属正常现象）。
+  3. **既有共享组件观察（未改 `SeatPlan.tsx`）**：E5/H5 四节车（25.0 m / 26.5 m）在 1440 px 桌面端内层容器 `1320 px` 下触发横向滚动（`1370/1320` 与 `1451/1320`，静态截图右侧车鼻/服务区/贯通道被容器裁剪），原因与既有 Batch 0 `N700S` 相同（`SeatPlan.tsx` 固定最小比例 `minWidth: totalWidth`）；已列入 `## Contract Requests` 供后续 UI 评估。
+
+## 5. Batch 2 Verification Results (Real Runs Only)
+
+全部命令在 `E:\Workteree\SENKIRO\gm-seat-layouts` 实跑，设置 `$env:TURBO_CACHE_DIR = 'E:\Workteree\SENKIRO\gm-seat-layouts\.turbo\cache'`（已确认 `E:\Workteree\.full-test.lock` 解除静音锁后运行）。
+
+| 命令 | 退出码 | 备注 |
+| --- | --- | --- |
+| `pnpm install --frozen-lockfile --prefer-offline --ignore-scripts` | 0 | 合入 `170aa00` 后同步缺失依赖（`+6`，3.5s，未改 `pnpm-lock.yaml`） |
+| `pnpm --filter @senkiro/rolling-stock test` | 0 | 8 个测试文件，**88 项全过**（含 `seat-layout-data.test.ts` 57 项、`seat-layout-viewer.test.tsx` 11 项、`archive-inventory.test.ts` 4 项） |
+| `pnpm check` | 0 | Biome 1,651 文件 0 错误 0 警告；Turbo **28/28** typecheck 全部通过（补装依赖前首次运行曾因缺 `@gltf-transform/core` / `meshoptimizer` 报 `@senkiro/rail-3d-assets` 失败，补装后重跑退出 0） |
+| `pnpm build` | 0 | Turbo **28/28** build 全部通过 |
+| `pnpm --filter @senkiro/web test` | 1 | 43 文件通过 / 2 失败（427/429 项）：(1) `tests/journey-vehicles/vehicles-catalog.test.tsx:62` 预期 `18` 实收 `26`（因授权补录 8 条目录；禁改 `apps/web/**`）；(2) `tests/atlas-real-data.test.ts:132` 在 45 并发下 30s 超时 |
+| `pnpm --filter @senkiro/web exec vitest run tests/atlas-real-data.test.ts` | 0 | 单跑复验 **21/21** 通过（3.6s），确认上述超时为并发抢核所致、非回归 |
+| `pnpm --filter @senkiro/web fonts:check` | 1 | 缺 **24 个 CJK 字形**：`减卫吧坞婴宣扩拉拥挤掀术朱杯玫紧臆誌銘钩`（按主控指示**未重新生成字体**） |
+
+## 6. Contract Requests
+
+1. ~~`catalog.ts` 补录 Batch 1 三款~~：**已在本轮按主控授权完成**（连同 Batch 2 五款共补录 8 条，`CATALOG_PENDING_IDS` 已移除）。
+2. **`apps/web/tests/journey-vehicles/vehicles-catalog.test.tsx:62`**（禁改 `apps/web/**`）：该断言硬编码 `toHaveLength(18)`，当前目录增至 `26`（后续 Claude `P4-S8` 另加 4 条后需由主控汇合时统一重算）。
+3. **字体子集缺字**（`fonts:check` 退出 1，禁自行重生）：Missing 24 CJK codepoints in `('Noto Sans SC', 300) U ('Noto Sans JP', 300)`: `减卫吧坞婴宣扩拉拥挤掀术朱杯玫紧臆誌銘钩`。
+4. **（可选 UI 优化）`SeatPlan.tsx` 桌面端长车横向滚动提示**：25.0–27.35 m 新干线车（`N700S`、`E5/H5`）在 1320 px 容器下因固定 `minWidth: totalWidth` 出现 50–131 px 横向内滚且静态无渐隐提示，建议后续由主控评估是否加右侧渐隐提示或在桌面端适当放宽缩放下限。
+
+## 7. Open-Source & Honesty Self-Check
 
 - 无新增依赖，无 `pnpm-lock.yaml` 修改。
-- 全部新增来源均标注网址、取得日期（`2026-12-26`）与许可说明。
-- 未收录任何官方席位图原图或第三方照片，图上无商标。
-- 无 `.glb` / `.png` / `.jpg` 入库；证据截图全部在 `E:\Workteree\SENKIRO-evidence\2026-12-26\p4-seat-layouts-kansai\`。
-- 未查到的优先席、门宽、逐段席数均如实标 `null` 或 `capacity.difference`，未编造席号。
+- 全部新增来源均标注网址、取得日期与许可说明；未收录官方席位图原图或第三方照片，图上无商标。
+- 无 `.glb` / `.png` / `.jpg` 入库；证据截图全部在 `E:\Workteree\SENKIRO-evidence\2026-12-26\{p4-seat-layouts-kansai,p4-seat-layouts-other}\`。
+- 未查到的分节席数、欠番席号、门宽差异、`roofHeightMm`、`bodyLengthMm` 均如实标 `null`、`not-found` 或写入 `gaps`，未编造数据。

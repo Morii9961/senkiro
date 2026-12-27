@@ -35,22 +35,13 @@ function seatsByCar(book: SeatLayoutBook, formationIndex = 0): (number | null)[]
   );
 }
 
-/** Vehicles whose seat layouts exist ahead of `src/catalog.ts` registration (see report Contract Requests). */
-const CATALOG_PENDING_IDS = new Set([
-  'sk:vehicle:jp:hankyu-2300',
-  'sk:vehicle:jp:hanshin-1000',
-  'sk:vehicle:jp:osaka-metro-400',
-]);
-
 describe('seat layout books', () => {
   it.each(SEAT_LAYOUT_BOOKS.map((book) => [book.vehicleId, book] as const))(
     '%s passes every rule',
     (vehicleId, book) => {
       expect(validateSeatLayoutBook(book)).toEqual([]);
       expect(isSkId(vehicleId, 'vehicle')).toBe(true);
-      if (!CATALOG_PENDING_IDS.has(vehicleId)) {
-        expect(getRollingStockById(vehicleId)).not.toBeNull();
-      }
+      expect(getRollingStockById(vehicleId)).not.toBeNull();
     },
   );
 
@@ -399,5 +390,63 @@ describe('Osaka Metro 400', () => {
     expect(cross).toHaveLength(18);
     expect(cross.filter((seat) => seat.facing === 'left')).toHaveLength(9);
     expect(cross.filter((seat) => seat.facing === 'right')).toHaveLength(9);
+  });
+});
+
+describe('Shinkansen E5 / H5', () => {
+  const book = bookOf('sk:vehicle:jp:shinkansen-e5-h5');
+
+  it('matches the 731-seat 10-car capacity including Green Car and Gran Class', () => {
+    expect(seatsByCar(book)).toEqual([29, 100, 85, 100, 59, 100, 85, 100, 55, 18]);
+    expect(layoutOf(book, 'e5h5-car9-green').seats.every((s) => s.seatClass === 'green')).toBe(
+      true,
+    );
+    expect(layoutOf(book, 'e5h5-car10-gran').seats.every((s) => s.seatClass === 'premium')).toBe(
+      true,
+    );
+  });
+});
+
+describe('JR Central 315', () => {
+  const book = bookOf('sk:vehicle:jp:jr-central-315');
+
+  it('matches 0-series 8-car and 3000-series 4-car published counts', () => {
+    expect(seatsByCar(book, 0)).toEqual([44, 56, 56, 56, 56, 56, 56, 49]);
+    expect(seatsByCar(book, 1)).toEqual([44, 56, 56, 49]);
+  });
+
+  it('marks car 2 mild cooling on the 8-car formation', () => {
+    expect(
+      book.formations[0]?.cars[1]?.designations.some((entry) => entry.kind === 'mild-cooling'),
+    ).toBe(true);
+  });
+});
+
+describe('Meitetsu 2000', () => {
+  const book = bookOf('sk:vehicle:jp:meitetsu-2000');
+
+  it('matches the 181-seat all-reserved formation with one wheelchair seat in car 2', () => {
+    expect(seatsByCar(book)).toEqual([44, 45, 48, 44]);
+    expect(
+      layoutOf(book, 'meitetsu-2000-car2').seats.filter((seat) =>
+        seat.tags.includes('wheelchair-priority'),
+      ),
+    ).toHaveLength(1);
+  });
+});
+
+describe('JR Hokkaido 733-3000', () => {
+  const book = bookOf('sk:vehicle:jp:jr-hokkaido-733-3000');
+
+  it('matches per-car seat counts including car 4 u-seat (43 seats)', () => {
+    expect(seatsByCar(book)).toEqual([46, 52, 48, 43, 52, 47]);
+  });
+});
+
+describe('Hakodate City Tram 9600', () => {
+  const book = bookOf('sk:vehicle:jp:hakodate-9600');
+
+  it('splits the 31 published seats across articulated sections A (16) and B (15)', () => {
+    expect(seatsByCar(book)).toEqual([16, 15]);
   });
 });
