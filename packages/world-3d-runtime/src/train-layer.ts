@@ -28,6 +28,7 @@ import {
   trackParts,
 } from './glb-kit.ts';
 import { applyLedDots } from './led-surface.ts';
+import type { FleetPackRef } from './rail-alignment.ts';
 import { DETAIL_LAYER } from './reflection-buffers.ts';
 import { TrainDisplays } from './train-displays.ts';
 import { consistIndexOfCar } from './train-run.ts';
@@ -72,9 +73,8 @@ const BOGIE_NODES = new Set(['bogie_front', 'bogie_rear']);
 /** Cars with a pantograph in the 11-car formation (docs/3d-research, E235-000). */
 const PANTOGRAPH_CARS = new Set([3, 6, 9]);
 const INTERIOR_DISTANCE_M = 70;
-const BOGIE_X = 6.9;
 
-type ModelKey = 'lead' | 'mid' | 'car10';
+type ModelKey = 'lead' | 'mid' | 'car10' | 'leadRear';
 
 interface CarModel {
   readonly exterior: readonly MergedPart[];
@@ -110,6 +110,8 @@ export interface TrainLayerOptions {
   readonly lighting: WorldLightingContext;
   readonly gi: SwitchableGi;
   readonly occluders: readonly SunOccluder[];
+  /** Optional external P4 fleet pack (`p4-fleet/<series>/<version>`); defaults to the built-in fleet. */
+  readonly fleetPack?: FleetPackRef;
 }
 
 const NOSE_PAINT = new THREE.Color(0.2462, 0.5647, 0.0252);
@@ -135,16 +137,50 @@ export class TrainLayer {
   readonly #scratch = new THREE.Matrix4();
   readonly #spin = new THREE.Matrix4();
   readonly #axles: readonly number[];
+  /** Bogie pivots of these cars, metres from the middle. */
+  readonly bogieX: number;
 
   static async load(options: TrainLayerOptions): Promise<TrainLayer> {
-    const keys: readonly ModelKey[] = ['lead', 'mid', 'car10'];
+    const pack = options.fleetPack;
+    if (pack) {
+      const prefix = `p4-fleet/${pack.series}/${pack.version}`;
+      const hasLeadRear = pack.hasLeadRear === true;
+      const hasMidPanto = pack.hasMidPantograph !== false;
+      const leadFile = `${prefix}/lead.glb`;
+      const midFile = `${prefix}/mid.glb`;
+      const pantoFile = hasMidPanto ? `${prefix}/mid-pantograph.glb` : midFile;
+      const rearFile = hasLeadRear ? `${prefix}/lead-rear.glb` : leadFile;
+      const uniqueFiles = [...new Set([leadFile, midFile, pantoFile, rearFile])];
+      const loadedRoots = await Promise.all(uniqueFiles.map((f) => options.models.load(f)));
+      const byFile = new Map<string, THREE.Object3D>(
+        uniqueFiles.map((f, i) => [f, loadedRoots[i] as THREE.Object3D]),
+      );
+      const leadRoot = byFile.get(leadFile) as THREE.Object3D;
+      const midRoot = byFile.get(midFile) as THREE.Object3D;
+      const pantoRoot = byFile.get(pantoFile) as THREE.Object3D;
+      const rearRoot = byFile.get(rearFile) as THREE.Object3D;
+      const models: Record<ModelKey, CarModel> = {
+        lead: bakeCar(leadRoot, leadFile, false),
+        mid: bakeCar(midRoot, midFile, false),
+        car10: bakeCar(pantoRoot, pantoFile, false),
+        leadRear: bakeCar(rearRoot, rearFile, false),
+      };
+      const layer = new TrainLayer(options, models, midRoot);
+      for (const root of loadedRoots) {
+        disposeTemplateGeometry(root);
+      }
+      return layer;
+    }
+
+    const keys = ['lead', 'mid', 'car10'] as const;
     const roots = await Promise.all(
       keys.map((k) => options.models.load(`v3-fleet/e235-v3-${k}.glb`)),
     );
     const models = {} as Record<ModelKey, CarModel>;
     keys.forEach((k, i) => {
-      models[k] = bakeCar(roots[i] as THREE.Object3D, k);
+      models[k] = bakeCar(roots[i] as THREE.Object3D, `e235-v3-${k}.glb`, true);
     });
+    models.leadRear = models.lead;
     const layer = new TrainLayer(options, models, roots[1] as THREE.Object3D);
     for (const root of roots) {
       disposeTemplateGeometry(root);
@@ -175,9 +211,14 @@ export class TrainLayer {
       const number = consistIndexOfCar(i + 1, options.headCarNumber, carCount);
       this.cars.push(this.#buildCar(number + 1, i, options, models, sunUniforms));
     }
-    this.doorPaneCentersX = [1, 2, 3, 4].map(
-      (n) => models.mid.rests.find((r) => r.name === `door_L${n}_b`)?.x0 ?? 0,
-    );
+    const foundDoors = [1, 2, 3, 4]
+      .map((n) => models.mid.rests.find((r) => r.name === `door_L${n}_b`)?.x0)
+      .filter((x): x is number => x !== undefined);
+    // SixViewCamera requires four door window positions; pad 3-door cars by repeating the last door.
+    while (foundDoors.length > 0 && foundDoors.length < 4) {
+      foundDoors.push(foundDoors[foundDoors.length - 1] as number);
+    }
+    this.doorPaneCentersX = foundDoors.length === 4 ? foundDoors : [-7.2, -2.4, 2.4, 7.2];
     this.doors = new TrainDoorDriver({ cars: this.cars.map((c) => c.rests) });
 
     const lit = (parts: readonly MergedPart[], count: number, name: string) => {
@@ -196,12 +237,18 @@ export class TrainLayer {
         return mesh;
       });
     };
-    const bogie = requireNode(midRoot, 'bogie_front', 'e235-v3-mid.glb');
+    const bogie = requireNode(
+      midRoot,
+      'bogie_front',
+      options.fleetPack ? `${options.fleetPack.series}/mid.glb` : 'e235-v3-mid.glb',
+    );
+    this.bogieX = Math.abs(bogie.position.x) || 6.9;
     const wheelsets = bogie.children.filter((c) => c.name.startsWith('wheelset_'));
-    this.#axles = wheelsets.map((w) => w.position.x);
-    const wheel = wheelsets[0];
+    const fallbackAxles = [-1.05, 1.05];
+    this.#axles = wheelsets.length > 0 ? wheelsets.map((w) => w.position.x) : fallbackAxles;
+    const wheel = wheelsets[0] ?? midRoot.getObjectByName('wheelset_L1');
     if (!wheel) {
-      throw new Error('e235-v3-mid.glb: bogie_front has no wheelset.');
+      throw new Error('mid car has no wheelset.');
     }
     this.#wheelY = wheel.position.y;
     this.#bogies = lit(
@@ -209,7 +256,11 @@ export class TrainLayer {
       carCount * 2,
       'senk-bogies',
     );
-    this.#wheels = lit(mergeByMaterial(wheel), carCount * 2 * wheelsets.length, 'senk-wheelsets');
+    this.#wheels = lit(
+      mergeByMaterial(wheel),
+      carCount * 2 * Math.max(1, this.#axles.length),
+      'senk-wheelsets',
+    );
     this.headlight.name = 'senk-headlight';
     this.group.add(this.headlight, this.headlight.target);
   }
@@ -226,7 +277,13 @@ export class TrainLayer {
     const { carCount, registry, lighting, gi } = options;
     const model =
       models[
-        number === 1 || number === carCount ? 'lead' : number === carCount - 1 ? 'car10' : 'mid'
+        number === 1
+          ? 'lead'
+          : number === carCount
+            ? 'leadRear'
+            : number === carCount - 1
+              ? 'car10'
+              : 'mid'
       ];
     // Models point towards the car with the highest number, except car 1, which faces outwards.
     const travelIsUp = options.headCarNumber !== 1;
@@ -444,7 +501,10 @@ export class TrainLayer {
   /** Door offset of one leaf, metres from closed. */
   leafOffset(index: number, name: DoorLeafName, clockS: number): number {
     const car = this.cars[index] as Car;
-    const rest = car.rests.find((r) => r.name === name) as DoorLeafRest;
+    const rest = car.rests.find((r) => r.name === name);
+    if (!rest) {
+      return 0;
+    }
     const local = name.charAt(5) as DoorSide;
     const travel: DoorSide = car.flipped ? (local === 'L' ? 'R' : 'L') : local;
     return rest.strokeX * this.doors.progress(travel, clockS);
@@ -507,8 +567,8 @@ export class TrainLayer {
         g.opacity = front && input.cabView ? 0.06 : 0.61;
       }
       for (const [x, yaw] of [
-        [BOGIE_X, pose.frontBogieYawRad],
-        [-BOGIE_X, pose.rearBogieYawRad],
+        [this.bogieX, pose.frontBogieYawRad],
+        [-this.bogieX, pose.rearBogieYawRad],
       ] as const) {
         m.copy(pose.matrix)
           .multiply(this.#spin.makeTranslation(x, 0, 0))
@@ -554,11 +614,17 @@ export class TrainLayer {
   }
 }
 
-function bakeCar(root: THREE.Object3D, key: ModelKey): CarModel {
-  const file = `e235-v3-${key}.glb`;
+function bakeCar(root: THREE.Object3D, file: string, requireAllDoors: boolean): CarModel {
   const closed: Record<string, number> = {};
   for (const name of DOOR_LEAF_NAMES) {
-    closed[name] = requireNode(root, name, file).position.x;
+    if (requireAllDoors) {
+      closed[name] = requireNode(root, name, file).position.x;
+    } else {
+      const node = root.getObjectByName(name);
+      if (node) {
+        closed[name] = node.position.x;
+      }
+    }
   }
   const partIndex = (n: THREE.Object3D) => DOOR_LEAF_NAMES.indexOf(n.name as DoorLeafName) + 1;
   const isScreen = (n: THREE.Object3D) => SCREEN_NODES.includes(n.name as ScreenNode);
@@ -602,9 +668,13 @@ function bakeCar(root: THREE.Object3D, key: ModelKey): CarModel {
           ]
         : [],
     ),
-    rests: doorLeafRestsFromNodes(closed),
+    rests: doorLeafRestsFromNodes(
+      closed,
+      undefined,
+      DOOR_LEAF_NAMES.some((n) => n.charAt(6) === '4' && n in closed) ? 4 : 3,
+    ),
   };
-  if (baked.exterior.length === 0 || baked.screens.length < 2) {
+  if (baked.exterior.length === 0 || (requireAllDoors && baked.screens.length < 2)) {
     throw new Error(`${file} has no body or no saloon displays.`);
   }
   return baked;
