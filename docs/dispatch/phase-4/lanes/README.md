@@ -103,7 +103,7 @@
 
    | 主控 | 用 Blender | 不用 Blender |
    |---|---|---|
-   | Claude | S5-C3、S5-H | FIX1、S6-B、S5-F → S8 → EXIT |
+   | Claude | S5-H | FIX1、S6-B、S5-F → S8 → EXIT |
    | Gemini | D1、D2、D3 | S5-G |
    | Codex | C2、E3 → E1 → E2 | S6-I、S9 → S11 → S6-H |
 
