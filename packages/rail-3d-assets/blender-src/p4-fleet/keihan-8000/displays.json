@@ -235,10 +235,28 @@
             { "t": "rect", "box": [0, 0, 1024, 80], "color": "173e8f" },
             { "t": "round", "box": [24, 14, 184, 52], "radius": 6, "color": "c81858" },
             { "t": "text", "s": "特急", "font": "jp", "box": [60, 20, 112, 40], "color": "ffffff" },
-            { "t": "text", "s": "3号車", "font": "jp", "box": [836, 22, 152, 36], "color": "ffffff" },
+            {
+              "t": "text",
+              "s": "3号車",
+              "font": "jp",
+              "box": [836, 22, 152, 36],
+              "color": "ffffff"
+            },
             { "t": "rect", "box": [0, 80, 1024, 170], "color": "1f5cb8" },
-            { "t": "text", "s": "淀屋橋", "font": "jp", "box": [210, 108, 430, 114], "color": "ffffff" },
-            { "t": "text", "s": "よどやばし ゆき", "font": "jpr", "box": [666, 170, 260, 40], "color": "e6efff" },
+            {
+              "t": "text",
+              "s": "淀屋橋",
+              "font": "jp",
+              "box": [210, 108, 430, 114],
+              "color": "ffffff"
+            },
+            {
+              "t": "text",
+              "s": "よどやばし ゆき",
+              "font": "jpr",
+              "box": [666, 170, 260, 40],
+              "color": "e6efff"
+            },
             { "t": "rect", "box": [72, 396, 880, 26], "color": "d41a55" },
             { "t": "disc", "at": [172, 409], "d": 44, "color": "ffffff" },
             { "t": "disc", "at": [172, 409], "d": 28, "color": "d41a55" },
@@ -246,13 +264,55 @@
             { "t": "disc", "at": [492, 409], "d": 24, "color": "1f5cb8" },
             { "t": "disc", "at": [812, 409], "d": 40, "color": "ffffff" },
             { "t": "disc", "at": [812, 409], "d": 24, "color": "1f5cb8" },
-            { "t": "text", "s": "祇園四条", "font": "jp", "box": [110, 314, 146, 46], "color": "17212c" },
-            { "t": "text", "s": "京橋", "font": "jp", "box": [448, 314, 96, 46], "color": "17212c" },
-            { "t": "text", "s": "淀屋橋", "font": "jp", "box": [746, 314, 134, 46], "color": "17212c" },
-            { "t": "text", "s": "KH39", "font": "en", "box": [134, 456, 78, 28], "color": "3c4c60" },
-            { "t": "text", "s": "KH04", "font": "en", "box": [454, 456, 78, 28], "color": "3c4c60" },
-            { "t": "text", "s": "KH01", "font": "en", "box": [774, 456, 78, 28], "color": "3c4c60" },
-            { "t": "text", "s": "12:30", "font": "en", "box": [442, 520, 140, 44], "color": "1b3054" }
+            {
+              "t": "text",
+              "s": "祇園四条",
+              "font": "jp",
+              "box": [110, 314, 146, 46],
+              "color": "17212c"
+            },
+            {
+              "t": "text",
+              "s": "京橋",
+              "font": "jp",
+              "box": [448, 314, 96, 46],
+              "color": "17212c"
+            },
+            {
+              "t": "text",
+              "s": "淀屋橋",
+              "font": "jp",
+              "box": [746, 314, 134, 46],
+              "color": "17212c"
+            },
+            {
+              "t": "text",
+              "s": "KH39",
+              "font": "en",
+              "box": [134, 456, 78, 28],
+              "color": "3c4c60"
+            },
+            {
+              "t": "text",
+              "s": "KH04",
+              "font": "en",
+              "box": [454, 456, 78, 28],
+              "color": "3c4c60"
+            },
+            {
+              "t": "text",
+              "s": "KH01",
+              "font": "en",
+              "box": [774, 456, 78, 28],
+              "color": "3c4c60"
+            },
+            {
+              "t": "text",
+              "s": "12:30",
+              "font": "en",
+              "box": [442, 520, 140, 44],
+              "color": "1b3054"
+            }
           ]
         }
       }
@@ -281,27 +341,105 @@
             { "t": "rect", "box": [0, 0, 1280, 720], "color": "f2f5f9" },
             { "t": "rect", "box": [0, 0, 1280, 74], "color": "173368" },
             { "t": "rect", "box": [0, 0, 340, 74], "color": "c81858" },
-            { "t": "text", "s": "特急", "font": "jp", "box": [110, 12, 120, 50], "color": "ffffff" },
-            { "t": "text", "s": "淀屋橋 ゆき", "font": "jp", "box": [420, 16, 300, 42], "color": "ffffff" },
-            { "t": "text", "s": "6号車", "font": "jp", "box": [970, 16, 126, 42], "color": "ffffff" },
-            { "t": "text", "s": "12:30", "font": "en", "box": [1124, 20, 126, 34], "color": "e6efff" },
+            {
+              "t": "text",
+              "s": "特急",
+              "font": "jp",
+              "box": [110, 12, 120, 50],
+              "color": "ffffff"
+            },
+            {
+              "t": "text",
+              "s": "淀屋橋 ゆき",
+              "font": "jp",
+              "box": [420, 16, 300, 42],
+              "color": "ffffff"
+            },
+            {
+              "t": "text",
+              "s": "6号車",
+              "font": "jp",
+              "box": [970, 16, 126, 42],
+              "color": "ffffff"
+            },
+            {
+              "t": "text",
+              "s": "12:30",
+              "font": "en",
+              "box": [1124, 20, 126, 34],
+              "color": "e6efff"
+            },
             { "t": "rect", "box": [0, 74, 1280, 214], "color": "1e4da8" },
             { "t": "round", "box": [72, 108, 128, 76], "radius": 8, "color": "e8ecf4" },
-            { "t": "text", "s": "KH39", "font": "en", "box": [84, 126, 104, 40], "color": "173368" },
-            { "t": "text", "s": "停車中", "font": "jp", "box": [72, 204, 132, 42], "color": "ffffff" },
-            { "t": "text", "s": "祇園四条", "font": "jp", "box": [256, 118, 620, 138], "color": "ffffff" },
-            { "t": "text", "s": "ぎおんしじょう", "font": "jpr", "box": [910, 126, 260, 36], "color": "dbe8ff" },
-            { "t": "text", "s": "次は 七条", "font": "jp", "box": [914, 198, 240, 44], "color": "ffe374" },
+            {
+              "t": "text",
+              "s": "KH39",
+              "font": "en",
+              "box": [84, 126, 104, 40],
+              "color": "173368"
+            },
+            {
+              "t": "text",
+              "s": "停車中",
+              "font": "jp",
+              "box": [72, 204, 132, 42],
+              "color": "ffffff"
+            },
+            {
+              "t": "text",
+              "s": "祇園四条",
+              "font": "jp",
+              "box": [256, 118, 620, 138],
+              "color": "ffffff"
+            },
+            {
+              "t": "text",
+              "s": "ぎおんしじょう",
+              "font": "jpr",
+              "box": [910, 126, 260, 36],
+              "color": "dbe8ff"
+            },
+            {
+              "t": "text",
+              "s": "次は 七条",
+              "font": "jp",
+              "box": [914, 198, 240, 44],
+              "color": "ffe374"
+            },
             { "t": "rect", "box": [150, 370, 980, 148], "color": "e1e6ee" },
             { "t": "pict", "s": "stairs", "box": [332, 412, 64] },
             { "t": "pict", "s": "elevator", "box": [556, 412, 64] },
             { "t": "pict", "s": "stairs", "box": [784, 412, 64] },
             { "t": "round", "box": [24, 396, 122, 92], "radius": 8, "color": "222831" },
-            { "t": "text", "s": "大阪方面", "font": "jp", "box": [34, 412, 102, 28], "color": "ffffff" },
-            { "t": "text", "s": "for Osaka", "font": "enr", "box": [34, 452, 102, 22], "color": "d0d8e4" },
+            {
+              "t": "text",
+              "s": "大阪方面",
+              "font": "jp",
+              "box": [34, 412, 102, 28],
+              "color": "ffffff"
+            },
+            {
+              "t": "text",
+              "s": "for Osaka",
+              "font": "enr",
+              "box": [34, 452, 102, 22],
+              "color": "d0d8e4"
+            },
             { "t": "round", "box": [1134, 396, 122, 92], "radius": 8, "color": "4a443b" },
-            { "t": "text", "s": "京都方面", "font": "jp", "box": [1144, 412, 102, 28], "color": "ffffff" },
-            { "t": "text", "s": "for Kyoto", "font": "enr", "box": [1144, 452, 102, 22], "color": "d0d8e4" },
+            {
+              "t": "text",
+              "s": "京都方面",
+              "font": "jp",
+              "box": [1144, 412, 102, 28],
+              "color": "ffffff"
+            },
+            {
+              "t": "text",
+              "s": "for Kyoto",
+              "font": "enr",
+              "box": [1144, 452, 102, 22],
+              "color": "d0d8e4"
+            },
             { "t": "round", "box": [190, 560, 100, 62], "radius": 6, "color": "3c62ad" },
             { "t": "text", "s": "8", "font": "en", "box": [224, 574, 32, 34], "color": "ffffff" },
             { "t": "round", "box": [306, 560, 100, 62], "radius": 6, "color": "3c62ad" },
@@ -318,7 +456,13 @@
             { "t": "text", "s": "2", "font": "en", "box": [920, 574, 32, 34], "color": "ffffff" },
             { "t": "round", "box": [1002, 560, 100, 62], "radius": 6, "color": "3c62ad" },
             { "t": "text", "s": "1", "font": "en", "box": [1036, 574, 32, 34], "color": "ffffff" },
-            { "t": "text", "s": "指定席  Reserved Car", "font": "jp", "box": [430, 648, 420, 38], "color": "222831" }
+            {
+              "t": "text",
+              "s": "指定席  Reserved Car",
+              "font": "jp",
+              "box": [430, 648, 420, 38],
+              "color": "222831"
+            }
           ]
         }
       }
