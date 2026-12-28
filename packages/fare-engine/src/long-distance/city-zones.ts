@@ -79,10 +79,15 @@ function centralVariant(zone: FareCityZone, outward: readonly BillingLeg[]): Far
     : zone;
 }
 
-/** Article 86, proviso: the route leaves the zone and passes through it again. */
+/**
+ * Article 86, proviso: the route leaves the zone and passes through it again. A loop that ends in
+ * the zone does not pass through it, so its last stations there do not count.
+ */
 function reentersZone(zone: FareCityZone, outward: readonly BillingLeg[]): boolean {
   let hasLeft = false;
-  for (const stationId of stationsOf(outward)) {
+  const stations = stationsOf(outward);
+  const lastOutside = stations.findLastIndex((id) => !isInZone(zone, id));
+  for (const stationId of stations.slice(0, lastOutside + 1)) {
     if (!isInZone(zone, stationId)) {
       hasLeft = true;
     } else if (hasLeft) {
@@ -98,13 +103,15 @@ function fromCentral(
   outward: readonly BillingLeg[],
   distances: OperatingKmSource | undefined,
 ): BillingLeg[] | null {
-  const index = indexOnRoute(outward, zone.centralStationId);
-  if (index !== -1) {
-    return outward.slice(index);
-  }
   const destination = outward.at(-1)?.toStationId;
   if (destination === undefined) {
     return null;
+  }
+  const index = indexOnRoute(outward, zone.centralStationId);
+  // On a loop back into the zone the central station may only be reached at the end.
+  const exit = stationsOf(outward).findIndex((id) => !isInZone(zone, id));
+  if (index !== -1 && !(isInZone(zone, destination) && index > exit)) {
+    return outward.slice(index);
   }
   const route = distances?.calculationRoute({
     fromStationId: zone.centralStationId,
@@ -194,7 +201,7 @@ function decideEndpoint(
   const zone = centralVariant(designated, outward);
   const name = zone.names.ja;
   const farEnd = outward.at(-1)?.toStationId;
-  if (farEnd !== undefined && isInZone(zone, farEnd)) {
+  if (farEnd !== undefined && stationsOf(outward).every((id) => isInZone(zone, id))) {
     steps.push(cite('cityZone', 'REJECTED', `Both ends lie in ${name}.`));
     return { endpoint: own('same_zone', zone, null), steps, rule: null };
   }
@@ -307,6 +314,18 @@ export function decideCityZones({ request, route, distances }: CityZoneInput): C
   }
   const originRule = origin.endpoint === null ? null : origin.rule;
   const destinationRule = destination.endpoint === null ? null : destination.rule;
+  const loopRule = originRule ?? destinationRule;
+  if (
+    loopRule !== null &&
+    originRule?.zoneTag !== destinationRule?.zoneTag &&
+    [originStationId, destinationStationId].every((id) => isInZone(loopRule, id))
+  ) {
+    return refuse(
+      'UNSUPPORTED',
+      `The route starts and ends in ${loopRule.names.ja}, but only one end is far enough from its central station. No article settles that case.`,
+      explanation,
+    );
+  }
   let billed: BillingLeg[] | null = [...route];
   if (originRule !== null) {
     billed = fromCentral(originRule, billed, distances);

@@ -1,5 +1,5 @@
 import type { LineClass } from '@senkiro/contracts';
-import { type BillingLeg, stationsOf } from './route.ts';
+import { type BillingLeg, operatingKmOf, stationsOf } from './route.ts';
 import { DESIGNATED_SECTION_STATIONS } from './station-tables.ts';
 import {
   type PlaceSet,
@@ -62,20 +62,33 @@ export function applyDesignatedSections(route: readonly BillingLeg[]): {
   const replaced: DesignatedSection[] = [];
   for (const section of DESIGNATED_SECTIONS) {
     const stations = stationsOf(billed);
-    const ends = section.ends.map((end) => stations.findIndex((id) => samePlace(id, end)));
-    const start = Math.min(...ends);
-    const stop = Math.max(...ends);
-    const inside = stations.slice(start + 1, stop);
-    const firstLeg = billed[start];
+    // A loop that starts at an end of the section reaches this station twice.
+    const visits = stations.flatMap((id, index) =>
+      section.ends.some((end) => samePlace(id, end)) ? [index] : [],
+    );
+    const stretches = visits.slice(1).map((stop, index) => ({ start: visits[index] ?? -1, stop }));
+    const isAlternative = ({ start, stop }: { start: number; stop: number }) => {
+      const inside = stations.slice(start + 1, stop);
+      return (
+        inside.length > 0 &&
+        inside.every((id) => section.alternative.has(id)) &&
+        billed.slice(start, stop).every(({ isShinkansen }) => !isShinkansen)
+      );
+    };
+    const stretch = stretches.find(isAlternative);
+    const firstLeg = billed[stretch?.start ?? -1];
     if (
-      start === -1 ||
+      stretch === undefined ||
       firstLeg === undefined ||
-      inside.length === 0 ||
-      !inside.every((id) => section.alternative.has(id)) ||
-      billed.slice(start, stop).some(({ isShinkansen }) => isShinkansen)
+      stretches.some(
+        (other) =>
+          other !== stretch &&
+          operatingKmOf(billed.slice(other.start, other.stop)) === section.operatingKm,
+      )
     ) {
       continue;
     }
+    const { start, stop } = stretch;
     const { operatingKm, fareKm, lineClass } = section;
     billed = [
       ...billed.slice(0, start),

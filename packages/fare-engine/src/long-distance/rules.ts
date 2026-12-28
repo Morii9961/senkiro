@@ -38,6 +38,13 @@ export const LONG_DISTANCE_SOURCES = {
     `${JR_WEST_RULES}/2026/covenant2-03.pdf`,
     '2026-10-01',
   ),
+  sales: source(
+    'jr-west-passenger-rules-2-2',
+    'JR西日本',
+    '旅客営業規則 第2編第2章 乗車券類の発売',
+    `${JR_WEST_RULES}/2026/covenant2-02.pdf`,
+    '2026-10-01',
+  ),
   validity: source(
     'jr-west-passenger-rules-2-4',
     'JR西日本',
@@ -203,6 +210,17 @@ export const LONG_DISTANCE_RULES = {
     articleRef: '旅客営業規則 第85条',
     summary:
       'Across JR companies the whole distance is priced at the Honshu rate, and the additions of JR Hokkaido, East, Shikoku and Kyushu are added for their own distance.',
+  },
+  studentDiscount: {
+    source: 'fares',
+    articleRef: '旅客営業規則 第28条・第74条の2・第92条',
+    summary:
+      'With a student certificate a ticket over more than 100 operating km costs 20% less; less than 10 yen is dropped. JR companies count as one, each ticket on its own.',
+  },
+  noDoubleDiscount: {
+    source: 'fares',
+    articleRef: '旅客営業規則 第76条',
+    summary: 'Only one discount can be claimed for one ticket.',
   },
   sectionSurcharge: {
     source: 'fares',
