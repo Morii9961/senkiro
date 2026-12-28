@@ -276,6 +276,22 @@ export function validatePrintedTicketFace(raw: unknown): PrintedTicketFace {
   return raw as unknown as PrintedTicketFace;
 }
 
+/**
+ * The stopover line as real tickets word it, `null` when the ticket prints none. Every zone on
+ * the reference tickets is 東京都区内; how a 東京山手線内 ticket words it is not known, so that
+ * line stays blank instead of borrowing 都区市内.
+ */
+export function stopoverLine(face: PrintedTicketFace): string | null {
+  const rule = face.stopover.value;
+  if (rule === 'void') {
+    return '下車前途無効';
+  }
+  const inYamanote = [face.origin, face.destination].some(({ value }) =>
+    value?.name.endsWith('山手線内'),
+  );
+  return rule === 'void-in-zone' && !inYamanote ? '券面表示の都区市内各駅下車前途無効' : null;
+}
+
 export interface PrintedFaceRow {
   readonly field: PrintedFaceField;
   readonly status: FaceFieldStatus;
@@ -288,6 +304,9 @@ export function describePrintedFace(face: PrintedTicketFace): readonly PrintedFa
   const fields = PRINTED_LAYOUT_FIELDS[face.layoutId][face.kind] ?? [];
   return fields.map((field) => {
     const { value, status, sourceRef } = face[field];
+    if (field === 'stopover' && value === 'void-in-zone' && stopoverLine(face) === null) {
+      return { field, status: 'missing', sourceRef, value: null };
+    }
     return { field, status, sourceRef, value: value === null ? null : plain(field, value) };
   });
 }

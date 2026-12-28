@@ -82,6 +82,7 @@ export const PRINTED_SAMPLES: Readonly<Record<PrintedSampleId, PrintedTicketFace
     origin: sample(TOKYO_WARDS),
     destination: sample(place('豊橋')),
     via: sample(['中央東', '川岸', '飯田線']),
+    shinkansenSection: sample(false),
     validFrom: sample('2027-04-14'),
     validTo: sample('2027-04-17'),
     stopover: sample('void-in-zone'),

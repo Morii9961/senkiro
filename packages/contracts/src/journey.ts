@@ -298,7 +298,8 @@ export interface PrintedTicketEndpoint {
 export const PRINTED_STOPOVER_RULES = ['allowed', 'void-in-zone', 'void'] as const;
 export type PrintedStopoverRule = (typeof PRINTED_STOPOVER_RULES)[number];
 
-export const PRINTED_DISCOUNTS = ['student'] as const;
+/** `none` = the rules say full fare; a discount nobody recorded is a `missing` field. */
+export const PRINTED_DISCOUNTS = ['none', 'student'] as const;
 export type PrintedDiscount = (typeof PRINTED_DISCOUNTS)[number];
 
 /** Row of solid blocks and dots under some titles. Its meaning is not verified. */

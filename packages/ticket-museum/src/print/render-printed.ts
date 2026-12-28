@@ -3,7 +3,6 @@ import {
   type PrintedTicketFace,
   type PrintedTicketLayoutId,
 } from '@senkiro/contracts';
-import { escapeXml } from '../guard.ts';
 import type { RenderedSvgArtifact } from '../render-ticket.ts';
 import { sealRenderedArtifact } from '../sealed-artifact.ts';
 import { decodeGlyphSet } from './glyphs.ts';
@@ -81,13 +80,17 @@ export async function renderPrintedTicketSvg(rawFace: unknown): Promise<Rendered
   const face = validatePrintedTicketFace(rawFace);
   const draw = await drawerOf(face.layoutId);
   const mark = LAYOUTS[face.layoutId].watermark;
-  const spoken = describePrintedFace(face)
+  const facts = describePrintedFace(face)
     .flatMap((row) => (row.value === null ? [] : [row.value]))
     .join(' ');
   // Two faces of one layout may share a page, and an SVG id is global there.
-  const uid = `${face.kind}-${[...spoken].reduce((hash, c) => (hash * 31 + (c.codePointAt(0) ?? 0)) >>> 0, 7).toString(36)}`;
+  const uid = `${face.kind}-${[...facts].reduce((hash, c) => (hash * 31 + (c.codePointAt(0) ?? 0)) >>> 0, 7).toString(36)}`;
   const { defs, ground, fields } = draw(face, uid);
+  // Read out what is printed, not the codes behind it; the labels are escaped already.
+  const spoken = [...fields.matchAll(/ data-print-field="[^"]*" aria-label="([^"]*)"/g)]
+    .map(([, label]) => label?.trim())
+    .join(' ');
   const { dotsWide: w, dotsHigh: h, width, height } = PRINTED_FACE_CANVAS;
-  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" width="${width}" height="${height}" role="img" aria-label="${escapeXml(`${COMMEMORATIVE_WATERMARK} — ${spoken}`)}" data-print-layout="${face.layoutId}" data-face-kind="${face.kind}"><defs><clipPath id="sk-edge-${uid}"><rect width="${w}" height="${h}" rx="5"/></clipPath>${defs}</defs><g clip-path="url(#sk-edge-${uid})">${ground}${fields}<text x="${mark.x}" y="${mark.y}" fill="${mark.ink}" font-family="'Noto Sans JP', 'Hiragino Sans', 'Yu Gothic', 'BIZ UDGothic', 'Noto Sans SC', sans-serif" font-size="${mark.size}" font-weight="700" textLength="${mark.width}" lengthAdjust="spacingAndGlyphs" dominant-baseline="central">${COMMEMORATIVE_WATERMARK}</text></g></svg>`;
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" width="${width}" height="${height}" role="img" aria-label="${COMMEMORATIVE_WATERMARK} — ${spoken}" data-print-layout="${face.layoutId}" data-face-kind="${face.kind}"><defs><clipPath id="sk-edge-${uid}"><rect width="${w}" height="${h}" rx="5"/></clipPath>${defs}</defs><g clip-path="url(#sk-edge-${uid})">${ground}${fields}<text x="${mark.x}" y="${mark.y}" fill="${mark.ink}" font-family="'Noto Sans JP', 'Hiragino Sans', 'Yu Gothic', 'BIZ UDGothic', 'Noto Sans SC', sans-serif" font-size="${mark.size}" font-weight="700" textLength="${mark.width}" lengthAdjust="spacingAndGlyphs" dominant-baseline="central">${COMMEMORATIVE_WATERMARK}</text></g></svg>`;
   return sealRenderedArtifact('ticket', { svg, width, height });
 }

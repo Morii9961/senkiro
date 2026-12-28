@@ -91,6 +91,34 @@ describe('P4-S12-B printed faces', () => {
     expect(rows.every((row) => row.value === null && row.status === 'missing')).toBe(true);
   });
 
+  it('leaves the stopover line blank where no real ticket shows its wording', async () => {
+    const base = PRINTED_SAMPLES['jr-long-distance'];
+    const origin = base.origin.value;
+    if (origin === null) {
+      throw new Error('the sample has an origin');
+    }
+    const face: PrintedTicketFace = {
+      ...base,
+      origin: { ...base.origin, value: { ...origin, name: '東京山手線内', areaMark: null } },
+    };
+    const { svg } = await renderPrintedTicketSvg(face);
+    expect(printedLabels(svg).has('stopover')).toBe(false);
+    expect(describePrintedFace(face).find(({ field }) => field === 'stopover')).toMatchObject({
+      status: 'missing',
+      value: null,
+    });
+  });
+
+  it('tells full fare apart from a discount nobody recorded', async () => {
+    const face: PrintedTicketFace = {
+      ...PRINTED_SAMPLES['jr-long-distance'],
+      discount: { value: 'none', status: 'product-rule', sourceRef: null },
+    };
+    const { svg } = await renderPrintedTicketSvg(face);
+    expect(printedLabels(svg).has('discount')).toBe(false);
+    expect(describePrintedFace(face).find(({ field }) => field === 'discount')?.value).toBe('none');
+  });
+
   it('refuses numbers and offices that could belong to a real ticket', () => {
     const issue = PRINTED_SAMPLES['jr-loop'].issues.value?.[0];
     for (const change of [
@@ -159,6 +187,13 @@ describe('P4-S12-B printed faces', () => {
       }),
     );
     expect(one?.some((id) => other?.includes(id))).toBe(false);
+  });
+
+  it.each(PRINTED_SAMPLE_IDS)('%s reads out the printed words, not internal codes', async (id) => {
+    const { svg } = await renderPrintedTicketSvg(PRINTED_SAMPLES[id]);
+    const spoken = /^<svg [^>]*aria-label="([^"]*)"/.exec(svg)?.[1] ?? '';
+    expect(spoken).toContain(PRINTED_SAMPLES[id].destination.value?.name);
+    expect(spoken).not.toMatch(/true|false|void|student|non-smoking|&amp;/);
   });
 
   it('marks every specimen value as invented', () => {

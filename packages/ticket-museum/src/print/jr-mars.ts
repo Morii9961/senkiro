@@ -6,6 +6,7 @@ import type {
 import { type Bitmap, type GlyphSet, reduce, stretch } from './glyphs.ts';
 import { marsGround } from './ground.ts';
 import { type CharStyle, dateParts, groupYen, padDay, recorded, Strip } from './press.ts';
+import { stopoverLine } from './printed-face.ts';
 
 /**
  * JR 85 mm ticket, measured on three real tickets straightened to 85 × 57.5 mm (P4-S12-B).
@@ -221,11 +222,10 @@ export function drawMarsFace(
         mixed(s, value, X0, 243 + DY);
       });
     }
-    const stopover = recorded(face.stopover);
-    if (stopover === 'void-in-zone' || stopover === 'void') {
-      const value = stopover === 'void' ? '下車前途無効' : '券面表示の都区市内各駅下車前途無効';
-      field('stopover', value, (s) => {
-        s.run(value, n(1), PITCH, 272 + DY, text);
+    const stopover = stopoverLine(face);
+    if (stopover !== null) {
+      field('stopover', stopover, (s) => {
+        s.run(stopover, n(1), PITCH, 272 + DY, text);
       });
     }
     amount(n(27), 243 + DY, 'right');
