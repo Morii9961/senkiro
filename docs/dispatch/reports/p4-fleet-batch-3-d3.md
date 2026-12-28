@@ -147,3 +147,106 @@
 
 - **未验证项**：浏览器实机加载、帧率、显存占用未运行验证；`5135M` 车内车端 LED 近景实拍及驾驶台实拍不可得，详见 `displays.json` `notPhotographed` 与 `spec.json` `estimated`。
 - **审片保留的视觉细项（非阻断）**：正交平视（`12`/`13`/`15`）车顶檐口 `7.1°` 上斜坡清漆反射导致梓紫偏浅薰衣草紫，斜视与前视（`01`/`02`/`04`/`05`/`11`/`14`/`17`）颜色饱满准确；并排拼图第 2 行实车参考 `car12_kuha352.jpg` 为对齐 `02-quarter.png` 朝向做了水平翻转；空调罩端头略圆钝且缺车顶高压走线；各车车底箱体共用同一排布。
+
+---
+
+## 6. 大阪地铁 400 系（`osaka-metro-400`）
+
+中央线 6 辆编组 `406-01`（`406-01` — `401-01` — `408-01` — `403-01` — `402-01` — `409-01`），标准轨 `1,435 mm`，**第三轨 750 V DC（无受电弓）**，全涂装双皮铝合金车体（`audit.steel: false`），4 号车 `408-01` 配 18 席左右反向 1+1 固定单人横排席。严禁并已核查无 Osaka Metro 螺旋「M」社章、2025 万博头标及任何商业广告。
+
+- Status: `READY_FOR_MERGE`
+- 分支：`gm/p4-d3-osaka-metro-400`（合并 `integration/phase-4-gemini` `a6b560a6`）
+- 封包源提交 SHA（`builtFrom.commit`）：`071d60c114f27779330770f16595cf9ca74c45d2`
+- 版本号：原包 `p4-fleet/osaka-metro-400` **`2026.12.27-1`**；分级包 `p4-fleet-lod/osaka-metro-400` **`2026.12.27-3`**（`sourceVersion: '2026.12.27-1'`；因 `tools/fleet-lod/build.ts` 禁止覆盖已完成目录，`-1`/`-2` 为合并集电靴贴花 UV 修复前草稿，终版清单指向 `-3`）
+- 写区：`packages/rail-3d-assets/blender-src/p4-fleet/osaka-metro-400/**`、`packages/rail-3d-assets/src/manifests/p4-fleet-d3.ts`（在 `// new series go above` 上方纯追加 +390 行）、`packages/rail-3d-assets/src/manifests/p4-fleet-lod.ts`（自动纯追加 +180 行）、`docs/dispatch/reports/p4-fleet-batch-3-d3.md`（纯追加本章节）
+
+### 6.1 车型、文件与分级（LOD）映射
+
+| 文件 | 编组代表车号 | 车位 | 车长 / 连结长 (m) | 门色 / 集电靴 | 原包 `near`（`2026.12.27-1`） | 中景 `mid`（`2026.12.27-3`） | 远景 `far`（`2026.12.27-3`） |
+| --- | --- | --- | ---: | --- | --- | --- | --- |
+| `lead.glb` | `406-01` | 6 | `18.2000 / 18.90` | 蓝-绿-绿-绿 / 有靴（`409-01` 旋转 180° 复用） | 185,666 tri / 2,547,668 B | 30,565 tri / 717,576 B | 14,533 tri / 233,576 B |
+| `mid-shoe.glb` | `401-01` | 5 | `18.0000 / 18.70` | 蓝-绿-绿-蓝 / 有靴（代表 `401`/`403`） | 193,506 tri / 2,551,960 B | 30,485 tri / 522,888 B | 14,311 tri / 177,436 B |
+| `cross.glb` | `408-01` | 4 | `18.0000 / 18.70` | 蓝-灰-灰-蓝 / 无靴（18 席 1+1 横排） | 191,570 tri / 2,087,960 B | 30,834 tri / 618,436 B | 14,204 tri / 171,704 B |
+| `mid.glb` | `402-01` | 2 | `18.0000 / 18.70` | 蓝-绿-绿-蓝 / 无靴 | 188,362 tri / 1,739,536 B | 29,919 tri / 513,876 B | 13,989 tri / 169,384 B |
+
+- 门彩带节点命名为 `om400_side_trim`，自动命中 `tools/fleet-lod/rules.ts` 的 `SKIN` 保护（未改 `rules.ts`）。
+- 集电靴梁（含棕色绝缘梁、SF 接线盒、警示贴与靴头）直接合并进 `bogie_rear`/`bogie_front` 并确保父网格存在同名 UV 层，既随转向架过弯转向，又在 `far` LOD 下保持转向架子树与原包一致且 `mat_v3_decals` 无重复槽。
+
+### 6.2 尺寸与实拍解算（未进 Git）
+
+参考资料均存放于仓外 `E:\Workteree\SENKIRO-evidence\2026-12-27\p4-fleet-osaka-metro-400\ref\`（Wikimedia Commons CC0/CC BY-SA 实拍、`naniwa-subway.net` 转向架照及日本铝业协会官方 PDF `al_20_02.pdf` 内嵌 `406-01` 正交侧视图 `img_89_81kb.jpg`，2400×534 px，比例尺 `124.34 px/m`）。
+
+| 项目 | 公开值 | 实测 / 解算 | 依据 |
+| --- | --- | --- | --- |
+| 车体长（先头 / 中间） | `18.200 / 18.000 m` | `audit.py` 实测：`lead 18.1998 m`，`mid-shoe`/`cross`/`mid` `18.0000 m` | 日文维基 / `al_20_02.pdf` p.18 |
+| 车体宽 / 地板高 / 车顶高 | `2.800 / 1.150 / 3.735 m` | `audit.py` 实测：`lead 2.8001 m`，其余 3 车 `2.7999 m`（`body.inset=0.0709` 抵消 `eaveSkin` 单侧 `+0.0014`） | 同上 |
+| 轨距 / 轴距 / 轮径 | `1.435 m` / `null` / `null` | `WS-400`（`SS-191M/T`），轴距 `2.10 m`、轮径 `0.86 m`、`flange: 0.027`，中心 `lead [-6.23, +6.13]` / `mid ±6.15` | `al_20_02.pdf` p.18 缩放估算（±0.03 m） |
+| 客门节距 / 门宽 / 彩带 | — | 节距 `4.41 m`、净开 `1.30 m`（门扇 `0.65 m`）、彩带 `1.43 m`；`lead` 门心 `[-6.715, -2.305, +2.105, +6.515]`，`mid` `[±6.615, ±2.205]` | `al_20_02.pdf` p.18（161 px / 124.34 px/m） |
+| 屋肩斜坡彩带绕折 | — | 按 `cross.glb` 实测 `kit.inset(0.0709)` 后 `y=3.63` 处真实 `z=1.1156`（非未修正的 `1.058`）建 7 点外偏曲线包覆至 `z=0.846` | `cross.glb` 顶点实测 + `front_406-18f.jpg` |
+| 侧窗 / 端窄窗 / 裙底 | — | 主窗 `1.40 × 0.76 m`（`y=2.12–2.88`），端窄窗 `0.44 × 0.76 m`（`±8.18 m`），裙底 `0.925 m`，设备围板 `[-4.32, 4.32]`（`y=0.45–0.925`） | `al_20_02.pdf` p.18 |
+| 侧面 LED 点阵与比例 | `160 × 32` | FFT 点距 `9.33 × 9.32 px`；有效屏面 `0.80 × 0.16 m`（`5.000:1`，方点误差 `0.0%`）；前 LED `96 × 32`（`0.52 × 0.173 m`） | `led_side_402-07.jpg` / `mothji52` |
+| 4 号车 1+1 独立横排 | 18 席 | 左（`-Z`）朝 `-X` コスモスクエア、右（`+Z`）朝 `+X` 長田；布面圆润靠背/坐垫、C 形暗色回旋扶手、细孔底座（`pedestal_vent.png`）、透明玻璃隔板（`alpha: 0.18`） | `al_20_02.pdf` p.25 / `inside_cross_408-07.jpg` |
+
+### 6.3 涂装清漆与材质合规
+
+- 全部 4 节车 `audit.steel: false`，GLB 与 LOD 中**零 `brushed`、零 `dull`**。
+- 涂装清漆（直接读自打包后 GLB `KHR_materials_clearcoat`）：
+  - `silver_body` `#b8bdc4` / `silver_roof` `#c4c8ce`：`clearcoat: 0.86`, `clearcoatRoughness: 0.08`
+  - `door_green` `#009358` / `door_blue` `#1a46b8`：`clearcoat: 0.92`, `clearcoatRoughness: 0.06`
+  - `door_grey` `#6e7378`：`clearcoat: 0.88`, `clearcoatRoughness: 0.07`
+  - `mask_black` `#0c0e11`：`clearcoat: 0.96`, `clearcoatRoughness: 0.05`
+  - `deflector_white` `#d6dade`：`clearcoat: 0.90`, `clearcoatRoughness: 0.06`
+- `bezel_green` 发光八角绿框终版调为 `#00a832`（`roughness: 0.6`, `emission: 1.15`），避免 AgX 高发光去饱和泛白成薄荷绿。
+- LOD 白名单信号材质：`lead.glb` 命中 **5** 个（`decals`、`head`、`tail`、`front_dest`、`side_led`）；`mid-shoe`/`cross`/`mid` 各命中 **2** 个（`decals`、`side_led`）。
+
+### 6.4 方向幕（`displays.json`）
+
+- `series` = `"osaka-metro-400"`（与目录名一致）。
+- 唯一真实车次：平日 **普通 学研奈良登美ヶ丘ゆき**（本町 `C16` `12:09` 发 → 次站 堺筋本町 `C17` `12:10` → 终点 学研奈良登美ヶ丘 `C30`）；`train.number = null`。
+- `frontDest`（`96 × 32`）与 `sideLed`（`160 × 32`）默认帧均为 `gakken-jp`，双门上 LCD（`lcd_left` / `lcd_right`）默认帧与本町→堺筋本町→学研奈良登美ヶ丘一致。
+- 已入 `notPhotographed`：轮播顺序与停留秒数、门上左侧 LCD 韩语帧、专门实拍的 `学研奈良登美ヶ丘 / C30` 外显帧、驾驶室后隔墙与座椅实拍。
+
+### 6.5 终版 40 samples 审片与三栏对照核对（全部 16 张 + 5 组拼图）
+
+经多轮迭代（r2/r3 驳回重做八角前脸 → r4 定位屋肩 `inset` 埋没、灯舱外悬、导流翼悬空、绿框泛白、集电靴 LOD 报错 → r5 与终版微调），终版 16 张全尺寸 40-sample 审片图与 5 组并排拼图全数通过（`01`/`02`/`03`/`04`/`05`/`10` 及拼图经主会话亲眼复核，其余 10 张经只读 `flash` 子代理逐张核查通过）：
+
+| 检查项 | 实拍 | 模型 | 结论 |
+| --- | --- | --- | --- |
+| 正面八角轮廓与翠绿框（`01`/`04`） | 圆角拱顶八角前脸，紧贴饱和翠绿光环 | 拱顶弧线、圆角八角、宽斜切面与翠绿光环（`#00a832`）高度一致，无黑沟、无万博头标 | 通过 |
+| 四角灯舱与尾灯（`04`/`05`） | 45° 斜角内嵌椭圆/跑道槽：外 4+3 白 LED + 内 4 红/暗光学 | 跑道灯槽完全嵌合银色斜角无悬空；`04` 前亮 4+3 白灯，`05` 尾灯 4 红亮 / 7 白灭准确 | 通过 |
+| 导流翼、车钩与角窗（`02`/`05`） | 白色导流翼贴合下部斜角，金属灰密着车钩，下部通透 | `deflector_white` 顶边嵌入斜角下沿无悬空/平阶；角窗贴合收锥；双软管与斜撑杆干净 | 通过（右翼外斜折痕较实拍略显方厚，非阻断） |
+| 侧面彩带屋肩绕折与车号（`03`/`13`/`14`/`16`） | 绿/蓝/灰门带越过 45° 屋肩包覆至车顶边缘，无社章 | 全车门带沿实测 7 点曲线无缝包覆屋肩无漏银；4 号车灰门顶干净无绿边；紧凑车号清晰避开端窗 | 通过 |
+| 车顶与第三轨集电靴（`06`/`07`/`14`） | 双组百叶空调，无受电弓，棕色绝缘集电靴梁与 SF 盒 | 双 3 风扇空调与低矮天线平贴无受电弓；并入 `bogie` 的棕梁、黄 `!` 盒、线管与靴头完好 | 通过（靴座无印 `TOSHIBA` 小字贴花，非阻断） |
+| 驾驶室与客室（`08`/`09`/`10`） | 亮屏玻璃驾驶室；绿长椅与黑白格地板；4 号 1+1 横排 | 双 MFD 与右上 Toughpad 锐利正向；长椅/横排席、C 形扶手、细孔底座与透明隔板贴合实拍 | 通过 |
+| 门扇滑动、LED 与编组（`11`/`12`/`15`） | 图标随门扇滑入；160×32 绿框 `C30`；紧凑连结 | D1/D4 图标随门滑移不叠柱；`12-side-led.png` 方点锐利；4 车间距均匀、零商标 | 通过 |
+
+### 6.6 仓外产出与代表图路径
+
+- 原始 GLB 包（4 节 + `pack-index.json`）：`E:\Workteree\SENKIRO-packs\p4-fleet\osaka-metro-400\2026.12.27-1\`
+- 分级 LOD 包（8 个 `.mid`/`.far.glb` + `pack-index.json`）：`E:\Workteree\SENKIRO-packs\p4-fleet-lod\osaka-metro-400\2026.12.27-3\`
+- 40 samples 全尺寸审片图目录（16 张）：`E:\Workteree\SENKIRO-evidence\2026-12-27\p4-fleet-osaka-metro-400\plates\`
+- **强制 5 组实拍对比并排拼图**：`E:\Workteree\SENKIRO-evidence\2026-12-27\p4-fleet-osaka-metro-400\osaka-metro-400-side-by-side.jpg`
+- 代表审片图（4 张）：
+  - `E:\Workteree\SENKIRO-evidence\2026-12-27\p4-fleet-osaka-metro-400\plates\01-front.png`
+  - `E:\Workteree\SENKIRO-evidence\2026-12-27\p4-fleet-osaka-metro-400\plates\05-rear-lamps.png`
+  - `E:\Workteree\SENKIRO-evidence\2026-12-27\p4-fleet-osaka-metro-400\plates\10-saloon-cross.png`
+  - `E:\Workteree\SENKIRO-evidence\2026-12-27\p4-fleet-osaka-metro-400\plates\16-cross-door-detail.png`
+
+### 6.7 验收命令与真实退出码
+
+| 命令 | 退出码 | 结果摘要 |
+| --- | ---: | --- |
+| `common/build.py --series osaka-metro-400`（全部 4 节） | `0` | 4 节均写出（`071d60c1` 终版源码） |
+| `common/audit.py --series osaka-metro-400`（全部 4 节） | `0` | `lead`：`2.8001 / 18.1998`；`mid-shoe`/`cross`/`mid`：`2.7999 / 18.0000`；门扫掠、净空、轮缘 `0.027` 与 `steel: false` 全过 |
+| `common/pack.py --series osaka-metro-400 --version 2026.12.27-1 --commit 071d60c114f27779330770f16595cf9ca74c45d2` | `0` | 写入 `p4-fleet/osaka-metro-400/2026.12.27-1/` 并纯追加 `p4-fleet-d3.ts` |
+| `node tools/fleet-lod/build.ts --series osaka-metro-400 --version 2026.12.27-3 --jobs 2` | `0` | 写入 `p4-fleet-lod/osaka-metro-400/2026.12.27-3/`（8 个 GLB）并纯追加 `p4-fleet-lod.ts` |
+| Khronos `gltf-validator@2.0.0-dev.3.10`（4 个原包 GLB + 8 个 LOD GLB） | `0` | `TOTAL_CHECKED 12 BAD 0`：全部 12 个 `.glb` 均为 **`0 err / 0 warn / 0 hint`**、零 `brushed`/`dull`、白名单信号材质 `lead` 5 / 其余 2 |
+| `common/review.py --series osaka-metro-400 --samples 40 --scale 1`（16 张全量）+ `make_side_by_side.ps1` | `0` | GPU OptiX 1m40s 完工并自动释锁，输出 16 张终审图与 5 组拼图（1,115,974 B） |
+| `npx vitest run`（`packages/rail-3d-assets`，`SENKIRO_PACKS_DIR=E:\Workteree\SENKIRO-packs`） | `0` | **14/14 文件、441/441 用例通过、0 跳过**（`p4-fleet-spec` 58/58、`p4-fleet-glb` 97/97、`p4-fleet-lod` 162/162） |
+| `pnpm check`（`biome check --error-on-warnings . && turbo run typecheck`） | `0` | 1,691 文件 0 错 0 警，28/28 包 typecheck 通过 |
+| `pnpm build`（更新 manifest 后实跑） | `0` | 28/28 包构建通过 |
+
+### 6.8 已知非阻断细项与未验证项
+
+- **未验证项**：浏览器实机加载、帧率、显存占用未运行验证；`学研奈良登美ヶ丘 / C30` 外显实拍特写及驾驶室后隔墙实拍不可得，详见 `displays.json` `notPhotographed`。
+- **非阻断细项**：`lead.glb` / `mid-shoe.glb` 因给 `bogie_rear`/`bogie_front` 创建同名 UV 层以承载集电靴 `HV` 贴花，体积较合并前增加约 0.65 MB（仍在 2.55 MB 合理范围，远低于 `e353` 3.14 MB）；`05-rear-lamps.png` 右侧白色导流翼上斜折角略厚；集电靴座未印 `TOSHIBA` 小字贴花；仓外遗留草稿目录 `p4-fleet-lod\osaka-metro-400\2026.12.27-1` 与 `2026.12.27-2` 未引用（清单指向终版 `2026.12.27-3`）。
