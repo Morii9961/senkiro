@@ -204,8 +204,8 @@ export function drawOdakyuFace(
 
   const ground = `sk-wave-${uid}`;
   return {
-    defs: waveGround(ground, '#d99a9c', '#d5ead2'),
-    ground: `<rect width="680" height="460" fill="#f3efe6"/><rect width="680" height="460" fill="url(#${ground})"/>`,
+    defs: waveGround(ground, '#d99a9c', '#d2e8cf'),
+    ground: `<rect width="680" height="460" fill="#e7f1e3"/><rect width="680" height="460" fill="url(#${ground})"/>`,
     fields: `<g transform="scale(1 ${FLAT})">${out.join('')}</g>${museumMark(mark, MUSEUM_MARK)}`,
   };
 }

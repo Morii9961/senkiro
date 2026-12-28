@@ -124,8 +124,8 @@ export function drawHakoneFace(face: PrintedTicketFace, glyphs: SquareGlyphs, ui
 
   const ground = `sk-wave-${uid}`;
   return {
-    defs: waveGround(ground, '#dd8f98', '#d5ead2'),
-    ground: `<rect width="680" height="460" fill="#f1efe2"/><rect width="680" height="460" fill="url(#${ground})"/>`,
+    defs: waveGround(ground, '#dd8f98', '#d2e8cf'),
+    ground: `<rect width="680" height="460" fill="#e7f1e3"/><rect width="680" height="460" fill="url(#${ground})"/>`,
     fields: out.join('') + museumMark(mark, MUSEUM_MARK),
   };
 }
