@@ -1,25 +1,25 @@
 # Phase 4 · 三主控并行规则
 
-2026-12-26 起，Claude、Gemini、Codex 三个主控同时推进 Phase 4。本文定分工、写区、分支与汇合办法；[Phase 4 README](../README.md) §3、§4、§7 的共同规则照旧有效，与本文冲突时以本文为准。
+2026-12-28 起，**总控由 Codex 担任**，Claude 与 Gemini 按派单施工（Morii）。本文定分工、写区、分支与汇合办法；[Phase 4 README](../README.md) §3、§4、§7 的共同规则照旧有效，与本文冲突时以本文为准。下文写「Claude 主控」「总汇合」的地方，自交接起都指 Codex 总控；交接的分界点见[交接说明](../COORD-HANDOFF-CODEX.md) §1。
 
 ## 1. 分工
 
 | 主控 | 负责 | 单号 | 集成分支与工作树 |
 |---|---|---|---|
-| **Claude**（P4-Coord，总汇合） | 六城实景接线、225 系与 E259、E233-3000、全景车头、N700S、全环城市编译、时刻表、站内寻路、神户与函馆、网页端（含车型图鉴）、修补、总集成线、看板与指令盘、Phase 4 收官 | `P4-FIX1`、`P4-S6-B`、`P4-S5-C3`、`P4-S5-F`、`P4-S5-H`、`P4-S8`、`P4-S5-E2`、`P4-S5-C2`、`P4-S6-I`、`P4-S9`、`P4-S11`、`P4-S6-H`、`P4-EXIT` | `integration/phase-4`<br>`E:\SENKIRO\worktrees\integration-phase-4` |
-| **Gemini**（P4-GM-Coord） | 16 款车批产，其余 21 款席位图 | `P4-S5-D1`、`P4-S5-D2`、`P4-S5-D3`、`P4-S5-G` | `integration/phase-4-gemini`<br>`E:\SENKIRO\worktrees\integration-phase-4-gemini` |
-| **Codex**（GPT-6.3 Astra，不设主控）<br>**只做单线程长任务，一次一单**（Morii，2026-12-27） | E5/H5 | `P4-S5-E1` | `cx/p4-e5-h5`，直接推送这条分支，由 Claude 主控复核汇合<br>`E:\Workteree\SENKIRO\cx-e5-h5` |
+| **Codex**（P4-Coord，全权总控）<br>**同一时刻只有一个线程在干活** | 规划、派单、复核、合并、登记、推送；N700S、大阪与山手线全环、横滨水面、时刻表进网页、实景接车、E5/H5、神户与函馆 | `P4-S5-C2`、`P4-S6-I`、`P4-S13`、`P4-S14`、`P4-S15`、`P4-S5-E1`、`P4-S6-H`、`P4-EXIT`，`P4-S12` 的规则部分 | `integration/phase-4`<br>`E:\SENKIRO\worktrees\integration-phase-4` |
+| **Claude**（施工） | 车型图鉴、近铁 80000、小田急 70000，车票版式 | `P4-S8`、`P4-S5-E2`，`P4-S12` 的版式部分 | `claude/p4-<短名>`，推送后由总控合并 |
+| **Gemini**（P4-GM-Coord） | 16 款车批产；先返修 E353、Y500、阪神 1000 | `P4-S5-D1`、`P4-S5-D2`、`P4-S5-D3`、`P4-S5-G` | `integration/phase-4-gemini`<br>`E:\SENKIRO\worktrees\integration-phase-4-gemini` |
 
 车系归属，一款车只属于一条线：
 
 | 线 | 车系 |
 |---|---|
-| Claude | 225 系 100 番台、E259；近铁 80000、小田急 70000；N700S（2026-12-27 从 Codex 转来） |
+| Claude | 225 系 100 番台、E259、E233-0 与 E233-3000（已收工）；近铁 80000、小田急 70000 |
 | Gemini D1 | 323、Y500、315、东京地铁 17000、18000、东急 2020 |
 | Claude S5-H | E233-3000（2026-12-26 18:25 从 D1 转来） |
 | Gemini D2 | 阪急 2300（含 9300 的 PRiVACE 车 2359）、京阪 8000、阪神 1000、281、名铁 2000 |
 | Gemini D3 | E353、大阪地铁 400、丸之内 2000、733-3000、函馆 9600 |
-| Codex | E5/H5（2026-12-27 21:20 转回）；E235-1000 的转向架与车底设备已收工 |
+| Codex | N700S（2026-12-28 转回）、E5/H5；E235-1000 的转向架与车底设备已收工 |
 
 ## 2. 每个主控都全权自托管
 
@@ -52,7 +52,7 @@
 | `apps/web/src/assets/fonts/**` | Claude。别的线缺字写进 `STATUS.md`，汇合时统一生成 |
 | `packages/rail-3d-assets/tools/fleet-lod/**`、`src/manifests/p4-fleet-lod.ts` | Claude 的 `P4-S5-F` |
 | `docs/dispatch/phase-4/lanes/<本线>/STATUS.md`、本线各单的报告与派单书 | 本线主控与施工会话 |
-| Phase 4 的 `README.md`、`board.json`、`BOARD.md`、`lanes/README.md`、`lanes/*/INBOX.md`、指令盘 | 只有 Claude |
+| Phase 4 的 `README.md`、`board.json`、`BOARD.md`、`ROADMAP.md`、`lanes/README.md`、`lanes/*/INBOX.md`、指令盘 | 只有总控 |
 | `pnpm-lock.yaml`、根目录配置、`v3-*`、`docs/dispatch/phase-3.5/**` | 谁都不改；确有需要写进 `STATUS.md` 的「请求」。`P4-S5-F` 获准加派单书列出的三个依赖并更新锁文件 |
 
 `p4-fleet/` 下的每个车系目录，提交时必须带完整的 `spec.json`，否则遍历目录的测试会失败。
@@ -104,9 +104,9 @@
 
    | 主控 | 用 Blender | 不用 Blender |
    |---|---|---|
-   | Claude | S5-H、E2、C2 | S6-B、S8、S9、S6-I → S6-H → EXIT |
+   | Claude | E2 | S8 |
    | Gemini | D1、D2、D3 | S5-G |
-   | Codex（单线程） | E1 | — |
+   | Codex（单线程，两边轮着来） | C2、E1 | S6-I、S12、S13、S14 |
 
 2. **额度窗口用尽不等于收工**。5 小时窗口用到约 90% 时，让各会话提交并写好 `STATUS.md`；窗口一重置就在原会话续工，不等第二天。应用有定时或自动化工具的，给自己排一次续工；没有的，在 `STATUS.md` 第一行写明几点重置，由 Morii 叫一声。
 3. **省额度**：主控用中档推理，施工会话只在自由曲面和难算法上用最高档。同时开的会话数按剩余额度定。
