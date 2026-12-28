@@ -547,7 +547,7 @@ function areaMark(s: Strip, char: string, x: number, y: number, station: CharSty
   }
   // A black plate with the character cut out of it. The character's own frame reaches the
   // edge, so the plate shows as a black border, a white frame and a black core.
-  const inner = reduce(trim(glyph), w - 6, h - 6, 0.26);
+  const inner = reduce(trim(glyph), w - 6, h - 6, 0.1);
   const dots = new Uint8Array(w * h);
   for (let ty = 0; ty < h; ty += 1) {
     for (let tx = 0; tx < w; tx += 1) {
