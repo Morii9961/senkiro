@@ -1,8 +1,4 @@
-import {
-  COMMEMORATIVE_WATERMARK,
-  ContractViolationError,
-  type PrintedTicketFace,
-} from '@senkiro/contracts';
+import { ContractViolationError, type PrintedTicketFace } from '@senkiro/contracts';
 import { describe, expect, it } from 'vitest';
 import {
   createSvgBlob,
@@ -17,8 +13,35 @@ import {
 } from '../src/index.ts';
 
 const BLANK = { value: null, status: 'missing', sourceRef: null } as const;
-const MARK =
-  /<text x="(\d+)" y="([\d.]+)"[^>]*font-size="(\d+)"[^>]*textLength="(\d+)"[^>]*>SAMPLE · 記念用 · 乗車不可<\/text><\/g><\/svg>$/;
+/** The dots of `SENKIRO記念館`: left, top, right and bottom edge, or `null` when not drawn. */
+function markBox(svg: string): readonly [number, number, number, number] | null {
+  const path =
+    /<g data-museum-mark="SENKIRO記念館" aria-label="SENKIRO記念館[^"]*"><path d="([^"]+)"/;
+  const dots = [...(path.exec(svg)?.[1] ?? '').matchAll(/M(-?\d+) (-?\d+)h(\d+)/g)].map(
+    ([, x, y, w]) => [Number(x), Number(y), Number(x) + Number(w)] as const,
+  );
+  return dots.length === 0
+    ? null
+    : [
+        Math.min(...dots.map(([x]) => x)),
+        Math.min(...dots.map(([, y]) => y)),
+        Math.max(...dots.map(([, , end]) => end)),
+        Math.max(...dots.map(([, y]) => y)),
+      ];
+}
+
+/** Drawn, inside the ticket, and about as large as the small print around it. */
+function expectMark(svg: string, label = ''): void {
+  const box = markBox(svg);
+  expect(box, label).not.toBeNull();
+  const [left = 0, top = 0, right = 0, bottom = 0] = box ?? [];
+  expect(left, label).toBeGreaterThan(20);
+  expect(right, label).toBeLessThan(PRINTED_FACE_CANVAS.dotsWide - 20);
+  expect(bottom, label).toBeLessThan(PRINTED_FACE_CANVAS.dotsHigh - 10);
+  expect(right - left, label).toBeGreaterThan(120);
+  expect(bottom - top, label).toBeGreaterThan(15);
+  expect(inspectRenderedSvgSafety(svg).ok, label).toBe(true);
+}
 
 function printedLabels(svg: string): ReadonlyMap<string, string> {
   return new Map(
@@ -38,7 +61,7 @@ function fact(value: unknown) {
 }
 
 describe('P4-S12-B printed faces', () => {
-  it.each(PRINTED_SAMPLE_IDS)('draws %s safely, watermarked and ready for export', async (id) => {
+  it.each(PRINTED_SAMPLE_IDS)('draws %s safely, marked and ready for export', async (id) => {
     const artifact = await renderPrintedTicketSvg(PRINTED_SAMPLES[id]);
     const { svg } = artifact;
     expect([artifact.width, artifact.height]).toEqual([
@@ -46,13 +69,8 @@ describe('P4-S12-B printed faces', () => {
       PRINTED_FACE_CANVAS.height,
     ]);
     expect(inspectRenderedSvgSafety(svg)).toMatchObject({ ok: true });
-    // The watermark is the last thing drawn, so nothing can cover it, and it is large and inside.
-    const mark = MARK.exec(svg);
-    expect(mark).not.toBeNull();
-    const [x = 0, y = 0, size = 0, width = 0] = (mark ?? []).slice(1).map(Number);
-    expect(size).toBeGreaterThanOrEqual(24);
-    expect(x + width).toBeLessThanOrEqual(PRINTED_FACE_CANVAS.dotsWide);
-    expect(y + size / 2).toBeLessThanOrEqual(PRINTED_FACE_CANVAS.dotsHigh);
+    expectMark(svg);
+    expect(svg).not.toMatch(/SAMPLE|乗車不可/);
     expect(svg).not.toMatch(/<image|<script|<foreignObject|NaN|undefined/);
     // Every character of the four specimens has a dot-matrix glyph.
     expect(svg).not.toContain('text-anchor="middle"');
@@ -85,10 +103,17 @@ describe('P4-S12-B printed faces', () => {
     const { svg } = await renderPrintedTicketSvg(empty);
     expect([...printedLabels(svg).keys()]).toEqual(['title']);
     expect(svg).not.toMatch(/有効|無効|前途/);
-    expect(svg).toContain(COMMEMORATIVE_WATERMARK);
+    expectMark(svg);
     const rows = describePrintedFace(validatePrintedTicketFace(empty));
     expect(rows.length).toBeGreaterThan(8);
     expect(rows.every((row) => row.value === null && row.status === 'missing')).toBe(true);
+  });
+
+  it.each(PRINTED_SAMPLE_IDS)('names the museum on %s whichever fact is missing', async (id) => {
+    for (const key of PRINTED_FACE_FIELDS) {
+      const { svg } = await renderPrintedTicketSvg(edited(id, { [key]: BLANK }));
+      expectMark(svg, `${id} without ${key}`);
+    }
   });
 
   it('leaves the stopover line blank where no real ticket shows its wording', async () => {
@@ -125,6 +150,7 @@ describe('P4-S12-B printed faces', () => {
       { serial: '12345-01' },
       { serial: '00000' },
       { office: '新宿駅SK0' },
+      { office: '記念館' },
       { machineCode: '(2-キ)' },
       { controlCode: 'C55' },
     ]) {

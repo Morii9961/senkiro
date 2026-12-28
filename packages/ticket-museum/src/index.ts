@@ -73,6 +73,7 @@ export {
 export {
   escapeXml,
   inspectRenderedSvgSafety,
+  MUSEUM_MARK,
   type RenderedSvgSafetyReport,
   type TicketRenderOptions,
   type TicketRenderTheme,

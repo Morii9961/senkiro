@@ -1,7 +1,8 @@
 import type { PrintedTicketEndpoint, PrintedTicketFace } from '@senkiro/contracts';
-import { type Bitmap, type GlyphSet, reduce } from './glyphs.ts';
+import { MUSEUM_MARK } from '../guard.ts';
+import { type Bitmap, type GlyphSet, reduce, stretch } from './glyphs.ts';
 import { waveGround } from './ground.ts';
-import { type CharStyle, dateParts, recorded, Strip } from './press.ts';
+import { type CharStyle, dateParts, groupYen, museumMark, recorded, Strip } from './press.ts';
 
 /** The two middle sizes hold only common characters; others are reduced from the station size. */
 function withFallback(set: GlyphSet, larger: GlyphSet): GlyphSet {
@@ -19,9 +20,10 @@ function withFallback(set: GlyphSet, larger: GlyphSet): GlyphSet {
 }
 
 /**
- * Odakyu limited express ticket, measured on one real ticket (P4-S12-B). Only its upper
- * 40 mm is visible on the photograph, so nothing is printed below that line except the
- * SENKIRO watermark.
+ * Odakyu limited express ticket (P4-S12-B). The rows down to the train name are measured on
+ * Morii's 2026 ticket; charge, date of issue and office below them, which another ticket
+ * covers there, on a 2007 ticket (Wikimedia Commons, `Private railway Limited express
+ * tickets.jpg`, public domain). Its type is wider than high.
  */
 export interface SquareGlyphs {
   readonly station: GlyphSet;
@@ -36,6 +38,9 @@ export interface SquareGlyphs {
 
 const INK = '#2b2a28';
 const LATIN_PITCH = 15.8;
+/** Rows are laid out with square characters and printed this much lower. */
+const FLAT = 0.88;
+const LOWER = 434 / FLAT;
 
 export function drawOdakyuFace(
   face: PrintedTicketFace,
@@ -67,8 +72,19 @@ export function drawOdakyuFace(
   }
   const issue = recorded(face.issues)?.[0] ?? null;
   if (issue !== null) {
-    field('issue', issue.serial, (s) => {
+    const label = [issue.serial, issue.issuedOn, issue.machineCode].filter((v) => v !== null);
+    field('issue', label.join(' '), (s) => {
       s.run(issue.serial, 640 - issue.serial.length * 14.6, 14.6, 50, { set: glyphs.serial });
+      if (issue.issuedOn !== null) {
+        const { y, m, d } = dateParts(issue.issuedOn);
+        const two = (value: number) => (value < 10 ? `-${value}` : String(value));
+        s.run(`${y}.${two(m)}.${two(d)}`, 412, 16.6, LOWER - 34, { set: glyphs.digit });
+      }
+      if (issue.machineCode !== null) {
+        s.run(issue.machineCode, 640 - issue.machineCode.length * 12, 12, LOWER - 34, {
+          set: glyphs.serial,
+        });
+      }
     });
   }
   field('title', '特別急行券 Ltd. Express Ticket', (s) => {
@@ -190,12 +206,32 @@ export function drawOdakyuFace(
     });
   }
 
+  const charge = recorded(face.amountYen);
+  if (charge !== null) {
+    const value = groupYen(charge);
+    field('amount', `特急料金 ${value}円`, (s) => {
+      s.run('特急料金', 30, 31, LOWER, medium);
+      const large: CharStyle = { set: glyphs.digit, shape: (b) => stretch(b, 28, 37) };
+      s.run(value, 302 - value.length * 21, 21, LOWER, large);
+      s.char('円', 302, 32, LOWER, medium);
+    });
+  }
+
+  // Bottom right, where the real ticket names the station that sold it.
+  const mark = new Strip(INK);
+  const flat = (style: CharStyle): CharStyle => ({
+    ...style,
+    shape: (b) => stretch(b, b.width, Math.round(b.height * FLAT)),
+  });
+  const letters = MUSEUM_MARK.replace(/[^A-Z]/g, '');
+  const markX = 640 - (MUSEUM_MARK.length - letters.length) * 22.2;
+  mark.run(letters, markX - letters.length * 15, 15, 432, flat(latin));
+  mark.run(MUSEUM_MARK.slice(letters.length), markX, 22.2, 433, flat(company));
+
   const ground = `sk-wave-${uid}`;
   return {
     defs: waveGround(ground, '#d99a9c', '#d5ead2'),
     ground: `<rect width="680" height="460" fill="#f3efe6"/><rect width="680" height="460" fill="url(#${ground})"/>`,
-    fields: out.join(''),
+    fields: `<g transform="scale(1 ${FLAT})">${out.join('')}</g>${museumMark(mark, MUSEUM_MARK)}`,
   };
 }
-
-export const ODAKYU_WATERMARK = { x: 60, y: 392, size: 38, width: 560, ink: '#7d2f34' } as const;

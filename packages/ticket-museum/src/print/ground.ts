@@ -1,7 +1,7 @@
 /**
  * P4-S12-B · Security-free grounds drawn for SENKIRO. They only suggest the family of a
- * ticket by colour and density; enlarged, the lettering reads SENKIRO. No company mark,
- * latent image or company ground pattern is copied.
+ * ticket by colour and density; enlarged, the lettering reads SENKIRO. No latent image or
+ * company ground pattern is copied.
  */
 
 /** Single-stroke letters on a 4 × 6 grid. */
@@ -59,6 +59,23 @@ export function marsGround(id: string, light: string, dark: string): string {
     rails(27, 92),
   ].join('');
   return `<pattern id="${id}" width="${w}" height="${h}" patternUnits="userSpaceOnUse"><g fill="none" stroke-linejoin="round"><g stroke="${dark}" stroke-width="1.5" transform="translate(0.7 0.8)">${art}</g><g stroke="${light}" stroke-width="1.15">${art}</g></g></pattern>`;
+}
+
+/**
+ * The large grey JR of the 85 mm stock, asked for by Morii on 2026-12-28. Our own strokes,
+ * with place, size and depth measured on two real tickets; not taken from a logo file.
+ */
+export function jrLetters(): string {
+  const letters =
+    '<path d="M9.5 35V50Q9.5 68.5 28 68.5H48Q66.5 68.5 66.5 50V9.5H121Q136 9.5 136 25.5Q136 41.5 121 41.5H97" stroke-width="19"/>';
+  const leg = '<path d="M83 32H108L146 77H121Z" fill="#46534f" stroke="none"/>';
+  const at = [
+    [-22, 51],
+    [336, 51],
+    [159, 167],
+    [501, 167],
+  ];
+  return `<g fill="none" stroke="#46534f" opacity="0.17" data-stock="JR">${at.map(([x, y]) => `<g transform="translate(${x} ${y})">${letters}${leg}</g>`).join('')}</g>`;
 }
 
 /** Close waves with SENKIRO between them; half a wave further on in every second row. */

@@ -1,5 +1,4 @@
 import {
-  COMMEMORATIVE_WATERMARK,
   type CommemorativeTicket,
   type LocalizedNames,
   type MuseumTicketFace,
@@ -15,7 +14,7 @@ import {
   type StyledFaceCanvas,
   styledFaceCanvas,
 } from './face-styles.ts';
-import { escapeXml } from './guard.ts';
+import { escapeXml, MUSEUM_MARK } from './guard.ts';
 import { wrapTicketText } from './layout-text.ts';
 
 /**
@@ -264,7 +263,7 @@ const MID_TIERS = [40, 34, 29, 24, 20, 17] as const;
 
 /** JR A-type fare / non-reserved face (C02, C03, C04, TKT-JRW-BASE, 13B). */
 function jrEdmondsonBody(c: FaceContext): string {
-  const { width: w, bodyHeight: h } = c.canvas;
+  const { width: w, height: h } = c.canvas;
   const band =
     c.p.band === null
       ? ''
@@ -286,7 +285,7 @@ function jrEdmondsonBody(c: FaceContext): string {
  * C08, C09). Issuer on the top line, station pair, amount.
  */
 function privateEdmondsonBody(c: FaceContext): string {
-  const { width: w, bodyHeight: h } = c.canvas;
+  const { width: w, height: h } = c.canvas;
   const cols = c.spec.sideColumns;
   const colW = cols ? 62 : 0;
   const x0 = colW + (cols ? 30 : 44);
@@ -319,7 +318,7 @@ function privateEdmondsonBody(c: FaceContext): string {
 
 /** Card faces of Tokyo Metro, Toei and Kyoto (C11, C12, C14): parenthesised issuer, bilingual title. */
 function passEdmondsonBody(c: FaceContext): string {
-  const { width: w, bodyHeight: h } = c.canvas;
+  const { width: w, height: h } = c.canvas;
   const issuer = issuerText(c.face);
   const issuerLine = issuer === null ? null : c.spec.issuerInParens ? `(${issuer})` : issuer;
   const route = routeRow(c, 122, 48, w - 48, 'line', MID_TIERS);
@@ -337,7 +336,7 @@ function passEdmondsonBody(c: FaceContext): string {
 
 /** JR + private connection ticket (C13): two tiers, issuer section above, other company below. */
 function renrakuEdmondsonBody(c: FaceContext): string {
-  const { width: w, bodyHeight: h } = c.canvas;
+  const { width: w, height: h } = c.canvas;
   const issuer = issuerText(c.face);
   const issuerIsJr =
     c.face.issuerLabel.sourceRef !== null && isJrOperatorId(c.face.issuerLabel.sourceRef);
@@ -365,7 +364,7 @@ function renrakuEdmondsonBody(c: FaceContext): string {
 
 /** SENKIRO's own layout for operators without a reference face. */
 function genericEdmondsonBody(c: FaceContext): string {
-  const { width: w, bodyHeight: h } = c.canvas;
+  const { width: w, height: h } = c.canvas;
   const issuer = issuerText(c.face);
   const route = routeRow(c, 112, 48, w - 48, 'line', MID_TIERS);
   const amountY = Math.max(route.bottom + 22, 270);
@@ -381,7 +380,7 @@ function genericEdmondsonBody(c: FaceContext): string {
 
 /** Mars reserved face (C01, C05, TKT-JRW-RES): title, ⇒ route with times, train, car/seat, amount. */
 function marsReservedBody(c: FaceContext): string {
-  const { width: w, bodyHeight: h } = c.canvas;
+  const { width: w, height: h } = c.canvas;
   const f = c.face;
   const route = routeRow(c, 104, 44, w - 44, 'double', BIG_TIERS);
   const timeY = route.bottom + 8;
@@ -437,7 +436,7 @@ export function buildStyledFaceSvgInner(
   const pattern = reserved ? spec.patternReserved : spec.patternFare;
   const canvas = styledFaceCanvas(face.kind);
   const c: FaceContext = { ticket, face, spec, p, canvas, confirmedConnection };
-  const { width: w, height: h, bodyHeight, watermarkBandY, watermarkBandHeight } = canvas;
+  const { width: w, height: h } = canvas;
   const content = reserved
     ? marsReservedBody(c)
     : spec.family === 'jr-edmondson'
@@ -459,14 +458,10 @@ export function buildStyledFaceSvgInner(
   const body = `
     <g clip-path="url(#sf-clip-${uid})" data-face-kind="${face.kind}" data-face-style="${styleId}">
       <rect width="${w}" height="${h}" fill="${p.paper}" />
-      ${patternSvg === '' ? '' : `<rect width="${w}" height="${bodyHeight}" fill="url(#${patternId})" />`}
+      ${patternSvg === '' ? '' : `<rect width="${w}" height="${h}" fill="url(#${patternId})" />`}
       ${content}
-      <g transform="translate(${w / 2}, ${(bodyHeight * 0.56).toFixed(1)}) rotate(-9)">
-        ${t(0, 0, COMMEMORATIVE_WATERMARK, { size: 30, fill: p.ghost, family: FONT_LATIN, weight: 700, anchor: 'middle', spacing: '0.16em', baseline: 'central' })}
-      </g>
       ${ticket.rideId === null ? t(w - 44, 14, '元記録から独立保存', { size: 11, fill: p.muted, weight: 700, anchor: 'end' }) : ''}
-      <rect x="0" y="${watermarkBandY}" width="${w}" height="${watermarkBandHeight}" fill="${p.bandBg}" />
-      ${t(w / 2, watermarkBandY + watermarkBandHeight / 2, COMMEMORATIVE_WATERMARK, { size: 16, fill: p.bandText, family: FONT_LATIN, weight: 700, anchor: 'middle', spacing: '0.16em', baseline: 'central' })}
+      ${t(w - 44, h - 14, MUSEUM_MARK, { size: 13, fill: p.ink, anchor: 'end', baseline: 'central' })}
     </g>
     <rect x="0.7" y="0.7" width="${w - 1.4}" height="${h - 1.4}" rx="8" fill="none" stroke="${p.rule}" stroke-width="1.2" opacity="0.45" />`;
   return { spec: { width: w, height: h }, defs, body };

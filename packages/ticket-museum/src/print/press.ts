@@ -1,5 +1,5 @@
 import type { FaceFieldValue } from '@senkiro/contracts';
-import { escapeXml } from '../guard.ts';
+import { escapeXml, MUSEUM_MARK } from '../guard.ts';
 import { type Bitmap, bitmapPath, type GlyphSet, thickenUprights } from './glyphs.ts';
 
 /** Every layout is drawn in printer dots: 8 per millimetre, so 85 × 57.5 mm is 680 × 460. */
@@ -107,6 +107,13 @@ export class Strip {
     }
     return `<g data-print-field="${name}" aria-label="${escapeXml(label)}">${this.path === '' ? '' : `<path d="${this.path}" fill="${this.ink}"/>`}${this.extra}</g>`;
   }
+}
+
+/** `SENKIRO記念館`, drawn whatever the data says; the export guard looks for this group. */
+export function museumMark(strip: Strip, label: string): string {
+  return strip
+    .field('title', label)
+    .replace('data-print-field="title"', `data-museum-mark="${MUSEUM_MARK}"`);
 }
 
 export function recorded<T>(field: FaceFieldValue<T>): T | null {

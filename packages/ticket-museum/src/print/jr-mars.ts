@@ -3,9 +3,18 @@ import type {
   PrintedTicketFace,
   PrintedTicketIssue,
 } from '@senkiro/contracts';
+import { MUSEUM_MARK } from '../guard.ts';
 import { type Bitmap, type GlyphSet, reduce, stretch } from './glyphs.ts';
-import { marsGround } from './ground.ts';
-import { type CharStyle, dateParts, groupYen, padDay, recorded, Strip } from './press.ts';
+import { jrLetters, marsGround } from './ground.ts';
+import {
+  type CharStyle,
+  dateParts,
+  groupYen,
+  museumMark,
+  padDay,
+  recorded,
+  Strip,
+} from './press.ts';
 import { stopoverLine } from './printed-face.ts';
 
 /**
@@ -118,6 +127,7 @@ export function drawMarsFace(
       }
     });
   }
+  const marks = recorded(face.markRow);
   const name = TITLES[face.kind] ?? '';
   const titleStart = n(name.length > 3 ? 8.4 : 7);
   field('title', name, (s) => {
@@ -125,7 +135,8 @@ export function drawMarsFace(
     [...name].forEach((char, i) => {
       s.char(char, titleStart + i * PITCH * 2, PITCH, 83 + DY, title);
     });
-    if (byCard) {
+    // The row of marks takes the place of the underline.
+    if (marks === null) {
       s.rect(
         Math.round(titleStart + 2),
         94 + DY,
@@ -141,7 +152,6 @@ export function drawMarsFace(
       s.char(')', n(18.1), HALF, 82 + DY, scaled(figure, 1, 1.2));
     });
   }
-  const marks = recorded(face.markRow);
   if (marks !== null) {
     field('markRow', `${marks.solid} + ${marks.dots}`, (s) => {
       for (let i = 0; i < marks.solid; i += 1) {
@@ -350,7 +360,7 @@ export function drawMarsFace(
     const last = index === issues.length - 1;
     const label = [
       issue.issuedOn,
-      issue.office,
+      last ? null : issue.office,
       issue.machineCode,
       issue.serial,
       issue.controlCode,
@@ -370,27 +380,25 @@ export function drawMarsFace(
     });
   });
 
+  const mark = new Strip(INK);
+  const markX = issues.length === 2 ? 239 + DX + 5.2 * PITCH : n(8.8);
+  const markY = (issues.length === 2 ? 431 : 369) + DY;
+  const suffix = issues.length === 2 ? '' : '発行';
+  // Latin letters at half width, like the date beside them: the name has to fit the row.
+  const latin = MUSEUM_MARK.replace(/[^A-Z]/g, '');
+  const kanjiX = mark.run(latin, markX, HALF, markY, half);
+  mark.run(`${MUSEUM_MARK.slice(latin.length)}${suffix}`, kanjiX + 2, PITCH, markY + 1, text);
+
   function issueDate(iso: string): string {
     const { y, m, d } = dateParts(iso);
     const two = (v: number) => (v < 10 ? `-${v}` : String(v));
     return `${y}.${two(m)}.${two(d)}`;
   }
 
-  function office(s: Strip, value: string, x: number, baseline: number, suffix: string): number {
-    let at = x;
-    for (const char of `${value}${suffix}`) {
-      const typed = isDigit(char) || isLatin(char);
-      s.char(char, at, PITCH, typed ? baseline : baseline + 1, typed ? figure : text);
-      at += PITCH;
-    }
-    return at;
-  }
-
   function singleIssue(s: Strip, issue: PrintedTicketIssue) {
     if (issue.issuedOn !== null) {
       s.run(issueDate(issue.issuedOn), X0 - 1, HALF, 369 + DY, half);
     }
-    office(s, issue.office, n(8.8), 369 + DY, '発行');
     s.run(issue.serial, X0, PITCH, 401 + DY, figure);
     let at = n(8.8);
     if (issue.machineCode !== null) {
@@ -420,9 +428,9 @@ export function drawMarsFace(
     if (issue.issuedOn !== null) {
       s.run(issueDate(issue.issuedOn), start, HALF, baseline, half);
     }
-    const at = office(s, issue.office, start + (lower ? 5.2 : 5) * PITCH, baseline, '');
-    if (issue.machineCode !== null) {
-      figures(s, issue.machineCode, at, baseline);
+    if (!lower) {
+      const at = figures(s, issue.office, X0 + 5 * PITCH, baseline);
+      figures(s, issue.machineCode ?? '', at, baseline);
     }
     s.run(issue.serial, lower ? 527 + DX : 443 + DX, HALF, baseline, half);
     if (issue.controlCode !== null) {
@@ -431,21 +439,12 @@ export function drawMarsFace(
   }
 
   const ground = `sk-mars-${uid}`;
-  const wash = `<g fill="#4f7a75" fill-opacity="0.13" font-family="Arial, 'Helvetica Neue', Helvetica, sans-serif" font-weight="800" font-size="86" aria-hidden="true"><text x="118" y="128" textLength="330" lengthAdjust="spacingAndGlyphs">SAMPLE</text><text x="470" y="128" textLength="330" lengthAdjust="spacingAndGlyphs">SAMPLE</text><text x="-60" y="250" textLength="330" lengthAdjust="spacingAndGlyphs">SAMPLE</text><text x="300" y="250" textLength="330" lengthAdjust="spacingAndGlyphs">SAMPLE</text></g>`;
   return {
     defs: marsGround(ground, '#e6efe8', '#a3cfc5'),
-    ground: `<rect width="680" height="460" fill="#c9e0d8"/><rect width="680" height="460" fill="url(#${ground})" opacity="0.8"/><rect y="${BAND.top}" width="680" height="${BAND.height}" fill="#a2d2c5"/><rect y="${BAND.top}" width="680" height="${BAND.height}" fill="url(#${ground})" opacity="0.14"/>${wash}`,
-    fields: out.join(''),
+    ground: `<rect width="680" height="460" fill="#c9e0d8"/><rect width="680" height="460" fill="url(#${ground})" opacity="0.8"/><rect y="${BAND.top}" width="680" height="${BAND.height}" fill="#a2d2c5"/><rect y="${BAND.top}" width="680" height="${BAND.height}" fill="url(#${ground})" opacity="0.14"/>${jrLetters()}`,
+    fields: out.join('') + museumMark(mark, `${MUSEUM_MARK}${suffix}`),
   };
 }
-
-export const MARS_WATERMARK = {
-  x: 47,
-  y: BAND.top + BAND.height / 2,
-  size: 27,
-  width: 402,
-  ink: '#123f39',
-} as const;
 
 /** Name field of six cells: the mark in the first, the name in the other five. */
 function endpoint(

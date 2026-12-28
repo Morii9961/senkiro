@@ -11,6 +11,7 @@ import {
   type PrintedTicketKind,
   type PrintedTicketLayoutId,
 } from '@senkiro/contracts';
+import { MUSEUM_MARK } from '../guard.ts';
 
 /** Printed facts of a face, in the order the field table lists them. */
 export const PRINTED_FACE_FIELDS = [
@@ -80,6 +81,7 @@ const PRIVATE_EXPRESS_FIELDS: readonly PrintedFaceField[] = [
   'vehicleLabel',
   'car',
   'seat',
+  'amountYen',
   'issues',
 ];
 
@@ -99,7 +101,7 @@ const TIME = /^(?:[01]?\d|2[0-3]):[0-5]\d$/;
 /** Numbers that cannot be mistaken for an issued ticket: zeros, with a part number at most. */
 const FICTIONAL_SERIAL = /^0{5}-\d{2}$|^0+A0+$/;
 /** A commemorative face names a commemorative counter, never a real station or office. */
-const FICTIONAL_OFFICE = /^記念/;
+const FICTIONAL_OFFICE = /^記念|^SENKIRO/;
 
 function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === 'object' && value !== null && !Array.isArray(value);
@@ -162,7 +164,7 @@ function isIssue(value: unknown): boolean {
     isRecord(value) &&
     hasOnly(value, ISSUE_KEYS) &&
     (value.issuedOn === null || isIsoDate(value.issuedOn)) &&
-    isText(value.office, 8) &&
+    isText(value.office, 12) &&
     FICTIONAL_OFFICE.test(value.office) &&
     [value.machineCode, value.controlCode, value.sideCode].every(isBlankCode) &&
     typeof value.serial === 'string' &&
@@ -201,7 +203,13 @@ const CHECKS: Readonly<Record<PrintedFaceField, (value: unknown) => boolean>> = 
   discount: (v) => (PRINTED_DISCOUNTS as readonly unknown[]).includes(v),
   salesChannel: (v) => isText(v, 8),
   cardPurchase: (v) => typeof v === 'boolean',
-  issues: (v) => Array.isArray(v) && v.length >= 1 && v.length <= 2 && v.every(isIssue),
+  // The ticket is handed over by the museum: its name closes the issuing lines.
+  issues: (v) =>
+    Array.isArray(v) &&
+    v.length >= 1 &&
+    v.length <= 2 &&
+    v.every(isIssue) &&
+    v.at(-1).office === MUSEUM_MARK,
 };
 
 const ROOT_KEYS = new Set<string>([

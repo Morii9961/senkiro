@@ -29,7 +29,7 @@ export function sealRenderedArtifact(
   const safety = inspectRenderedSvgSafety(data.svg);
   if (!safety.ok) {
     throw new ContractViolationError('INVALID_COMMEMORATIVE_TICKET', [
-      `refusing to seal unsafe ${kind} SVG: ${safety.forbiddenMatches.join(', ') || 'missing visible watermark'}`,
+      `refusing to seal unsafe ${kind} SVG: ${safety.forbiddenMatches.join(', ') || 'missing visible SENKIRO記念館'}`,
     ]);
   }
   const record: SealedArtifactRecord = Object.freeze({
@@ -78,7 +78,7 @@ export function assertSealedArtifact(artifact: unknown): SealedArtifactRecord {
   const safety = inspectRenderedSvgSafety(record.svg);
   if (!safety.ok) {
     throw new ContractViolationError('INVALID_COMMEMORATIVE_TICKET', [
-      `sealed artifact failed SVG safety re-check: ${safety.forbiddenMatches.join(', ') || 'missing visible watermark'}`,
+      `sealed artifact failed SVG safety re-check: ${safety.forbiddenMatches.join(', ') || 'missing visible SENKIRO記念館'}`,
     ]);
   }
   return record;

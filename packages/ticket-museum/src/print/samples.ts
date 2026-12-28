@@ -5,6 +5,7 @@ import {
   type PrintedTicketFace,
   type PrintedTicketIssue,
 } from '@senkiro/contracts';
+import { MUSEUM_MARK } from '../guard.ts';
 
 /**
  * P4-S12-B · Four specimens for judging the layouts. Dates, trains, seats, offices and
@@ -28,7 +29,7 @@ function issue(
 ): PrintedTicketIssue {
   return {
     issuedOn,
-    office: '記念館SK0',
+    office: MUSEUM_MARK,
     machineCode: null,
     serial: '00000-00',
     controlCode: null,
@@ -147,6 +148,7 @@ export const PRINTED_SAMPLES: Readonly<Record<PrintedSampleId, PrintedTicketFace
     vehicleLabel: sample('GSE'),
     car: sample('1'),
     seat: sample('10'),
-    issues: sample([issue(null, { serial: '000000000000000A00000' })]),
+    amountYen: sample(1000),
+    issues: sample([issue('2027-10-20', { serial: '000000000000000A00000', machineCode: '0000' })]),
   },
 };
