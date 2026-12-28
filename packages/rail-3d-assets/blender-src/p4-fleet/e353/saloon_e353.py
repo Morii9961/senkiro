@@ -41,15 +41,18 @@ def build(car):
         fl = Batch()
         fl.face("floor_std", [(x0, fy + 0.002, 1.33), (x1, fy + 0.002, 1.33), (x1, fy + 0.002, -1.33), (x0, fy + 0.002, -1.33)],
                 [(x * 0.5, z * 0.5) for x, z in ((x0, 1.33), (x1, 1.33), (x1, -1.33), (x0, -1.33))])
-        aisle_mat = "carpet_red" if is_green else "aisle_grey"
-        aw = 0.28 if is_green else 0.25
+        aisle_mat = "carpet_red" if is_green else "aisle_light"
+        aw = 0.28 if is_green else 0.37
         fl.face(aisle_mat, [(x0, fy + 0.004, aw), (x1, fy + 0.004, aw), (x1, fy + 0.004, -aw), (x0, fy + 0.004, -aw)],
                 [(x * 0.8, z * 0.8) for x, z in ((x0, aw), (x1, aw), (x1, -aw), (x0, -aw))])
         if not is_green:
-            tx = x0 + 0.35
-            while tx < x1 - 0.35:
-                fl.box("seat_shell", tx, fy + 0.005, 0.0, 0.22, 0.002, aw * 1.92)
-                tx += 0.56
+            # Full-width bold alternating black/white terrazzo aisle bands + crisp dark longitudinal runners (inside_std.jpg)
+            for s in BOTH:
+                fl.box("aisle_dark", (x0 + x1) / 2, fy + 0.0052, s * (aw - 0.03), x1 - x0 - 0.08, 0.002, 0.06)
+            tx = x0 + 0.22
+            while tx < x1 - 0.22:
+                fl.box("aisle_dark", tx, fy + 0.0055, 0.0, 0.32, 0.002, (aw - 0.05) * 2.0)
+                tx += 0.64
         fl.emit("saloon_floor")
 
         seats = Batch()
@@ -78,7 +81,19 @@ def build(car):
                 rack.box(lamp_mat, lx, 2.713, s * 1.04, 0.045, 0.004, 0.016, 0.001)
                 lx += pitch
                 idx += 1
-        ceil.box("carpet_red" if is_green else "alloy", (x0 + x1) / 2, 3.395, 0.0, x1 - x0 - 0.10, 0.02, 0.54)
+        if is_green:
+            ceil.box("carpet_red", (x0 + x1) / 2, 3.395, 0.0, x1 - x0 - 0.10, 0.02, 0.54)
+        else:
+            # Wide bright metallic ceiling panel with dual parallel perforated air-vent grille rows (inside_std.jpg)
+            ceil.box("ceiling_white", (x0 + x1) / 2, 3.395, 0.0, x1 - x0 - 0.10, 0.02, 0.58)
+            for s in BOTH:
+                ceil.box("frit", (x0 + x1) / 2, 3.384, s * 0.29, x1 - x0 - 0.12, 0.003, 0.012)
+            gx = x0 + 0.35
+            while gx < x1 - 0.35:
+                for s in BOTH:
+                    for k in range(6):
+                        ceil.box("frit", gx - 0.11 + k * 0.044, 3.383, s * 0.135, 0.018, 0.002, 0.16)
+                gx += 0.42
         ceil.emit("saloon_ceiling")
         rack.emit("luggage_racks")
 
