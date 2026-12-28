@@ -169,7 +169,7 @@ const n700sSaloon = (walkX: InteriorSpot['walkX']): CarInside => ({
 });
 const n700sLead: CarInside = {
   saloon: [saloon([-8.1, 2.56, 0], [2, 2.33, 0], 22, [-9, 1.5], 3.38)],
-  cab: cab([6.72, 3.02, 0.06], [7.6, 2.42, 0], 17, 3.52),
+  cab: cab([6.72, 3.02, 0.06], [7.6, 2.62, 0], 17, 3.52),
 };
 const n700sMid = n700sSaloon([-9, 9]);
 const y500Lead: CarInside = {
