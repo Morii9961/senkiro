@@ -27,6 +27,8 @@ export interface LongDistanceLeg extends PathLeg {
    * from its operating km (Shinkansen Shin-Iwakuni–Tokuyama, Article 69 (3)). `null` = unknown.
    */
   fareKm?: number | null;
+  /** Ridden on a limited express of a conventional line; Article 156 (2) ホ asks for it. */
+  isLimitedExpress?: boolean;
 }
 
 /** What pricing needs of a leg; also used for sections that are billed over another line. */
@@ -38,6 +40,8 @@ export interface BillingLeg {
   fareKm?: number | null;
   isShinkansen: boolean;
   lineClass: LineClass;
+  /** Ridden on a limited express of a conventional line; Article 156 (2) ホ asks for it. */
+  isLimitedExpress?: boolean;
 }
 
 /**
