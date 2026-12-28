@@ -14,6 +14,7 @@
 | 进度 | 54 单里合入 40 单，看 [board.json](board.json) 和 [BOARD.md](BOARD.md) |
 | 三条线 | Gemini 与 Codex 的分支已全部并进总线；只有大阪全环还留在 `cx/p4-city-loops` |
 | 远端 | `main`、`integration/phase-4`、`-gemini`、`-codex`、`lab/a`、`lab/b`、`lab/c`。`cx/*`、`gm/*`、`claude/*` 只在本机 |
+| 本地 `lab/a` | 比远端多 42 笔，是 11 月的旧历史，内容已在 `main`，署名是改正前的双署名。**不要推送**，保持现状 |
 | 往后做什么 | [ROADMAP.md](ROADMAP.md) |
 | 遗留问题 | [README](README.md) §6，编号 1–56 |
 
@@ -131,7 +132,7 @@ git ls-remote origin refs/heads/integration/phase-4
 
 | 单 | 工作树 | 状态 |
 |---|---|---|
-| P4-S8 图鉴页 | `p4-vehicle-gallery-cb8a99`，`059e3b6b`，9 个文件没提交 | Claude 有余额时会先收这一单 |
+| P4-S8 图鉴页 | `p4-vehicle-gallery-cb8a99` | 12-28 中午已叫醒续做，正在同步总线和补新车。你接任前它自己合入；接任后它只留在自己分支上，由你合并 |
 | P4-S5-E2 近铁 80000、小田急 | `p4-panorama-20856b`，`24686f7f`，7 个文件没提交 | 1 月 2 日 Claude 额度重置后继续 |
 
 **在 Gemini 手里的**：E353、Y500、阪神 1000 各一轮返修，之后是九款新车，顺序写在它的 `STATUS.md`。它的周额度也只剩两成。

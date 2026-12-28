@@ -427,7 +427,7 @@
         "apps/web/tests/{rail-3d,world-3d}/**"
       ],
       "status": "merged",
-      "note": "七城八线可切换，3D 组 40 条全过，首包 188.9 KiB；五城线路待车模",
+      "note": "六城八线可切换，3D 组 40 条全过，首包 188.9 KiB；五城线路待车模",
       "lane": "claude",
       "launch": "95061a0",
       "session": "local_39dd0901-c55c-4aac-a2f1-b1a3cb78bcce",
