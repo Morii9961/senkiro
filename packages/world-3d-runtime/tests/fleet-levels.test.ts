@@ -1,5 +1,6 @@
 /** Levels of detail of the pack trains: which one is shown, how one follows another, what is freed. */
 
+import { p4Fleet } from '@senkiro/rail-3d-assets/p4-fleet';
 import type { CarPose } from '@senkiro/world-3d-motion';
 import { GpuResourceRegistry, isZeroGpuResourceCounts } from '@senkiro/world-3d-renderer';
 import * as THREE from 'three';
@@ -11,7 +12,10 @@ import type { ModelSource } from '../src/glb-kit.ts';
 import { TrainLayer } from '../src/train-layer.ts';
 import { stubDocument } from './helpers.ts';
 
-const PACK = { series: 'hankyu-9300', version: '2026.12.27-3' } as const;
+const PACK = {
+  series: 'hankyu-9300',
+  version: p4Fleet['hankyu-9300']?.version ?? 'not listed',
+} as const;
 const CARS = 8;
 const LENGTH_M = 19;
 const SHEET_PX: Readonly<Record<FleetLodLevel, number>> = { near: 2048, mid: 1024, far: 512 };

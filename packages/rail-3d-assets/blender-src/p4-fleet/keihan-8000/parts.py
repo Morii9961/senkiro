@@ -17,7 +17,7 @@
 import desk
 import panto
 from kit import BOTH, SIDES, UP, Batch, V, outline, plain, rounded, spline
-from surface import Plan, box, fill, frame, loop, mirrored, offset, ring
+from surface import Plan, box, fill, frame, loop, mirrored, offset, reveal, ring
 
 UP_V = V(UP)
 INSET = 0.0795
@@ -50,10 +50,12 @@ class Front:
 
 
 def _mask_bottom_y(u, edge):
-    """Graceful downward crescent of the black mask dipping under the gangway door."""
+    """Graceful downward crescent of the black mask dipping under the gangway door.
+
+    Meets the side yellow/gold waist line cleanly at y = 1.74 m at the outer corners.
+    """
     t = min(1.0, abs(u) / max(0.01, edge))
-    # Center dips down to y = 1.38 m; sides sweep up to y = 1.84 m (waist gold stripe level!).
-    return 1.38 + 0.46 * (t ** 1.75)
+    return 1.38 + 0.36 * (t ** 1.6)
 
 
 def face(car, f):
@@ -67,20 +69,9 @@ def face(car, f):
     mask_bot = [(u, _mask_bottom_y(u, edge)) for u in us]
     gold_top = [(u, _mask_bottom_y(u, edge) + 0.04) for u in us]
 
-    # Yellow lower bumper (foot -> mask bottom)
+    # Yellow lower bumper (foot -> mask bottom); full-width black mask sits above with NO red/gold waist stripes
     yellow_poly = [(-edge, foot), (edge, foot)] + mask_bot[::-1]
     fill(m, "yellow", plan, yellow_poly, [], 0.045)
-
-    # Thin gold waist strip sweeping across the outer corners into the black mask edge (stops at u=±0.42)
-    for s in BOTH:
-        outer_us = [s * (0.48 + (edge - 0.48) * i / 12) for i in range(13)]
-        if s < 0:
-            outer_us = outer_us[::-1]
-        a_r = [(u, 1.74, 0.003) for u in outer_us]
-        b_r = [(u, 1.82, 0.003) for u in outer_us]
-        m.strip("gold", ring(plan, [(u, 1.74) for u in outer_us], 0.0035), ring(plan, [(u, 1.82) for u in outer_us], 0.0035))
-        # Red corner stripe meeting side sheet waist above gold line (y = 1.82..1.98 on outer curve)
-        m.strip("red", ring(plan, [(u, 1.82) for u in outer_us], 0.0025), ring(plan, [(u, 1.98) for u in outer_us], 0.0025))
 
     # Openings inside black mask: central gangway door + twin rounded side windscreens + upper LED band
     d = n["door"]
@@ -206,25 +197,62 @@ def hood(car, f):
 
 
 def skirt_and_coupler(car, m):
-    k = car["nose"]["skirt"]
-    x0 = k["x"]
-    # Solid silver-grey obstacle deflector skirt with recessed coupler pocket
+    """Full-width one-piece wrap-around obstacle skirt with central coupler cutout.
+
+    Follows the front nose plan inset under the yellow bumper (y = 0.27..0.965 m),
+    tucking 1.5 cm into the bumper underside and wrapping back along the sides so
+    no dark structural corner blocks peek out at the front corners.
+    """
+    plan = Plan(car["nose"]["plan"])
+    edge = plan.length
+    y_bot, y_top = 0.27, 0.965
+    lift_f, lift_b = -0.024, -0.068
+    skirt_poly = [(-edge + 0.025, y_bot), (edge - 0.025, y_bot), (edge, y_top), (-edge, y_top)]
+    coupler_hole = loop([
+        (-0.42, 0.39, 0.03),
+        (0.42, 0.39, 0.03),
+        (0.42, 0.87, 0.03),
+        (-0.42, 0.87, 0.03),
+    ])
+    fill(m, "skirt", plan, skirt_poly, [coupler_hole], 0.045, lift_f)
+    # Recessed walls inside the coupler opening
+    reveal(m, "skirt", plan, coupler_hole, lift_f, lift_b)
+    # Bottom edge underside return & curved side wings wrapping back toward the front bogie
+    bot_f = ring(plan, [(-edge + 0.025 + 2 * (edge - 0.025) * i / 20, y_bot) for i in range(21)], lift_f)
+    bot_b = ring(plan, [(-edge + 0.025 + 2 * (edge - 0.025) * i / 20, y_bot) for i in range(21)], lift_b)
+    m.strip("skirt", bot_f, bot_b)
     for s in BOTH:
-        m.box("skirt", x0 - 0.14, 0.62, s * 0.80, 0.34, 0.62, 0.86, 0.04, 4)
-    # Recessed dark back wall behind coupler
-    m.box("graphite", x0 - 0.30, 0.64, 0.0, 0.06, 0.56, 0.82)
-    m.box("skirt", x0 - 0.06, 0.90, 0.0, 0.22, 0.08, 0.88, 0.015, 3)
-    # Lower horizontal stainless step lip under gangway
-    m.box("inox", x0 + 0.04, 0.93, 0.0, 0.10, 0.025, 0.94, 0.006, 2)
-    # Tight-lock coupler + air hoses
+        xf, _, nxf, nzf = plan.at(s * edge)
+        zf = s * abs(plan.at(s * edge)[1])
+        x_ft, z_ft = xf + nxf * lift_f, zf + nzf * lift_f
+        x_fb, z_fb = xf + nxf * lift_b, zf + nzf * lift_b
+        xb_edge, _, nxb, nzb = plan.at(s * (edge - 0.025))
+        zb_edge = s * abs(plan.at(s * (edge - 0.025))[1])
+        x_bt, z_bt = xb_edge + nxb * lift_f, zb_edge + nzb * lift_f
+        x_rear = 8.48
+        # Outer wrap-around side apron (outward normal ±Z)
+        q_out = [(x_ft, y_top, z_ft), (x_bt, y_bot, z_bt), (x_rear, y_bot, z_bt), (x_rear, y_top, z_ft)]
+        m.face("skirt", q_out[::-1] if s > 0 else q_out)
+        # Front vertical corner closure strip
+        q_lip = [(x_fb, y_top, z_fb), (x_ft, y_top, z_ft), (x_bt, y_bot, z_bt), (x_bt - 0.04, y_bot, z_bt)]
+        m.face("skirt", q_lip if s > 0 else q_lip[::-1])
+    # Recessed light-tight dark coupler pocket walls (never visible on outer corners)
+    m.box("graphite", 8.88, 0.63, 0.0, 0.06, 0.54, 0.88)
+    for s in BOTH:
+        m.box("graphite", 9.00, 0.63, s * 0.435, 0.22, 0.50, 0.02)
+    m.box("graphite", 9.00, 0.39, 0.0, 0.22, 0.02, 0.87)
+    m.box("graphite", 9.00, 0.87, 0.0, 0.22, 0.02, 0.87)
+    # Narrow stainless step bar tucked flush across top of coupler pocket
+    m.box("inox", 9.10, 0.905, 0.0, 0.06, 0.020, 0.78, 0.005, 2)
+    # Tight-lock coupler + air hoses inside opening
     c = car["nose"]["coupler"]
     cx, cy = c["face"], c["y"]
     m.rod("coupler", (cx - 0.65, cy, 0.0), (cx - 0.14, cy, 0.0), 0.068, 20)
     m.box("coupler", cx - 0.10, cy, 0.0, 0.20, 0.22, 0.24, 0.025, 3)
-    for z in (-0.28, 0.28):
-        m.tube("rubber", spline([(cx - 0.42, 0.82, z), (cx - 0.28, 0.72, z), (cx - 0.26, 0.56, z * 1.05)], 5), 0.015, 10)
-    # Rear body floor tie
-    m.box("graphite", 8.85, 1.00, 0.0, 0.56, 0.16, 2.52, 0.02)
+    for z in (-0.26, 0.26):
+        m.tube("rubber", spline([(cx - 0.42, 0.82, z), (cx - 0.28, 0.70, z), (cx - 0.26, 0.54, z * 1.04)], 5), 0.015, 10)
+    # Inner floor tie tucked safely narrower than the full-width skirt wings
+    m.box("graphite", 8.68, 1.00, 0.0, 0.44, 0.14, 2.34, 0.02)
 
 
 def wipers_and_number(car, f):

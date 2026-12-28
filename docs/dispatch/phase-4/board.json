@@ -1,11 +1,11 @@
 {
   "schema_version": "1.0",
   "track": "phase_4",
-  "coordinator": "P4-Coord (Claude Opus 5.6)",
+  "coordinator": "P4-Coord (Codex, 2026-12-28 起；此前 Claude Opus 5.6)",
   "integration_branch": "integration/phase-4",
   "integration_worktree": "E:/SENKIRO/worktrees/integration-phase-4",
   "fork": "38ba910",
-  "updated_at": "2026-12-27T21:22:31+08:00",
+  "updated_at": "2026-12-28T11:59:40+08:00",
   "units": [
     {
       "id": "P4-W0-S1",
@@ -426,11 +426,13 @@
         "apps/web/src/{modules,features}/rail-3d/**",
         "apps/web/tests/{rail-3d,world-3d}/**"
       ],
-      "status": "in_progress",
-      "note": "走廊往返超时已查明是机器慢；市电恢复后正在独占机器跑 3D 组",
+      "status": "merged",
+      "note": "七城八线可切换，3D 组 40 条全过，首包 188.9 KiB；五城线路待车模",
       "lane": "claude",
       "launch": "95061a0",
-      "session": "local_39dd0901-c55c-4aac-a2f1-b1a3cb78bcce"
+      "session": "local_39dd0901-c55c-4aac-a2f1-b1a3cb78bcce",
+      "head": "96c347d",
+      "merge": "deb254e"
     },
     {
       "id": "P4-S6-D1",
@@ -644,11 +646,13 @@
       "owned_paths": [
         "packages/rail-3d-assets/blender-src/p4-fleet/e233-0/**"
       ],
-      "status": "in_progress",
+      "status": "merged",
       "lane": "claude",
-      "note": "三十余处已按实拍改好，正在重出分级包，随后合入",
+      "note": "三十余处按实拍改好，车模与分级都已换新包；待 Morii 终审",
       "launch": "ada300f",
-      "session": "local_fad6bbfa-aacd-4cb3-8eca-d2a482fb5f0d"
+      "session": "local_fad6bbfa-aacd-4cb3-8eca-d2a482fb5f0d",
+      "head": "0a838af",
+      "merge": "85dbf39"
     },
     {
       "id": "P4-S4",
@@ -681,9 +685,9 @@
       "id": "P4-S5-C2",
       "wave": "P4-W3",
       "title": "N700S",
-      "executor": "Gemini 4 Neon + Codex GPT-6.3 Astra + Claude Opus 5.6",
+      "executor": "Gemini 4 Neon + Codex GPT-6.3 Astra",
       "effort": "xhigh",
-      "trailer": "Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
+      "trailer": "Co-authored-by: Codex <267193182+codex@users.noreply.github.com>",
       "branch": "cx/p4-n700s",
       "worktree": "E:/Workteree/SENKIRO/cx-n700s",
       "brief": "docs/dispatch/phase-4/s5-e-codex-heavy.md",
@@ -698,9 +702,9 @@
         "packages/rail-3d-assets/src/manifests/p4-fleet-cx.ts"
       ],
       "status": "in_progress",
-      "note": "J27 十六辆已出包，待逐图对照与分级；转 Claude 接手，12-28 开工",
+      "note": "十六辆已并入总线并过带包测试；差正式审片、分级和终审",
       "launch": "974c6d3",
-      "lane": "claude"
+      "lane": "codex"
     },
     {
       "id": "P4-S5-C3",
@@ -939,9 +943,9 @@
       "id": "P4-S6-H",
       "wave": "P4-W4",
       "title": "神户与函馆城市包（没有 PLATEAU）",
-      "executor": "Claude Opus 5.6",
+      "executor": "Codex GPT-6.3 Astra",
       "effort": "high",
-      "trailer": "Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
+      "trailer": "Co-authored-by: Codex <267193182+codex@users.noreply.github.com>",
       "branch": "claude/p4-city-no-plateau",
       "worktree": "E:/Workteree/SENKIRO/p4-city-no-plateau",
       "brief": "docs/dispatch/phase-4/codex-compute.md",
@@ -954,7 +958,7 @@
         "packages/city-3d-core/src/**"
       ],
       "status": "planned",
-      "lane": "claude",
+      "lane": "codex",
       "note": "等 S6-I 的水面处理合入。神户 DSM 许可不明确就不用，改按 OSM 层数估高并标注"
     },
     {
@@ -982,7 +986,7 @@
       "status": "in_progress",
       "lane": "gemini",
       "launch": "66b3abf",
-      "note": "323 已合入，车头外观返修；在做横滨高速 Y500"
+      "note": "323 可送终审；Y500 车头与涂装再改一轮"
     },
     {
       "id": "P4-S5-D2",
@@ -1008,7 +1012,7 @@
       ],
       "status": "in_progress",
       "lane": "gemini",
-      "note": "阪急 2300、PRiVACE、京阪 8000 已合入，外观返修；在做阪神 1000",
+      "note": "京阪 8000、阪急 2300 可送终审；阪神 1000 车头再改一轮",
       "launch": "66b3abf"
     },
     {
@@ -1035,7 +1039,7 @@
       "status": "in_progress",
       "lane": "gemini",
       "launch": "66b3abf",
-      "note": "E353 已合入，外观返修；在做大阪地铁 400"
+      "note": "大阪地铁 400 可送终审；E353 车头再改一轮"
     },
     {
       "id": "P4-S5-E1",
@@ -1056,7 +1060,7 @@
       ],
       "status": "planned",
       "lane": "codex",
-      "note": "单线程长任务，12-28 01:44 起两个窗口"
+      "note": "派单书已写好，没有开工"
     },
     {
       "id": "P4-S5-E2",
@@ -1078,7 +1082,7 @@
       ],
       "status": "in_progress",
       "lane": "claude",
-      "note": "近铁 80000 车头已解出，在做外观",
+      "note": "近铁 80000 外观定形，在做内装；小田急刚开始解算车头。额度中断",
       "launch": "23310c7",
       "session": "local_31503e64-3be3-485d-9ff0-0dda3160f30b"
     },
@@ -1136,9 +1140,9 @@
       "id": "P4-S6-I",
       "wave": "P4-W6",
       "title": "编译器分块流式化，两条全环",
-      "executor": "Codex GPT-6.3 Astra + Claude Opus 5.6",
+      "executor": "Codex GPT-6.3 Astra",
       "effort": "high",
-      "trailer": "Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
+      "trailer": "Co-authored-by: Codex <267193182+codex@users.noreply.github.com>",
       "branch": "cx/p4-city-loops",
       "worktree": "E:/Workteree/SENKIRO/cx-city-loops",
       "brief": "docs/dispatch/phase-4/codex-compute.md",
@@ -1152,17 +1156,17 @@
         "packages/world-3d-motion/**"
       ],
       "status": "in_progress",
-      "lane": "claude",
-      "note": "横滨水面与大阪全环已编出，待验收；山手线未编。转 Claude 接手",
+      "lane": "codex",
+      "note": "横滨水面功能已并入，瓦片待验收；大阪全环登记后有用例不过，留在原分支；山手线未编",
       "launch": "8b2f3a6"
     },
     {
       "id": "P4-S9",
       "wave": "P4-W6",
       "title": "真实时刻表进路线搜索",
-      "executor": "Codex GPT-6.3 Astra + Claude Opus 5.6",
+      "executor": "Codex GPT-6.3 Astra",
       "effort": "high",
-      "trailer": "Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
+      "trailer": "Co-authored-by: Codex <267193182+codex@users.noreply.github.com>",
       "branch": "cx/p4-timetables",
       "worktree": "E:/Workteree/SENKIRO/cx-timetables",
       "brief": "docs/dispatch/phase-4/codex-compute.md",
@@ -1175,10 +1179,12 @@
         "packages/route-engine/**",
         "packages/contracts/src/{service,resource-pack}.ts"
       ],
-      "status": "in_progress",
+      "status": "merged",
       "lane": "claude",
-      "note": "四家时刻表已转换并抽查，剩同步总线后复测。转 Claude 接手",
-      "launch": "8b2f3a6"
+      "note": "都营、神户、福冈、名古屋市营四家；网页接线归 P4-S13",
+      "launch": "8b2f3a6",
+      "head": "4a1c8c9",
+      "merge": "50186e4"
     },
     {
       "id": "P4-S10",
@@ -1309,17 +1315,101 @@
       ],
       "status": "in_progress",
       "lane": "claude",
-      "note": "十款车都已接入图鉴，席位图有滚动提示；待跑整套检查，合入前等 S6-B",
+      "note": "十款车已接入，差同步总线与整套检查；额度中断",
       "launch": "653dd85",
       "session": "local_02cc4571-123c-48f8-9d0b-e88fbe095a3e"
     },
     {
+      "id": "P4-S12",
+      "wave": "P4-W7",
+      "title": "纪念车票重做：真实票种、版式与规则",
+      "effort": "high",
+      "branch": "cx/p4-s12",
+      "worktree": null,
+      "brief": "docs/dispatch/phase-4/s12-tickets-remake.md",
+      "report": "docs/dispatch/reports/p4-tickets-remake.md",
+      "depends_on": [],
+      "owned_paths": [
+        "packages/ticket-museum/**",
+        "apps/web/src/features/tickets-museum/**"
+      ],
+      "status": "planned",
+      "executor": "Codex GPT-6.3 Astra",
+      "trailer": "Co-authored-by: Codex <267193182+codex@users.noreply.github.com>",
+      "lane": "codex",
+      "note": "先做资料；版式不交给只写逻辑的模型"
+    },
+    {
+      "id": "P4-S13",
+      "wave": "P4-W7",
+      "title": "真实时刻表接进网页",
+      "effort": "high",
+      "branch": "cx/p4-s13",
+      "worktree": null,
+      "brief": "docs/dispatch/phase-4/ROADMAP.md",
+      "report": "docs/dispatch/reports/p4-timetables-ui.md",
+      "depends_on": [
+        "P4-S9"
+      ],
+      "owned_paths": [
+        "apps/web/src/features/route-planner/**"
+      ],
+      "status": "planned",
+      "executor": "Codex GPT-6.3 Astra",
+      "trailer": "Co-authored-by: Codex <267193182+codex@users.noreply.github.com>",
+      "lane": "codex",
+      "note": "都营、神户进路线页，福冈、名古屋进站点页"
+    },
+    {
+      "id": "P4-S14",
+      "wave": "P4-W7",
+      "title": "实景线路接上新车模",
+      "effort": "high",
+      "branch": "cx/p4-s14",
+      "worktree": null,
+      "brief": "docs/dispatch/phase-4/ROADMAP.md",
+      "report": "docs/dispatch/reports/p4-city-trains.md",
+      "depends_on": [
+        "P4-S5-D1",
+        "P4-S6-B"
+      ],
+      "owned_paths": [
+        "packages/world-3d-runtime/**"
+      ],
+      "status": "planned",
+      "executor": "Codex GPT-6.3 Astra",
+      "trailer": "Co-authored-by: Codex <267193182+codex@users.noreply.github.com>",
+      "lane": "codex",
+      "note": "横滨用 Y500，大阪用 323 与 400 系"
+    },
+    {
+      "id": "P4-S15",
+      "wave": "P4-W7",
+      "title": "资源包上线与更新",
+      "effort": "high",
+      "branch": "cx/p4-s15",
+      "worktree": null,
+      "brief": "docs/dispatch/phase-4/ROADMAP.md",
+      "report": "docs/dispatch/reports/p4-hosting.md",
+      "depends_on": [
+        "P4-S6-B"
+      ],
+      "owned_paths": [
+        "scripts/**"
+      ],
+      "status": "planned",
+      "executor": "Codex GPT-6.3 Astra",
+      "trailer": "Co-authored-by: Codex <267193182+codex@users.noreply.github.com>",
+      "lane": "codex",
+      "note": "要 Morii 提供存储账号并确认费用"
+    },
+    {
       "id": "P4-EXIT",
-      "wave": "P4-W6",
+      "wave": "P4-W7",
       "title": "全国制霸统计、全栈联调与 Exit Gate 4",
-      "executor": "Claude Opus 5.6",
+      "executor": "Codex GPT-6.3 Astra",
       "effort": "xhigh",
-      "trailer": "Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
+      "trailer": "Co-authored-by: Codex <267193182+codex@users.noreply.github.com>",
       "branch": "feat/p4-exit",
       "worktree": "E:/Workteree/SENKIRO/p4-exit",
       "brief": null,
@@ -1347,13 +1437,13 @@
       ],
       "owned_paths": [],
       "status": "planned",
-      "lane": "claude",
+      "lane": "codex",
       "track": "exit"
     }
   ],
   "lanes": {
     "claude": {
-      "coordinator": "P4-Coord",
+      "coordinator": null,
       "branch": "integration/phase-4",
       "worktree": "E:/SENKIRO/worktrees/integration-phase-4"
     },
@@ -1363,9 +1453,9 @@
       "worktree": "E:/SENKIRO/worktrees/integration-phase-4-gemini"
     },
     "codex": {
-      "coordinator": "P4-CX-Coord",
-      "branch": "integration/phase-4-codex",
-      "worktree": "E:/SENKIRO/worktrees/integration-phase-4-codex"
+      "coordinator": "P4-Coord",
+      "branch": "integration/phase-4",
+      "worktree": "E:/SENKIRO/worktrees/integration-phase-4"
     }
   }
 }

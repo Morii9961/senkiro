@@ -1,5 +1,6 @@
 /** Trains of the Phase 4 pack: the written documents, the screens and the formation. */
 
+import { p4Fleet } from '@senkiro/rail-3d-assets/p4-fleet';
 import { p4FleetLod } from '@senkiro/rail-3d-assets/p4-fleet-lod';
 import type { CabTelemetry } from '@senkiro/world-3d-motion';
 import * as THREE from 'three';
@@ -26,12 +27,6 @@ const { fleetDocument } = (await import(
   new URL('../scripts/pack-fleet.mjs', import.meta.url).href
 )) as { fleetDocument: (series: string) => unknown };
 
-/** The packs that alignments name; a newer one of the same series needs a look at its photos. */
-const VERSIONS: Readonly<Record<string, string>> = {
-  'hankyu-9300': '2026.12.27-3',
-  'jr-east-e233-0': '2026.12.25-1',
-  'jr-east-e235-1000': '2026.12.27-1',
-};
 const KEYS = 'abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
 const within = ([x, y, w, h]: PixelRect, [sw, sh]: readonly [number, number]) =>
   x >= 0 && y >= 0 && w > 0 && h > 0 && x + w <= sw && y + h <= sh;
@@ -39,6 +34,8 @@ const within = ([x, y, w, h]: PixelRect, [sw, sh]: readonly [number, number]) =>
 afterEach(() => vi.unstubAllGlobals());
 
 describe.each(FLEET_SERIES)('%s', (series) => {
+  const version = p4Fleet[series]?.version ?? 'not listed';
+
   it('is what the generator makes of the sources beside the models', async () => {
     expect(await loadFleetSpec(series)).toEqual(JSON.parse(JSON.stringify(fleetDocument(series))));
   });
@@ -97,7 +94,7 @@ describe.each(FLEET_SERIES)('%s', (series) => {
     }
   });
 
-  it.skipIf(!packsInstalled(`p4-fleet/${series}/${VERSIONS[series]}`))(
+  it.skipIf(!packsInstalled(`p4-fleet/${series}/${version}`))(
     'puts every car in its place, heads outwards',
     async () => {
       const spec = await loadFleetSpec(series);
@@ -107,7 +104,7 @@ describe.each(FLEET_SERIES)('%s', (series) => {
         carCount,
         headCarNumber: 1,
         models,
-        fleetPack: { series, version: VERSIONS[series] as string },
+        fleetPack: { series, version },
       });
       expect(set.cars.map((c) => c.number)).toEqual(spec.cars.map((_, i) => i + 1));
       expect(set.cars.filter((c) => c.flipped).map((c) => c.number)).toEqual([carCount]);
@@ -124,16 +121,14 @@ describe.each(FLEET_SERIES)('%s', (series) => {
           carCount: carCount - 1,
           headCarNumber: 1,
           models,
-          fleetPack: { series, version: VERSIONS[series] as string },
+          fleetPack: { series, version },
         }),
       ).rejects.toMatchObject({ code: 'ALIGNMENT_INVALID' });
     },
   );
 
   const lod = p4FleetLod[series];
-  it.skipIf(
-    !packsInstalled(`p4-fleet/${series}/${VERSIONS[series]}`, `${lod?.packId}/${lod?.version}`),
-  )(
+  it.skipIf(!packsInstalled(`p4-fleet/${series}/${version}`, `${lod?.packId}/${lod?.version}`))(
     'has the doors and bogies of the original in the same place at every level',
     async () => {
       const spec = await loadFleetSpec(series);
@@ -141,7 +136,7 @@ describe.each(FLEET_SERIES)('%s', (series) => {
         carCount: spec.cars.length,
         headCarNumber: 1,
         models: new GlbSkeletonSource(),
-        fleetPack: { series, version: VERSIONS[series] as string },
+        fleetPack: { series, version },
       });
       expect(middle.rests.length).toBeGreaterThanOrEqual(12);
       const get = (file: string, level: 'near' | 'mid' | 'far') =>

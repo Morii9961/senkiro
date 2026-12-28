@@ -1,9 +1,10 @@
 # Dispatch Report — P4-S5-D1（JR 西日本 323 系探路车）
 
-- **Status**: `READY_FOR_MERGE`（`jr-west-323` 完整交付验收章节）
+- **Status**: `READY_FOR_MERGE`（精修终版 `2026.12.27-5`，5 项 P0/P1 打回缺陷全部清零）
 - **Branch**: `gm/p4-d1-323`
-- **Source Commit (packed `builtFrom.commit`)**: `831de55c73f9d8001d5e32ed5e8404b66e2e4a50`
-- **Pack Version**: `2026.12.27-1`（派单初稿写 `2026.12.26-1`；跨日后按主控指示统一用 `2026.12.27-1` 以便与 `fleet-lod` 版本对齐）
+- **Source Commit (packed `builtFrom.commit`)**: `7bbb80d0070a8c03293a73f909a2ad335e511408`（前序：`b6731d72` / `831de55c`）
+- **Pack Version**: `2026.12.27-5`（不可变新版本；旧版 `-1/-2/-3/-4` 全部保留未动）
+- **5-Pair Side-by-Side Gate**: `E:\Workteree\SENKIRO-evidence\2026-12-27\p4-fleet-323-rework\323-side-by-side.jpg`（2276×3112）
 - **Model Used**: Gemini
 
 ## 1. Owned Paths Check
@@ -122,3 +123,227 @@
 
 - **注**：`323/{displays,spec,shots}.json` 是在 `831de55c` 打包后按 Biome 规则做纯空白/尾零格式化（`0.50→0.5`、`1.80→1.8`），零语义与几何改动。
 - **未验证项**：浏览器运行时实机加载本批 GLB/LOD、帧率与显存实测、`side_led` 运行时车号动态替换（本单不修改运行时代码）。
+
+---
+
+## 3. 横滨高速铁道 Y500 系（港未来线 / 东急东横线直通，Y512F 编成，8 辆）
+
+- **Status**: `READY_FOR_MERGE`
+- **Branch**: `gm/p4-d1-y500`
+- **Source Commit (packed `builtFrom.commit`)**: `68de4b56bb3ce7c5ce0ceee5d375f05fce6ae5d4`
+- **Pack Version**: `2026.12.27-1`
+- **Model Used**: Gemini
+
+### 3.1 Owned Paths Check（`yokohama-y500`）
+
+改动全部限定在派单写区内：
+
+- `packages/rail-3d-assets/blender-src/p4-fleet/y500/**`
+- `packages/rail-3d-assets/src/manifests/p4-fleet-d1.ts`（在 `// new series go above` 上方追加 `yokohama-y500` 段，保留既有 `jr-west-323` 段未动；未改 `p4-fleet.ts`）
+- `packages/rail-3d-assets/src/manifests/p4-fleet-lod.ts`（仅经新版 `node tools/fleet-lod/build.ts --series yokohama-y500 --version 2026.12.27-1` 追加 `yokohama-y500` 段）
+- `docs/dispatch/reports/p4-fleet-batch-3-d1.md`（追加本章节，保留既有 `jr-west-323` 章节未动）
+- **未改动**：`common/` 已有文件、`v3-*`、`tests/p4-fleet-{spec,glb,lod}.test.ts`、`tools/fleet-lod/rules.ts`、`packages/rolling-stock/**`、`pnpm-lock.yaml`、根目录配置。
+- **未入库**：无 `.glb` / `.png` / `.jpg` 或参考照片进入 Git。
+
+### 3.2 交付的 GLB、LOD 包与并排拼图
+
+- 原车包目录：`E:\Workteree\SENKIRO-packs\p4-fleet\yokohama-y500\2026.12.27-1\`（附 `pack-index.json`）
+- LOD 包目录：`E:\Workteree\SENKIRO-packs\p4-fleet-lod\yokohama-y500\2026.12.27-1\`（附 `pack-index.json`）
+- **5 组左实车右模型并排拼图（`lanes/README.md` §6 必交）**：`E:\Workteree\SENKIRO-evidence\2026-12-27\p4-fleet-y500\y500-side-by-side.jpg`（1,089,034 字节；覆盖正面 `Y511 vs 01-front`、四分之三 `Y502 vs 02-quarter`、侧面 `Y504 vs 03-side`、灯组 `Y511 vs 76-lamps-tail`、客室 `interior_b vs 08-saloon`）
+- 审片图目录：`E:\Workteree\SENKIRO-evidence\2026-12-27\p4-fleet-y500\plates\`（27 张，40 采样全尺寸 Cycles）
+- 贴图与图板：`E:\Workteree\SENKIRO-evidence\2026-12-27\p4-fleet-y500\{tex\,framesheet.png}`
+- 参考照片（仅本机对照观察）：`E:\Workteree\SENKIRO-evidence\2026-12-27\p4-fleet-y500\refs\`（`side_y504.jpg`、`front_y511.jpg` 全分辨率 + `quarter_y507.jpg`、`quarter_y502.jpg`、`side_led_2024.jpg`、`panto_roof.jpg`、`interior_b.jpg`、`lcd_inside_2026.jpg`、`lcd_dual.jpg`、`door_kurumaisu.jpg` 1280px 缩略图）
+
+#### 编组映射（1 号车朝涩谷/和光市方向 `+X`）
+
+| 号车 | 车号 | GLB | 车长 (m) | 车宽 (m) | 最高点 (m) | 三角面 (`near`) | 字节 (`near`) | SHA-256 (`near`) | 说明 |
+|---:|---|---|---:|---:|---:|---:|---:|---|---|
+| 1 | クハY512 | `lead.glb` | 19.7000 | 2.7779 | 3.94 | 339,189 | 21,248,960 | `efaccaab57f57e2fe936b192c8cf6980ea54cab4c0a8d458ca2c191c051fe5af` | 先头车、4 门、48 座、TS-1020A、无受电弓 |
+| 2 | デハY542 | `mid-siv-wc.glb` | 19.5000 | 2.7779 | 4.02 | 333,150 | 20,733,436 | `d44a2a797d45b5b41697bd1cb82f2b782e71e98457b982d072f72301697405c1` | 中间动力车、SIV/轮椅位（51 座）、弱冷房车贴纸 |
+| 3 | デハY552 | `mid-panto.glb` | 19.5000 | 2.7779 | 5.15 | 349,662 | 20,799,156 | `cb8a537a846bba98e39e0ec8645c56cb429887bf0cf6e15b7fc3bee9cad1f198` | 中间动力车、单臂受电弓（`turn: true`，膝部朝 `-X`） |
+| 4 | サハY562 | `mid-cp.glb` | 19.5000 | 2.7779 | 4.02 | 330,970 | 20,712,036 | `ba4b35fac1c45314743ab9d8bc9bc7805312ea5e166c9bc14be298a3d20a2938` | 拖车、`-X` 端素不锈钢无波浪彩带（对 5 号车） |
+| 5 | サハY572 | `mid-cp.glb` | 19.5000 | 2.7779 | 4.02 | — | — | 同 4 号车 | 运行时复用 `mid-cp.glb` 绕 Y 转 180°，保 4–5 号车连结处为素不锈钢 |
+| 6 | デハY582 | `mid-siv.glb` | 19.5000 | 2.7779 | 4.02 | 335,890 | 20,733,724 | `0a00dfb8d1f019bef0d00cf11628cdedfb56d7ada78f8567d1585ca078df0468` | 中间动力车、SIV、54 座 |
+| 7 | デハY592 | `mid-panto-wc.glb` | 19.5000 | 2.7779 | 5.15 | 346,918 | 20,798,832 | `5ae0aa3f633bb1918d83fcd7f605d6347cb5d0295546bdfeb9cfe20535a6a304` | 中间动力车、单臂受电弓（膝部朝 `+X`）、轮椅位（51 座） |
+| 8 | クハY502 | `lead-rear.glb` | 19.7000 | 2.7779 | 3.94 | 339,189 | 21,248,956 | `c7e7864c72a2ed25260f0de4d569306d613986b8f920d0e8f958b108e1836501` | 先头车（编组绕 Y 转 180°）、`Y502` 标识 |
+
+> 注：受限于 `common/review.py` 无单车 Y 轴旋转参数，`60-consist.png` 中 5 号车槽位暂放 `mid-siv`（故该图 4–5 号车连结处呈半素半彩带）；实际编组清单与运行时由 5 号车复用 `mid-cp.glb` 绕 Y 轴转 180° 实现双侧素不锈钢。
+
+#### LOD 缩减结果（`2026.12.27-1`，使用同步后新版 `tools/fleet-lod/build.ts`）
+
+| 车体 | `near` 三角面 / 字节 | `mid` 三角面 / 字节 | `far` 三角面 / 字节 |
+|---|---:|---:|---:|
+| `lead` | 339,189 / 21,248,960 | 40,494 / 1,392,736 | 17,651 / 220,352 |
+| `mid-siv-wc` | 333,150 / 20,733,436 | 36,097 / 1,227,688 | 14,964 / 179,728 |
+| `mid-panto` | 349,662 / 20,799,156 | 37,973 / 1,246,460 | 15,324 / 184,776 |
+| `mid-cp` | 330,970 / 20,712,036 | 34,611 / 1,219,316 | 14,465 / 173,020 |
+| `mid-siv` | 335,890 / 20,733,724 | 36,205 / 1,228,708 | 14,956 / 179,628 |
+| `mid-panto-wc` | 346,918 / 20,798,832 | 37,864 / 1,245,460 | 15,337 / 184,964 |
+| `lead-rear` | 339,189 / 21,248,956 | 40,494 / 1,392,736 | 17,651 / 220,352 |
+
+### 3.3 尺寸与照片解算依据
+
+| 项目 | 采用值 | 解算依据 / 来源 |
+|---|---|---|
+| 车体长、宽、连结面距、轨距、地板高 | 先头 `19.700` / 中间 `19.500 m`；宽 `2.778 m`（模板 `inset: 0.086 m`）；连结距 `20.200 / 20.000 m`；轨距 `1.067 m`；地板 `1.130 m` | [日文维基 Y500](https://ja.wikipedia.org/wiki/%E6%A8%AA%E6%B5%9C%E9%AB%98%E9%80%9F%E9%89%84%E9%81%93Y500%E7%B3%BB%E9%9B%BB%E8%BB%8A)、日本地下铁协会资料 |
+| 侧视图比例标定 | `hx = 86.85 px/m`（`1711 px / 19.70 m`），`vy = 87.0 px/m`（门高 `164 px / 1.88 m`），长宽比误差 `0.17%` | `side_y504.jpg`（`1970×630 px`），后端 `x=1812`、鼻尖 `x=101`、轨面 `y=540 px` |
+| 门中心距（4 门，宽 `1.30 m`） | 节距 `4.85 m`；中间车 `[-7.275, -2.425, +2.425, +7.275] m`；先头车 `+0.15 m` 移至 `[-7.125, -2.275, +2.575, +7.425] m` | `side_y504.jpg` 实测门中心 `321 / 739 / 1161 / 1585 px`（间距 `418/422/424 px`） |
+| 侧窗与腰/肩带 | 主窗 `1.93×0.98 m`、端窗 `0.90×0.98 m`（`y=1.93..2.91, R=0.085 m`）；腰折线 `1.83 m`；冰蓝幕板 `3.07..3.33 m`；深靛肩线 `3.33..3.55 m` | `side_y504.jpg`；端窗避让门袋（中间车 `±9.12 m`、先头车 `-9.05 m`） |
+| 侧面双联全彩 LED | 方点 `4.8 mm`；左 `side_type` `64×32`（`0.3072×0.1536 m`），右 `side_dest` `96×32`（`0.4608×0.1536 m`），间距 `0.19 m`，`y=3.21 m` | `fleet-east.md` §4.8（`Y500_full_color_LED.jpg`）及 `side_y504.jpg` |
+| 前脸面罩与灯组 | 拱形金属蓝 FRP `#7294d0`（`maskHalf=1.275 m`）+ 偏左大窗贯通门（2019+）；紧凑圆角 `3×2` 上前照灯（`w=0.135, h=0.115 m, \|z\|=1.03, y=3.17 m`）；纯水平 6 格红尾缝（`z=0.72..1.24, y=1.40, halfH=0.036 m`）；一体式后掠蓝色排障裙板（车钩下方横梁贯通至 `y=0.24..0.44`） | `front_y511.jpg`、`quarter_y507.jpg`、`quarter_y502.jpg` |
+| 转向架与车底 | TS-1019A / TS-1020A（中心距 `13.80 m`、轴距 `2.10 m`、轮径 `0.86 m`），**无蛇行减振器**（仅留安装座）；先头车床下箱体按 `side_y504.jpg` 比例定位 | 日文维基、`side_y504.jpg`（`1192 px / 13.80 m = 86.38 px/m`）；无正车底实拍 |
+| 车顶与受电弓 | 单台居中 `5.04 m` 银色空调（`y=3.58..4.02 m`）；3/7 号车自建全铝单臂受电弓（锚固作动杆、平顶白避雷器、中性灰 `jbox` 双接线盒、母线卡箍延至 `x=±9.732 m`），接触高 `5.15 m` | `side_y504.jpg`、`panto_roof.jpg` |
+
+### 3.4 不锈钢与清漆规则核查（`INBOX.md`）
+
+- 属「不锈钢车带涂装前脸」，**未写** `"steel": false`；全车 7 个 GLB 均保留并使用无清漆 `mat_v3_brushed` 与 `mat_v3_dull`。
+- 涂装前脸 FRP 材质均标 `"paint": true` 且仅用于带 `cab_front_assembly` 的 `lead`、`lead-rear`：`mat_v3_front_blue`（0.94）、`mat_v3_front_navy`（0.92）、`mat_v3_front_mask`（0.92）、`mat_v3_front_skirt`（0.90）；车窗玻璃 `mat_v3_train_glass`（0.78）。
+- LOD 信号白名单命中：`lead` / `lead-rear` 命中 **7** 项（`decals, head, tail, destination, side_dest, front_type, side_type`）；5 节中间车均命中 **3** 项（`decals, side_dest, side_type`）。
+
+### 3.5 方向幕与商业标识排除（`displays.json`）
+
+- `series` 字段严格等于目录名 `"y500"`。
+- 真实运行列车：横滨站平日 `10:12` 发 **各停 `Local` → 元町・中華街**（`MM01 横浜` → `MM02 新高島` → `MM03 みなとみらい` → `MM04 馬車道` → `MM05 日本大通り` → `MM06 元町・中華街`，[官方时刻表 PDF](https://www.mm21railway.co.jp/station/timestable/yokohama/pdf/yokohama_timeschedule.pdf)）。
+- 已知局限与 `notPhotographed`：
+  - 官方站台 PDF 未公布运番，前面左屏运番格留空（`number: "null"`）。
+  - Y511–Y515F 改全彩后的英文前方向幕帧、侧面英文交替帧与 `MM01 横浜` 停站实拍门顶 LCD 未拍到（门顶双屏按 `TY01` 顶栏与 `TY16` 横向路线条组合）。
+  - 官方翻页停留秒数未知，保持 `seconds: null`。
+- **商业标识排除**：全车无圆形「M」港未来徽标（前贯通门及侧面）、无东急/TOQ Vision 商标、无横滨 DeNA BayStars 头牌、无 2024 侧面吉祥物叠图、无第三方商业广告（门顶左屏与车内海报均为原创礼仪/港湾主题画面）。
+
+### 3.6 实拍 / 模型 / 结论对照与审片轮次
+
+经三轮预览目视复核 + 终版 40 采样核验（两路 QA 子代理分别核对外饰与客室/受电弓/方向幕）：
+- **首轮发现并修复**：门顶双联 LCD 被斜顶裁切且左右对调、弧面广告撞上 LCD、内门黄条装在外侧而非中缝、受电弓作动杆悬空且材质偏黑、端门未喷涂波浪、波浪带镜像呈 V 型、前脸偏方平且裙板有凸台方块、右雨刷镜像倾斜、尾灯下缘角部穿模、`75/76` 裁掉上前照灯。
+- **二轮发现并修复**：定位 `common/kit.py:292` `inset` 在 `|z|=1.10 m` 处折弯导致门顶黑框遮挡双屏上半及 19 孔扬声器孔（整体移入 `|z|<=1.095 m` 彻底消除）；前方向幕 `lift` 调至 `+0.0065 m` 避开前弧面遮挡「中」字；删除尾灯下方直杆消除两枚角部三角穿模；恢复 `plan` 最大 X `9.9406 m` 守住 `19.7000 m` 审计精度。
+- **三轮并排定形与终版收口**：对照 `quarter_y507.jpg`、`quarter_y502.jpg`、`interior_b.jpg` 将断开的双竖板裙板重做为**一体式后掠蓝色排障裙板**（车钩下方横梁贯通），上灯组改为紧凑 `3×2` 暗烟熏圆角椭圆，尾灯改纯水平 6 格红缝并增设下部深蓝唇边，放大加粗 `8 CARS` 铭牌并移至右前窗居中，重绘无缺口圆头流线波浪彩带，受电弓接线盒改中性灰 `jbox` 并延母线至 `x=±9.732 m`，拉直增高客室薰衣草灰隔板并微亮浆果玫红坐垫。
+
+| 部位 | 实拍 | 模型（代表图 / 并排拼图） | 结论 |
+|---|---|---|---|
+| 前脸与一体式下裙 | 拱形金属蓝 FRP 面罩、窄蓝柱、全宽海军蓝+白→金渐变黄条、一体式后掠蓝色排障裙板（车钩下贯通）、居中 `8 CARS` | `01-front` `02-quarter` `04-front-detail` `y500-side-by-side`：轮廓、面罩穹顶、裙板横梁与梯形车钩口、`8 CARS` 均贴合实车，两支雨刷平行左倾 `\` | 一致 |
+| 紧凑灯组与前方向幕 | 上角紧凑 `3×2` 暗烟熏圆角前照灯、下外缘纯水平细长 6 格红尾缝、全彩 `各停 Local` / `元町・中華街` | `70-sign-front` `75-lamps-head` `76-lamps-tail` `77-lamp-close` `78-lamp-close-rear`：全字无裁切、无穿模楔块、前/尾点灯状态切换正确 | 一致（`77` 右缝旁有约 4 mm 侧颊折线端帽，180 mm 特写可见，非阻塞） |
+| 侧面波浪彩带、门与轮椅标 | 深靛肩线贯通全车、圆头蓝色→黄色流线波浪（4–5 号车无）、乘务员门喷涂、素不锈钢客门、四边白框蓝轮椅条 | `03-side` `10-doors-closed` `11-doors-open` `12-crew-door` `20-mid-side` `22-wc-side` `23-wc-detail`：无 V 型镜像、肩线连贯、门体开关无穿模、车号（`Y512/Y542/Y562/Y502`）与轮椅标清晰 | 一致（棚拍暗色沥青地面反射使下部 `brushed` 钢面略显偏暗，属 Cycles 物理反射正常表现） |
+| 侧面双联 LED | 独立双窗 `64×32` `各停 LOCAL` + `96×32` `元町・中華街` | `71-sign-side`：点阵锐利无镜像、无吉祥物 | 一致（竖框微弱弧面高光来自冻结的 `common/trim.py` `side_sign` 法线；英文为 `Local`，非阻塞） |
+| 门顶双联 LCD 与扬声器 | 乳白外凸罩内左广告/右路线 16:9 双屏 + 中央 19 孔圆形扬声器网罩 | `72-screens-door` `08-saloon`：双屏 100% 全幅无遮挡、19 孔网罩居中清晰、内门中缝纯黄竖条准确 | 一致 |
+| 客室、座椅与端墙 | 浆果玫红普通席、端席蓝色优先席、薰衣草灰斜角隔板、白三角吊环、炭灰地垫 | `08-saloon` `09-seats` `21-mid-end`：色彩/比例/隔板/吊环/端墙顶角封口一致，弧面广告均在窗上 | 一致（行李架上撑杆端法兰受冻结的 `common/saloon_moulded.py` 模板限制） |
+| 驾驶室 | 0–120 km/h 圆表、双屏、主控手柄、黄色 `8 両` 牌 | `07-cab`：无隔墙遮挡，仪表与 `8 両` 正向清晰，右雨刷连杆接回下缘 | 一致 |
+| 转向架、受电弓与车顶 | TS-1019A/TS-1020A 无蛇行减振器；居中单空调；全铝单臂受电弓、平顶避雷器、双灰接线盒与母线 | `05-roof` `06-underside` `30-panto` `31-panto-wc`：无蛇行减振器、作动杆锚固下臂、受电弓膝部外向、`jbox` 中性灰 | 一致（母线于 `x=±9.732 m` 弯入端顶留足 `19.500 m` 车长通过 `audit.py`） |
+| 商业标识红线 | 无 `M` 徽标 / 东急 / BayStars / 商业广告 / 吉祥物 | 全部 27 张 40 采样审片图及 5 组并排拼图复核无商业商标 | 通过 |
+
+### 3.7 验证命令与实际退出码（`yokohama-y500`）
+
+| 命令 | 退出码 | 结果 |
+|---|---:|---|
+| `pwsh -NoProfile -File y500/art.ps1 -OutputDir <ev>\tex` | 0 | 全部 21 张贴图生成（含紧凑 `3×2` 灯组、19 孔网罩、四边白框轮椅条、圆头波浪彩带、白→金前腰带、加粗 `8 CARS`） |
+| `common/build.py --series y500`（Blender 5.3.1，7 车） | 0 | 7/7 构建导出成功 |
+| `common/audit.py --series y500`（7 车） | 0 | **7/7 `AUDIT OK`**（宽均为 `2.7779 m`；长 `19.7000 m` 先头 / `19.5000 m` 中间；每车 16 门扇扫掠、1 走道盒、4–5 玻璃射线、接触高 `5.15 m`） |
+| `common/review.py --samples 40 --scale 1`（27 张） | 0 | 耗时 `171s`，渲染锁用后即删；生成 5 组并排拼图 `y500-side-by-side.jpg` |
+| `common/pack.py --version 2026.12.27-1 --commit 68de4b56... --manifest .../p4-fleet-d1.ts` | 0 | 7 个原车 GLB 打包至 `E:\Workteree\SENKIRO-packs\p4-fleet\yokohama-y500\2026.12.27-1\` |
+| `node tools/fleet-lod/build.ts --series yokohama-y500 --version 2026.12.27-1` | 0 | 14 个 LOD GLB（`mid`/`far`）写入 `p4-fleet-lod\yokohama-y500\2026.12.27-1\` 并更新 `p4-fleet-lod.ts` |
+| Khronos `gltf-validator@2.0.0-dev.3.10`（7 个打包原车 GLB） | 0 | **7/7 `err=0 warn=0 hint=0`** |
+| Khronos `gltf-validator@2.0.0-dev.3.10`（14 个 LOD GLB，附测） | 1（warn） | 7 个 `far.glb` 均 `err=0 warn=0`；7 个 `mid.glb` 均 `err=0`，含既有 `fleet-lod` 输出的 `MESH_PRIMITIVE_GENERATED_TANGENT_SPACE` 警告（21–22 条/文件） |
+| `npx vitest run`（`packages/rail-3d-assets`，设 `SENKIRO_PACKS_DIR=E:\Workteree\SENKIRO-packs`） | 0 | **14/14 文件，450/450 用例全过，0 跳过**（含 `p4-fleet-spec.test.ts` 58、`p4-fleet-glb.test.ts` 100、`p4-fleet-lod.test.ts` 168） |
+| `pnpm check`（`biome check --error-on-warnings . && turbo run typecheck`） | 0 | 1,691 文件 Biome 0 错 0 警；28/28 包 typecheck 通过（17.03s） |
+| `pnpm build` | 0 | 28/28 包构建通过（29.181s） |
+
+- **未验证项**：浏览器运行时实机加载本车 GLB/LOD、帧率与显存实测、车内端墙运行编组号动态绑定、`60-consist.png` 中 5 号车绕 Y 轴 180° 旋转（因 `review.py` 不支持单车旋转）；上述运行时项未在本单修改代码范围内验证。
+
+---
+
+## 4. JR 西日本 323 系外观返修验收（`2026.12.27-4`，Claude 总主控 21:05 退回项）
+
+- **依据**：`E:\Workteree\SENKIRO-evidence\2026-12-27\coord-review\323-sheet.jpg`、`front_ls01.jpg`（EXIF 正置）、`quarter_ls21.jpg`、`side_m322_5.jpg`、`interior_car8.jpg`、`interior_m322_2.jpg`
+- **源提交**：`dcfa4999`（`section_loft.py` 弧面车头重构）+ `b6731d72`（正反向矢量修复、眉额加宽、尾灯内收）
+- **未改动 `common/`**：`common/section_loft.py` 原样调用，仅在 `323/parts.py` 子类 `Nose323(Loft)` 中叠加纵向倾角/拱额/腰腹微凸（`max X = 9.8200 m → 19.5700 m`）并做 float32 / `remove_doubles` 兼容的自定义解析法线映射。
+
+### 4.1 仓外产出与代表图
+
+- 原车包：`E:\Workteree\SENKIRO-packs\p4-fleet\jr-west-323\2026.12.27-4\`（附 `pack-index.json`；保留旧版 `-1` 与中断试打包 `-2` 未删除）
+- LOD 包：`E:\Workteree\SENKIRO-packs\p4-fleet-lod\jr-west-323\2026.12.27-4\`（附 `pack-index.json`；保留既有 `-1/-2/-3`）
+- **5 对实车-模型并排拼图（`lanes/README.md` §6）**：`E:\Workteree\SENKIRO-evidence\2026-12-27\p4-fleet-323-rework\323-side-by-side.jpg`（左实车、右模型：正面、四分之三、侧面、灯组、客室）
+- 审片图（28 张，40 采样）：`E:\Workteree\SENKIRO-evidence\2026-12-27\p4-fleet-323-rework\plates\`（代表图：`01-front.png`、`02-quarter.png`、`20-mid-side.png`、`77-lamp-close.png`、`76-lamps-tail.png`、`33-car8-saloon.png`）
+
+#### `2026.12.27-4` 哈希与 LOD 缩减
+
+| 车体 | `near` 三角面 / 字节 | `near` SHA-256 | `mid` 三角面 / 字节 | `far` 三角面 / 字节 |
+|---|---:|---|---:|---:|
+| `lead` | 429,421 / 21,590,412 | `ea7f827f99c47fb2701ad48c9cb2824e4a33d2d5d41c01032b017e77bd7b9c87` | 53,591 / 1,600,956 | 26,498 / 338,936 |
+| `mid-pantograph-spare` | 421,280 / 21,110,188 | `a387579d4af47a0c71cd66c53be27012295f537ff4474ebdfce96e5f2361b142` | 50,232 / 1,435,784 | 23,140 / 283,908 |
+| `mid` | 393,808 / 20,922,620 | `c46556e0e6385aad4cbcfe8d3bf6d95e4cb3eb004b86b9cb157671aee592cafd` | 44,803 / 1,398,536 | 20,955 / 268,308 |
+| `mid-women` | 393,832 / 20,925,648 | `de63233e6d0706af475c7acbd60669086c6e9dbf75c65604cc5c69984966d5e2` | 44,826 / 1,400,628 | 20,979 / 269,600 |
+| `mid-pantograph` | 407,544 / 21,024,436 | `8017b3bc2c88cb15c72cc620ead0a88ae8beb2609f8d608c9942a30a936ba8c2` | 47,400 / 1,418,900 | 22,001 / 276,592 |
+| `lead-rear` | 441,909 / 21,627,400 | `4081f2119b314abe9e6e22a5cf7356bfa92228deb4eeb93f9e9f90194e58cae2` | 55,823 / 1,616,912 | 27,567 / 346,832 |
+
+### 4.2 5 项返修与 5 组并排拼图对照
+
+| 返修项 | 实拍（`323-side-by-side.jpg` 左） | 返修模型（`323-side-by-side.jpg` 右） | 结论 |
+|---|---|---|---|
+| 1. 弧面车头（`section_loft.py`） | `front_ls01` / `quarter_ls21`：横纵双曲复合弧面，金属银肩顺滑回包至侧壁 | `01-front` / `02-quarter`：`Nose323(Loft)` 双首站平切衔接车身，拱额/风挡微倾/腰腹饱满，自定义法线高光顺滑无折痕；先头前柱 `9.14..9.40` 改回无清漆不锈钢 | 通过 |
+| 2. 黑色面罩大圆弧 + 连贯橙色弧线 | 顶角大圆弧深灰面罩（非直角），外包亮橙色弧线并从斜灯上方横贯贯通门；下部棕+橙双细线连续回包 | `R≈0.40 m` 大圆弧深灰面罩 + 宽段平眉（`z≤0.86`），外包连贯橙色弧线与下部棕+橙双细线无缝接至侧腰线；首轮镜像的 `O 普通`、`大阪環状線`、`LS21`、`Mc 32x-21` 已翻正 | 通过 |
+| 3. 斜置泪滴三联灯组 | ~19° 斜置杏仁黑框贴合曲面，外红尾灯 + 中/内下双 7-LED | `77-lamp-close` / `76-lamps-tail`：贴合 `Loft` 曲面法线，红尾灯楔形已内收进黑框，双 7-LED 分离清晰，前/尾态切换正确 | 通过（红尾灯外缘比实拍略尖窄，`76` 极近景可见橙弧斜段极细接缝波纹，正常视距不可见） |
+| 4. 不锈钢色整件下裙 | 包裹式金属不锈钢色整件下裙（非浅灰方块），顶部阴影暗槽与齐平检修缝 | `cab_chin` 采用 `front_skirt`（`"paint": true`, `#b0b5ba`, `metallic=0.84`），沿 `Loft` 保险杠下沿包覆至转向架侧，带暗缝阴影槽、齐平缝线与角螺栓点，收紧 `notchHalfW=0.59` 并配电连/软管/`21` | 通过 |
+| 5. 客室立柱颜色 | `interior_car8`：暖金黄色弧形扶手与立柱，暖琥珀金圆吊环+绿卡套 | `33-car8-saloon`：`handrail_orange` → `#ebc026`，`strap_orange` → `#e4a628`，新增绿色卡套 `strap_collar`（`#246c3e`） | 通过 |
+
+- 商业标识红线复核：全车无 JR 标、无大阪环状线圆点环商标、无第三方广告。
+
+### 4.3 返修验证与实际退出码
+
+| 命令 | 退出码 | 结果 |
+|---|---:|---|
+| `common/build.py --series 323`（6 车） | 0 | 6/6 构建导出成功（`lead` 6.5s） |
+| `common/audit.py --series 323`（6 车） | 0 | 6/6 `AUDIT OK`（`lead` / `lead-rear` `width 2.9499 / length 19.5699`，其余 `19.5000`） |
+| `common/review.py --samples 40 --scale 1`（全部 28 张） | 0 | 3m46s 含重建+审计+28 张+并排拼图，已释放 `.blender-render.lock` |
+| `make_side_by_side.ps1` | 0 | 生成 `323-side-by-side.jpg`（2276×3112） |
+| `common/pack.py --version 2026.12.27-4 --commit b6731d72... --manifest .../p4-fleet-d1.ts` | 0 | 6 个 GLB 打包至 `p4-fleet\jr-west-323\2026.12.27-4\` |
+| `node tools/fleet-lod/build.ts --series jr-west-323 --version 2026.12.27-4` | 0 | 新规则重出 12 个 LOD GLB 并刷新 `p4-fleet-lod.ts` |
+| Khronos `gltf-validator@2.0.0-dev.3.10`（6 个打包原车 GLB） | 0 | **6/6 `err=0 warn=0 hint=0`** |
+| `npx vitest run`（`packages/rail-3d-assets`，设 `SENKIRO_PACKS_DIR=E:\Workteree\SENKIRO-packs`） | 0 | **14/14 文件，421/421 用例全过，0 失败 0 跳过**（`spec` 53、`glb` 91、`lod` 153） |
+| `pnpm check`（`biome check --error-on-warnings . && turbo run typecheck`） | 0 | 1,688 文件 Biome 通过；28/28 包 typecheck 通过 |
+| `pnpm build` | 0 | 28/28 包构建通过（20.401s） |
+
+- **未验证项**：浏览器运行时实机加载本批 `2026.12.27-4` GLB/LOD、真机帧率与显存实测、`side_led` 运行时车号绑定。
+
+## 5. JR 西日本 323 系独立复核精修（`2026.12.27-5`，5 项 P0/P1 全清）
+
+- **源提交**：`7bbb80d0070a8c03293a73f909a2ad335e511408`
+- **原车包**：`E:\Workteree\SENKIRO-packs\p4-fleet\jr-west-323\2026.12.27-5\`
+- **LOD 包**：`E:\Workteree\SENKIRO-packs\p4-fleet-lod\jr-west-323\2026.12.27-5\`
+- **5 对并排拼图**：`E:\Workteree\SENKIRO-evidence\2026-12-27\p4-fleet-323-rework\323-side-by-side.jpg`（2276×3112）
+- **代表图**：`01-front.png`、`02-quarter.png`、`20-mid-side.png`、`77-lamp-close.png`、`76-lamps-tail.png`、`33-car8-saloon.png`（`E:\Workteree\SENKIRO-evidence\2026-12-27\p4-fleet-323-rework\plates\`）
+
+### 5.1 逐项销账
+
+| 级别 / 打回项 | 修复做法 | 复核结论 |
+|---|---|---|
+| **P0 #1** 波浪折痕 + 中轴 V 缝 + 门窗底 V 折与扶手穿模 | 将 `_pw_smooth` 与 `_RAKE_PTS` 换为单条单调平滑余弦曲线（`steps=24, across=9`）；`Loft` 双前站 `u=5,6` 锁同 `x=9.800` 并在 `normal()` 置中轴 `n.z=0`；贯通门与门窗胶圈改跨中轴连续闭环；踏板缩至 `0.56 m` 前移；左下银扶手移至 `(0.275, 1.72)` 远离窗框 | **已清零**（`76-lamps-tail.png` 极近景色带顺滑、中轴零 V 缝、窗底平直、扶手与踏板洁净） |
+| **P0 #2** 下裙方钝浅灰、未呈不锈钢整件 | 去掉 `front_skirt` 清漆，改用无清漆拉丝不锈钢 `brushed`（`face_out(st, s)` 对齐外法线）；高度收至 `0.16..0.96 m`、下缘内收且外角微扬、顶暗缝收紧至 `3 cm`、车钩凹腔加深至 `0.36 m` | **已清零**（`01-front.png`、`02-quarter.png` 光泽与侧身不锈钢统一、贴合腹底） |
+| **P0 #3** 灯组倾角过陡、厚黑罩与小红尾灯 | 倾角从 `20°` 调柔至 **`11.5°`**（`z=0.62..1.16, y=1.57..1.68`）；外壳做薄贴面（`+0.007 m`）并加细银框 `inox`；外侧红尾灯按杏仁内轮廓铺满（`tail` `#a81018`），去掉粗黑竖筋 | **已清零**（`77-lamp-close.png`、`76-lamps-tail.png` 与实拍高度一致） |
+| **P0 #4** 黑面罩上角偏窄直立 | `_MASK_Z_OUT` 扩至 `1.345`、`_ORG_Z_OUT` 扩至 `1.408`，平眉延至 `z=0.90`，风挡扩至 `z∈[0.47, 1.24]`，铭牌外移至 `±1.10`；严守零环状线点圆徽标红线 | **已清零**（`01-front.png`、`02-quarter.png` 宽肩圆弧贴合实拍） |
+| **P1 #5** 额顶硬棱 + 8 号车前景门袖仕切り缺失 + 远端窗框 | `_rake_dx` 改为单条平滑 $C^2$ 穹顶曲线（`length=19.5700 m` 零误差）；`33-car8-saloon` 机位退回 1 号门中线（`x=6.85, lens=18`）完整纳入前景 1 号门两侧白色袖仕切り与绿色胶囊靠腰垫；新增 `saloon_gangway_win_trim` 补远端贯通门窗框与玻璃 | **已清零**（`01`/`02` 穹顶顺滑；`33-car8-saloon.png` 前景/中门袖仕切り及远端窗框齐全） |
+
+### 5.2 `2026.12.27-5` 哈希与 LOD
+
+| 车体 | `near` 三角面 / 字节 | `near` SHA-256 | `mid` 三角面 / 字节 | `far` 三角面 / 字节 |
+|---|---:|---|---:|---:|
+| `lead` | 455,528 / 21,659,952 | `85733ad9b4cc8d5c75357e57a303d50d051e32963ee4b30552a87244a5167487` | 53,655 / 1,599,036 | 26,372 / 336,924 |
+| `mid-pantograph-spare` | 421,280 / 21,110,188 | `a387579d4af47a0c71cd66c53be27012295f537ff4474ebdfce96e5f2361b142` | 50,232 / 1,435,784 | 23,140 / 283,908 |
+| `mid` | 393,808 / 20,922,620 | `c46556e0e6385aad4cbcfe8d3bf6d95e4cb3eb004b86b9cb157671aee592cafd` | 44,803 / 1,398,536 | 20,955 / 268,308 |
+| `mid-women` | 393,832 / 20,925,648 | `de63233e6d0706af475c7acbd60669086c6e9dbf75c65604cc5c69984966d5e2` | 44,826 / 1,400,628 | 20,979 / 269,600 |
+| `mid-pantograph` | 407,544 / 21,024,436 | `8017b3bc2c88cb15c72cc620ead0a88ae8beb2609f8d608c9942a30a936ba8c2` | 47,400 / 1,418,900 | 22,001 / 276,592 |
+| `lead-rear` | 468,016 / 21,696,940 | `26ec20ac85fe01b16ff914237a0032d26544cd792b87ade118a68358c774e783` | 55,887 / 1,614,988 | 27,441 / 344,820 |
+
+### 5.3 `2026.12.27-5` 验证与实际退出码
+
+| 命令 | 退出码 | 结果 |
+|---|---:|---|
+| `common/build.py --series 323`（6 车） | 0 | 6/6 构建成功（`lead` 7.7s） |
+| `common/audit.py --series 323`（6 车） | 0 | 6/6 `AUDIT OK`（`lead` / `lead-rear` `width 2.9499 / length 19.5700`，其余 `19.5000`） |
+| `common/review.py --samples 40 --scale 1`（全部 28 张） | 0 | 3m48s 含构建/审计/校验/28 张/并排拼图，已释放 `.blender-render.lock` |
+| `make_side_by_side.ps1` | 0 | 生成 `323-side-by-side.jpg`（2276×3112） |
+| `common/pack.py --version 2026.12.27-5 --commit 7bbb80d0...` | 0 | 6 个 GLB 打包至 `p4-fleet\jr-west-323\2026.12.27-5\` |
+| `node tools/fleet-lod/build.ts --series jr-west-323 --version 2026.12.27-5` | 0 | 新规则重出 12 个 LOD GLB 并刷新 `p4-fleet-lod.ts` |
+| Khronos `gltf-validator@2.0.0-dev.3.10`（6 个打包原车 GLB） | 0 | **6/6 `err=0 warn=0 hint=0`** |
+| `npx vitest run`（`packages/rail-3d-assets`，设 `SENKIRO_PACKS_DIR=E:\Workteree\SENKIRO-packs`） | 0 | **14/14 文件，421/421 用例全过，0 失败 0 跳过**（`spec` 53、`glb` 91、`lod` 153） |
+| `pnpm check` | 0 | 1,688 文件 Biome 通过；28/28 包 typecheck 通过 |
+| `pnpm build` | 0 | 28/28 包构建通过（4.941s） |
+
+- **未验证项**：浏览器运行时实机加载 `2026.12.27-5` GLB/LOD、真机帧率与显存实测、`side_led` 运行时车号绑定。
