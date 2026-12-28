@@ -86,3 +86,27 @@ export function waveGround(id: string, line: string, tint: string): string {
     `<path d="${wave(top + 1.5, turn)}" stroke="${tint}" stroke-width="2.6"/><path d="${wave(top, turn)}${wave(top + 1.7, turn)}${wave(top + 3.4, turn)}" stroke="${line}" stroke-width="0.6"/><g stroke="${line}" stroke-width="0.6">${word('SENKIRO', shift, top + 7.6, 0.72, 1.35)}${word('SENKIRO', shift - 48, top + 7.6, 0.72, 1.35)}<circle cx="${shift + 37}" cy="${top + 9.8}" r="2.1"/><circle cx="${shift + 43}" cy="${top + 9.8}" r="1"/><circle cx="${shift - 11}" cy="${top + 9.8}" r="2.1"/><circle cx="${shift - 5}" cy="${top + 9.8}" r="1"/></g>`;
   return `<pattern id="${id}" width="48" height="30" patternUnits="userSpaceOnUse"><g fill="none">${row(2, 1, 2)}${row(17, -1, 26)}</g></pattern>`;
 }
+
+/** SENKIRO set upright in staggered columns, two inks, on almost white stock. */
+export function columnGround(id: string, first: string, second: string): string {
+  const column = (x: number, y: number, ink: string) =>
+    `<g transform="translate(${x} ${y}) rotate(90)" stroke="${ink}" stroke-width="0.9">${word('SENKIRO', 0, 0, 1.15, 1.6)}</g>`;
+  return `<pattern id="${id}" width="72" height="92" patternUnits="userSpaceOnUse"><g fill="none">${column(12, 2, first)}${column(36, 34, second)}${column(60, 18, first)}${column(36, -58, second)}<path d="M8 62v18M56 80v10M56 0v8M32 14v10" stroke="${second}" stroke-width="0.7"/></g></pattern>`;
+}
+
+/** Small rings and SENKIRO, scattered closely, for the yellow tickets of vending machines. */
+export function grainGround(id: string, line: string, tint: string): string {
+  const rings = [
+    [5, 5, 3.4],
+    [17, 11, 2.6],
+    [29, 4, 3],
+    [41, 10, 3.4],
+    [11, 29, 3],
+    [23, 34, 2.4],
+    [35, 28, 3.4],
+    [46, 33, 2.4],
+  ]
+    .map(([x, y, r]) => `<circle cx="${x}" cy="${y}" r="${r}"/><circle cx="${x}" cy="${y}" r="1"/>`)
+    .join('');
+  return `<pattern id="${id}" width="50" height="38" patternUnits="userSpaceOnUse"><g fill="none"><g stroke="${tint}" stroke-width="2" transform="translate(6 7)">${rings}</g><g stroke="${line}" stroke-width="0.7">${rings}${word('SENKIRO', 1, 17, 0.8, 1.4)}${word('SENKIRO', -24, 20, 0.8, 1.4)}${word('SENKIRO', 26, 20, 0.8, 1.4)}</g></g></pattern>`;
+}

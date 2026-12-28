@@ -1,23 +1,9 @@
 import type { PrintedTicketEndpoint, PrintedTicketFace } from '@senkiro/contracts';
 import { MUSEUM_MARK } from '../guard.ts';
-import { type Bitmap, type GlyphSet, reduce, stretch } from './glyphs.ts';
+import { type Bitmap, reduce, stretch } from './glyphs.ts';
 import { waveGround } from './ground.ts';
 import { type CharStyle, dateParts, groupYen, museumMark, recorded, Strip } from './press.ts';
-
-/** The two middle sizes hold only common characters; others are reduced from the station size. */
-function withFallback(set: GlyphSet, larger: GlyphSet): GlyphSet {
-  return {
-    ...set,
-    glyph(char) {
-      const known = set.glyph(char);
-      if (known !== null) {
-        return known;
-      }
-      const source = larger.glyph(char);
-      return source === null ? null : reduce(source, set.width, set.height, 0.42);
-    },
-  };
-}
+import { SQUARE_INK as INK, type SquareGlyphs, withFallback } from './square.ts';
 
 /**
  * Odakyu limited express ticket (P4-S12-B). The rows down to the train name are measured on
@@ -25,18 +11,6 @@ function withFallback(set: GlyphSet, larger: GlyphSet): GlyphSet {
  * covers there, on a 2007 ticket (Wikimedia Commons, `Private railway Limited express
  * tickets.jpg`, public domain). Its type is wider than high.
  */
-export interface SquareGlyphs {
-  readonly station: GlyphSet;
-  readonly medium: GlyphSet;
-  readonly company: GlyphSet;
-  readonly latin: GlyphSet;
-  readonly small: GlyphSet;
-  readonly digit: GlyphSet;
-  readonly tall: GlyphSet;
-  readonly serial: GlyphSet;
-}
-
-const INK = '#2b2a28';
 const LATIN_PITCH = 15.8;
 /** Rows are laid out with square characters and printed this much lower. */
 const FLAT = 0.88;

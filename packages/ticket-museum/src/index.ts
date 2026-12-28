@@ -89,7 +89,11 @@ export {
   type PrintedFaceRow,
   validatePrintedTicketFace,
 } from './print/printed-face.ts';
-export { PRINTED_FACE_CANVAS, renderPrintedTicketSvg } from './print/render-printed.ts';
+export {
+  PRINTED_FACE_CANVAS,
+  printedFaceCanvas,
+  renderPrintedTicketSvg,
+} from './print/render-printed.ts';
 export {
   PRINTED_SAMPLE_IDS,
   PRINTED_SAMPLES,

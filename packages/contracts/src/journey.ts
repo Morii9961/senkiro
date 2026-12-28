@@ -267,6 +267,8 @@ export const PRINTED_TICKET_KINDS = [
   ...MUSEUM_FARE_PRODUCT_KINDS,
   'jr-reserved-seat',
   'private-ltd-exp',
+  'private-fare',
+  'private-free-pass',
 ] as const;
 export type PrintedTicketKind = (typeof PRINTED_TICKET_KINDS)[number];
 
@@ -275,7 +277,13 @@ export function isPrintedTicketKind(value: unknown): value is PrintedTicketKind 
 }
 
 /** v1.3 · Layouts measured on real tickets: field positions, lettering and paper only. */
-export const PRINTED_TICKET_LAYOUT_IDS = ['jr-mars-85', 'odakyu-ltd-exp'] as const;
+export const PRINTED_TICKET_LAYOUT_IDS = [
+  'jr-mars-85',
+  'odakyu-ltd-exp',
+  'odakyu-free-pass',
+  'shinano-fare',
+  'tobu-vending',
+] as const;
 export type PrintedTicketLayoutId = (typeof PRINTED_TICKET_LAYOUT_IDS)[number];
 
 export function isPrintedTicketLayoutId(value: unknown): value is PrintedTicketLayoutId {

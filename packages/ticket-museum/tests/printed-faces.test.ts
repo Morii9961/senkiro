@@ -4,10 +4,10 @@ import {
   createSvgBlob,
   describePrintedFace,
   inspectRenderedSvgSafety,
-  PRINTED_FACE_CANVAS,
   PRINTED_FACE_FIELDS,
   PRINTED_SAMPLE_IDS,
   PRINTED_SAMPLES,
+  printedFaceCanvas,
   renderPrintedTicketSvg,
   validatePrintedTicketFace,
 } from '../src/index.ts';
@@ -36,8 +36,11 @@ function expectMark(svg: string, label = ''): void {
   expect(box, label).not.toBeNull();
   const [left = 0, top = 0, right = 0, bottom = 0] = box ?? [];
   expect(left, label).toBeGreaterThan(20);
-  expect(right, label).toBeLessThan(PRINTED_FACE_CANVAS.dotsWide - 20);
-  expect(bottom, label).toBeLessThan(PRINTED_FACE_CANVAS.dotsHigh - 10);
+  const [, , wide = 0, high = 0] = (/viewBox="([^"]+)"/.exec(svg)?.[1] ?? '')
+    .split(' ')
+    .map(Number);
+  expect(right, label).toBeLessThan(wide - 20);
+  expect(bottom, label).toBeLessThan(high - 10);
   expect(right - left, label).toBeGreaterThan(120);
   expect(bottom - top, label).toBeGreaterThan(15);
   expect(inspectRenderedSvgSafety(svg).ok, label).toBe(true);
@@ -64,10 +67,8 @@ describe('P4-S12-B printed faces', () => {
   it.each(PRINTED_SAMPLE_IDS)('draws %s safely, marked and ready for export', async (id) => {
     const artifact = await renderPrintedTicketSvg(PRINTED_SAMPLES[id]);
     const { svg } = artifact;
-    expect([artifact.width, artifact.height]).toEqual([
-      PRINTED_FACE_CANVAS.width,
-      PRINTED_FACE_CANVAS.height,
-    ]);
+    const canvas = printedFaceCanvas(PRINTED_SAMPLES[id].layoutId);
+    expect([artifact.width, artifact.height]).toEqual([canvas.width, canvas.height]);
     expect(inspectRenderedSvgSafety(svg)).toMatchObject({ ok: true });
     expectMark(svg);
     expect(svg).not.toMatch(/SAMPLE|乗車不可/);
@@ -105,7 +106,7 @@ describe('P4-S12-B printed faces', () => {
     expect(svg).not.toMatch(/有効|無効|前途/);
     expectMark(svg);
     const rows = describePrintedFace(validatePrintedTicketFace(empty));
-    expect(rows.length).toBeGreaterThan(8);
+    expect(rows.length).toBeGreaterThan(6);
     expect(rows.every((row) => row.value === null && row.status === 'missing')).toBe(true);
   });
 
@@ -218,7 +219,8 @@ describe('P4-S12-B printed faces', () => {
   it.each(PRINTED_SAMPLE_IDS)('%s reads out the printed words, not internal codes', async (id) => {
     const { svg } = await renderPrintedTicketSvg(PRINTED_SAMPLES[id]);
     const spoken = /^<svg [^>]*aria-label="([^"]*)"/.exec(svg)?.[1] ?? '';
-    expect(spoken).toContain(PRINTED_SAMPLES[id].destination.value?.name);
+    const { destination, product } = PRINTED_SAMPLES[id];
+    expect(spoken).toContain(destination.value?.name ?? product.value?.name);
     expect(spoken).not.toMatch(/true|false|void|student|non-smoking|&amp;/);
   });
 

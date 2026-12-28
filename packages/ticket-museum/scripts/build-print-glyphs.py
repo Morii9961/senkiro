@@ -45,12 +45,13 @@ NAME_SOURCES = [
     "packages/data-kansai/src/kanto-preview/generated/kanto-stations.ts",
 ]
 CJK = re.compile("[\u3005\u3006\u3400-\u9fff\uf900-\ufaff]")
-KANA = "".join(map(chr, [*range(0x3041, 0x3097), *range(0x30A1, 0x30FB), 0x30FC, 0x30FB]))
+KANA = "".join(map(chr, [*range(0x3041, 0x3097), *range(0x30A1, 0x30FB), 0x30FC, 0x30FB])) + "、。＆"
 ASCII = "".join(map(chr, range(0x21, 0x7F))) + "¥"
 WORDING = (
     "乗車券指定席特急自由別行普通入場経由月日から有効券面表示の都区市内各駅下前途無証明書携帯学割"
     "発着号番円記念館幹制関西東北海南予約取消変山手線環状福岡仙台札幌広島神戸横浜"
     "新快速特別急行準通勤区間直臨時寝台列車料金運賃"
+    "全線限定旅客会社利用案内覧箱根登山海賊船社学"
 )
 
 OPERATORS = "小田急電鉄東武西武京成京浜急行京王東京地下鉄近畿日本鉄道南海阪急阪神京阪名古屋泉北高速記念館"

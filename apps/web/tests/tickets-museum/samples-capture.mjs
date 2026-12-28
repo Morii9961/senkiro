@@ -29,6 +29,9 @@ const IDS = [
   'jr-reserved-seat',
   'odakyu-express',
   'jr-sleeper-express',
+  'hakone-pass',
+  'shinano-fare',
+  'tobu-vending',
 ];
 
 const server = await createServer({

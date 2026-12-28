@@ -2,9 +2,13 @@ import type { PrintedTicketFace, PrintedTicketLayoutId } from '@senkiro/contract
 import type { RenderedSvgArtifact } from '../render-ticket.ts';
 import { sealRenderedArtifact } from '../sealed-artifact.ts';
 import { decodeGlyphSet } from './glyphs.ts';
+import { drawHakoneFace } from './hakone.ts';
 import { drawMarsFace, type MarsGlyphs } from './jr-mars.ts';
-import { drawOdakyuFace, type SquareGlyphs } from './odakyu.ts';
+import { drawOdakyuFace } from './odakyu.ts';
 import { describePrintedFace, validatePrintedTicketFace } from './printed-face.ts';
+import { drawShinanoFace } from './shinano.ts';
+import type { SquareGlyphs } from './square.ts';
+import { drawTobuFace } from './tobu.ts';
 
 /** 85 × 57.5 mm in printer dots, exported at two pixels per dot. */
 export const PRINTED_FACE_CANVAS = {
@@ -14,52 +18,73 @@ export const PRINTED_FACE_CANVAS = {
   height: 920,
 } as const;
 
-const LAYOUTS = {
-  'jr-mars-85': {
-    async load() {
-      const { MARS_GLYPHS: data } = await import('./mars-glyphs.generated.ts');
-      const glyphs: MarsGlyphs = {
-        station: decodeGlyphSet(data.station),
-        text: decodeGlyphSet(data.text),
-        wide: decodeGlyphSet(data.wide),
-        figure: decodeGlyphSet(data.figure),
-        large: decodeGlyphSet(data.large),
-        half: decodeGlyphSet(data.half),
-        mark: decodeGlyphSet(data.mark),
-        yen: decodeGlyphSet(data.yen),
-      };
-      return (face: PrintedTicketFace, uid: string) => drawMarsFace(face, glyphs, uid);
-    },
-  },
-  'odakyu-ltd-exp': {
-    async load() {
-      const { SQUARE_GLYPHS: data } = await import('./square-glyphs.generated.ts');
-      const glyphs: SquareGlyphs = {
-        station: decodeGlyphSet(data.station),
-        medium: decodeGlyphSet(data.medium),
-        company: decodeGlyphSet(data.company),
-        latin: decodeGlyphSet(data.latin),
-        small: decodeGlyphSet(data.small),
-        digit: decodeGlyphSet(data.digit),
-        tall: decodeGlyphSet(data.tall),
-        serial: decodeGlyphSet(data.serial),
-      };
-      return (face: PrintedTicketFace, uid: string) => drawOdakyuFace(face, glyphs, uid);
-    },
-  },
-} as const satisfies Record<PrintedTicketLayoutId, unknown>;
+/** Tickets of vending machines are 57.5 × 30 mm. */
+const SMALL_CANVAS = { dotsWide: 460, dotsHigh: 240, width: 920, height: 480 } as const;
+
+export function printedFaceCanvas(layoutId: PrintedTicketLayoutId) {
+  return layoutId === 'tobu-vending' ? SMALL_CANVAS : PRINTED_FACE_CANVAS;
+}
 
 type Draw = (
   face: PrintedTicketFace,
   uid: string,
 ) => { readonly defs: string; readonly ground: string; readonly fields: string };
 
+async function marsGlyphs(): Promise<MarsGlyphs> {
+  const { MARS_GLYPHS: data } = await import('./mars-glyphs.generated.ts');
+  return {
+    station: decodeGlyphSet(data.station),
+    text: decodeGlyphSet(data.text),
+    wide: decodeGlyphSet(data.wide),
+    figure: decodeGlyphSet(data.figure),
+    large: decodeGlyphSet(data.large),
+    half: decodeGlyphSet(data.half),
+    mark: decodeGlyphSet(data.mark),
+    yen: decodeGlyphSet(data.yen),
+  };
+}
+
+async function squareGlyphs(): Promise<SquareGlyphs> {
+  const { SQUARE_GLYPHS: data } = await import('./square-glyphs.generated.ts');
+  return {
+    station: decodeGlyphSet(data.station),
+    medium: decodeGlyphSet(data.medium),
+    company: decodeGlyphSet(data.company),
+    latin: decodeGlyphSet(data.latin),
+    small: decodeGlyphSet(data.small),
+    digit: decodeGlyphSet(data.digit),
+    tall: decodeGlyphSet(data.tall),
+    serial: decodeGlyphSet(data.serial),
+  };
+}
+
+const onMars =
+  (draw: (face: PrintedTicketFace, glyphs: MarsGlyphs, uid: string) => ReturnType<Draw>) =>
+  async (): Promise<Draw> => {
+    const glyphs = await marsGlyphs();
+    return (face, uid) => draw(face, glyphs, uid);
+  };
+const onSquare =
+  (draw: (face: PrintedTicketFace, glyphs: SquareGlyphs, uid: string) => ReturnType<Draw>) =>
+  async (): Promise<Draw> => {
+    const glyphs = await squareGlyphs();
+    return (face, uid) => draw(face, glyphs, uid);
+  };
+
+const LAYOUTS: Readonly<Record<PrintedTicketLayoutId, () => Promise<Draw>>> = {
+  'jr-mars-85': onMars(drawMarsFace),
+  'odakyu-ltd-exp': onSquare(drawOdakyuFace),
+  'odakyu-free-pass': onSquare(drawHakoneFace),
+  'shinano-fare': onSquare(drawShinanoFace),
+  'tobu-vending': onSquare(drawTobuFace),
+};
+
 const loading = new Map<PrintedTicketLayoutId, Promise<Draw>>();
 
 function drawerOf(layoutId: PrintedTicketLayoutId): Promise<Draw> {
   let draw = loading.get(layoutId);
   if (draw === undefined) {
-    draw = LAYOUTS[layoutId].load();
+    draw = LAYOUTS[layoutId]();
     draw.catch(() => loading.delete(layoutId));
     loading.set(layoutId, draw);
   }
@@ -85,7 +110,7 @@ export async function renderPrintedTicketSvg(rawFace: unknown): Promise<Rendered
   ]
     .map(([, label]) => label?.trim())
     .join(' ');
-  const { dotsWide: w, dotsHigh: h, width, height } = PRINTED_FACE_CANVAS;
+  const { dotsWide: w, dotsHigh: h, width, height } = printedFaceCanvas(face.layoutId);
   const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" width="${width}" height="${height}" role="img" aria-label="${spoken}" data-print-layout="${face.layoutId}" data-face-kind="${face.kind}"><defs><clipPath id="sk-edge-${uid}"><rect width="${w}" height="${h}" rx="5"/></clipPath>${defs}</defs><g clip-path="url(#sk-edge-${uid})">${ground}${fields}</g></svg>`;
   return sealRenderedArtifact('ticket', { svg, width, height });
 }

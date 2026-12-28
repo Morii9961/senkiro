@@ -17,7 +17,12 @@ describe('P4-S12-B printed ticket contract', () => {
       'private-fare',
     ]);
     expect(PRINTED_TICKET_KINDS.slice(0, 4)).toEqual(MUSEUM_FARE_PRODUCT_KINDS);
-    expect(PRINTED_TICKET_KINDS.slice(4)).toEqual(['jr-reserved-seat', 'private-ltd-exp']);
+    expect(PRINTED_TICKET_KINDS.slice(4)).toEqual([
+      'jr-reserved-seat',
+      'private-ltd-exp',
+      'private-fare',
+      'private-free-pass',
+    ]);
   });
 
   it('recognises only its own kinds and layouts', () => {

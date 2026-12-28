@@ -105,12 +105,49 @@ export const PRINTED_LAYOUT_FIELDS: Readonly<
     'jr-ltd-exp-reserved': RESERVED_FIELDS,
   },
   'odakyu-ltd-exp': { 'private-ltd-exp': PRIVATE_EXPRESS_FIELDS },
+  'odakyu-free-pass': {
+    'private-free-pass': [
+      'product',
+      'coverage',
+      'origin',
+      'validFrom',
+      'validTo',
+      'amountYen',
+      'issues',
+    ],
+  },
+  'shinano-fare': {
+    'private-fare': [
+      'carrierLabel',
+      'origin',
+      'destination',
+      'via',
+      'validFrom',
+      'validityDays',
+      'stopover',
+      'amountYen',
+      'issues',
+    ],
+  },
+  'tobu-vending': {
+    'private-fare': [
+      'carrierLabel',
+      'origin',
+      'destination',
+      'validFrom',
+      'validTo',
+      'stopover',
+      'amountYen',
+      'discount',
+      'issues',
+    ],
+  },
 };
 
 const MARKUP = /[<>]|javascript:|data:|https?:\/\//i;
 const TIME = /^(?:[01]?\d|2[0-3]):[0-5]\d$/;
 /** Numbers that cannot be mistaken for an issued ticket: zeros, with a part number at most. */
-const FICTIONAL_SERIAL = /^0{5}-\d{2}$|^0+A0+$/;
+const FICTIONAL_SERIAL = /^0{5}-\d{2}$|^0+A0+$|^0{4}$/;
 /** A commemorative face names a commemorative counter, never a real station or office. */
 const FICTIONAL_OFFICE = /^記念|^SENKIRO/;
 
