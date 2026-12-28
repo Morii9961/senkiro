@@ -199,6 +199,58 @@ describe('P4-S12-B printed faces', () => {
     expect(printedLabels(svg).get('via')?.split('・')).toHaveLength(12);
   });
 
+  it.each([
+    [
+      'jr-sleeper-express',
+      { origin: '高輪ゲートウェイ', trainName: 'サンライズ瀬戸・サンライズ出雲' },
+    ],
+    ['jr-pass', { coverage: 12, remarks: 4 }],
+    ['hakone-pass', { origin: '小田急多摩センター', coverage: 12 }],
+    ['shinano-fare', { origin: '高輪ゲートウェイ', destination: '信濃国分寺高輪ゲート' }],
+    ['tobu-vending', { origin: '高輪ゲートウェイ', destination: '東武動物公園高輪ゲート' }],
+  ] as const)('keeps long data on %s inside the ticket', async (id, long) => {
+    const changes = Object.entries(long).map(([key, value]) => {
+      if (key === 'coverage') {
+        return [key, fact(Array.from({ length: value as number }, () => '北海道旅客鉄道会社全線'))];
+      }
+      if (key === 'remarks') {
+        return [key, fact(Array.from({ length: value as number }, () => '普通列車の'.repeat(8)))];
+      }
+      return [
+        key,
+        fact(
+          key === 'trainName'
+            ? value
+            : { name: value, roman: 'Takanawa Gateway', areaMark: null, lineHint: null },
+        ),
+      ];
+    });
+    const { svg } = await renderPrintedTicketSvg(edited(id, Object.fromEntries(changes)));
+    const { dotsWide } = printedFaceCanvas(PRINTED_SAMPLES[id].layoutId);
+    const runs = [...svg.matchAll(/data-print-field="[^"]+" aria-label="[^"]*"><path d="([^"]+)"/g)]
+      .flatMap((m) => [...(m[1] ?? '').matchAll(/M(-?[\d.]+) -?[\d.]+h([\d.]+)v/g)])
+      .map((m) => [Number(m[1]), Number(m[1]) + Number(m[2])] as const);
+    expect(Math.min(...runs.map(([x]) => x))).toBeGreaterThanOrEqual(0);
+    expect(Math.max(...runs.map(([, end]) => end))).toBeLessThanOrEqual(dotsWide - 6);
+    expectMark(svg, id);
+  });
+
+  it('prints a period only when both of its facts are recorded', async () => {
+    for (const [id, keys] of [
+      ['jr-pass', ['validFrom', 'validTo']],
+      ['hakone-pass', ['validFrom', 'validTo']],
+      ['shinano-fare', ['validFrom', 'validityDays']],
+      ['tobu-vending', ['validFrom', 'validTo']],
+    ] as const) {
+      const full = printedLabels((await renderPrintedTicketSvg(PRINTED_SAMPLES[id])).svg);
+      expect(full.get('validity'), id).toMatch(/有効$/);
+      for (const key of keys) {
+        const { svg } = await renderPrintedTicketSvg(edited(id, { [key]: BLANK }));
+        expect(printedLabels(svg).has('validity'), `${id} without ${key}`).toBe(false);
+      }
+    }
+  });
+
   it('falls back to a font for a character without a glyph', async () => {
     const { svg } = await renderPrintedTicketSvg(
       edited('odakyu-express', { trainName: fact('東京한1号') }),
