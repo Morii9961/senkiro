@@ -127,19 +127,19 @@ def privace_seat(m, x, z_center, d, s, count):
 
     m.lathe("graphite", (x, FLOOR, z_center), (0, 1, 0), [(0, 0.14), (0.02, 0.13), (0.04, 0.085), (0.29, 0.085)], 20)
     m.box("graphite", x, FLOOR + 0.30, z_center, 0.36, 0.04, total_w - 0.08, 0.01, 2)
-    m.box("privace_shell", x - d * 0.278, y_p, z_center, 0.036, 0.78, total_w + 0.068, 0.016, 4, tilt)
+    m.box("privace_shell", x - d * (0.278 - 0.04 * 0.14), y_p - 0.04, z_center, 0.036, 0.86, total_w + 0.068, 0.016, 4, tilt)
     for i in range(count):
         zc = z_center + (i - (count - 1) / 2) * (sw + gap)
         m.box("privace_velour", x + d * 0.02, h - 0.06, zc, 0.48, 0.135, sw - 0.01, 0.045, 5, d * 0.03)
-        m.box("privace_velour", x - d * 0.195, y_p, zc, 0.13, 0.68, sw - 0.015, 0.046, 5, tilt)
+        m.box("privace_velour", x - d * (0.195 - 0.02 * 0.14), y_p - 0.02, zc, 0.13, 0.64, sw - 0.015, 0.046, 5, tilt)
         m.box("privace_velour", x - d * (0.125 + (h + 0.16 - y_p) * 0.14), h + 0.16, zc, 0.055, 0.15, sw - 0.04, 0.025, 4, tilt)
-        y_hr = top - 0.11
+        y_hr = top - 0.12
         dy_hr = y_hr - y_p
-        m.box("privace_velour", x - d * (0.192 + dy_hr * 0.14), y_hr, zc, 0.125, 0.22, sw - 0.04, 0.042, 5, tilt)
-        y_hf = top - 0.11
-        m.box("headcloth", x - d * (0.126 + (y_hf - y_p) * 0.14), y_hf, zc, 0.024, 0.23, sw - 0.11, 0.010, 3, tilt)
-        y_ht = top + 0.010
-        m.box("headcloth", x - d * (0.188 + (y_ht - y_p) * 0.14), y_ht, zc, 0.122, 0.024, sw - 0.11, 0.011, 3, tilt)
+        m.box("privace_velour", x - d * (0.192 + dy_hr * 0.14), y_hr, zc, 0.125, 0.21, sw - 0.04, 0.042, 5, tilt)
+        y_hf = top - 0.115
+        m.box("headcloth", x - d * (0.126 + (y_hf - y_p) * 0.14), y_hf, zc, 0.022, 0.23, sw - 0.10, 0.011, 4, tilt)
+        y_ht = top + 0.002
+        m.box("headcloth", x - d * (0.184 + (y_ht - y_p) * 0.14), y_ht, zc, 0.108, 0.024, sw - 0.10, 0.012, 4, tilt)
         for ws in BOTH:
             zw = zc + ws * (sw / 2 + 0.008)
             is_aisle_outer = (ws == -s) and ((count == 1) or (i == 0 and s > 0) or (i == count - 1 and s < 0))
@@ -186,12 +186,15 @@ def privace_seat(m, x, z_center, d, s, count):
         (hx_out, y_h, z_h1),
         (hx_in, y_h, z_h1),
     ], 0.024, 4), 0.011, 12)
-    arm_zs = [z_center - total_w / 2 - 0.012, z_center + total_w / 2 + 0.012]
+    arm_specs = [
+        (z_aisle + s * 0.036, x + d * 0.11, 0.26, 0.042),
+        (z_center + s * (total_w / 2 + 0.008), x + d * 0.06, 0.30, 0.046),
+    ]
     if count == 2:
-        arm_zs.append(z_center)
-    for az in arm_zs:
-        m.box("privace_wood", x + d * 0.02, h + 0.19, az, 0.36, 0.034, 0.058, 0.012, 3)
-        m.box("privace_shell", x - d * 0.05, h + 0.08, az, 0.14, 0.20, 0.042, 0.008, 2)
+        arm_specs.append((z_center, x + d * 0.06, 0.30, 0.042))
+    for az, ax, aw, adz in arm_specs:
+        m.box("privace_wood", ax, h + 0.19, az, aw, 0.032, adz, 0.012, 3)
+        m.box("privace_shell", ax - d * 0.04, h + 0.08, az, 0.15, 0.20, max(0.030, adz - 0.008), 0.008, 2)
 
 
 def saloon_privace(car):
@@ -242,7 +245,7 @@ def saloon_privace(car):
     for s in BOTH:
         for wx in (-7.625, -6.575, -5.525, -4.475, -3.425, -2.375, 2.375, 3.425, 4.475, 5.525, 6.575, 7.625):
             m_fit.box("privace_shell", wx, 2.28, s * (WALL - 0.003), 0.012, 1.20, 0.008)
-            m_fit.box("graphite", wx, 2.22, s * (WALL - 0.012), 0.018, 0.068, 0.016, 0.004, 2)
+            m_fit.box("graphite", wx, 2.08, s * (WALL - 0.016), 0.030, 0.085, 0.024, 0.004, 2)
     for s in BOTH:
         beam = [(2.96, 1.26), (2.99, 1.18), (3.18, 1.15), (3.30, 1.17), (3.34, 1.26)]
         pts_a = [(-9.05, y, s * z) for y, z in beam]
