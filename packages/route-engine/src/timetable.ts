@@ -14,7 +14,7 @@ import {
 import { dayTypeOf, serviceDate } from './calendar.ts';
 
 type Station = SkId<'station'>;
-type Call = [
+export type TimetableCall = [
   station: Station,
   arrival: string | null,
   departure: string | null,
@@ -28,7 +28,7 @@ interface Row {
   validFrom: string | null;
 }
 interface Train extends Row {
-  stops: Call[];
+  stops: TimetableCall[];
 }
 interface Board extends Row {
   station: Station;
@@ -79,6 +79,14 @@ export function calendarResolver(calendars: readonly ServiceCalendar[]) {
   };
 }
 
+/** The calendars that run on a service date, in the order of the pack. */
+export function timetableCalendars(data: Timetable, date: string): ServiceCalendar[] {
+  const runs = calendarResolver(data.calendars);
+  return data.excludedDates.includes(date)
+    ? []
+    : data.calendars.filter((c) => runs(c.calendarId, date));
+}
+
 /** Direct services even where no physical track graph is available. Never join station boards. */
 export function timetableSearch(data: Timetable) {
   const runs = calendarResolver(data.calendars);
@@ -122,7 +130,9 @@ export function timetableSearch(data: Timetable) {
       const to = destination
         ? train.stops.findIndex(([id], i) => i > position && id === destination)
         : train.stops.length - 1;
-      if (to < 0) {
+      // A loop train calls at the origin again before the destination: board it there.
+      const again = train.stops.findIndex(([id], i) => i > position && id === origin);
+      if (to < 0 || (destination && again > 0 && again < to)) {
         continue;
       }
       const at = from[2] ?? from[3];
@@ -137,6 +147,10 @@ export function timetableSearch(data: Timetable) {
         id: train.id,
         line: train.line,
         lineIds: train.lineIds,
+        calendarId: train.calendarId,
+        validFrom: train.validFrom,
+        /** Last call in this operator's data; a through train may run on beyond it. */
+        terminal: train.stops[train.stops.length - 1]?.[0] ?? origin,
         at,
         stops: train.stops.slice(position, to + 1),
         schedulePrecision: 'timetable' as const,
