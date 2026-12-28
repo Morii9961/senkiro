@@ -763,6 +763,7 @@
   z-index: 20;
   display: grid;
   place-items: center;
+  overflow: auto;
   padding: var(--sk-space-5);
   background: var(--sk-color-canvas);
 }

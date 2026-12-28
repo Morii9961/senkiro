@@ -12,10 +12,11 @@
  *   /world-3d/packs/<city>/**                              <dir>/<city>
  *   /world-3d/models/p4-station-kit/underground/<version>  <dir>/p4-station-kit/underground/<version>
  *   /world-3d/models/p4-fleet/<series>/<version>           <dir>/p4-fleet/<series>/<version>
+ *   /world-3d/models/p4-fleet-lod/<series>/<version>       <dir>/p4-fleet-lod/<series>/<version>
  *
  * `vite dev` and `vite preview` stream them through a middleware; `vite build` emits the
  * repository's own files unchanged under `dist/world-3d/` and never the external ones: a site
- * mounts those from object storage with `VITE_SENKIRO_PACK_BASE_URL`. A path below `/world-3d/`
+ * mounts those from object storage with `VITE_SENKIRO_PACKS_BASE_URL`. A path below `/world-3d/`
  * that is not one of these files is a real 404: the SPA fallback page must never pass for a tile
  * or a model.
  */
@@ -79,6 +80,7 @@ export function externalWorld3dMounts(
       ...EXTERNAL_PACKS.map((id) => [`packs/${id}`, join(packsDir, id)] as const),
       ['models/p4-station-kit', join(packsDir, 'p4-station-kit')] as const,
       ['models/p4-fleet', join(packsDir, 'p4-fleet')] as const,
+      ['models/p4-fleet-lod', join(packsDir, 'p4-fleet-lod')] as const,
     ].filter(([, dir]) => existsSync(dir)),
   );
 }
@@ -104,6 +106,15 @@ export function listWorld3dFiles(
   return files;
 }
 
+/** Only names from the list are served, so a path that leaves the folders is just not in it. */
+function decoded(name: string): string {
+  try {
+    return decodeURIComponent(name);
+  } catch {
+    return '';
+  }
+}
+
 export function world3dMiddleware(files: ReadonlyMap<string, string>): Connect.NextHandleFunction {
   return (request: IncomingMessage, response: ServerResponse, next: Connect.NextFunction) => {
     const [pathname = ''] = (request.url ?? '').split('?');
@@ -115,7 +126,7 @@ export function world3dMiddleware(files: ReadonlyMap<string, string>): Connect.N
       response.writeHead(405, { Allow: 'GET, HEAD' }).end();
       return;
     }
-    const path = files.get(decodeURIComponent(pathname.slice(WORLD_3D_PREFIX.length)));
+    const path = files.get(decoded(pathname.slice(WORLD_3D_PREFIX.length)));
     if (path === undefined) {
       response.writeHead(404, { 'Content-Type': 'text/plain; charset=utf-8' }).end('Not found');
       return;

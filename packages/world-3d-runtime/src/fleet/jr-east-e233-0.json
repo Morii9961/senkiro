@@ -1,0 +1,1371 @@
+{
+  "schema": "senkiro.fleet/1",
+  "series": "jr-east-e233-0",
+  "source": "e233-0/displays.json; formation T24, docs/dispatch/phase-4/research/fleet-batch-1.md",
+  "noseM": 9.81,
+  "cabEyeM": [8.437, 2.631, -0.572],
+  "seatEyeM": [-0.218, 2.297, 1.024],
+  "partitionM": [7.51, 7.65],
+  "wallM": [1.41, 1.44],
+  "cars": [
+    {
+      "file": "lead"
+    },
+    {
+      "file": "mid-pantograph-spare"
+    },
+    {
+      "file": "mid"
+    },
+    {
+      "file": "green-4",
+      "lampsM": [0.2, 3.95]
+    },
+    {
+      "file": "green-5",
+      "lampsM": [0.2, 3.95]
+    },
+    {
+      "file": "mid-toilet"
+    },
+    {
+      "file": "mid-pantograph"
+    },
+    {
+      "file": "mid",
+      "plates": [
+        {
+          "rect": [0, 128, 1024, 128],
+          "draw": [
+            {
+              "t": "label",
+              "s": "モハ",
+              "at": [14, 38],
+              "size": 66,
+              "color": "33373b"
+            },
+            {
+              "t": "label",
+              "s": "E232-224",
+              "at": [152, 4],
+              "size": 104,
+              "color": "33373b"
+            }
+          ]
+        },
+        {
+          "rect": [1184, 0, 156, 156],
+          "draw": [
+            {
+              "t": "centered",
+              "s": "8",
+              "at": [78, 0],
+              "size": 126,
+              "color": "ffffff"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "file": "mid",
+      "plates": [
+        {
+          "rect": [0, 128, 1024, 128],
+          "draw": [
+            {
+              "t": "label",
+              "s": "サハ",
+              "at": [14, 38],
+              "size": 66,
+              "color": "33373b"
+            },
+            {
+              "t": "label",
+              "s": "E233-24",
+              "at": [152, 4],
+              "size": 104,
+              "color": "33373b"
+            }
+          ]
+        },
+        {
+          "rect": [1184, 0, 156, 156],
+          "draw": [
+            {
+              "t": "centered",
+              "s": "9",
+              "at": [78, 0],
+              "size": 126,
+              "color": "ffffff"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "file": "mid-pantograph",
+      "plates": [
+        {
+          "rect": [0, 256, 1024, 128],
+          "draw": [
+            {
+              "t": "label",
+              "s": "モハ",
+              "at": [14, 38],
+              "size": 66,
+              "color": "33373b"
+            },
+            {
+              "t": "label",
+              "s": "E233-424",
+              "at": [152, 4],
+              "size": 104,
+              "color": "33373b"
+            }
+          ]
+        },
+        {
+          "rect": [1344, 0, 156, 156],
+          "draw": [
+            {
+              "t": "centered",
+              "s": "10",
+              "at": [78, 0],
+              "size": 126,
+              "color": "ffffff"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "file": "mid",
+      "plates": [
+        {
+          "rect": [0, 128, 1024, 128],
+          "draw": [
+            {
+              "t": "label",
+              "s": "モハ",
+              "at": [14, 38],
+              "size": 66,
+              "color": "33373b"
+            },
+            {
+              "t": "label",
+              "s": "E232-424",
+              "at": [152, 4],
+              "size": 104,
+              "color": "33373b"
+            }
+          ]
+        },
+        {
+          "rect": [1184, 0, 156, 156],
+          "draw": [
+            {
+              "t": "centered",
+              "s": "11",
+              "at": [78, 0],
+              "size": 126,
+              "color": "ffffff"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "file": "lead-rear"
+    }
+  ],
+  "gauges": {
+    "mat_v3_speed": "speed",
+    "mat_v3_monitor": "monitor"
+  },
+  "fonts": {
+    "jp": ["BIZ UDPGothic", "bold"],
+    "jpm": ["BIZ UDPGothic", "regular"],
+    "jpr": ["Yu Gothic UI", "regular"],
+    "enc": ["Arial Narrow", "bold"],
+    "enq": ["Arial Narrow", "regular"],
+    "en": ["Arial", "bold"],
+    "enm": ["Arial", "bold"],
+    "enr": ["Arial", "regular"],
+    "sym": ["Segoe UI Semibold", "regular"]
+  },
+  "screens": [
+    {
+      "material": "mat_v3_destination",
+      "kind": "led",
+      "dots": [192, 32],
+      "dotPx": 8,
+      "rule": "rotate",
+      "frames": [
+        {
+          "id": "rapid-tokyo",
+          "baked": true
+        },
+        {
+          "id": "rapid",
+          "palette": ["ff4a12", "f2f5ff"],
+          "rows": [
+            "................................................................aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "................................................................aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "................................................................aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "................................................................aaaaaaaaaaaaaaaaaaaaaaaaaabbaaaaaaaaabbaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaabbaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "................................................................aaaaaaaaaaaaaaaaaaaaaaaaaabbaaaaaaaaabbaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaabbaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "................................................................aaaaaaaaaaaaaaaaaaaaaaaaaabbaaaaaaaaabbaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaabaaaaaaaaaaaabbaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "................................................................aaaaaaaaaaaaaaaaaaaaaaaaaabbaaaaaaaaabbaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaabbbaaabbbbbbbbbbbbbbbbbbaaaaaaaaaaaaaaaaaaaaaaa",
+            "................................................................aaaaaaaaaaaaaaaaaaaaaaaaaabbaaaaaaaaabbaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaabbbaabbbbbbbbbbbbbbbbbbaaaaaaaaaaaaaaaaaaaaaaa",
+            "................................................................aaaaaaaaaaaaaaaaaaaaaaaaaabbaaaabbbbbbbbbbbbbaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaabbbaaaaaaaaabbaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "............bbbbbbbbb.....bbbbb..........bb.....bbbbbbbbbb......aaaaaaaaaaaaaaaaaaaaaaabbabbbaaabbbbbbbbbbbbbaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaabaaaabbbbbbbbbbbbbbaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "............bbbbbbbbb....bbbbbbb........bbb.....bbbbbbbbbb......aaaaaaaaaaaaaaaaaaaaaaabbabbabaaaaaaabbaaaabbaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaabbbbbbbbbbbbbbaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "...................bb...bbb...bbb.......bbb.........bb..........aaaaaaaaaaaaaaaaaaaaaaabbabbabbaaaaaabbaaaabbaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaabbaaaabbaaaabbaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "...................bb...bb.....bb......bbbb.........bb..........aaaaaaaaaaaaaaaaaaaaaaabbabbabbaaaaaabbaaaabbaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaabbaaaabbaaaabbaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "..................bb...........bb......bbbb.........bb..........aaaaaaaaaaaaaaaaaaaaaaabbabbabbaaaaaabbaaaabbaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaabbaaaabbaaaabbaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "..................bb..........bb......bb.bb.........bb..........aaaaaaaaaaaaaaaaaaaaaaabbabbaaaaaaaaabbaaaabbaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaabbbbbbaaabbaaaabbaaaabbaaaaaaaaaaaaaaaaaaaaaaaaa",
+            ".................bb........bbbb.......bb.bb.........bb..........aaaaaaaaaaaaaaaaaaaaaaabbabbaaaaaaaaabbaaaabbaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaabbbbbbaaabbbbbbbbbbbbbbaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "................bb.........bbbbb.....bb..bb.........bb..........aaaaaaaaaaaaaaaaaaaaaaabbabbaabbbbbbbbbbbbbbbbbbaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaabbaaabbbbbbbbbbbbbbaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "................bb............bbb...bb...bb.........bb..........aaaaaaaaaaaaaaaaaaaaaaaaaabbaabbbbbbbbbbbbbbbbbbaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaabbaaaaaaaabbbbaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "...............bb.......bb.....bb...bbbbbbbbbb......bb..........aaaaaaaaaaaaaaaaaaaaaaaaaabbaaaaaaaaabbbaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaabbaaaaaaabbbbbbaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "...............bb.......bb.....bb...bbbbbbbbbb......bb..........aaaaaaaaaaaaaaaaaaaaaaaaaabbaaaaaaaaabbbaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaabbaaaaaabbbbbbbbaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "...............bb.......bbb...bbb........bb.........bb..........aaaaaaaaaaaaaaaaaaaaaaaaaabbaaaaaaaabbbbbaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaabbaaaaabbbabbabbbaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "...............bb........bbbbbbb.........bb.........bb..........aaaaaaaaaaaaaaaaaaaaaaaaaabbaaaaaaaabbabbbaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaabbaaabbbbaabbaabbbbaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "...............bb.........bbbbb..........bb.........bb..........aaaaaaaaaaaaaaaaaaaaaaaaaabbaaaaaaabbbaabbaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaabbabbbbbaaabbaaabbbbbaaaaaaaaaaaaaaaaaaaaaaa",
+            "................................................................aaaaaaaaaaaaaaaaaaaaaaaaaabbaaaaaaabbaaabbbaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaabbabbbaaaaabbaaaaabbbaaaaaaaaaaaaaaaaaaaaaaa",
+            "................................................................aaaaaaaaaaaaaaaaaaaaaaaaaabbaaaaaabbbaaaabbbaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaabbbbaaaaaaaabbaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "................................................................aaaaaaaaaaaaaaaaaaaaaaaaaabbaaaaabbbaaaaaabbbaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaabbbbbbaaaaaaabbaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "................................................................aaaaaaaaaaaaaaaaaaaaaaaaaabbaaabbbbaaaaaaaabbbaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaabbbaabbbaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "................................................................aaaaaaaaaaaaaaaaaaaaaaaaaabbabbbbbaaaaaaaaaabbbbaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaabbbaaaabbbbbbbbbbbbbbbbbbaaaaaaaaaaaaaaaaaaaaaaa",
+            "................................................................aaaaaaaaaaaaaaaaaaaaaaaaaabbabbbaaaaaaaaaaaaabbbaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaabaaaaaabbbbbbbbbbbbbbbbbaaaaaaaaaaaaaaaaaaaaaaa",
+            "................................................................aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "................................................................aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "................................................................aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          ]
+        }
+      ]
+    },
+    {
+      "material": "mat_v3_side_led",
+      "kind": "led",
+      "dots": [128, 32],
+      "dotPx": 10,
+      "rule": "rotate",
+      "frames": [
+        {
+          "id": "rapid-tokyo-stops",
+          "baked": true
+        },
+        {
+          "id": "rapid-tokyo-next",
+          "palette": ["ff4a12", "f2f5ff", "ffb324"],
+          "rows": [
+            "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa..............bb..............................bb................................",
+            "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa..............bb..............................bb................................",
+            "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.......bbbbbbbbbbbbbbbb................bbbbbbbbbbbbbbbb.........................",
+            "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa..............bb................................................................",
+            "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.........bbbbbbbbbbbb.....................bbbbbbbbbb...............bb...........",
+            "aaaabbaaaaaaaabbaaaaaaaaaaaaaaaaaaaaaabbaaaaaaaa.........bb...bb...bb.....................bb......bb..............bb..bbbbbb....",
+            "aaaabbaaaaaaaabbaaaaaaaaabaaaaaaaaaaaabbaaaaaaaa.........bbbbbbbbbbbb.....................bb......bb.............bb.bb..........",
+            "aaaabbaaaaaaaabbaaaaaaaabbbaabbbbbbbbbbbbbbbbbba.........bb...bb...bb.....................bb......bb...............bb...........",
+            "aaaabbaaaaaaaabbaaaaaaaabbbaabbbbbbbbbbbbbbbbbba.........bbbbbbbbbbbb.....................bbbbbbbbbb..............bb.bbbbbbbb...",
+            "abbabbbaabbbbbbbbbbbbaaaabaaaaaaaabbaaaaaaaaaaaa.............bbbb.............................bb.................bbb.....bb.....",
+            "abbabbababbbbbbbbbbbbaaaaaaaaabbbbbbbbbbbbbbaaaa............bbbbbb.........................bb.bb.bb...............bb.....bb.....",
+            "abbabbabbaaaaabbaaabbaaaaaaaaabbbbbbbbbbbbbbaaaa...........bb.bb.bb.......................bb..bb..bb..............bb.....bb.....",
+            "abbabbabbaaaaabbaaabbaaaaaaaaabbaaaabbaaaabbaaaa.........bbb..bb..bbb....................bb...bb...bb.............bb.....bb.....",
+            "abbabbabbaaaaabbaaabbaaaaaaaaabbaaaabbaaaabbaaaa.......bbb....bb....bbb................bbb....bb....bbb...........bb.....bb.....",
+            "abbabbaaaaaaaabbaaabbaabbbbbaabbbbbbbbbbbbbbaaaa..............bb............................bbbb..................bb....bbb.....",
+            "abbabbaabbbbbbbbbbbbbbbabbbbbabbbbbbbbbbbbbbaaaa................................................................................",
+            "abbabbaabbbbbbbbbbbbbbbaaaabbaaaaaabbbbaaaaaaaaa..........c.c.......c.....c............c...............c............c.....c.....",
+            "aaaabbaaaaaaabbbbaaaaaaaaaabbaaaaabbbbbbaaaaaaaa..cccccc..c..c..ccccccccccccccc........c..............c.c...........c.....c.....",
+            "aaaabbaaaaaaabbbbbaaaaaaaaabbaaaabbbbbbbbaaaaaaa..........c.........c.....c.c..........c.............c...c..........c.....c.....",
+            "aaaabbaaaaaaabbbbbaaaaaaaaabbaaabbbabbabbbaaaaaa..........c...............c..c....c....c....c.......c.....c......ccccccccccccc..",
+            "aaaabbaaaaaaabbabbaaaaaaaaabbabbbbaabbaabbbbaaaaccccccccccccccc..cccccccccccccc...c....c....c......c.......c........c.....c.....",
+            "aaaabbaaaaaabbbabbbaaaaaabbbbbbbaaaabbaaaabbbaaa.....c....c......c........c.......c....c.....c....c.........c.......c.....c.....",
+            "aaaabbaaaaabbbaaabbbaaaabbbbbbaaaaaabbaaaaaaaaaa.....c....c......c.cccccc.c.......c....c.....c..cc..ccccccc..cc.....c.....c.....",
+            "aaaabbaaabbbbaaaaabbbaabbbbbbbaaaaaaaaaaaaaaaaaa.....c....c......c.c..c...c..c...c.....c.....c.........c............c.....c.....",
+            "aaaabbabbbbbaaaaaaabbbbbbbaabbbbbbbbbbbbbbbbbbba..c..cccc..c.....c.cccccc..c.c...c.....c......c........c........ccccccccccccccc.",
+            "aaaabbabbbaaaaaaaaaabbbbaaaaabbbbbbbbbbbbbbbbbba..c..c.....c.....c.c....c..c.c...c.....c......c..ccccccccccccc......c.....c.....",
+            "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa..c..c.....c.....c.cccccc..cc...c......c......c........c............c.....c.....",
+            "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa..c..c..cc.c.....c.c..c.....c.c........c...........c...c...c.......c......c.....",
+            "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa..c.cccc....c.c.c..cccccc..cc.c........c............c..c...c.......c......c.....",
+            "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaacccc........c.c.c.........c..cc........c............c..c..c.......c.......c.....",
+            "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.............cc.c.......cc....c......ccc........ccccccccccccccc..c........c.....",
+            "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa................................................................................"
+          ]
+        }
+      ]
+    },
+    {
+      "material": "mat_v3_lcd_info",
+      "kind": "lcd",
+      "size": [1280, 960],
+      "rule": "rotate",
+      "frames": [
+        {
+          "id": "kokubunji-now",
+          "baked": true
+        },
+        {
+          "id": "tokyo-routes-en",
+          "elements": [
+            {
+              "t": "rect",
+              "box": [0, 0, 1280, 298],
+              "color": "b3c2e2",
+              "to": "8094c8"
+            },
+            {
+              "t": "rect",
+              "box": [0, 296, 1280, 5],
+              "color": "3c4f7c"
+            },
+            {
+              "t": "rect",
+              "box": [0, 301, 1280, 659],
+              "color": "c3d6f4",
+              "to": "b3caee"
+            },
+            {
+              "t": "text",
+              "s": "快",
+              "box": [17, 12, 98, 92],
+              "font": "jp",
+              "color": "ffffff"
+            },
+            {
+              "t": "text",
+              "s": "快",
+              "box": [20, 9, 98, 92],
+              "font": "jp",
+              "color": "ffffff"
+            },
+            {
+              "t": "text",
+              "s": "快",
+              "box": [24, 9, 98, 92],
+              "font": "jp",
+              "color": "ffffff"
+            },
+            {
+              "t": "text",
+              "s": "快",
+              "box": [27, 12, 98, 92],
+              "font": "jp",
+              "color": "ffffff"
+            },
+            {
+              "t": "text",
+              "s": "快",
+              "box": [27, 16, 98, 92],
+              "font": "jp",
+              "color": "ffffff"
+            },
+            {
+              "t": "text",
+              "s": "快",
+              "box": [24, 19, 98, 92],
+              "font": "jp",
+              "color": "ffffff"
+            },
+            {
+              "t": "text",
+              "s": "快",
+              "box": [20, 19, 98, 92],
+              "font": "jp",
+              "color": "ffffff"
+            },
+            {
+              "t": "text",
+              "s": "快",
+              "box": [17, 16, 98, 92],
+              "font": "jp",
+              "color": "ffffff"
+            },
+            {
+              "t": "text",
+              "s": "快",
+              "box": [22, 14, 98, 92],
+              "font": "jp",
+              "color": "f0681c"
+            },
+            {
+              "t": "text",
+              "s": "速",
+              "box": [128, 12, 102, 92],
+              "font": "jp",
+              "color": "ffffff"
+            },
+            {
+              "t": "text",
+              "s": "速",
+              "box": [131, 9, 102, 92],
+              "font": "jp",
+              "color": "ffffff"
+            },
+            {
+              "t": "text",
+              "s": "速",
+              "box": [135, 9, 102, 92],
+              "font": "jp",
+              "color": "ffffff"
+            },
+            {
+              "t": "text",
+              "s": "速",
+              "box": [138, 12, 102, 92],
+              "font": "jp",
+              "color": "ffffff"
+            },
+            {
+              "t": "text",
+              "s": "速",
+              "box": [138, 16, 102, 92],
+              "font": "jp",
+              "color": "ffffff"
+            },
+            {
+              "t": "text",
+              "s": "速",
+              "box": [135, 19, 102, 92],
+              "font": "jp",
+              "color": "ffffff"
+            },
+            {
+              "t": "text",
+              "s": "速",
+              "box": [131, 19, 102, 92],
+              "font": "jp",
+              "color": "ffffff"
+            },
+            {
+              "t": "text",
+              "s": "速",
+              "box": [128, 16, 102, 92],
+              "font": "jp",
+              "color": "ffffff"
+            },
+            {
+              "t": "text",
+              "s": "速",
+              "box": [133, 14, 102, 92],
+              "font": "jp",
+              "color": "f0681c"
+            },
+            {
+              "t": "rect",
+              "box": [246, 84, 786, 208],
+              "color": "6f86bd"
+            },
+            {
+              "t": "rect",
+              "box": [249, 87, 780, 202],
+              "color": "eaf2fd"
+            },
+            {
+              "t": "symbol",
+              "top": "JC",
+              "bottom": "01",
+              "box": [276, 142, 108],
+              "ring": "e8501e",
+              "code": "TYO"
+            },
+            {
+              "t": "text",
+              "s": "東",
+              "box": [530, 110, 156, 154],
+              "font": "jp",
+              "color": "1f7a86"
+            },
+            {
+              "t": "text",
+              "s": "京",
+              "box": [744, 110, 148, 154],
+              "font": "jp",
+              "color": "1f7a86"
+            },
+            {
+              "t": "text",
+              "s": "行",
+              "box": [1040, 230, 54, 56],
+              "font": "jpm",
+              "color": "141d38"
+            },
+            {
+              "t": "round",
+              "box": [1103, 223, 154, 62],
+              "radius": 9,
+              "color": "f3f7fd"
+            },
+            {
+              "t": "text",
+              "s": "7:02",
+              "box": [1144, 233, 105, 43],
+              "font": "enr",
+              "color": "10151f"
+            },
+            {
+              "t": "rect",
+              "box": [84, 521, 1109, 8],
+              "color": "a03a5c"
+            },
+            {
+              "t": "rect",
+              "box": [84, 537, 754, 5],
+              "color": "2f7f86"
+            },
+            {
+              "t": "rect",
+              "box": [84, 552, 1109, 5],
+              "color": "3f86d8"
+            },
+            {
+              "t": "rect",
+              "box": [84, 567, 1109, 7],
+              "color": "3a3fae"
+            },
+            {
+              "t": "rect",
+              "box": [84, 578, 1109, 13],
+              "color": "f0903c"
+            },
+            {
+              "t": "text",
+              "s": "Asagaya",
+              "at": [97, 513],
+              "size": 31,
+              "font": "enq",
+              "color": "a9b4d6",
+              "rotate": -63
+            },
+            {
+              "t": "text",
+              "s": "Ogikubo",
+              "at": [164.2, 513],
+              "size": 31,
+              "font": "enc",
+              "color": "26305e",
+              "rotate": -63
+            },
+            {
+              "t": "round",
+              "box": [163.2, 566, 10, 9],
+              "radius": 4,
+              "color": "eef4fe"
+            },
+            {
+              "t": "round",
+              "box": [163.2, 577, 10, 15],
+              "radius": 4,
+              "color": "eef4fe"
+            },
+            {
+              "t": "text",
+              "s": "Nishi-Ogikubo",
+              "at": [231.4, 513],
+              "size": 31,
+              "font": "enq",
+              "color": "a9b4d6",
+              "rotate": -63
+            },
+            {
+              "t": "text",
+              "s": "Kichijōji",
+              "at": [298.6, 513],
+              "size": 31,
+              "font": "enc",
+              "color": "26305e",
+              "rotate": -63
+            },
+            {
+              "t": "round",
+              "box": [297.6, 566, 10, 9],
+              "radius": 4,
+              "color": "eef4fe"
+            },
+            {
+              "t": "round",
+              "box": [297.6, 577, 10, 15],
+              "radius": 4,
+              "color": "eef4fe"
+            },
+            {
+              "t": "text",
+              "s": "Mitaka",
+              "at": [365.8, 513],
+              "size": 31,
+              "font": "enc",
+              "color": "26305e",
+              "rotate": -63
+            },
+            {
+              "t": "round",
+              "box": [364.8, 536, 10, 7],
+              "radius": 4,
+              "color": "eef4fe"
+            },
+            {
+              "t": "round",
+              "box": [364.8, 551, 10, 7],
+              "radius": 4,
+              "color": "eef4fe"
+            },
+            {
+              "t": "round",
+              "box": [364.8, 566, 10, 9],
+              "radius": 4,
+              "color": "eef4fe"
+            },
+            {
+              "t": "round",
+              "box": [364.8, 577, 10, 15],
+              "radius": 4,
+              "color": "eef4fe"
+            },
+            {
+              "t": "text",
+              "s": "Musashi-Sakai",
+              "at": [433, 513],
+              "size": 31,
+              "font": "enc",
+              "color": "26305e",
+              "rotate": -63
+            },
+            {
+              "t": "round",
+              "box": [432, 577, 10, 15],
+              "radius": 4,
+              "color": "eef4fe"
+            },
+            {
+              "t": "text",
+              "s": "Higashi-Koganei",
+              "at": [500.2, 513],
+              "size": 31,
+              "font": "enc",
+              "color": "26305e",
+              "rotate": -63
+            },
+            {
+              "t": "round",
+              "box": [499.2, 577, 10, 15],
+              "radius": 4,
+              "color": "eef4fe"
+            },
+            {
+              "t": "text",
+              "s": "Musashi-Koganei",
+              "at": [567.4, 513],
+              "size": 31,
+              "font": "enc",
+              "color": "26305e",
+              "rotate": -63
+            },
+            {
+              "t": "round",
+              "box": [566.4, 577, 10, 15],
+              "radius": 4,
+              "color": "eef4fe"
+            },
+            {
+              "t": "text",
+              "s": "Kokubunji",
+              "at": [634.6, 513],
+              "size": 31,
+              "font": "enc",
+              "color": "26305e",
+              "rotate": -63
+            },
+            {
+              "t": "round",
+              "box": [633.6, 520, 10, 10],
+              "radius": 4,
+              "color": "eef4fe"
+            },
+            {
+              "t": "round",
+              "box": [633.6, 536, 10, 7],
+              "radius": 4,
+              "color": "eef4fe"
+            },
+            {
+              "t": "round",
+              "box": [633.6, 551, 10, 7],
+              "radius": 4,
+              "color": "eef4fe"
+            },
+            {
+              "t": "round",
+              "box": [633.6, 566, 10, 9],
+              "radius": 4,
+              "color": "eef4fe"
+            },
+            {
+              "t": "round",
+              "box": [633.6, 577, 10, 15],
+              "radius": 4,
+              "color": "eef4fe"
+            },
+            {
+              "t": "text",
+              "s": "Nishi-Kokubunji",
+              "at": [701.8, 513],
+              "size": 31,
+              "font": "enc",
+              "color": "26305e",
+              "rotate": -63
+            },
+            {
+              "t": "round",
+              "box": [700.8, 577, 10, 15],
+              "radius": 4,
+              "color": "eef4fe"
+            },
+            {
+              "t": "text",
+              "s": "Kunitachi",
+              "at": [769, 513],
+              "size": 31,
+              "font": "enc",
+              "color": "26305e",
+              "rotate": -63
+            },
+            {
+              "t": "round",
+              "box": [768, 577, 10, 15],
+              "radius": 4,
+              "color": "eef4fe"
+            },
+            {
+              "t": "text",
+              "s": "Hino",
+              "at": [903.4, 513],
+              "size": 31,
+              "font": "enc",
+              "color": "26305e",
+              "rotate": -63
+            },
+            {
+              "t": "round",
+              "box": [902.4, 551, 10, 7],
+              "radius": 4,
+              "color": "eef4fe"
+            },
+            {
+              "t": "round",
+              "box": [902.4, 566, 10, 9],
+              "radius": 4,
+              "color": "eef4fe"
+            },
+            {
+              "t": "round",
+              "box": [902.4, 577, 10, 15],
+              "radius": 4,
+              "color": "eef4fe"
+            },
+            {
+              "t": "text",
+              "s": "Toyoda",
+              "at": [970.6, 513],
+              "size": 31,
+              "font": "enc",
+              "color": "26305e",
+              "rotate": -63
+            },
+            {
+              "t": "round",
+              "box": [969.6, 551, 10, 7],
+              "radius": 4,
+              "color": "eef4fe"
+            },
+            {
+              "t": "round",
+              "box": [969.6, 566, 10, 9],
+              "radius": 4,
+              "color": "eef4fe"
+            },
+            {
+              "t": "round",
+              "box": [969.6, 577, 10, 15],
+              "radius": 4,
+              "color": "eef4fe"
+            },
+            {
+              "t": "text",
+              "s": "Hachiōji",
+              "at": [1037.8, 513],
+              "size": 31,
+              "font": "enc",
+              "color": "26305e",
+              "rotate": -63
+            },
+            {
+              "t": "round",
+              "box": [1036.8, 520, 10, 10],
+              "radius": 4,
+              "color": "eef4fe"
+            },
+            {
+              "t": "round",
+              "box": [1036.8, 551, 10, 7],
+              "radius": 4,
+              "color": "eef4fe"
+            },
+            {
+              "t": "round",
+              "box": [1036.8, 566, 10, 9],
+              "radius": 4,
+              "color": "eef4fe"
+            },
+            {
+              "t": "round",
+              "box": [1036.8, 577, 10, 15],
+              "radius": 4,
+              "color": "eef4fe"
+            },
+            {
+              "t": "text",
+              "s": "Nishi-Hachiōji",
+              "at": [1105, 513],
+              "size": 31,
+              "font": "enc",
+              "color": "26305e",
+              "rotate": -63
+            },
+            {
+              "t": "round",
+              "box": [1104, 551, 10, 7],
+              "radius": 4,
+              "color": "eef4fe"
+            },
+            {
+              "t": "round",
+              "box": [1104, 566, 10, 9],
+              "radius": 4,
+              "color": "eef4fe"
+            },
+            {
+              "t": "round",
+              "box": [1104, 577, 10, 15],
+              "radius": 4,
+              "color": "eef4fe"
+            },
+            {
+              "t": "text",
+              "s": "Takao",
+              "at": [1172.2, 513],
+              "size": 31,
+              "font": "enc",
+              "color": "26305e",
+              "rotate": -63
+            },
+            {
+              "t": "round",
+              "box": [1171.2, 520, 10, 10],
+              "radius": 4,
+              "color": "eef4fe"
+            },
+            {
+              "t": "round",
+              "box": [1171.2, 551, 10, 7],
+              "radius": 4,
+              "color": "eef4fe"
+            },
+            {
+              "t": "round",
+              "box": [1171.2, 566, 10, 9],
+              "radius": 4,
+              "color": "eef4fe"
+            },
+            {
+              "t": "round",
+              "box": [1171.2, 577, 10, 15],
+              "radius": 4,
+              "color": "eef4fe"
+            },
+            {
+              "t": "rect",
+              "box": [203, 801, 990, 8],
+              "color": "a03a5c"
+            },
+            {
+              "t": "rect",
+              "box": [203, 817, 990, 5],
+              "color": "2f7f86"
+            },
+            {
+              "t": "rect",
+              "box": [203, 831, 990, 5],
+              "color": "3f86d8"
+            },
+            {
+              "t": "rect",
+              "box": [203, 846, 990, 7],
+              "color": "3a3fae"
+            },
+            {
+              "t": "rect",
+              "box": [203, 859, 990, 13],
+              "color": "f0903c"
+            },
+            {
+              "t": "text",
+              "s": "Tōkyō",
+              "at": [231, 793],
+              "size": 31,
+              "font": "enc",
+              "color": "26305e",
+              "rotate": -63
+            },
+            {
+              "t": "round",
+              "box": [230, 800, 10, 10],
+              "radius": 4,
+              "color": "eef4fe"
+            },
+            {
+              "t": "round",
+              "box": [230, 816, 10, 7],
+              "radius": 4,
+              "color": "eef4fe"
+            },
+            {
+              "t": "round",
+              "box": [230, 830, 10, 7],
+              "radius": 4,
+              "color": "eef4fe"
+            },
+            {
+              "t": "round",
+              "box": [230, 845, 10, 9],
+              "radius": 4,
+              "color": "eef4fe"
+            },
+            {
+              "t": "round",
+              "box": [230, 858, 10, 15],
+              "radius": 4,
+              "color": "eef4fe"
+            },
+            {
+              "t": "text",
+              "s": "Kanda",
+              "at": [298.2, 793],
+              "size": 31,
+              "font": "enc",
+              "color": "26305e",
+              "rotate": -63
+            },
+            {
+              "t": "round",
+              "box": [297.2, 800, 10, 10],
+              "radius": 4,
+              "color": "eef4fe"
+            },
+            {
+              "t": "round",
+              "box": [297.2, 816, 10, 7],
+              "radius": 4,
+              "color": "eef4fe"
+            },
+            {
+              "t": "round",
+              "box": [297.2, 830, 10, 7],
+              "radius": 4,
+              "color": "eef4fe"
+            },
+            {
+              "t": "round",
+              "box": [297.2, 845, 10, 9],
+              "radius": 4,
+              "color": "eef4fe"
+            },
+            {
+              "t": "round",
+              "box": [297.2, 858, 10, 15],
+              "radius": 4,
+              "color": "eef4fe"
+            },
+            {
+              "t": "text",
+              "s": "Ochanomizu",
+              "at": [365.4, 793],
+              "size": 31,
+              "font": "enc",
+              "color": "26305e",
+              "rotate": -63
+            },
+            {
+              "t": "round",
+              "box": [364.4, 800, 10, 10],
+              "radius": 4,
+              "color": "eef4fe"
+            },
+            {
+              "t": "round",
+              "box": [364.4, 816, 10, 7],
+              "radius": 4,
+              "color": "eef4fe"
+            },
+            {
+              "t": "round",
+              "box": [364.4, 830, 10, 7],
+              "radius": 4,
+              "color": "eef4fe"
+            },
+            {
+              "t": "round",
+              "box": [364.4, 845, 10, 9],
+              "radius": 4,
+              "color": "eef4fe"
+            },
+            {
+              "t": "round",
+              "box": [364.4, 858, 10, 15],
+              "radius": 4,
+              "color": "eef4fe"
+            },
+            {
+              "t": "text",
+              "s": "Suidōbashi",
+              "at": [432.6, 793],
+              "size": 31,
+              "font": "enq",
+              "color": "a9b4d6",
+              "rotate": -63
+            },
+            {
+              "t": "text",
+              "s": "Iidabashi",
+              "at": [499.8, 793],
+              "size": 31,
+              "font": "enq",
+              "color": "a9b4d6",
+              "rotate": -63
+            },
+            {
+              "t": "text",
+              "s": "Ichigaya",
+              "at": [567, 793],
+              "size": 31,
+              "font": "enq",
+              "color": "a9b4d6",
+              "rotate": -63
+            },
+            {
+              "t": "text",
+              "s": "Yotsuya",
+              "at": [634.2, 793],
+              "size": 31,
+              "font": "enc",
+              "color": "26305e",
+              "rotate": -63
+            },
+            {
+              "t": "round",
+              "box": [633.2, 800, 10, 10],
+              "radius": 4,
+              "color": "eef4fe"
+            },
+            {
+              "t": "round",
+              "box": [633.2, 816, 10, 7],
+              "radius": 4,
+              "color": "eef4fe"
+            },
+            {
+              "t": "round",
+              "box": [633.2, 830, 10, 7],
+              "radius": 4,
+              "color": "eef4fe"
+            },
+            {
+              "t": "round",
+              "box": [633.2, 845, 10, 9],
+              "radius": 4,
+              "color": "eef4fe"
+            },
+            {
+              "t": "round",
+              "box": [633.2, 858, 10, 15],
+              "radius": 4,
+              "color": "eef4fe"
+            },
+            {
+              "t": "text",
+              "s": "Shinanomachi",
+              "at": [701.4, 793],
+              "size": 31,
+              "font": "enq",
+              "color": "a9b4d6",
+              "rotate": -63
+            },
+            {
+              "t": "text",
+              "s": "Sendagaya",
+              "at": [768.6, 793],
+              "size": 31,
+              "font": "enq",
+              "color": "a9b4d6",
+              "rotate": -63
+            },
+            {
+              "t": "text",
+              "s": "Yoyogi",
+              "at": [835.8, 793],
+              "size": 31,
+              "font": "enq",
+              "color": "a9b4d6",
+              "rotate": -63
+            },
+            {
+              "t": "text",
+              "s": "Shinjuku",
+              "at": [903, 793],
+              "size": 31,
+              "font": "enc",
+              "color": "26305e",
+              "rotate": -63
+            },
+            {
+              "t": "round",
+              "box": [902, 800, 10, 10],
+              "radius": 4,
+              "color": "eef4fe"
+            },
+            {
+              "t": "round",
+              "box": [902, 830, 10, 7],
+              "radius": 4,
+              "color": "eef4fe"
+            },
+            {
+              "t": "round",
+              "box": [902, 845, 10, 9],
+              "radius": 4,
+              "color": "eef4fe"
+            },
+            {
+              "t": "round",
+              "box": [902, 858, 10, 15],
+              "radius": 4,
+              "color": "eef4fe"
+            },
+            {
+              "t": "text",
+              "s": "Ōkubo",
+              "at": [970.2, 793],
+              "size": 31,
+              "font": "enq",
+              "color": "a9b4d6",
+              "rotate": -63
+            },
+            {
+              "t": "text",
+              "s": "Higashi-Nakano",
+              "at": [1037.4, 793],
+              "size": 31,
+              "font": "enq",
+              "color": "a9b4d6",
+              "rotate": -63
+            },
+            {
+              "t": "text",
+              "s": "Nakano",
+              "at": [1104.6, 793],
+              "size": 31,
+              "font": "enc",
+              "color": "26305e",
+              "rotate": -63
+            },
+            {
+              "t": "round",
+              "box": [1103.6, 830, 10, 7],
+              "radius": 4,
+              "color": "eef4fe"
+            },
+            {
+              "t": "round",
+              "box": [1103.6, 845, 10, 9],
+              "radius": 4,
+              "color": "eef4fe"
+            },
+            {
+              "t": "round",
+              "box": [1103.6, 858, 10, 15],
+              "radius": 4,
+              "color": "eef4fe"
+            },
+            {
+              "t": "text",
+              "s": "Kōenji",
+              "at": [1171.8, 793],
+              "size": 31,
+              "font": "enq",
+              "color": "a9b4d6",
+              "rotate": -63
+            },
+            {
+              "t": "round",
+              "box": [823.2, 494, 34, 146],
+              "radius": 16,
+              "color": "eef4fe"
+            },
+            {
+              "t": "round",
+              "box": [826.2, 497, 28, 140],
+              "radius": 13,
+              "color": "26305e"
+            },
+            {
+              "t": "text",
+              "s": "Tachikawa",
+              "at": [849.2, 630],
+              "size": 27,
+              "font": "enm",
+              "color": "ffffff",
+              "rotate": -90
+            },
+            {
+              "t": "poly",
+              "points": [852.2, 618, 878.2, 648, 886, 648, 886, 651, 876.2, 651, 852.2, 622],
+              "color": "a03a5c"
+            },
+            {
+              "t": "poly",
+              "points": [852.2, 624, 878.2, 654, 886, 654, 886, 657, 876.2, 657, 852.2, 628],
+              "color": "3a3fae"
+            },
+            {
+              "t": "poly",
+              "points": [852.2, 630, 878.2, 660, 886, 660, 886, 663, 876.2, 663, 852.2, 634],
+              "color": "3f86d8"
+            },
+            {
+              "t": "text",
+              "s": "for Ōme",
+              "at": [892, 640],
+              "size": 22,
+              "font": "enr",
+              "color": "26305e"
+            },
+            {
+              "t": "text",
+              "s": "Musashi-Itsukaichi",
+              "at": [892, 659],
+              "size": 22,
+              "font": "enr",
+              "color": "26305e"
+            },
+            {
+              "t": "text",
+              "s": "& Komagawa",
+              "at": [892, 678],
+              "size": 22,
+              "font": "enr",
+              "color": "26305e"
+            },
+            {
+              "t": "rect",
+              "box": [21, 644, 8, 26],
+              "color": "c0406a"
+            },
+            {
+              "t": "text",
+              "s": "Special Rapid",
+              "box": [33.5, 646, 145, 20],
+              "font": "enr",
+              "color": "26305e"
+            },
+            {
+              "t": "rect",
+              "box": [21, 687, 8, 26],
+              "color": "3f9aa0"
+            },
+            {
+              "t": "text",
+              "s": "Ōme Special Rapid",
+              "box": [32, 689, 148, 20],
+              "font": "enr",
+              "color": "26305e"
+            },
+            {
+              "t": "rect",
+              "box": [21, 730, 8, 26],
+              "color": "58a4e8"
+            },
+            {
+              "t": "text",
+              "s": "Chūō Special Rapid",
+              "box": [32, 732, 148, 20],
+              "font": "enr",
+              "color": "26305e"
+            },
+            {
+              "t": "rect",
+              "box": [21, 772, 8, 26],
+              "color": "4a4fd0"
+            },
+            {
+              "t": "text",
+              "s": "Commuter Rapid",
+              "box": [33, 774, 146, 20],
+              "font": "enr",
+              "color": "26305e"
+            },
+            {
+              "t": "rect",
+              "box": [34, 809, 144, 28],
+              "color": "f0903c"
+            },
+            {
+              "t": "rect",
+              "box": [21, 812, 8, 26],
+              "color": "f0903c"
+            },
+            {
+              "t": "text",
+              "s": "Rapid",
+              "box": [75, 814, 62, 20],
+              "font": "enr",
+              "color": "26305e"
+            },
+            {
+              "t": "rect",
+              "box": [21, 860, 8, 26],
+              "color": "d8dc8a"
+            },
+            {
+              "t": "text",
+              "s": "Local",
+              "box": [77, 862, 58, 20],
+              "font": "enr",
+              "color": "26305e"
+            },
+            {
+              "t": "text",
+              "s": "Commuter",
+              "box": [53, 624, 108, 17],
+              "font": "enr",
+              "color": "26305e"
+            }
+          ]
+        }
+      ],
+      "carNumber": {
+        "rect": [1103, 14, 154, 168],
+        "back": "f3f7fd",
+        "radius": 9,
+        "number": [40, 16, 74, 88],
+        "unit": {
+          "s": "号車",
+          "box": [38, 118, 78, 36],
+          "font": "jpm"
+        },
+        "font": "enm",
+        "color": "141d38"
+      }
+    }
+  ]
+}
