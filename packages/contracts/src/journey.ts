@@ -257,6 +257,109 @@ export interface MuseumTicketFace {
   readonly styleId?: TicketFaceStyleId;
 }
 
+/**
+ * v1.3 · Kinds a printed ticket face can show (P4-S12). The first four are the stored
+ * `fareProductKind` values and keep their meaning; the rest exist only on
+ * {@link PrintedTicketFace}. `MUSEUM_FARE_PRODUCT_KINDS` must not grow with this list: the
+ * journey database checks it in SQL and compares that SQL when it reads a backup.
+ */
+export const PRINTED_TICKET_KINDS = [
+  ...MUSEUM_FARE_PRODUCT_KINDS,
+  'jr-reserved-seat',
+  'private-ltd-exp',
+] as const;
+export type PrintedTicketKind = (typeof PRINTED_TICKET_KINDS)[number];
+
+export function isPrintedTicketKind(value: unknown): value is PrintedTicketKind {
+  return typeof value === 'string' && (PRINTED_TICKET_KINDS as readonly string[]).includes(value);
+}
+
+/** v1.3 · Layouts measured on real tickets: field positions, lettering and paper only. */
+export const PRINTED_TICKET_LAYOUT_IDS = ['jr-mars-85', 'odakyu-ltd-exp'] as const;
+export type PrintedTicketLayoutId = (typeof PRINTED_TICKET_LAYOUT_IDS)[number];
+
+export function isPrintedTicketLayoutId(value: unknown): value is PrintedTicketLayoutId {
+  return (
+    typeof value === 'string' && (PRINTED_TICKET_LAYOUT_IDS as readonly string[]).includes(value)
+  );
+}
+
+export interface PrintedTicketEndpoint {
+  /** Name as the ticket prints it: a station, or a fare zone such as 東京都区内. */
+  readonly name: string;
+  readonly roman: string | null;
+  /** The one character printed white on black before a fare zone name (区 for 東京都区内). */
+  readonly areaMark: string | null;
+  /** Line hint in small type before a station whose name is used twice (関 for 関西線). */
+  readonly lineHint: string | null;
+}
+
+/** Whether the traveller may leave and re-enter on the way, as decided by the fare rules. */
+export const PRINTED_STOPOVER_RULES = ['allowed', 'void-in-zone', 'void'] as const;
+export type PrintedStopoverRule = (typeof PRINTED_STOPOVER_RULES)[number];
+
+export const PRINTED_DISCOUNTS = ['student'] as const;
+export type PrintedDiscount = (typeof PRINTED_DISCOUNTS)[number];
+
+/** Row of solid blocks and dots under some titles. Its meaning is not verified. */
+export interface PrintedMarkRow {
+  readonly solid: number;
+  readonly dots: number;
+}
+
+/**
+ * One issuing line. Office and numbers on a commemorative face are always fictional; the
+ * renderer refuses anything that could be a real serial number.
+ */
+export interface PrintedTicketIssue {
+  readonly issuedOn: string | null;
+  readonly office: string;
+  readonly machineCode: string | null;
+  readonly serial: string;
+  readonly controlCode: string | null;
+  /** Letter and figures at the right edge of a reserved ticket. Meaning not verified. */
+  readonly sideCode: string | null;
+}
+
+/**
+ * v1.3 · Everything printed on one real-format face. A layout only places these values: it
+ * holds no validity, stopover or price of its own, and leaves a `missing` field blank.
+ */
+export interface PrintedTicketFace {
+  readonly kind: PrintedTicketKind;
+  readonly layoutId: PrintedTicketLayoutId;
+  readonly carrierLabel: FaceFieldValue<string>;
+  readonly origin: FaceFieldValue<PrintedTicketEndpoint>;
+  readonly destination: FaceFieldValue<PrintedTicketEndpoint>;
+  /** Route in ticket wording, in travel order. */
+  readonly via: FaceFieldValue<readonly string[]>;
+  /** The fare route uses a Shinkansen section, printed （幹） beside the title. */
+  readonly shinkansenSection: FaceFieldValue<boolean>;
+  readonly markRow: FaceFieldValue<PrintedMarkRow>;
+  /** First and last day of validity, `YYYY-MM-DD`, both from the fare rules. */
+  readonly validFrom: FaceFieldValue<string>;
+  readonly validTo: FaceFieldValue<string>;
+  readonly stopover: FaceFieldValue<PrintedStopoverRule>;
+  readonly travelDate: FaceFieldValue<string>;
+  readonly departureTime: FaceFieldValue<string>;
+  readonly arrivalTime: FaceFieldValue<string>;
+  readonly trainName: FaceFieldValue<string>;
+  readonly vehicleLabel: FaceFieldValue<string>;
+  readonly car: FaceFieldValue<string>;
+  readonly seat: FaceFieldValue<string>;
+  readonly smokingRule: FaceFieldValue<'non-smoking'>;
+  readonly amountYen: FaceFieldValue<number>;
+  readonly discount: FaceFieldValue<PrintedDiscount>;
+  /** Net reservation service printed above the title. */
+  readonly salesChannel: FaceFieldValue<string>;
+  /** Bought by credit card, printed as 「C制」 in a box. */
+  readonly cardPurchase: FaceFieldValue<boolean>;
+  /** One line, or two when a net reservation was collected at a station. */
+  readonly issues: FaceFieldValue<readonly PrintedTicketIssue[]>;
+  readonly nonValidWatermark: typeof COMMEMORATIVE_WATERMARK;
+  readonly allowsBarcode: false;
+}
+
 /** Groups multiple printed parts ("联") collected together for a single ride. */
 export interface CommemorativeTicketPartSet {
   readonly setId: string;
