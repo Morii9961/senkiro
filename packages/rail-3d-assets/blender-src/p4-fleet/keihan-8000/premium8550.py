@@ -146,18 +146,20 @@ def _premium_seat(m, x, z_center, d, s, count):
     for i in range(count):
         zc = z_center + (i - (count - 1) / 2) * (sw + gap)
         m.box("velour_prem", x + d * 0.02, h - 0.05, zc, 0.50, 0.13, sw - 0.01, 0.045, 4)
-        m.box("velour_prem", x - d * 0.18, (h + top - 0.08) / 2, zc, 0.12, top - h - 0.06, sw - 0.02, 0.045, 4, -d * 0.16)
+        # Recline backward: tilt = +d * 0.16 (for d=-1 facing -X, top leans toward +X!)
+        tilt_p = d * 0.16
+        m.box("velour_prem", x - d * 0.18, (h + top - 0.08) / 2, zc, 0.12, top - h - 0.06, sw - 0.02, 0.045, 4, tilt_p)
         # Signature flared winged headrest with forward side bolsters & curved red trim band (NO logo/text)
-        m.box("velour_prem", x - d * 0.25, top - 0.12, zc, 0.12, 0.26, sw + 0.06, 0.04, 4, -d * 0.14)
+        m.box("velour_prem", x - d * 0.24, top - 0.12, zc, 0.12, 0.26, sw + 0.06, 0.04, 4, tilt_p)
         # Winged side bolsters wrapping forward around both sides of the headrest (after premium_seat.jpg)
         for ws in BOTH:
             wz = zc + ws * (sw / 2 + 0.015)
-            m.box("velour_prem", x - d * 0.145, top - 0.115, wz, 0.16, 0.23, 0.068, 0.026, 3, -d * 0.14)
-            # Subtle cream/ivory outer cheek shell on upper wing flank
-            m.box("ivory", x - d * 0.195, top - 0.12, wz + ws * 0.032, 0.075, 0.21, 0.012, 0.005, 2, -d * 0.14)
+            m.box("velour_prem", x - d * 0.165, top - 0.12, wz, 0.16, 0.23, 0.068, 0.026, 3, tilt_p)
+            # Subtle cream/ivory outer cheek shell tucked along wing flank
+            m.box("ivory", x - d * 0.215, top - 0.12, wz + ws * 0.036, 0.048, 0.175, 0.008, 0.004, 2, tilt_p)
         # Smooth matte dark headrest cushion pad (NO crown/bird/text)
-        m.box("desk_dark", x - d * 0.188, top - 0.095, zc, 0.028, 0.165, sw * 0.56, 0.012, 3, -d * 0.14)
-        # Curved crimson-red crescent trim hugging the bottom arc of the headrest pad (NO text)
+        m.box("desk_dark", x - d * 0.174, top - 0.10, zc, 0.024, 0.165, sw * 0.56, 0.010, 3, tilt_p)
+        # Curved crimson-red crescent trim clearly proud of the front of the headrest pad (NO text)
         n_arc = 16
         hw_r = sw * 0.27
         arc_front = []
@@ -168,21 +170,20 @@ def _premium_seat(m, x, z_center, d, s, count):
         for k in range(n_arc, -1, -1):
             u = -1.0 + 2.0 * k / n_arc
             droop = 0.022 * cos(u * pi / 2)
-            arc_front.append((u * hw_r, -0.052 - droop))
-        tilt_p = -d * 0.14
-        cx_r, cy_r = x - d * 0.172, top - 0.088
+            arc_front.append((u * hw_r, -0.046 - droop))
+        cx_r, cy_r = x - d * 0.156, top - 0.10
         def _pt_r(lx, ly, lz):
             return (cx_r + lx * cos(tilt_p) - ly * sin(tilt_p), cy_r + lx * sin(tilt_p) + ly * cos(tilt_p), zc + lz)
         arc_front = arc_front[::-1]
-        m.solid("head_red", [_pt_r(-0.010, ly, zl) for zl, ly in arc_front], [_pt_r(0.010, ly, zl) for zl, ly in arc_front])
+        m.solid("head_red", [_pt_r(-0.012, ly, zl) for zl, ly in arc_front], [_pt_r(0.012, ly, zl) for zl, ly in arc_front])
         # Rear hard shell
-        m.box("desk_dark", x - d * 0.265, (h + top - 0.12) / 2, zc, 0.032, top - h - 0.10, sw, 0.012, 3, -d * 0.16)
+        m.box("desk_dark", x - d * 0.275, (h + top - 0.12) / 2, zc, 0.032, top - h - 0.10, sw, 0.012, 3, tilt_p)
     # Polished gold ball grab handle on outer aisle shoulder corner
     z_aisle = z_center - s * (total / 2 + 0.01)
-    m.rod("gold", (x - d * 0.24, top - 0.02, z_aisle), (x - d * 0.24, top + 0.04, z_aisle), 0.012, 12)
+    m.rod("gold", (x - d * 0.25, top - 0.02, z_aisle), (x - d * 0.25, top + 0.04, z_aisle), 0.012, 12)
     m.lathe(
         "gold",
-        (x - d * 0.24, top + 0.035, z_aisle),
+        (x - d * 0.25, top + 0.035, z_aisle),
         (0, 1, 0),
         [(0.032 * (1 - cos(t)), max(0.002, 0.032 * sin(t))) for t in (k * pi / 10 for k in range(11))],
         16,

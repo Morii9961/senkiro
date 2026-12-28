@@ -176,10 +176,8 @@ def build_shell():
 
 
 def _dd_headrest_curved(m, x_ctr, y_ctr, zc, w, h_side, h_mid, depth, d, tilt):
-    """Draped coral-red headrest cover with a smooth curved U-shaped lower hem (after dd_2f.jpg)."""
-    n_seg = 14
-    y_top = y_ctr + h_side / 2
-    # Local 2D (z_off, y_local) profile: straight top corners, smooth cosine-arched bottom hem
+    """Thin draped coral-red headrest cloth with a smooth rounded U-shaped lower hem (after dd_2f.jpg)."""
+    n_seg = 18
     front_prof = []
     for i in range(n_seg + 1):
         u = -1.0 + 2.0 * i / n_seg
@@ -187,11 +185,13 @@ def _dd_headrest_curved(m, x_ctr, y_ctr, zc, w, h_side, h_mid, depth, d, tilt):
         droop = (h_mid - h_side) * cos(u * pi / 2)
         yl = -h_side / 2 - droop
         front_prof.append((zl, yl))
-    # Add rounded top shoulders returning cleanly across top
-    front_prof.append((w / 2, h_side / 2 - 0.015))
-    front_prof.append((w / 2 - 0.018, h_side / 2))
-    front_prof.append((-w / 2 + 0.018, h_side / 2))
-    front_prof.append((-w / 2, h_side / 2 - 0.015))
+    # Softly rounded top shoulders hugging the backrest crown
+    for ang in (0.0, 0.25, 0.5):
+        a_r = ang * pi
+        front_prof.append((w / 2 - 0.024 + 0.024 * cos(a_r), h_side / 2 - 0.024 + 0.024 * sin(a_r)))
+    for ang in (0.5, 0.75, 1.0):
+        a_r = ang * pi
+        front_prof.append((-w / 2 + 0.024 + 0.024 * cos(a_r), h_side / 2 - 0.024 + 0.024 * sin(a_r)))
 
     def to_world(lx, ly, lz):
         wx = x_ctr + lx * cos(tilt) - ly * sin(tilt)
@@ -218,17 +218,16 @@ def _dd_seat_pair(m, x, y_floor, z_center, d, s):
         zc = z_center + (i - 0.5) * (sw + gap)
         m.box("velour", x + d * 0.02, h - 0.05, zc, 0.46, 0.12, sw - 0.01, 0.04, 4)
         m.box("velour", x - d * 0.17, y_back, zc, 0.11, top - h - 0.06, sw - 0.02, 0.04, 4, tilt)
-        # Coral-red headrest cover draped over top front & back with curved bottom edge
-        _dd_headrest_curved(m, x - d * 0.212, top - 0.058, zc, sw - 0.06, 0.155, 0.225, 0.128, d, tilt)
-    # Aisle-side shoulder-mounted semicircular orange-red grab bow (after dd_2f.jpg)
-    z_c = z_center - s * (total / 2 - 0.065)
-    cy_h, r_arc, r_tube = top - 0.085, 0.120, 0.012
-    x_h = x - d * 0.235
+        # Thin draped coral-red headrest cloth (narrower than backrest so dark fabric shoulders show beside it)
+        _dd_headrest_curved(m, x - d * 0.211, top - 0.048, zc, 0.265, 0.115, 0.170, 0.116, d, tilt)
+    # Aisle-side shoulder-mounted semicircular orange-red grab bow clear of headrest cloth (after dd_2f.jpg)
+    z_c = z_center - s * (total / 2 - 0.030)
+    cy_h, r_arc, r_tube = top - 0.090, 0.115, 0.012
+    x_h = x - d * 0.232
     arc_pts = [(x_h, cy_h + r_arc * sin(-0.28 * pi), z_c - s * (r_arc * cos(-0.28 * pi) - 0.07))]
     for k in range(25):
         alpha = -0.28 * pi + (0.94 * pi) * k / 24
         arc_pts.append((x_h, cy_h + r_arc * sin(alpha), z_c - s * r_arc * cos(alpha)))
-    # Extend upper leg cleanly into backrest top shoulder so no open tube end shows
     a_end = 0.66 * pi
     arc_pts.append((x_h + d * 0.02, top - 0.04, z_c - s * r_arc * cos(a_end)))
     m.tube("hoop_red", arc_pts, r_tube, 12)
