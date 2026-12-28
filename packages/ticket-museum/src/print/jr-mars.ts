@@ -129,18 +129,21 @@ export function drawMarsFace(
   }
   const marks = recorded(face.markRow);
   const name = TITLES[face.kind] ?? '';
-  const titleStart = n(name.length > 3 ? 8.4 : 7);
+  // 特急券 is set wider than 乗車券 on the reference tickets.
+  const wide = name === '特急券';
+  const titleStart = n(wide ? 8.6 : name.length > 3 ? 8.4 : 7);
+  const titlePitch = PITCH * (wide ? 2.95 : 2);
   field('title', name, (s) => {
     // The printer centres a character in the first of its two cells.
     [...name].forEach((char, i) => {
-      s.char(char, titleStart + i * PITCH * 2, PITCH, 83 + DY, title);
+      s.char(char, titleStart + i * titlePitch, PITCH, 83 + DY, title);
     });
     // The row of marks takes the place of the underline.
     if (marks === null) {
       s.rect(
         Math.round(titleStart + 2),
         94 + DY,
-        Math.round((name.length - 1) * PITCH * 2 + 21),
+        Math.round((name.length - 1) * titlePitch + 21),
         4,
       );
     }
@@ -263,7 +266,7 @@ export function drawMarsFace(
     if (arrival !== null) {
       field('arrivalTime', `${arrival}着`, (s) => {
         s.char('(', n(15), HALF, 210 + DY, figure);
-        s.run(arrival, n(15.5), HALF, 210 + DY, half);
+        s.run(arrival.padStart(5, ' '), n(15.5), HALF, 210 + DY, half);
         s.char('着', n(18), PITCH, 209 + DY, text);
         s.char(')', n(19), HALF, 210 + DY, figure);
       });
@@ -274,7 +277,7 @@ export function drawMarsFace(
         const pitch = Math.min(PITCH, (n(14.6) - X0) / train.length);
         let at = X0;
         for (const char of train) {
-          const last = at + pitch * 1.5 > X0 + train.length * pitch;
+          const last = char === '号';
           if (isDigit(char)) {
             s.char(char, at, pitch, 245 + DY, digit);
           } else if (isLatin(char)) {
@@ -299,7 +302,7 @@ export function drawMarsFace(
     const seat = recorded(face.seat);
     if (seat !== null) {
       const match = /^(\d{1,2})([A-Z])$/.exec(seat);
-      const value = match === null ? seat : `${match[1]}番${match[2]}席`;
+      const value = match === null ? `${seat}番` : `${match[1]}番${match[2]}席`;
       field('seat', value, (s) => {
         let at = n(18 + (match?.[1]?.length === 1 ? 1 : 0));
         for (const char of value) {
@@ -351,6 +354,13 @@ export function drawMarsFace(
         s.char(char, at, 19.7, 370 + DY, char === 'を' ? { ...bold, uprights: 1 } : bold);
         at += char === '携' || char === '帯' ? 23 : 19.2;
       }
+    });
+  }
+
+  if (recorded(face.rebooked) === true) {
+    field('rebooked', '乗変', (s) => {
+      s.frame(573, 314 + DY, 45, 33, 2, 2);
+      s.run('乗変', 575, 20.5, 340 + DY, scaled(text, 1, 1.12));
     });
   }
 

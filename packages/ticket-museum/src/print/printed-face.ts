@@ -23,6 +23,7 @@ export const PRINTED_FACE_FIELDS = [
   'markRow',
   'validFrom',
   'validTo',
+  'validityDays',
   'stopover',
   'travelDate',
   'departureTime',
@@ -34,6 +35,11 @@ export const PRINTED_FACE_FIELDS = [
   'smokingRule',
   'amountYen',
   'discount',
+  'connectionYen',
+  'rebooked',
+  'product',
+  'coverage',
+  'remarks',
   'salesChannel',
   'cardPurchase',
   'issues',
@@ -66,6 +72,7 @@ const RESERVED_FIELDS: readonly PrintedFaceField[] = [
   'seat',
   'smokingRule',
   'amountYen',
+  'rebooked',
   'salesChannel',
   'cardPurchase',
   'issues',
@@ -92,7 +99,11 @@ const PRIVATE_EXPRESS_FIELDS: readonly PrintedFaceField[] = [
 export const PRINTED_LAYOUT_FIELDS: Readonly<
   Record<PrintedTicketLayoutId, Partial<Record<PrintedTicketKind, readonly PrintedFaceField[]>>>
 > = {
-  'jr-mars-85': { 'jr-fare': FARE_FIELDS, 'jr-reserved-seat': RESERVED_FIELDS },
+  'jr-mars-85': {
+    'jr-fare': FARE_FIELDS,
+    'jr-reserved-seat': RESERVED_FIELDS,
+    'jr-ltd-exp-reserved': RESERVED_FIELDS,
+  },
   'odakyu-ltd-exp': { 'private-ltd-exp': PRIVATE_EXPRESS_FIELDS },
 };
 
@@ -190,6 +201,7 @@ const CHECKS: Readonly<Record<PrintedFaceField, (value: unknown) => boolean>> = 
     Number(v.solid) + Number(v.dots) <= 12,
   validFrom: isIsoDate,
   validTo: isIsoDate,
+  validityDays: (v) => inRange(v, 1, 200),
   stopover: (v) => (PRINTED_STOPOVER_RULES as readonly unknown[]).includes(v),
   travelDate: isIsoDate,
   departureTime: (v) => typeof v === 'string' && TIME.test(v),
@@ -201,6 +213,17 @@ const CHECKS: Readonly<Record<PrintedFaceField, (value: unknown) => boolean>> = 
   smokingRule: (v) => v === 'non-smoking',
   amountYen: (v) => inRange(v, 0, 999_999),
   discount: (v) => (PRINTED_DISCOUNTS as readonly unknown[]).includes(v),
+  connectionYen: (v) => inRange(v, 0, 999_999),
+  rebooked: (v) => typeof v === 'boolean',
+  product: (v) =>
+    isRecord(v) &&
+    hasOnly(v, ['name', 'subtitle']) &&
+    isText(v.name, 24) &&
+    isTextOrNull(v.subtitle, 24),
+  coverage: (v) =>
+    Array.isArray(v) && v.length > 0 && v.length <= 12 && v.every((x) => isText(x, 16)),
+  remarks: (v) =>
+    Array.isArray(v) && v.length > 0 && v.length <= 4 && v.every((x) => isText(x, 120)),
   salesChannel: (v) => isText(v, 8),
   cardPurchase: (v) => typeof v === 'boolean',
   // The ticket is handed over by the museum: its name closes the issuing lines.
@@ -320,11 +343,13 @@ export function describePrintedFace(face: PrintedTicketFace): readonly PrintedFa
 }
 
 function plain(field: PrintedFaceField, value: unknown): string {
-  if (field === 'amountYen') {
+  if (field === 'amountYen' || field === 'connectionYen') {
     return `¥${String(value).replace(/\B(?=(\d{3})+(?!\d))/g, ',')}`;
   }
   if (Array.isArray(value)) {
-    return value.map((item) => plain(field, item)).join(field === 'via' ? '・' : ' / ');
+    return value
+      .map((item) => plain(field, item))
+      .join(field === 'via' || field === 'coverage' ? '・' : ' / ');
   }
   if (isRecord(value)) {
     if (field === 'markRow') {

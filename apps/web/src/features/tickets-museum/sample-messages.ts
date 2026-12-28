@@ -4,7 +4,7 @@ import type { PrintedFaceField, PrintedSampleId } from './ticket-museum-api.ts';
 export interface SampleMessages {
   readonly nav: string;
   readonly heading: string;
-  /** What the four tickets are and are not. */
+  /** What the tickets are and are not. */
   readonly notice: string;
   readonly choose: string;
   readonly names: Readonly<Record<PrintedSampleId, string>>;
@@ -34,6 +34,7 @@ export const SAMPLE_MESSAGES: Readonly<Record<Locale, SampleMessages>> = {
       'jr-loop': 'JR 环形乘车券（幹）',
       'jr-reserved-seat': 'JR 指定席券',
       'odakyu-express': '小田急特急券',
+      'jr-sleeper-express': 'JR 卧铺特急券',
     },
     loading: '正在画票面…',
     failed: '票面没有画出来：',
@@ -53,6 +54,7 @@ export const SAMPLE_MESSAGES: Readonly<Record<Locale, SampleMessages>> = {
       markRow: '标题下的方块和点',
       validFrom: '有效期起',
       validTo: '有效期止',
+      validityDays: '有效天数',
       stopover: '中途下车',
       travelDate: '乘车日',
       departureTime: '发车',
@@ -64,6 +66,11 @@ export const SAMPLE_MESSAGES: Readonly<Record<Locale, SampleMessages>> = {
       smokingRule: '吸烟',
       amountYen: '票价',
       discount: '折扣',
+      connectionYen: '其中连络公司的票价',
+      rebooked: '改签过（乗変）',
+      product: '票名',
+      coverage: '可用范围',
+      remarks: '使用条件和备注',
       salesChannel: '预约渠道',
       cardPurchase: '信用卡购票（C制）',
       issues: '发行信息',
@@ -90,6 +97,7 @@ export const SAMPLE_MESSAGES: Readonly<Record<Locale, SampleMessages>> = {
       'jr-loop': 'JR 一周の乗車券（幹）',
       'jr-reserved-seat': 'JR 指定席券',
       'odakyu-express': '小田急 特急券',
+      'jr-sleeper-express': 'JR 寝台特急の特急券',
     },
     loading: '券面を描いています…',
     failed: '券面を描けませんでした：',
@@ -109,6 +117,7 @@ export const SAMPLE_MESSAGES: Readonly<Record<Locale, SampleMessages>> = {
       markRow: '券名の下の四角と点',
       validFrom: '有効期間の開始日',
       validTo: '有効期間の終了日',
+      validityDays: '有効日数',
       stopover: '途中下車',
       travelDate: '乗車日',
       departureTime: '発車',
@@ -120,6 +129,11 @@ export const SAMPLE_MESSAGES: Readonly<Record<Locale, SampleMessages>> = {
       smokingRule: '喫煙',
       amountYen: '金額',
       discount: '割引',
+      connectionYen: 'うち連絡会社線の運賃',
+      rebooked: '変更済み（乗変）',
+      product: 'きっぷの名称',
+      coverage: '利用できる範囲',
+      remarks: '条件・記事',
       salesChannel: '予約サービス',
       cardPurchase: 'クレジットカード購入（C制）',
       issues: '発行',
@@ -146,6 +160,7 @@ export const SAMPLE_MESSAGES: Readonly<Record<Locale, SampleMessages>> = {
       'jr-loop': 'JR loop fare ticket (幹)',
       'jr-reserved-seat': 'JR reserved seat ticket',
       'odakyu-express': 'Odakyu limited express ticket',
+      'jr-sleeper-express': 'JR sleeper express ticket',
     },
     loading: 'Drawing the ticket…',
     failed: 'The ticket could not be drawn: ',
@@ -165,6 +180,7 @@ export const SAMPLE_MESSAGES: Readonly<Record<Locale, SampleMessages>> = {
       markRow: 'Blocks and dots under the title',
       validFrom: 'Valid from',
       validTo: 'Valid to',
+      validityDays: 'Days valid',
       stopover: 'Stopover',
       travelDate: 'Travel date',
       departureTime: 'Departure',
@@ -176,6 +192,11 @@ export const SAMPLE_MESSAGES: Readonly<Record<Locale, SampleMessages>> = {
       smokingRule: 'Smoking',
       amountYen: 'Fare',
       discount: 'Discount',
+      connectionYen: 'Share of the connecting company',
+      rebooked: 'Exchanged once (乗変)',
+      product: 'Product',
+      coverage: 'Good for',
+      remarks: 'Conditions and remarks',
       salesChannel: 'Booking service',
       cardPurchase: 'Paid by credit card (C制)',
       issues: 'Issued',

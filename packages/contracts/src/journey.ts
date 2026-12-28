@@ -302,6 +302,11 @@ export type PrintedStopoverRule = (typeof PRINTED_STOPOVER_RULES)[number];
 export const PRINTED_DISCOUNTS = ['none', 'student'] as const;
 export type PrintedDiscount = (typeof PRINTED_DISCOUNTS)[number];
 
+export interface PrintedProduct {
+  readonly name: string;
+  readonly subtitle: string | null;
+}
+
 /** Row of solid blocks and dots under some titles. Its meaning is not verified. */
 export interface PrintedMarkRow {
   readonly solid: number;
@@ -340,6 +345,8 @@ export interface PrintedTicketFace {
   /** First and last day of validity, `YYYY-MM-DD`, both from the fare rules. */
   readonly validFrom: FaceFieldValue<string>;
   readonly validTo: FaceFieldValue<string>;
+  /** Tickets that print the first day and a number of days instead of the last day. */
+  readonly validityDays: FaceFieldValue<number>;
   readonly stopover: FaceFieldValue<PrintedStopoverRule>;
   readonly travelDate: FaceFieldValue<string>;
   readonly departureTime: FaceFieldValue<string>;
@@ -351,6 +358,16 @@ export interface PrintedTicketFace {
   readonly smokingRule: FaceFieldValue<'non-smoking'>;
   readonly amountYen: FaceFieldValue<number>;
   readonly discount: FaceFieldValue<PrintedDiscount>;
+  /** Part of the price that goes to a connecting company, on a hand-written ticket. */
+  readonly connectionYen: FaceFieldValue<number>;
+  /** Exchanged once for another train or date, printed as 「乗変」 in a box. */
+  readonly rebooked: FaceFieldValue<boolean>;
+  /** Name of a pass, with the line the ticket prints with it (English or in brackets). */
+  readonly product: FaceFieldValue<PrintedProduct>;
+  /** Companies or networks the pass is good for, in printed order. */
+  readonly coverage: FaceFieldValue<readonly string[]>;
+  /** Conditions or remarks in the ticket's own words, one entry per paragraph. */
+  readonly remarks: FaceFieldValue<readonly string[]>;
   /** Net reservation service printed above the title. */
   readonly salesChannel: FaceFieldValue<string>;
   /** Bought by credit card, printed as 「C制」 in a box. */

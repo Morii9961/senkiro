@@ -8,7 +8,7 @@ import {
 import { MUSEUM_MARK } from '../guard.ts';
 
 /**
- * P4-S12-B · Four specimens for judging the layouts. Dates, trains, seats, offices and
+ * P4-S12-B · Specimens for judging the layouts. Dates, trains, seats, offices and
  * numbers are invented; none of them comes from the reference photographs.
  */
 export const SAMPLE_SOURCE_REF = 'sample:fictional';
@@ -47,6 +47,7 @@ const EMPTY = {
   markRow: blank,
   validFrom: blank,
   validTo: blank,
+  validityDays: blank,
   stopover: blank,
   travelDate: blank,
   departureTime: blank,
@@ -58,6 +59,11 @@ const EMPTY = {
   smokingRule: blank,
   amountYen: blank,
   discount: blank,
+  connectionYen: blank,
+  rebooked: blank,
+  product: blank,
+  coverage: blank,
+  remarks: blank,
   salesChannel: blank,
   cardPurchase: blank,
   issues: blank,
@@ -72,6 +78,7 @@ export const PRINTED_SAMPLE_IDS = [
   'jr-loop',
   'jr-reserved-seat',
   'odakyu-express',
+  'jr-sleeper-express',
 ] as const;
 export type PrintedSampleId = (typeof PRINTED_SAMPLE_IDS)[number];
 
@@ -150,5 +157,32 @@ export const PRINTED_SAMPLES: Readonly<Record<PrintedSampleId, PrintedTicketFace
     seat: sample('10'),
     amountYen: sample(1000),
     issues: sample([issue('2027-10-20', { serial: '000000000000000A00000', machineCode: '0000' })]),
+  },
+  'jr-sleeper-express': {
+    ...EMPTY,
+    kind: 'jr-ltd-exp-reserved',
+    layoutId: 'jr-mars-85',
+    origin: sample(place('東京')),
+    destination: sample(place('倉敷')),
+    travelDate: sample('2027-10-11'),
+    departureTime: sample('21:00'),
+    arrivalTime: sample('6:30'),
+    trainName: sample('サンライズ出雲'),
+    car: sample('1'),
+    seat: sample('10'),
+    smokingRule: sample('non-smoking'),
+    amountYen: sample(3830),
+    rebooked: sample(true),
+    salesChannel: sample('e5489'),
+    cardPurchase: sample(true),
+    issues: sample([
+      issue('2027-10-08', {
+        office: '記念予約セ',
+        machineCode: 'e000(0-キ)',
+        controlCode: 'S000',
+        sideCode: 'K00',
+      }),
+      issue('2027-10-10'),
+    ]),
   },
 };

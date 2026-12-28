@@ -28,7 +28,12 @@ export type PrintedFieldName =
   | 'discount'
   | 'salesChannel'
   | 'cardPurchase'
-  | 'issue';
+  | 'issue'
+  | 'rebooked'
+  | 'product'
+  | 'coverage'
+  | 'remarks'
+  | 'connection';
 
 export interface CharStyle {
   readonly set: GlyphSet;

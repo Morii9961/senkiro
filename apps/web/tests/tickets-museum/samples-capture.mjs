@@ -23,7 +23,13 @@ const out = path.resolve(
 await mkdir(out, { recursive: true });
 const port = Number(process.env.SENKIRO_TICKET_PREVIEW_PORT ?? 27548);
 const MARK = '[data-museum-mark="SENKIRO記念館"]';
-const IDS = ['jr-long-distance', 'jr-loop', 'jr-reserved-seat', 'odakyu-express'];
+const IDS = [
+  'jr-long-distance',
+  'jr-loop',
+  'jr-reserved-seat',
+  'odakyu-express',
+  'jr-sleeper-express',
+];
 
 const server = await createServer({
   configFile: false,

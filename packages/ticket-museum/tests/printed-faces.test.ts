@@ -72,7 +72,7 @@ describe('P4-S12-B printed faces', () => {
     expectMark(svg);
     expect(svg).not.toMatch(/SAMPLE|乗車不可/);
     expect(svg).not.toMatch(/<image|<script|<foreignObject|NaN|undefined/);
-    // Every character of the four specimens has a dot-matrix glyph.
+    // Every character of the specimens has a dot-matrix glyph.
     expect(svg).not.toContain('text-anchor="middle"');
     expect(createSvgBlob(artifact).size).toBeGreaterThan(1000);
   });
@@ -168,7 +168,7 @@ describe('P4-S12-B printed faces', () => {
       { allowsBarcode: true },
       { qrPayload: 'x' },
       { layoutId: 'odakyu-ltd-exp' },
-      { kind: 'jr-ltd-exp-reserved' },
+      { kind: 'jr-ltd-exp-unreserved' },
       { amountYen: fact(12.5) },
       { validFrom: fact('2027-02-30') },
       { validFrom: fact('2027-05-01') },
