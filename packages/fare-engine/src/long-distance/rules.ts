@@ -97,13 +97,6 @@ export const LONG_DISTANCE_SOURCES = {
     null,
     '2026-12-28',
   ),
-  seasonCalendar: source(
-    'jr-west-passenger-rules-tables',
-    'JR西日本',
-    '旅客営業規則 別表（別表第1号の3–第1号の5）',
-    `${JR_WEST_RULES}/2026/covenant_other.pdf`,
-    '2026-10-01',
-  ),
   connectionRules: source(
     'jr-central-connection-rules',
     'JR東海',
@@ -355,6 +348,11 @@ export const LONG_DISTANCE_RULES = {
     articleRef: '旅客営業規則 第57条の3第1項',
     summary:
       'A reserved seat costs 200 yen less in 閑散期, 200 more in 繁忙期 and 400 more in 最繁忙期, by the day of travel.',
+  },
+  seasonCalendar: {
+    source: 'amountTables',
+    articleRef: '旅客営業規則 別表第1号の3–第1号の5',
+    summary: 'The days of 閑散期, 繁忙期 and 最繁忙期, outside the lines with yearly periods.',
   },
   greenCar: {
     source: 'fares',

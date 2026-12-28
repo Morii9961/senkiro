@@ -185,6 +185,7 @@ function inSeason(
     regularYen + yen,
     ...steps,
     cite('seasonCharge', 'APPLIED', `${travelDate}: ${season}, ${yen} yen.`),
+    ...(calendar === 'shared' ? [cite('seasonCalendar')] : []),
   );
 }
 

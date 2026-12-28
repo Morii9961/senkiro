@@ -170,6 +170,7 @@ describe('Shinkansen express charges', () => {
     expect(explanation.map(({ articleRef }) => articleRef)).toEqual([
       '旅客営業規則 第125条第1項第1号イ・別表第2号',
       '旅客営業規則 第57条の3第1項',
+      '旅客営業規則 別表第1号の3–第1号の5',
     ]);
     expect(explanation.every(({ officialUrl }) => officialUrl?.startsWith('https://'))).toBe(true);
   });
