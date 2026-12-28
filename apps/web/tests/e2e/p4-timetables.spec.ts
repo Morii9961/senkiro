@@ -124,21 +124,27 @@ for (const theme of ['light', 'dark'] as const) {
       await page.locator('[data-train-id] summary').first().click();
       await fits(page);
       await shot(page, `kobe-${size}-${theme}-${lang}`);
+      const toei = `&from=${id('toei', '新宿')}&to=${id('toei', '神保町')}`;
+      await page.goto(`/?module=route&region=kanto&pane=full${toei}&${look}&time=17:30`);
+      await page.locator('[data-open-timetable]').click();
+      await expect(page.locator('[data-train="next"]')).toBeVisible();
+      await fits(page);
+      await shot(page, `toei-${size}-${theme}`);
+      const jr = 'from=sk:complex:kansai:osaka-umeda&to=sk:complex:kansai:kyoto';
+      await page.goto(`/?module=route&region=kansai&pane=full&${jr}&${look}`);
+      await expect(page.locator('[data-precision-mark="frequency"]').first()).toBeVisible();
+      await fits(page);
+      await shot(page, `estimated-${size}-${theme}`);
       for (const [operator, name] of [
         ['fukuoka', '博多'],
         ['nagoya', '栄'],
       ] as const) {
         await page.goto(`/?module=atlas&region=kansai&station=${id(operator, name)}&${look}`);
         await expect(page.locator('[data-board]').first()).toBeVisible();
+        await shot(page, `${operator}-${size}-${theme}-top`);
         await page.locator('[data-board] details summary').last().click();
         await fits(page);
         await shot(page, `${operator}-${size}-${theme}`);
-        if (SHOTS) {
-          // The panel scrolls by itself: capture its whole content as well.
-          await page
-            .locator('[data-station-timetable]')
-            .screenshot({ path: join(SHOTS, `${operator}-${size}-${theme}-panel.png`) });
-        }
       }
     });
   }

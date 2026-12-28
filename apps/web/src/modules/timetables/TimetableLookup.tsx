@@ -227,7 +227,13 @@ function Trains({
   const [next] = left;
   const lines = new Map(trains.map((train) => [train.line, train.validFrom]));
   const row = (train: Train) => (
-    <TrainRow key={`${train.id}-${train.departs}`} train={train} copy={copy} nameOf={nameOf} />
+    <TrainRow
+      key={`${train.id}-${train.departs}`}
+      train={train}
+      showLine={lines.size > 1}
+      copy={copy}
+      nameOf={nameOf}
+    />
   );
   return (
     <section
@@ -283,7 +289,7 @@ function Trains({
             <summary>{formatTemplate(copy.allDay, { n: String(trains.length) })}</summary>
             <ul className={styles.rows}>{trains.map(row)}</ul>
           </details>
-          <p className={styles.muted}>{copy.throughNote}</p>
+          {operator === 'toei' ? <p className={styles.muted}>{copy.throughNote}</p> : null}
           {last.singleTimes ? (
             <p className={styles.muted} data-single-times="">
               {formatTemplate(copy.singleTimes, { operator: copy.operators[operator] })}
@@ -323,13 +329,27 @@ function Times({ train, copy }: { train: Train; copy: TimetableCopy }) {
   );
 }
 
-function Direction({ train, copy, nameOf }: { train: Train; copy: TimetableCopy; nameOf: NameOf }) {
+function Direction({
+  train,
+  showLine,
+  copy,
+  nameOf,
+}: {
+  train: Train;
+  showLine: boolean;
+  copy: TimetableCopy;
+  nameOf: NameOf;
+}) {
   const minutes = rideMinutes(train);
   return (
     <span className={styles.direction}>
       <WithStation template={copy.towards} id={train.terminal} nameOf={nameOf} />
-      {' · '}
-      <span lang="ja">{train.line}</span>
+      {showLine ? (
+        <>
+          {' · '}
+          <span lang="ja">{train.line}</span>
+        </>
+      ) : null}
       {minutes === null ? null : ` · ${formatTemplate(copy.minutes, { min: String(minutes) })}`}
     </span>
   );
@@ -355,19 +375,29 @@ function Headline({
         <Times train={train} copy={copy} />
       </p>
       <p>
-        <Direction train={train} copy={copy} nameOf={nameOf} />
+        <Direction train={train} showLine copy={copy} nameOf={nameOf} />
       </p>
     </div>
   );
 }
 
-function TrainRow({ train, copy, nameOf }: { train: Train; copy: TimetableCopy; nameOf: NameOf }) {
+function TrainRow({
+  train,
+  showLine,
+  copy,
+  nameOf,
+}: {
+  train: Train;
+  showLine: boolean;
+  copy: TimetableCopy;
+  nameOf: NameOf;
+}) {
   return (
     <li data-train-id={train.id}>
       <details>
         <summary className={styles.row}>
           <Times train={train} copy={copy} />
-          <Direction train={train} copy={copy} nameOf={nameOf} />
+          <Direction train={train} showLine={showLine} copy={copy} nameOf={nameOf} />
         </summary>
         <TrainStops train={train} nameOf={nameOf} copy={copy} />
       </details>
