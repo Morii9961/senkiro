@@ -120,7 +120,7 @@ Add-Round 1740 ($o+850) 230 132 12 'd23a35'; Add-Block 1746 ($o+896) 218 80 'f7f
 $oldT=$g.Transform
 $g.TranslateTransform(2044,1060)
 $g.RotateTransform(90)
-Write-Ink '2359' 'en' @(24,14,396,76) 'f1f0ea'
+Write-Ink '2359' 'en' @(24,14,396,76) 'd1b474'
 $g.Transform=$oldT
 Save-Art 'decals'
 
@@ -210,12 +210,12 @@ Write-Label '歩きやすい靴でお出かけください' 88 776 38 '1f2a2c'
 Save-Art 'lcd_ad'
 
 # ---- PRiVACE car 2359 striped carpet (car number placed in unused strip of decals.png) ----
-New-Canvas 512 512 '594c3d'
+New-Canvas 512 512 '5e513b'
 foreach($i in 0..31){
     $y=$i*16
-    Add-Block 0 $y 512 4 @('6b5c47','4e4234','7d6b4f','55493a')[$i%4]
-    Add-Block 0 ($y+8) 512 2 '8a7554'
+    Add-Block 0 $y 512 4 @('6f6148','514632','827051','665840')[$i%4]
+    Add-Block 0 ($y+8) 512 2 '93805d'
 }
-foreach($i in 0..8000){Add-Block $rng.Next(0,512) $rng.Next(0,512) 2 1 @('665745','4a3e31','75644a')[$i%3]}
+foreach($i in 0..8000){Add-Block $rng.Next(0,512) $rng.Next(0,512) 2 1 @('6f6148','514632','7c6c4d')[$i%3]}
 Save-Art 'carpet'
 

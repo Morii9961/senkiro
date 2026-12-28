@@ -12,7 +12,8 @@ New-ClearCanvas 2048 2048
 $nums = @{'2300'=@(0,0); '2400'=@(1024,0); '2800'=@(0,336); '2900'=@(1024,336); '2450'=@(0,672); '2350'=@(0,1008)}
 foreach($n in $nums.Keys){
     $ox,$oy=$nums[$n]
-    Write-Ink $n 'en' @(($ox+80),($oy+54),864,220) 'f1f0ea'
+    $ink = if($n -eq '2350'){'d1b474'}else{'f1f0ea'}
+    Write-Ink $n 'en' @(($ox+80),($oy+54),864,220) $ink
 }
 Add-Poly @(1048,712,1212,712,1130,852) 'f1f0ea'
 Save-Art 'decals'
@@ -62,13 +63,13 @@ foreach($i in 0..20000){Add-Block $rng.Next(0,1024) $rng.Next(0,1024) 2 2 @('c4b
 foreach($q in 0..5){Add-Block ($q*1024/6) 0 3 1024 '92867e'; Add-Block 0 ($q*1024/6) 1024 3 '92867e'}
 Save-Art 'aisle'
 
-New-Canvas 512 512 '594c3d'
+New-Canvas 512 512 '5e513b'
 foreach($i in 0..31){
     $y=$i*16
-    Add-Block 0 $y 512 4 @('6b5c47','4e4234','7d6b4f','55493a')[$i%4]
-    Add-Block 0 ($y+8) 512 2 '8a7554'
+    Add-Block 0 $y 512 4 @('6f6148','514632','827051','665840')[$i%4]
+    Add-Block 0 ($y+8) 512 2 '93805d'
 }
-foreach($i in 0..8000){Add-Block $rng.Next(0,512) $rng.Next(0,512) 2 1 @('665745','4a3e31','75644a')[$i%3]}
+foreach($i in 0..8000){Add-Block $rng.Next(0,512) $rng.Next(0,512) 2 1 @('6f6148','514632','7c6c4d')[$i%3]}
 Save-Art 'carpet'
 
 # ---- Original travel posters ----
