@@ -1,0 +1,394 @@
+/* Real timetables (P4-S13): ruled rows and condensed numerals of the Exhibition Timetable. */
+
+.lookup,
+.results,
+.group,
+.board,
+.finder {
+  display: grid;
+  gap: var(--sk-space-2);
+  min-width: 0;
+}
+
+.lookup {
+  gap: var(--sk-space-3);
+}
+
+.lookup p,
+.finder p {
+  margin: 0;
+}
+
+.lead,
+.muted {
+  color: var(--sk-color-text-muted);
+  font-size: var(--sk-text-xs);
+  line-height: var(--sk-leading-body);
+}
+
+.exact {
+  display: inline-block;
+  padding: 0 5px;
+  border: var(--sk-hairline) solid var(--sk-color-rule);
+  background: var(--sk-color-rule);
+  color: var(--sk-color-surface);
+  font-family: var(--sk-font-sans);
+  font-size: var(--sk-text-2xs);
+  font-weight: 700;
+  line-height: 1.6;
+  vertical-align: middle;
+  white-space: nowrap;
+}
+
+.heading {
+  margin: 0;
+  color: var(--sk-color-text-subtle);
+  font-size: var(--sk-text-2xs);
+  font-weight: 700;
+  letter-spacing: var(--sk-tracking-sign);
+}
+
+.title,
+.entryTitle,
+.boardTitle {
+  margin: 0;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  font-family: var(--sk-font-serif);
+  font-size: var(--sk-text-md);
+  font-weight: 700;
+  line-height: var(--sk-leading-tight);
+}
+
+.entryTitle {
+  font-size: var(--sk-text-lg);
+}
+
+.entryHead {
+  display: grid;
+  gap: var(--sk-space-1);
+}
+
+/* ── Fields ──────────────────────────────────────────────────────────────────── */
+
+.ends {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  gap: var(--sk-space-2);
+  align-items: end;
+}
+
+.when {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(9.5rem, 1fr));
+  gap: var(--sk-space-2) var(--sk-space-3);
+  align-items: end;
+}
+
+.field {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+
+.fieldLabel {
+  padding: 0;
+  color: var(--sk-color-text-subtle);
+  font-size: var(--sk-text-xs);
+  font-weight: 700;
+}
+
+.input {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  min-height: var(--sk-touch-target);
+  padding: 0 var(--sk-space-2);
+  border: 0;
+  border-bottom: var(--sk-hairline) solid var(--sk-color-rule);
+  border-radius: 0;
+  background: var(--sk-color-surface-sunken);
+  color: var(--sk-color-text);
+  font: inherit;
+  font-size: var(--sk-text-md);
+}
+
+.swap,
+.button {
+  min-height: var(--sk-touch-target);
+  border: var(--sk-hairline) solid var(--sk-color-hairline-strong);
+  border-radius: 0;
+  background: var(--sk-color-surface-raised);
+  color: var(--sk-color-text);
+  font: inherit;
+  font-size: var(--sk-text-sm);
+  cursor: pointer;
+}
+
+.swap {
+  width: var(--sk-touch-target);
+}
+
+.swap:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+.button {
+  padding: 0 var(--sk-space-3);
+}
+
+.button[aria-pressed="true"] {
+  border-color: var(--sk-color-rule);
+  box-shadow: inset 0 -2px 0 var(--sk-color-rule);
+  font-weight: 700;
+}
+
+.dayButtons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sk-space-1);
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+/* ── Notices ─────────────────────────────────────────────────────────────────── */
+
+.notice {
+  padding: var(--sk-space-2) var(--sk-space-3);
+  border-left: var(--sk-strip) solid var(--sk-color-hairline-strong);
+  background: var(--sk-color-surface-sunken);
+  color: var(--sk-color-text-muted);
+  font-size: var(--sk-text-sm);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sk-space-1) var(--sk-space-4);
+}
+
+.linkButton {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--sk-color-accent);
+  font: inherit;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  cursor: pointer;
+}
+
+.dayNotes {
+  display: grid;
+  gap: 2px;
+  font-size: var(--sk-text-sm);
+}
+
+.warning {
+  padding-left: var(--sk-space-2);
+  border-left: var(--sk-strip) solid var(--sk-color-unknown);
+  font-weight: 600;
+}
+
+/* ── Times ───────────────────────────────────────────────────────────────────── */
+
+.clock {
+  font-family: var(--sk-font-num);
+  font-variant-numeric: tabular-nums lining-nums;
+  white-space: nowrap;
+}
+
+.nextDay {
+  margin-left: 2px;
+  color: var(--sk-color-text-subtle);
+  font-family: var(--sk-font-sans);
+  font-size: var(--sk-text-2xs);
+  font-stretch: 100%;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+
+.headline {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(15rem, 100%), 1fr));
+  gap: 0 var(--sk-space-4);
+}
+
+.headlineItem {
+  display: grid;
+  align-content: start;
+  gap: var(--sk-space-1);
+  min-width: 0;
+  padding: var(--sk-space-2) 0;
+  border-top: var(--sk-rule) solid var(--sk-color-rule);
+}
+
+.times {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 var(--sk-space-1);
+}
+
+.times small {
+  color: var(--sk-color-text-subtle);
+  font-size: var(--sk-text-2xs);
+}
+
+.bigTimes {
+  margin: 0;
+  line-height: 1.1;
+}
+
+.bigTimes .clock {
+  font-size: var(--sk-text-xl);
+  font-stretch: 70%;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+}
+
+.direction {
+  color: var(--sk-color-text-muted);
+  font-size: var(--sk-text-xs);
+}
+
+.rows {
+  margin: 0;
+  padding: 0;
+  border-top: var(--sk-rule) solid var(--sk-color-rule);
+  list-style: none;
+}
+
+.rows > li {
+  border-bottom: var(--sk-hairline) solid var(--sk-color-hairline);
+}
+
+.row {
+  min-height: var(--sk-touch-target);
+  padding: var(--sk-space-2) 0;
+  font-size: var(--sk-text-md);
+  cursor: pointer;
+}
+
+.row .direction {
+  margin-left: var(--sk-space-3);
+}
+
+.allDay > summary,
+.finder > summary,
+.finder summary {
+  padding: var(--sk-space-2) 0;
+  font-size: var(--sk-text-sm);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.stops,
+.hours {
+  width: 100%;
+  margin-bottom: var(--sk-space-2);
+  border-collapse: collapse;
+  font-size: var(--sk-text-sm);
+}
+
+.stops th,
+.stops td {
+  padding: 3px var(--sk-space-2) 3px 0;
+  border-bottom: var(--sk-hairline) solid var(--sk-color-hairline);
+  text-align: left;
+}
+
+.stops thead th,
+.hours thead th {
+  color: var(--sk-color-text-subtle);
+  font-size: var(--sk-text-2xs);
+  text-align: left;
+}
+
+/* ── Departures of a station ─────────────────────────────────────────────────── */
+
+.board {
+  padding-top: var(--sk-space-2);
+  border-top: var(--sk-rule) solid var(--sk-color-rule);
+}
+
+.facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sk-space-1) var(--sk-space-6);
+  margin: 0;
+}
+
+.board .rows {
+  border-top-width: var(--sk-hairline);
+}
+
+.hours th,
+.hours td {
+  padding: var(--sk-space-1) var(--sk-space-2) var(--sk-space-1) 0;
+  border-bottom: var(--sk-hairline) solid var(--sk-color-hairline);
+  vertical-align: baseline;
+}
+
+.stops tbody th {
+  font-weight: 400;
+}
+
+.hours tbody th {
+  width: 3.5rem;
+  border-right: var(--sk-hairline) solid var(--sk-color-rule);
+  font-family: var(--sk-font-num);
+  font-size: var(--sk-text-md);
+  text-align: left;
+}
+
+.hours td {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px var(--sk-space-3);
+  padding-left: var(--sk-space-2);
+  font-family: var(--sk-font-num);
+  font-size: var(--sk-text-md);
+  font-variant-numeric: tabular-nums lining-nums;
+}
+
+.hours time[data-gone] {
+  color: var(--sk-color-text-subtle);
+}
+
+.hours sup {
+  font-family: var(--sk-font-sans);
+  font-size: var(--sk-text-2xs);
+}
+
+.stations {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sk-space-1);
+  margin: 0;
+  padding: 0 0 var(--sk-space-2);
+  list-style: none;
+}
+
+.source {
+  display: grid;
+  gap: var(--sk-space-1);
+  padding-top: var(--sk-space-2);
+  border-top: var(--sk-hairline) solid var(--sk-color-hairline);
+}
+
+.source ul {
+  display: grid;
+  gap: 2px;
+  margin: 0;
+  padding: 0;
+  color: var(--sk-color-text-subtle);
+  font-size: var(--sk-text-2xs);
+  line-height: var(--sk-leading-body);
+  list-style: none;
+  overflow-wrap: anywhere;
+}

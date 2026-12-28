@@ -37,6 +37,8 @@ export interface RouteCopy {
     replan: string;
     lookup: string;
     plan: string;
+    /** Direct trains from an operator's published timetable. */
+    timetable: string;
   };
   state: {
     engineMissing: string;
@@ -55,6 +57,7 @@ export interface RouteCopy {
     error: string;
     planChanged: string;
     dismiss: string;
+    openTimetable: string;
   };
   sort: { label: string; options: Record<RouteSortStrategy, string>; stepFreeNote: string };
   card: {
@@ -74,6 +77,10 @@ export interface RouteCopy {
     endpointFrom: string;
     endpointTo: string;
     nature: { frequency: string; timetable: string; demo_synthetic: string };
+    /** Short mark that tells real train times from estimates at a glance. */
+    precision: { frequency: string; timetable: string; demo_synthetic: string };
+    /** Times of an itinerary whose every ride is a real train. */
+    times: string;
     shinkansen: string;
     surcharge: string;
     expand: string;
@@ -173,6 +180,7 @@ const ZH: RouteCopy = {
     replan: '重新规划',
     lookup: '查询内容',
     plan: '路线与票价',
+    timetable: '真实时刻表',
   },
   state: {
     engineMissing: '路线引擎尚未接入。接线完成前，这里不显示任何路线、时刻或票价，也不会编造。',
@@ -191,6 +199,7 @@ const ZH: RouteCopy = {
     error: '路线引擎出错：{error}',
     planChanged: '链接中的方案已不在新的结果里（数据或条件已变化），已取消展开。',
     dismiss: '知道了',
+    openTimetable: '按真实时刻表查直达车',
   },
   sort: {
     label: '方案排序',
@@ -224,6 +233,8 @@ const ZH: RouteCopy = {
       timetable: '逐班时刻',
       demo_synthetic: '演示时刻（合成）',
     },
+    precision: { frequency: '按间隔估算', timetable: '真实班次', demo_synthetic: '演示' },
+    times: '{dep} 发车 → {arr} 到达',
     shinkansen: '新干线',
     surcharge: '需特急 / 座席券',
     expand: '展开方案详情',
@@ -353,6 +364,7 @@ const JA: RouteCopy = {
     replan: '再検索',
     lookup: '検索内容',
     plan: '経路と運賃',
+    timetable: '実際の時刻表',
   },
   state: {
     engineMissing:
@@ -374,6 +386,7 @@ const JA: RouteCopy = {
     planChanged:
       'リンクの経路は新しい結果にありません（データや条件が変わりました）。展開を解除しました。',
     dismiss: '閉じる',
+    openTimetable: '実際の時刻表で直通列車を調べる',
   },
   sort: {
     label: '並び替え',
@@ -407,6 +420,8 @@ const JA: RouteCopy = {
       timetable: '個別の列車時刻',
       demo_synthetic: 'デモ用の合成時刻',
     },
+    precision: { frequency: '間隔による概算', timetable: '実際の時刻表', demo_synthetic: 'デモ' },
+    times: '{dep} 発 → {arr} 着',
     shinkansen: '新幹線',
     surcharge: '特急券・座席券が必要',
     expand: '経路の詳細を開く',
@@ -539,6 +554,7 @@ const EN: RouteCopy = {
     replan: 'Search again',
     lookup: 'Search for',
     plan: 'Routes and fares',
+    timetable: 'Real timetable',
   },
   state: {
     engineMissing:
@@ -561,6 +577,7 @@ const EN: RouteCopy = {
     planChanged:
       'The itinerary in the link is no longer in the results (data or conditions changed), so it was closed.',
     dismiss: 'Dismiss',
+    openTimetable: 'Look up direct trains in a real timetable',
   },
   sort: {
     label: 'Sort itineraries',
@@ -598,6 +615,8 @@ const EN: RouteCopy = {
       timetable: 'Individual departures',
       demo_synthetic: 'Synthetic demo times',
     },
+    precision: { frequency: 'Estimated', timetable: 'Real train times', demo_synthetic: 'Demo' },
+    times: '{dep} → {arr}',
     shinkansen: 'Shinkansen',
     surcharge: 'Limited-express / seat ticket needed',
     expand: 'Show itinerary details',
