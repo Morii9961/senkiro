@@ -81,9 +81,23 @@ export {
   validateRenderOptions,
 } from './guard.ts';
 export { estimateTextUnits, type WrappedTicketText, wrapTicketText } from './layout-text.ts';
+export {
+  describePrintedFace,
+  PRINTED_FACE_FIELDS,
+  type PrintedFaceField,
+  type PrintedFaceRow,
+  validatePrintedTicketFace,
+} from './print/printed-face.ts';
+export { PRINTED_FACE_CANVAS, renderPrintedTicketSvg } from './print/render-printed.ts';
+export {
+  PRINTED_SAMPLE_IDS,
+  PRINTED_SAMPLES,
+  type PrintedSampleId,
+  SAMPLE_SOURCE_REF,
+} from './print/samples.ts';
 export { FACE_CANVAS, faceCanvasOf, renderTicketFaceSvg } from './render-face.ts';
 export { renderPosterSvg, renderPosterWithFaceSvg } from './render-poster.ts';
-export { japaneseEraDate, STYLED_VALIDITY_LINES } from './render-styled-face.ts';
+export { japaneseEraDate } from './render-styled-face.ts';
 export { type RenderedSvgArtifact, renderTicketSvg } from './render-ticket.ts';
 export {
   POSTER_SPEC,

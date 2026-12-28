@@ -228,8 +228,9 @@ describe('P3.5-W4-S6 operator face styles · rendering', () => {
       confirmedConnection: true,
     }).svg;
     expect(legacy).toContain('>JR線<');
-    expect(legacy).toContain('発売当日限り有効');
-    expect(neutral).not.toContain('発売当日限り有効');
+    for (const svg of [legacy, neutral]) {
+      expect(svg).not.toMatch(/限り有効|前途無効/);
+    }
     expect(neutral).toContain('連絡会社線');
     expect(neutral).toContain(COMMEMORATIVE_WATERMARK);
     expect(neutral).not.toContain('>JR線<');
@@ -269,7 +270,7 @@ describe('P3.5-W4-S6 operator face styles · guards', () => {
     }
   });
 
-  it('lists the printed validity lines and title in the field table of a styled face', () => {
+  it('lists the title of a styled face and leaves its unrecorded conditions empty', () => {
     const { face } = styled('private-fare', 'nankai');
     const rows = describeFaceFields(
       face,
@@ -279,9 +280,12 @@ describe('P3.5-W4-S6 operator face styles · guards', () => {
     const fields = rows.map((row) => row.field);
     expect(fields).toContain('productTitle');
     const conditions = rows.find((row) => row.field === 'conditions');
-    expect(conditions?.value).toBe('発売当日限り有効 · 下車前途無効');
-    expect(conditions?.sourceRef).toBe('C09');
-    expect(conditions?.status).toBe('product-rule');
+    expect(conditions).toEqual({
+      field: 'conditions',
+      status: 'missing',
+      value: null,
+      sourceRef: null,
+    });
 
     const legacy = styled('private-fare', null);
     expect(

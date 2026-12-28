@@ -1,0 +1,151 @@
+import {
+  COMMEMORATIVE_WATERMARK,
+  type FaceFieldValue,
+  type PrintedTicketEndpoint,
+  type PrintedTicketFace,
+  type PrintedTicketIssue,
+} from '@senkiro/contracts';
+
+/**
+ * P4-S12-B · Four specimens for judging the layouts. Dates, trains, seats, offices and
+ * numbers are invented; none of them comes from the reference photographs.
+ */
+export const SAMPLE_SOURCE_REF = 'sample:fictional';
+
+const blank = { value: null, status: 'missing', sourceRef: null } as const;
+
+function sample<T>(value: T): FaceFieldValue<T> {
+  return { value, status: 'product-rule', sourceRef: SAMPLE_SOURCE_REF };
+}
+
+function place(name: string, more: Partial<PrintedTicketEndpoint> = {}): PrintedTicketEndpoint {
+  return { name, roman: null, areaMark: null, lineHint: null, ...more };
+}
+
+function issue(
+  issuedOn: string | null,
+  more: Partial<PrintedTicketIssue> = {},
+): PrintedTicketIssue {
+  return {
+    issuedOn,
+    office: '記念館SK0',
+    machineCode: null,
+    serial: '00000-00',
+    controlCode: null,
+    sideCode: null,
+    ...more,
+  };
+}
+
+const EMPTY = {
+  carrierLabel: blank,
+  origin: blank,
+  destination: blank,
+  via: blank,
+  shinkansenSection: blank,
+  markRow: blank,
+  validFrom: blank,
+  validTo: blank,
+  stopover: blank,
+  travelDate: blank,
+  departureTime: blank,
+  arrivalTime: blank,
+  trainName: blank,
+  vehicleLabel: blank,
+  car: blank,
+  seat: blank,
+  smokingRule: blank,
+  amountYen: blank,
+  discount: blank,
+  salesChannel: blank,
+  cardPurchase: blank,
+  issues: blank,
+  nonValidWatermark: COMMEMORATIVE_WATERMARK,
+  allowsBarcode: false,
+} as const;
+
+const TOKYO_WARDS = place('東京都区内', { areaMark: '区' });
+
+export const PRINTED_SAMPLE_IDS = [
+  'jr-long-distance',
+  'jr-loop',
+  'jr-reserved-seat',
+  'odakyu-express',
+] as const;
+export type PrintedSampleId = (typeof PRINTED_SAMPLE_IDS)[number];
+
+export const PRINTED_SAMPLES: Readonly<Record<PrintedSampleId, PrintedTicketFace>> = {
+  'jr-long-distance': {
+    ...EMPTY,
+    kind: 'jr-fare',
+    layoutId: 'jr-mars-85',
+    origin: sample(TOKYO_WARDS),
+    destination: sample(place('豊橋')),
+    via: sample(['中央東', '川岸', '飯田線']),
+    validFrom: sample('2027-04-14'),
+    validTo: sample('2027-04-17'),
+    stopover: sample('void-in-zone'),
+    amountYen: sample(5800),
+    discount: sample('student'),
+    cardPurchase: sample(true),
+    issues: sample([issue('2027-04-01', { machineCode: '(0-キ)', controlCode: 'S000K00' })]),
+  },
+  'jr-loop': {
+    ...EMPTY,
+    kind: 'jr-fare',
+    layoutId: 'jr-mars-85',
+    origin: sample(TOKYO_WARDS),
+    destination: sample(TOKYO_WARDS),
+    via: sample(['中央東', '横浜線', '相模', '東海', '小田原', '新幹線', '新横浜']),
+    shinkansenSection: sample(true),
+    markRow: sample({ solid: 4, dots: 8 }),
+    validFrom: sample('2027-10-02'),
+    validTo: sample('2027-10-04'),
+    stopover: sample('void-in-zone'),
+    amountYen: sample(3080),
+    discount: sample('student'),
+    issues: sample([issue('2027-10-02', { machineCode: '(0-キ)', controlCode: '    K00' })]),
+  },
+  'jr-reserved-seat': {
+    ...EMPTY,
+    kind: 'jr-reserved-seat',
+    layoutId: 'jr-mars-85',
+    origin: sample(place('大阪')),
+    destination: sample(place('加茂', { lineHint: '関' })),
+    travelDate: sample('2027-10-20'),
+    departureTime: sample('10:00'),
+    arrivalTime: sample('11:15'),
+    trainName: sample('Q大和路快速000号'),
+    car: sample('1'),
+    seat: sample('10A'),
+    smokingRule: sample('non-smoking'),
+    amountYen: sample(530),
+    salesChannel: sample('e5489'),
+    cardPurchase: sample(true),
+    issues: sample([
+      issue('2027-10-10', {
+        office: '記念予約セ',
+        machineCode: 'e000(0- )',
+        controlCode: 'S000',
+        sideCode: 'K00',
+      }),
+      issue('2027-10-20'),
+    ]),
+  },
+  'odakyu-express': {
+    ...EMPTY,
+    kind: 'private-ltd-exp',
+    layoutId: 'odakyu-ltd-exp',
+    carrierLabel: sample('小田急電鉄'),
+    origin: sample(place('箱根湯本', { roman: 'Hakone-Yumoto' })),
+    destination: sample(place('新宿', { roman: 'Shinjuku' })),
+    travelDate: sample('2027-10-20'),
+    departureTime: sample('10:00'),
+    arrivalTime: sample('11:25'),
+    trainName: sample('はこね００号'),
+    vehicleLabel: sample('GSE'),
+    car: sample('1'),
+    seat: sample('10'),
+    issues: sample([issue(null, { serial: '000000000000000A00000' })]),
+  },
+};

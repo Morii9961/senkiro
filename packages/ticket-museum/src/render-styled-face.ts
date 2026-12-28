@@ -23,9 +23,10 @@ import { wrapTicketText } from './layout-text.ts';
  * wording seen on the reference faces whatever the UI locale; station names print in
  * Japanese with the romanised name underneath, as on C04, C07 and C09.
  *
- * Facts come only from the ticket and its face (route, travel date, recorded fields). The
- * validity lines are product rules visible on the references; they sit beside the permanent
- * "SAMPLE · 記念用 · 乗車不可" watermark, so the card can never be read as a valid ticket.
+ * Facts come only from the ticket and its face (route, travel date, recorded fields). How long
+ * a ticket is valid and whether a stopover is allowed depend on the fare rules of the journey,
+ * so a face without those fields prints nothing about them (P4-S12-B; see src/print for faces
+ * that carry them).
  */
 
 const FONT_PRINT =
@@ -35,12 +36,6 @@ const FONT_MINCHO =
 const FONT_LATIN = "ui-monospace, 'Cascadia Mono', Consolas, 'Courier New', monospace";
 /** Latin digits for amounts (CJK monospace commas print full-width), CJK fallback for 円. */
 const FONT_AMOUNT = `${FONT_LATIN.replace(', monospace', '')}, ${FONT_PRINT}`;
-
-/** Product-rule lines printed on the references (C02, C03, C07, C09, C13; 13B for 自由席). */
-export const STYLED_VALIDITY_LINES = {
-  fare: ['発売当日限り有効', '下車前途無効'],
-  unreserved: ['発売当日限り有効', '同一列車の自由席に1回限り有効'],
-} as const;
 
 interface TextOpts {
   readonly size: number;
@@ -192,12 +187,6 @@ function amountYen(face: MuseumTicketFace): number | null {
   return face.amountYen.value;
 }
 
-function validityLines(face: MuseumTicketFace): readonly string[] {
-  return face.kind === 'jr-ltd-exp-unreserved'
-    ? STYLED_VALIDITY_LINES.unreserved
-    : STYLED_VALIDITY_LINES.fare;
-}
-
 function titleFor(face: MuseumTicketFace): string {
   switch (face.kind) {
     case 'jr-ltd-exp-unreserved':
@@ -281,24 +270,20 @@ function jrEdmondsonBody(c: FaceContext): string {
       ? ''
       : `<rect x="0" y="${Math.round(h * 0.62)}" width="${w}" height="${Math.round(h * 0.11)}" fill="${c.p.band}" opacity="0.85" />`;
   const route = routeRow(c, 112, 44, w - 44, c.spec.routeArrow, BIG_TIERS);
-  const validityY = Math.max(route.bottom + 22, 262);
-  const lines = validityLines(c.face)
-    .map((line, i) => t(44 + i * 250, validityY, line, { size: 16, fill: c.p.ink, weight: 700 }))
-    .join('\n      ');
+  const amountY = Math.max(route.bottom + 22, 262);
   return `
       ${band}
       ${t(44, 30, spaced(titleFor(c.face)), { size: 30, fill: c.p.ink, weight: 700, family: FONT_MINCHO })}
       <line x1="44" y1="84" x2="${w - 44}" y2="84" stroke="${c.p.rule}" stroke-width="1.1" opacity="0.5" />
       ${route.svg}
-      ${amountMark(c, w - 44, validityY - 6, 'yen-mark')}
-      ${lines}
+      ${amountMark(c, w - 44, amountY - 6, 'yen-mark')}
       ${footer(c, h - 46, 44, w - 44)}`;
 }
 
 /**
  * Private-railway A-type face. With `sideColumns` the date runs down a left column and the
  * number down a right one (KHN/HSN/OSM diagrams); otherwise the face spans the card (C07,
- * C08, C09). Issuer on the top line, station pair, amount, validity lines.
+ * C08, C09). Issuer on the top line, station pair, amount.
  */
 function privateEdmondsonBody(c: FaceContext): string {
   const { width: w, bodyHeight: h } = c.canvas;
@@ -309,10 +294,7 @@ function privateEdmondsonBody(c: FaceContext): string {
   const issuer = issuerText(c.face);
   const title = c.spec.bilingual ? '乗車券  Ticket' : '乗車券';
   const route = routeRow(c, 108, x0, x1, c.spec.routeArrow, MID_TIERS);
-  const validityY = Math.max(route.bottom + 24, 272);
-  const lines = validityLines(c.face)
-    .map((line, i) => t(x0 + i * 230, validityY, line, { size: 15, fill: c.p.ink, weight: 700 }))
-    .join('\n      ');
+  const amountY = Math.max(route.bottom + 24, 272);
   const date = formatDate(c.ticket.travelDate, c.spec.dateStyle);
   const columns = cols
     ? `
@@ -331,8 +313,7 @@ function privateEdmondsonBody(c: FaceContext): string {
       ${t(x1, 32, title, { size: 17, fill: c.p.accent, weight: 700, anchor: 'end', spacing: '0.08em' })}
       <line x1="${x0}" y1="78" x2="${x1}" y2="78" stroke="${c.p.rule}" stroke-width="1" opacity="0.5" />
       ${route.svg}
-      ${amountMark(c, x1, validityY - 4, 'en', 34)}
-      ${lines}
+      ${amountMark(c, x1, amountY - 4, 'en', 34)}
       ${footer(c, h - 46, x0, x1, !cols)}`;
 }
 
@@ -342,10 +323,7 @@ function passEdmondsonBody(c: FaceContext): string {
   const issuer = issuerText(c.face);
   const issuerLine = issuer === null ? null : c.spec.issuerInParens ? `(${issuer})` : issuer;
   const route = routeRow(c, 122, 48, w - 48, 'line', MID_TIERS);
-  const validityY = Math.max(route.bottom + 22, 276);
-  const lines = validityLines(c.face)
-    .map((line, i) => t(48 + i * 240, validityY, line, { size: 15, fill: c.p.ink, weight: 700 }))
-    .join('\n      ');
+  const amountY = Math.max(route.bottom + 22, 276);
   return `
       ${t(48, 26, `記念 No.${serialOf(c.ticket).slice(-6)}`, { size: 13, fill: c.p.muted, family: FONT_LATIN, weight: 700 })}
       ${issuerLine === null ? '' : t(w - 48, 26, issuerLine, { size: 16, fill: c.p.ink, weight: 700, anchor: 'end' })}
@@ -353,8 +331,7 @@ function passEdmondsonBody(c: FaceContext): string {
       ${c.spec.bilingual ? t(200, 66, 'Ticket', { size: 16, fill: c.p.accent, family: FONT_LATIN, weight: 700, spacing: '0.06em' }) : ''}
       <rect x="44" y="102" width="${w - 88}" height="1.2" fill="${c.p.accent}" opacity="0.6" />
       ${route.svg}
-      ${amountMark(c, w - 48, validityY - 4, 'en', 32)}
-      ${lines}
+      ${amountMark(c, w - 48, amountY - 4, 'en', 32)}
       ${footer(c, h - 46, 48, w - 48)}`;
 }
 
@@ -370,7 +347,6 @@ function renrakuEdmondsonBody(c: FaceContext): string {
   const upper = stationBlock(origin, 230, 74, 400, 'start', c.p, MID_TIERS);
   const lowerTop = Math.max(upper.bottom + 30, 188);
   const lower = stationBlock(destination, 230, lowerTop, 400, 'start', c.p, MID_TIERS);
-  const validityY = Math.max(lower.bottom + 20, 318);
   return `
       ${t(44, 24, spaced('連絡乗車券'), { size: 22, fill: c.p.ink, weight: 700, family: FONT_MINCHO })}
       ${t(w - 44, 28, '連 絡', { size: 18, fill: c.p.accent, weight: 700, anchor: 'end' })}
@@ -384,11 +360,6 @@ function renrakuEdmondsonBody(c: FaceContext): string {
       <polygon points="190,${lowerTop - 36} 210,${lowerTop - 36} 200,${lowerTop - 22}" fill="${c.p.ink}" />
       ${lower.svg}
       ${amountMark(c, w - 44, lowerTop + 6, 'en', 34)}
-      ${(c.confirmedConnection ? [] : validityLines(c.face))
-        .map((line, i) =>
-          t(44 + i * 250, validityY, line, { size: 15, fill: c.p.ink, weight: 700 }),
-        )
-        .join('\n      ')}
       ${footer(c, h - 46, 44, w - 44)}`;
 }
 
@@ -397,14 +368,14 @@ function genericEdmondsonBody(c: FaceContext): string {
   const { width: w, bodyHeight: h } = c.canvas;
   const issuer = issuerText(c.face);
   const route = routeRow(c, 112, 48, w - 48, 'line', MID_TIERS);
-  const validityY = Math.max(route.bottom + 22, 270);
+  const amountY = Math.max(route.bottom + 22, 270);
   return `
       ${t(48, 30, `${titleFor(c.face)}（記念）`, { size: 26, fill: c.p.ink, weight: 700 })}
       ${issuer === null ? '' : t(w - 48, 34, issuer, { size: 18, fill: c.p.ink, weight: 700, anchor: 'end' })}
       <line x1="48" y1="80" x2="${w - 48}" y2="80" stroke="${c.p.rule}" stroke-width="1" opacity="0.5" />
       ${route.svg}
-      ${amountMark(c, w - 48, validityY - 4, 'yen-mark', 32)}
-      ${t(48, validityY, 'SENKIRO ORIGINAL LAYOUT', { size: 13, fill: c.p.muted, family: FONT_LATIN, weight: 700, spacing: '0.12em' })}
+      ${amountMark(c, w - 48, amountY - 4, 'yen-mark', 32)}
+      ${t(48, amountY, 'SENKIRO ORIGINAL LAYOUT', { size: 13, fill: c.p.muted, family: FONT_LATIN, weight: 700, spacing: '0.12em' })}
       ${footer(c, h - 46, 48, w - 48)}`;
 }
 
