@@ -42,7 +42,8 @@ import { type JrTariff, jrCompanyAddition, jrTariffFare } from './tariffs.ts';
 import { suburbanAreaOf, validityDaysFor } from './validity.ts';
 import { JR_FARE_VERSION } from './version.ts';
 
-interface PricedItem {
+/** One part of a fare with the rule it comes from. */
+export interface PricedItem {
   label: string;
   company: JrCompany | null;
   km: number | null;
@@ -429,7 +430,11 @@ function priceByDistance(route: readonly BillingLeg[]): Pricing {
   return { status: 'OK', items };
 }
 
-function price(input: LongDistanceFareInput, billed: Extract<Billing, { status: 'OK' }>): Pricing {
+/** The parts of the full adult fare over a billed route, before any discount. */
+export function priceFareItems(
+  input: LongDistanceFareInput,
+  billed: Extract<Billing, { status: 'OK' }>,
+): Pricing {
   const { route } = billed;
   const surcharges = sectionSurcharges(route);
   if ('missing' in surcharges) {
@@ -462,6 +467,11 @@ function price(input: LongDistanceFareInput, billed: Extract<Billing, { status: 
     : pricing;
 }
 
+/** Articles 92 and 74-2: 20% off the whole fare of the ticket, then less than 10 yen is dropped. */
+export function studentFareYen(fullFareYen: number): number {
+  return Math.floor((fullFareYen * 8) / 100) * 10;
+}
+
 /**
  * Prices one JR one-way ticket for adults. Anything the recorded rules do not settle, or whose
  * operating km no source gives, comes back without an amount.
@@ -472,8 +482,10 @@ export function quoteLongDistanceFare(input: LongDistanceFareInput): FareQuote {
   const steps = [...billed.explanation];
   const hasPath = findRouteIssue(route, request.originStationId, request.destinationStationId);
   const actualPath = hasPath === null ? resolvedPathOf(route) : null;
+  const fields = createFareQuoteFields(request);
   const base = {
-    ...createFareQuoteFields(request),
+    ...fields,
+    id: input.discount === undefined ? fields.id : (`${fields.id}-${input.discount}` as const),
     actualPath,
     explanation: steps,
     ruleVersionUsed: JR_FARE_VERSION.id,
@@ -490,7 +502,7 @@ export function quoteLongDistanceFare(input: LongDistanceFareInput): FareQuote {
   if (billed.status !== 'OK') {
     return refuse(billed.status, billed.reason);
   }
-  const pricing = price(input, billed);
+  const pricing = priceFareItems(input, billed);
   if (pricing.status !== 'OK') {
     steps.push(...pricing.steps);
     return refuse(pricing.status, pricing.reason);
@@ -498,7 +510,14 @@ export function quoteLongDistanceFare(input: LongDistanceFareInput): FareQuote {
 
   const billedKm = operatingKmOf(billed.route);
   const suburbanArea = suburbanAreaOf(route);
-  const breakdown: FareBreakdownItem[] = pricing.items.map(
+  if (input.discount === 'student' && billedKm <= 100) {
+    steps.push(cite('studentDiscount', 'REJECTED', `${billedKm} km are not more than 100 km.`));
+    return refuse(
+      'NOT_APPLICABLE',
+      `The student discount needs more than 100 operating km; this ticket has ${billedKm} km.`,
+    );
+  }
+  const fullBreakdown: FareBreakdownItem[] = pricing.items.map(
     ({ label, company, km, amountYen, notes }) => ({
       label,
       productKind: 'base_fare',
@@ -509,7 +528,32 @@ export function quoteLongDistanceFare(input: LongDistanceFareInput): FareQuote {
       notes,
     }),
   );
+  const fullFare = fullBreakdown.reduce((sum, { amountYen }) => sum + (amountYen ?? 0), 0);
   steps.push(...new Map(pricing.items.map(({ rule }) => [rule, cite(rule)])).values());
+  let breakdown = fullBreakdown;
+  if (input.discount === 'student') {
+    // Amounts of a breakdown cannot be negative, so the discounted ticket is one item.
+    const operators = new Set(fullBreakdown.map(({ operatorId }) => operatorId));
+    breakdown = [
+      {
+        label: 'JR base fare with student discount',
+        productKind: 'base_fare',
+        operatorId: operators.size === 1 ? (fullBreakdown[0]?.operatorId ?? null) : null,
+        distanceKm: billedKm,
+        amountYen: studentFareYen(fullFare),
+        dataNature: 'manual-verified',
+        notes: `20% off ${fullFare} yen, less than 10 yen dropped.`,
+      },
+    ];
+    steps.push(
+      cite(
+        'studentDiscount',
+        'APPLIED',
+        `${billedKm} km are more than 100 km: 20% off ${fullFare} yen.`,
+      ),
+      cite('noDoubleDiscount'),
+    );
+  }
   steps.push(
     cite(
       'validity',
