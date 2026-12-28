@@ -63,7 +63,26 @@
 ## 6. Contract Requests
 
 1. **保存新票面**：现在样票只能看、导出、打印，不能存进收藏。`local-db/src/ddl.ts` 用 `MUSEUM_FARE_PRODUCT_KINDS` 生成 SQL 检查，恢复备份时又比较建表语句；直接加长这个清单，旧数据库和旧备份会打不开。需要一次 local-db 版本升级，同时改 `local-db/src/backup.ts` 和 `contracts/src/guards.ts` 的字段清单。这些不在本单写区。
-2. **接票价规则**：P4-S12-A 给出经由、有效期起止、中途下车和是否含新干线区间后，对应填进 `via`、`validFrom`、`validTo`、`stopover`、`shinkansenSection`。
+2. **接票价规则**：字段已经和 P4-S12-A 的 `ticketFactsOf`（`claude/p4-s12-rules-a17f6f`，`7386c347`，报告 §2.6）核对过，对应关系见下。这次没有合并那个分支，也没有接线。
+
+| 规则给的 | 票面字段 | 说明 |
+|---|---|---|
+| `origin`、`destination` 的 `name` | `origin.name`、`destination.name` | 直接用印刷名 |
+| `zoneTag` | `areaMark` | 黑底白字的一个字由版式层决定。照片只证实东京都区内是「区」 |
+| `via` 的 `lineName` | `via` | 「中央東」这类缩写由版式层处理，每段最多 8 个字，最多 12 段 |
+| `usesShinkansen` | `shinkansenSection` | 直接对应 |
+| `validFrom`、`validUntil` | `validFrom`、`validTo` | 都含当天。`validityDays` 不印 |
+| `stopover.allowed` 为真，`zonesWithoutStopover` 为空 | `allowed` | 不印这一行 |
+| `stopover.allowed` 为真，`zonesWithoutStopover` 不为空 | `void-in-zone` | 印「券面表示の都区市内各駅下車前途無効」 |
+| `stopover.allowed` 为假 | `void` | 印「下車前途無効」 |
+| `total` | `amountYen` | 单张乘车券不要传 `charges`，否则总额会含特急料金。实物只印一个金额，所以没有分项字段 |
+| `needsStudentCertificate` | `discount` | 真对应 `student`，假对应 `none` |
+| `value` 为 `null` | `status: 'missing'` | 票面留空，字段表写「未记录」。英文原因不进票面 |
+| `rules` | `sourceRef` | 填条文编号，不填网址，校验会拒绝网址 |
+
+- 样票的有效天数（4 天、3 天）和票价（¥5,800、¥3,080）与规则那边用真票核对的结果一致。
+- 站名前的「(関)」填在 `lineHint`，由版式层处理。线名缩写表和同名站表还没有做，接线时要补。
+- 东京山手线内的票没有实物照片，不知道中途下车那行怎么写，所以这一行留空，字段表写「未记录」。
 
 ## 7. 其他说明
 
@@ -73,7 +92,7 @@
 
 ## 8. 检查
 
-在 `4b1d9599` 上运行，之后只改了字形脚本的换行写法和本报告。
+在 `4b1d9599` 上运行。之后核对规则字段时又改了几行，重跑的项目写在表后。
 
 | 检查 | 退出码 | 结果 |
 |---|---|---|
@@ -90,6 +109,8 @@
 | 旧脚本 `tests/tickets-museum/e2e-and-capture.mjs` | **1** | 见下 |
 
 旧脚本停在第 175 行：它要在收藏详情里直接看到车站编号，而 `95a3c8d2` 起车站编号改成折叠显示，脚本没有跟着改。本单没有改这部分页面，也没有修这个脚本。我是看代码和提交记录判断的，没有在改动之前的版本上重跑。它后面的步骤因此未跑。
+
+核对规则字段后的改动：学割字段增加「无」；山手線内的中途下车一行留空；读屏标签改为票面上印的字，不再混入 `true`、`false`。重跑了 `pnpm check`（这一步在改读屏标签之前跑，之后只重跑了 `ticket-museum` 的类型检查和构建）、`contracts` 269 条、`ticket-museum` 84 条、网页票券部分 26 条和 `fonts:check`，退出码都是 0。四张票画出的图和之前导出的 SVG 逐字相同，所以没有重拍图。改动之后没有重跑 Chromium 用例和整站构建，当时有别的任务在做计时测试。
 
 屏幕看了 375 px 和 1280 px，浅色、深色都看过。打印看的是 Chromium 生成的 PDF。
 
