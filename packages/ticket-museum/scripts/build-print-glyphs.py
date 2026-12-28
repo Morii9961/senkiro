@@ -295,7 +295,7 @@ def pen_set(family: str, key: str) -> tuple[str, bytes]:
 
 
 def entry(key: str, value: str) -> list[str]:
-    """One property, broken after the key where Biome's line width of 100 asks for it."""
+    """One property as Biome formats it: text with spaces breaks after the key at 100 columns."""
     line = f"    {key}: '{value}',"
     return [line] if len(line) <= 100 else [f"    {key}:", f"      '{value}',"]
 
@@ -318,7 +318,7 @@ def source_of(family: str, built: dict[tuple[str, str], tuple[str, bytes]]) -> s
             f"    height: {h},",
             f"    baseline: {baseline},",
             *entry("codes", key_string(chars)),
-            *entry("bits", base64.b64encode(data).decode()),
+            f"    bits: '{base64.b64encode(data).decode()}',",
             "  },",
         ]
         print(f"{family}.{key}: {len(chars)} glyphs, {len(data)} bytes")
