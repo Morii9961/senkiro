@@ -14,6 +14,7 @@
 | 进度 | 54 单里合入 40 单，看 [board.json](board.json) 和 [BOARD.md](BOARD.md) |
 | 三条线 | Gemini 与 Codex 的分支已全部并进总线；只有大阪全环还留在 `cx/p4-city-loops` |
 | 远端 | `main`、`integration/phase-4`、`-gemini`、`-codex`、`lab/a`、`lab/b`、`lab/c`。`cx/*`、`gm/*`、`claude/*` 只在本机 |
+| 本地 `lab/a` | 比远端多 42 笔，是 11 月的旧历史，内容已在 `main`，署名是改正前的双署名。**不要推送**，保持现状 |
 | 往后做什么 | [ROADMAP.md](ROADMAP.md) |
 | 遗留问题 | [README](README.md) §6，编号 1–56 |
 
@@ -120,7 +121,7 @@ git ls-remote origin refs/heads/integration/phase-4
 | 1 | **P4-S5-C2 N700S** | 十六辆已在总线，包 `jr-central-n700s\2026.12.27-1`，分支 `cx/p4-n700s` `8704d28f`，工作树 `cx-n700s` | 用 40 样本渲审片图，与实车并排至少 12 组；分级包原来只在隔离副本里跑了 4 辆，用 `tools/fleet-lod/build.ts` 重出并登记；出终审图 |
 | 2 | **P4-S6-I 大阪全环** | 分支 `cx/p4-city-loops` `ee94ff35`；瓦片 `osaka-loop-line` 1,937 个文件、0.42 GB 已编 | 先查 `city-worlds.test.ts` 里为什么把大阪站附近认成天王寺，再改「登记几座城市」的用例。线形闭合的修正（`86ab6057`、`6e867cba`）还没进总线 |
 | 3 | **P4-S6-I 横滨水面** | 编译器开关已在总线 | 重编横滨，和旧瓦片并排看水面与桥，再换版本 |
-| 4 | **P4-S12 纪念车票** | [派单书](s12-tickets-remake.md)写好 | M1 资料可以先做，不吃机器。做完四张样票先给 Morii 看 |
+| 4 | **P4-S12 纪念车票** | [派单书](s12-tickets-remake.md)写好 | M1 资料可以先做，不吃机器；三张实票已和票价引擎对过，缺学割和环线票（§2.5）。做完四张样票先给 Morii 看 |
 | 5 | **P4-S13 时刻表进网页** | 数据和查询已在总线，接线示例在[报告](../reports/p4-timetables.md)末尾 | 写派单书 |
 | 6 | **P4-S14 实景接车** | 横滨、大阪各线没有车 | 等 Y500 返修；大阪可以先接 323 和 400 系 |
 | 7 | **P4-S6-I 山手线全环** | 没编译。范围已定：千代田、中央、港、新宿、涩谷、文京、台东七区 | 编译量大，放额度宽裕的时候 |
@@ -131,7 +132,7 @@ git ls-remote origin refs/heads/integration/phase-4
 
 | 单 | 工作树 | 状态 |
 |---|---|---|
-| P4-S8 图鉴页 | `p4-vehicle-gallery-cb8a99`，`059e3b6b`，9 个文件没提交 | Claude 有余额时会先收这一单 |
+| P4-S8 图鉴页 | `p4-vehicle-gallery-cb8a99` | 12-28 中午已叫醒续做，正在同步总线和补新车。你接任前它自己合入；接任后它只留在自己分支上，由你合并 |
 | P4-S5-E2 近铁 80000、小田急 | `p4-panorama-20856b`，`24686f7f`，7 个文件没提交 | 1 月 2 日 Claude 额度重置后继续 |
 
 **在 Gemini 手里的**：E353、Y500、阪神 1000 各一轮返修，之后是九款新车，顺序写在它的 `STATUS.md`。它的周额度也只剩两成。
@@ -141,7 +142,7 @@ git ls-remote origin refs/heads/integration/phase-4
 不要反复追问，一天最多提一次，有回复再改。
 
 - 外观终审：E233-3000、E233-0、225 系、E259、京阪 8000、阪急 2300、大阪地铁 400、323。预览在临时报告页。
-- 重发乘车券照片（12 月 28 日那几张没有传到）。
+- 乘车券照片 12 月 28 日已收到八张，登记在派单书 §2.4、§2.5。还缺 GranClass 券和绿色车厢券，有的话请 Morii 补发。
 - 要不要注册 ODPT 与 G 空間情報センター；要不要装 Docker；资源包放哪家存储、谁付费；要不要书面询问 JR 营业公里。
 - 总线合进 `main` 的时间。
 - 已经并完的 `integration/phase-4-gemini`、`integration/phase-4-codex` 两条远端分支要不要删。
