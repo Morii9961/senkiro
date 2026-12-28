@@ -111,6 +111,13 @@
     "lens": 22,
     "exposure": 1.6
   },
+  "54-prem-seats-front": {
+    "cars": { "premium": 0 },
+    "eye": [-5.1, 2.38, 0.25],
+    "look": [-3.9, 2.15, -0.58],
+    "lens": 32,
+    "exposure": 2.3
+  },
   "53-prem-lcd": {
     "cars": { "premium": 0 },
     "eye": [1.8, 2.95, 0.0],

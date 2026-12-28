@@ -335,3 +335,49 @@
 - 前/侧 LED 精确点数未获官方规格确认，按实拍宽高比与方点误差 `0.00%` 建模；侧 LED 蓝底奈良帧由实拍红底神户三宫帧按阪神段蓝底规则适配；`1202F` 新涂装前脸 LED 原图快门截断，默认帧结构参考同编组橙色时代清晰实拍。
 - 排障器下缘与车钩简化（未加制动软管）、渡り板偏简化五圆弧折面、橙色前额横带未做细微梯形斜收，均已在并排审片中记录为非阻塞 P2。
 - 仅修改 owned paths（`hanshin-1000/**`、`p4-fleet-d2.ts`、`p4-fleet-lod.ts`、`p4-fleet-batch-3-d2.md`），未触碰 `common/`、`v3-*`、`tests/p4-fleet-*.test.ts`、`tools/fleet-lod/rules.ts`、`packages/rolling-stock/**` 或 `pnpm-lock.yaml`。
+
+---
+
+## 21. `keihan-8000` 主控 21:05 返工与实车并排验收（`2026.12.27-5`）
+
+- **状态**: `READY_FOR_MERGE`
+- **源码提交**: `72601ff9f56159d97c894ed3d6da0cf200a2da4f`（含 `fd4232dc` 主返工 + `72601ff9` 双层头枕布与 Premium 座椅后仰角精修）
+- **最终不可变版本**: **`2026.12.27-5`**（`2026.12.27-4` 仅存于 `p4-fleet-lod` 历史目录，故本轮直接递进至 `-5`）
+  - 主包：`E:\Workteree\SENKIRO-packs\p4-fleet\keihan-8000\2026.12.27-5\`
+  - LOD 包（新版 `tools/fleet-lod/build.ts`）：`E:\Workteree\SENKIRO-packs\p4-fleet-lod\keihan-8000\2026.12.27-5\`
+- **实车-模型并排拼图（`lanes/README.md` §6）**：`E:\Workteree\SENKIRO-evidence\2026-12-27\p4-fleet-keihan-8000-rework\keihan-8000-side-by-side.jpg`（6 行左实车/右模型：`quarter_8057`/`01-front`、`front_8051`/`02-quarter`、`dd_side`/`40-dd-side`、`front_8051 crop`/`04-front-detail`、`dd_2f`/`43-dd-2f`、`premium_seat`/`54-prem-seats-front`）
+- **代表图（4 张）**：`E:\Workteree\SENKIRO-evidence\2026-12-27\p4-fleet-keihan-8000\plates\{01-front,04-front-detail,43-dd-2f,54-prem-seats-front}.png`
+
+### 21.1 5 项返工逐条对照（实拍 / 模型 / 结论）
+
+| 返工项 | 实拍 | 模型（40 samples GPU，终版复核） | 结论 |
+|---|---|---|---|
+| 1. 前脸整幅黑面罩 | `quarter_8057`, `front_8051` | 腰线以上整幅亮黑面罩，已彻底删除伸入前脸两侧窗下的红/金腰带，外角齐平接侧身 `y = 1.74 m` 腰线；无社章/鸠标 | **PASS** |
+| 2. 整宽一件式下裙 | `front_8051`, `quarter_8057` | 按前脸 `plan` 曲面整体放样（`y = 0.27..0.965 m`），上缘嵌入黄裙底 `1.5 cm`，两侧包至 `x = 8.48 m`，中央圆角车钩口配封闭深槽壁；内底梁收窄至 `2.34 m`，无凸出方块与黑角块 | **PASS** |
+| 3. 下部灯组放大 | `front_8051`（nose crop） | 灯芯放大至 `0.34×0.14 m`（银框 `0.40×0.19 m`），居中下移至 `y = 1.32 m, z = ±0.90 m`；尾端红灯点亮见 `76-lamps-tail.png` | **PASS** |
+| 4. 双层车 `8800` 客室 | `dd_2f` | 移除 1F/2F 地毯全部黄色走道线；珊瑚红头枕布改为 `0.265 m` 宽薄层圆肩 U 形弧底布（`_dd_headrest_curved`，两侧露出深花绒肩部）；抓手改为装于过道侧椅背肩部的 24 段半圆弧形 `hoop_red` 管 | **PASS** |
+| 5. Premium Car `8550` 座椅 | `premium_seat` | 修正后仰角为 `tilt_p = d * 0.16`；补齐前伸包耳与浅象牙白外侧壳饰片、哑光深色头枕垫及清晰外露的红色弧形下饰边（零文字/零徽标/零鸽标） | **PASS** |
+
+### 21.2 `2026.12.27-5` 编组包清单
+
+| 车体键 | 大小 (B) | 三角面 | 节点 | SHA-256 前 12 位 | LOD mid / far (B) |
+|---|---:|---:|---:|---|---|
+| `lead` | 4,263,100 | 556,605 | 55 | `5e170d0bd0a5` | 906,668 / 269,548 |
+| `mid-siv` | 3,737,544 | 512,394 | 34 | `c9d1eb0da738` | 511,636 / 152,852 |
+| `mid` | 3,713,820 | 505,866 | 34 | `d8cb94af5646` | 501,868 / 147,196 |
+| `dd` | 2,456,696 | 203,460 | 27 | `ad476fa265d9` | 525,368 / 148,472 |
+| `premium` | 3,041,900 | 227,918 | 25 | `387728aa6a50` | 689,456 / 146,860 |
+| `mid-pantograph` | 3,818,888 | 528,842 | 37 | `6a8bc271dce2` | 535,888 / 157,108 |
+| `lead-rear` | 4,181,760 | 540,157 | 52 | `b455db88a7e3` | 882,428 / 265,296 |
+
+### 21.3 实跑验证退出码（`2026.12.27-5`）
+
+| 命令 | 退出码 | 结果 |
+|---|---:|---|
+| `build.py` & `audit.py`（`lead`, `lead-rear`, `dd`, `premium`） | 0 | 4/4 `AUDIT OK`（`lead`/`lead-rear` `width 2.7801, length 18.3030, cab_mfd 63/63`；`dd`/`premium` `2.7799, 18.2400`；`mid*` 3 节未改动沿用已过审 GLB） |
+| `pack.py`（`2026.12.27-5`，commit `72601ff9`）+ `biome` | 0 | 7/7 打包并更新 `p4-fleet-d2.ts` |
+| `node tools/fleet-lod/build.ts --series keihan-8000 --version 2026.12.27-5` | 0 | 7/7 按新规则分级并更新 `p4-fleet-lod.ts` |
+| Khronos `gltf-validator@2.0.0-dev.3.10`（`2026.12.27-5` 全部 7 `.glb`） | 0 | 7/7 `err=0 warn=0 hint=0` |
+| `SENKIRO_PACKS_DIR=E:\Workteree\SENKIRO-packs` 下 `packages/rail-3d-assets` `npx vitest run` | 0 | **14/14 文件、421/421 用例通过，0 失败，0 跳过** |
+| `pnpm check` | 0 | 1688 文件 Biome 0 错 0 警 + 28/28 typecheck（34.862s） |
+| `pnpm build` | 0 | 28/28 build（13.446s） |
