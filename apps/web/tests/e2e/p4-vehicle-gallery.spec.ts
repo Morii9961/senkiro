@@ -69,7 +69,7 @@ test('going offline leaves a way to try again', async ({ page }) => {
 
 test('trains without a detailed model ask for none and offer no empty views', async ({ page }) => {
   const seen = watch(page);
-  await page.goto(url('sk:vehicle:jp:shinkansen-n700s'));
+  await page.goto(url('sk:vehicle:jp:shinkansen-e5-h5'));
   await expect(simple(page).locator('canvas')).toBeVisible();
   await expect(page.locator('[data-vehicle-view]')).toHaveCount(2);
   await view(page, 'seats').click();

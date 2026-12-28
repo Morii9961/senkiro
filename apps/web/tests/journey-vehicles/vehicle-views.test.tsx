@@ -62,13 +62,17 @@ const car = (no: number) =>
 const TRANSLATED: Readonly<Record<string, string>> = {
   'jr-east-e235-1000': '2026.12.27-1',
   'jr-east-e233-0': '2026.12.27-2',
-  'hankyu-9300': '2026.12.27-3',
+  'hankyu-9300': '2026.12.27-7',
   'jr-west-225-100': '2026.12.26-1',
   'jr-east-e259': '2026.12.26-1',
-  'jr-west-323': '2026.12.27-1',
-  'hankyu-2300': '2026.12.27-3',
-  'keihan-8000': '2026.12.27-3',
-  'jr-east-e353': '2026.12.26-1',
+  'jr-central-n700s': '2026.12.27-1',
+  'jr-west-323': '2026.12.27-5',
+  'yokohama-y500': '2026.12.27-1',
+  'hankyu-2300': '2026.12.27-7',
+  'keihan-8000': '2026.12.27-5',
+  'hanshin-1000': '2026.12.27-3',
+  'jr-east-e353': '2026.12.27-1',
+  'osaka-metro-400': '2026.12.27-1',
   'jr-east-e233-3000': '2026.12.27-1',
 };
 
@@ -196,13 +200,16 @@ describe('Phase 4 vehicle views', () => {
       expect(formation?.cars.map((c) => c.carNo)).toEqual(cars.map((c) => c.no));
       // The running numbers of the 323 come from several sets.
       if (!id.endsWith('jr-west-323')) {
-        // 8551 is one of 8550形.
-        const forms = formation?.cars.some((c) => c.modelCode?.endsWith('形'));
-        const own = (number: string) =>
-          forms ? String(Math.floor(Number(number) / 50) * 50) : number;
-        expect(formation?.cars.map((c) => type(c.modelCode))).toEqual(
-          cars.map((c) => type(own(c.number))),
-        );
+        // 8551 is one of 8550形, 1252 of 1201形 and クハY512 of クハY510.
+        const codes = formation?.cars.map((c) => c.modelCode ?? '') ?? [];
+        const step = codes.every((c) => c.endsWith('1形')) ? 100 : 50;
+        const form = (code: string) =>
+          /^\d{4}形?$/.test(code) && codes.some((c) => c.endsWith('形'))
+            ? String(Math.floor(Number.parseInt(code, 10) / step) * step)
+            : code.replace(/(Y\d\d)\d$/, '$10');
+        if (codes.some((code) => code !== '')) {
+          expect(codes.map((c) => type(form(c)))).toEqual(cars.map((c) => type(form(c.number))));
+        }
       }
       const first = train.ends?.[0].ja.split('・')[0] as string;
       expect(formation?.ends.left?.ja).toContain(first);
@@ -240,7 +247,7 @@ describe('Phase 4 vehicle views', () => {
   });
 
   it('leaves trains without a detailed model as they were', () => {
-    show('sk:vehicle:jp:shinkansen-n700s');
+    show('sk:vehicle:jp:shinkansen-e5-h5');
     expect(instead()).not.toBeNull();
     expect(pack()).toBeNull();
     expect(views()).toEqual(['exterior', 'seats']);

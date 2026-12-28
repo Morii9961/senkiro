@@ -215,18 +215,6 @@ const STATEMENTS: Readonly<Record<string, readonly [Basis, zh: string, ja: strin
       '车门宽 1.30 米、地板高 1.15 米、转向架中心 ±6.35 米、轴距 2.10 米、车轮直径 0.86 米：没有找到 2300 系的公开数值，在每米 60 像素的侧面图上核对过，与阪急标准车相同。',
       'ドア幅1.30 m、床高さ1.15 m、台車中心±6.35 m、軸距2.10 m、車輪径0.86 m：2300系の公表値は見つからず、1 m＝60画素の側面図で確認。阪急の標準車と同じ値です。',
     ],
-  'Front sweep-back plan curve, top twin-pocket 2x4 LED headlight bezel, lower horizontal tapered marker/tail strips, car number and skirt dimensions: scaled from front_2400.jpg and quarter_2303.jpg (~20 mm per reading).':
-    [
-      'measured',
-      '车头后掠曲线、上方双联前照灯框、下方标识灯与尾灯、车号和排障器：从 2400 与 2303 的照片量出，误差约 20 毫米。',
-      '前面の後退角、上部の2連前照灯、下部の標識灯と尾灯、車番、スカート：2400と2303の写真から算出、誤差約20 mm。',
-    ],
-  'Maroon #53252a, ivory cream #e8e0cc and PRiVACE gold pinstripe #b59c6b: sampled from photographs (no official colour code).':
-    [
-      'measured',
-      '栗色、象牙白与 PRiVACE 金线的颜色：从照片取色，没有找到官方色号。',
-      'マルーン、アイボリー、PRiVACE の金線の色：写真から採色。公式の色番号は見つかっていません。',
-    ],
   'Contact height 5.10 m and exposed HVAC vault crest 3.845 m: measured on RailFile 2300F line-scan elevations.':
     [
       'measured',
@@ -269,18 +257,6 @@ const STATEMENTS: Readonly<Record<string, readonly [Basis, zh: string, ja: strin
       'measured',
       '侧面显示屏：点阵 160 × 32 与长宽比在照片上量出，车模按 0.96 × 0.192 米做。',
       '側面表示器：160×32ドットと縦横比は写真から測定し、モデルは0.96 × 0.192 m。',
-    ],
-  'Front geometry (upright front_ls01.jpg, hx=1027.5 px/m from 2.95 m width, vy=1123.6 px/m from 3.68 m height; 8.9% yaw/pit-angle delta noted): orange arch, dark slate-grey central mask, 3-band curved waist, gangway door (0.66 m W), 4 wipers, skirt (0.11..1.01 m) and coupler notch (1.22 m W).':
-    [
-      'measured',
-      '车头的拱形、面罩、腰线、贯通门、雨刷与排障器：以车宽 2.95 米、车高 3.68 米为基准，从正面照片量出。',
-      '前面のアーチ、マスク、帯、貫通扉、ワイパー、スカート：車体幅2.95 mと高さ3.68 mを基準に正面写真から算出。',
-    ],
-  'Lamp cluster (zoomed crops of LS01/LS02/LS20/LS21): almond black housing (|z|=0.65..1.18 m, y=1.43..1.71 m), outboard red prismatic tail lens, middle 7-LED cool-white pod (dia 0.104 m), inner 7-LED warm-amber pod (dia 0.100 m).':
-    [
-      'measured',
-      '前照灯与尾灯：从 LS01、LS02、LS20、LS21 编成的照片量出。',
-      '前照灯と尾灯：LS01・LS02・LS20・LS21編成の写真から算出。',
     ],
   'Front signs (front_ls01.jpg W/H ~1.53): type sign above gangway door (0.66x0.44 m) and destination sign inside right windscreen (-Z driver side, 0.56x0.37 m), modelled as 96x64 LED (1.50:1) to keep kanji/macron strokes crisp; exact dot count unconfirmed.':
     [
@@ -397,12 +373,6 @@ const STATEMENTS: Readonly<Record<string, readonly [Basis, zh: string, ja: strin
       '升起的受电弓接触高 5.10 米：按 JR 东日本直流区间接触网的通常高度；折叠时的 3.950 米是公开数值。',
       '上昇時のパンタグラフの接触高さ5.10 m：JR東日本の直流区間で一般的な架線高さによる。折りたたみ時の3.950 mは公表値です。',
     ],
-  'Alpin White (#e4e7eb) and Azusa Violet raw median (#5060b8) normalized from RailFile S102 elevations (shifted to #243288 in shader to avoid clearcoat glare washout on cant-rail); no official Munsell/sRGB paint code published.':
-    [
-      'assumed',
-      '白色与紫色：从 S102 编成的侧面图取色，紫色为避免反光发白调深了；没有找到公开的涂料色号。',
-      '白と紫：S102編成の側面図から採色し、紫は反射で白くならないよう濃くしています。塗料の色番号は公表されていません。',
-    ],
   'High-floor driving cab desk (floor y=2.48 m, published +1.35 m over saloon) built from Response 2015-08-02 textual preview (no Commons cab photo).':
     [
       'assumed',
@@ -445,6 +415,253 @@ const STATEMENTS: Readonly<Record<string, readonly [Basis, zh: string, ja: strin
       'assumed',
       '车底设备箱：按侧面图的轮廓近似，没有近照。公司标志、鸽子标志与 Premium Car 商标没有画。',
       '床下機器箱：側面図の輪郭からの近似で、近接写真はありません。社章、鳩のマーク、プレミアムカーのロゴは描いていません。',
+    ],
+  // jr-central-n700s
+  'Bogie spacing 17.50 m per production 0 series technical account. Lead rear bogie centre estimated 3.75 m from the coupling plane. Absolute offsets unverified.':
+    [
+      'assumed',
+      '转向架中心距 17.50 米取自 0 番台量产车的技术说明；头车后转向架离连结面 3.75 米是推定，绝对位置没有核实。',
+      '台車中心間距離17.50 mは0番台量産車の技術解説による。先頭車の後部台車は連結面から3.75 mと推定し、絶対位置は未確認です。',
+    ],
+  'Nominal floor 1.30 m, stripe heights estimated from Nagoya 008. Door widths from production account, both Car 11 leaves 1.01 m due to shared leaf width limit (only rear confirmed wide). LED case approx. 0.81 x 0.24 m.':
+    [
+      'assumed',
+      '地板高取 1.30 米，色带高度按照片推定；门宽取自量产车说明，11 号车只确认了后门较宽；侧面显示器约 0.81 × 0.24 米。',
+      '床高さは1.30 m、帯の高さは写真から推定。扉幅は量産車の解説により、11号車は後位の扉だけ広いことを確認。側面表示器は約0.81×0.24 m。',
+    ],
+  'Cubic section loft X=5.40..13.675 m. J35 at 1280px: 1149px from nose to bellows / 27.35 m, cab glazing starts about 4 m behind the nose, lamps about 1.6 m. Shoulder shape and colour matched by eye to J27. No factory surface data.':
+    [
+      'assumed',
+      '车头曲面按 J35 编成的侧面照片算出比例，肩部形状与颜色照 J27 目视调整，没有厂家的曲面数据。',
+      '先頭形状の比率はJ35編成の側面写真から算出し、肩の形と色はJ27を見て調整。メーカーの曲面データはありません。',
+    ],
+  'Pantograph contact height 5.00 m and acoustic noise barrier dimensions (5.80 m x 0.56 m): scaled from Wikimedia N700S pantograph photo and J2/J48 overhead views.':
+    [
+      'assumed',
+      '受电弓接触高 5.00 米与隔音板尺寸（5.80 × 0.56 米）：按照片比例推定。',
+      'パンタグラフの接触高さ5.00 mと防音板の寸法（5.80×0.56 m）：写真の比率から推定。',
+    ],
+  'Driving cab console layout: modelled from Mynavi 2018-03-10 photos (014-018) of the 9000-series confirmation test train; production J-formation differences unverified.':
+    [
+      'assumed',
+      '操纵台照 2018 年确认试验车的照片做成，与量产的 J 编成有没有差别没有核实。',
+      '運転台は2018年の確認試験車の写真をもとに作成。量産のJ編成との違いは未確認です。',
+    ],
+  '27.35/25.00 m nominal lengths used as coupling pitches, including 0.25 m per coupled end outside 27.10/24.50 m shells. Exterior fittings and compartment positions estimated from photographs and seat maps.':
+    [
+      'assumed',
+      '公称长度 27.35、25.00 米当作连结面间距使用；外部设备和车内隔间的位置按照片与座席图推定。',
+      '公称の長さ27.35 m・25.00 mを連結面間の距離として使用。外部機器と車内の仕切りの位置は写真と座席図から推定。',
+    ],
+  // jr-west-323
+  'Front geometry (reworked with common/section_loft.py from upright front_ls01.jpg & quarter_ls21.jpg): C2 compound-curved metallic silver shell with tangent-flat center z=0 (max X=9.8200 m -> 19.5700 m), wide rounded slate-grey mask (z<=1.345 m), single cosine-blend orange perimeter arc & lower brown+orange waist pinstripes, ~11.5-deg tilted flush almond 3-unit teardrop lamps with full crimson tail lens, uncoated brushed stainless wrap-around skirt (0.16..0.96 m, notchHalfW 0.59 m).':
+    [
+      'measured',
+      '车头：弧面银色外壳、圆角深灰面罩、橙色弧线与下部色带，照 LS01、LS21 编成的照片按比例算出。',
+      '前頭部：曲面の銀色の外板、角の丸い濃い灰色のマスク、オレンジの弧と下部の帯。LS01・LS21編成の写真の比率から算出。',
+    ],
+  'Lamp cluster (zoomed crops of LS01/LS02/LS20/LS21): ~11.5-deg tilted flush almond black housing with thin silver rim on the curved silver cheek (z=0.62..1.16 m, y=1.57..1.68 m), full rounded crimson prismatic tail lens, middle 7-LED cool-white pod (dia 0.088 m), inner lower 7-LED warm-amber pod (dia 0.084 m).':
+    [
+      'measured',
+      '灯组：斜置约 11.5 度的黑色灯座与内部 LED，照 LS01、LS02、LS20、LS21 编成的照片放大量出。',
+      '灯具：約11.5度傾いた黒い灯具と内部のLED。LS01・LS02・LS20・LS21編成の写真を拡大して測定。',
+    ],
+  // yokohama-y500
+  'Side elevation scale (Y504-side-tsunashima.jpg, 1970x630 px): rear body end x=1812, nose tip x=101 (1711 px / 19.70 m = 86.85 px/m); door widths 112/113/115 px (mean 113.3 px / 1.30 m = 87.15 px/m); bogie centers 354.5 & 1546.5 (1192 px / 13.80 m = 86.38 px/m); vertical door height 164 px (1.88 m = 87.2 px/m), rail top y=540 px.':
+    [
+      'measured',
+      '侧面比例：车长、门宽、转向架中心距与门高互相核对，在 Y504 编成的侧面照片上量出。',
+      '側面の比率：車体長、扉幅、台車中心間距離、扉の高さを照らし合わせ、Y504編成の側面写真から測定。',
+    ],
+  'Door centres (4.85 m pitch, 1.30 m width): mid cars [-7.275, -2.425, +2.425, +7.275] m (from Y504 spacing 4.88/4.86/4.82 m); lead cars shifted +0.15 m to [-7.125, -2.275, +2.575, +7.425] m inside 19.70 m body.':
+    [
+      'measured',
+      '车门中心间距 4.85 米、门宽 1.30 米：在 Y504 编成的侧面照片上量出，头车整体前移 0.15 米。',
+      '扉の中心間隔4.85 m、幅1.30 m：Y504編成の側面写真から測定。先頭車は前へ0.15 mずれています。',
+    ],
+  'Windows: main bays w=1.93 m (mid centered at -4.85/0.00/+4.85; lead -4.70/+0.15/+5.00), end window w=0.90 m, y=1.93..2.91 m (center 2.42, h=0.98, R=0.085 m). Waist crease y=1.83 m; ice-blue cantrail 3.07..3.33 m; dark indigo shoulder 3.33..3.55 m.':
+    [
+      'measured',
+      '车窗、腰部折线、上部浅蓝与深靛色带的位置：在侧面照片上量出。',
+      '窓、腰の折れ線、上部の水色と濃い藍色の帯の位置：側面写真から測定。',
+    ],
+  "Side dual LED signs (Y500_full_color_LED.jpg + Y504 pixels y=256..270 -> Y=3.21 m): square dot pitch 4.8 mm; side_type 64x32 (0.3072x0.1536 m, 2.000:1) on viewer's left, side_dest 96x32 (0.4608x0.1536 m, 3.000:1) on viewer's right, gap 0.19 m between bezels.":
+    [
+      'measured',
+      '侧面两块显示器：车种 64 × 32 点、目的地 96 × 32 点，按照片比例算出。',
+      '側面の表示器2面：種別64×32ドット、行先96×32ドット。写真の比率から算出。',
+    ],
+  'Diagonal blue-to-yellow wave livery: abstract geometric diagonal gradient panels in decals.png (2048x2048 alphaClip), punched cleanly around doors, windows, crew door, and side LEDs; omitted between cars 4 and 5 per Wikipedia.':
+    [
+      'assumed',
+      '侧面波浪彩带用抽象的斜向渐变表现，4、5 号车之间按维基百科不画。',
+      '側面の波模様は斜めのグラデーションで抽象的に表現。4・5号車の間はウィキペディアに従い描いていません。',
+    ],
+  'Front geometry (Y511/Y507/Y502, body width 2.778 m via inset=0.086 m): metallic sky-blue FRP curved mask (x=9.48..9.95 m), glossy black 3-pane upper fascia, offset-left tall gangway door (2019+ large window), asymmetric navy + yellow curved waist band, 2 wipers, royal blue V-skirt.':
+    [
+      'measured',
+      '车头：天蓝色弧面、黑色上部、偏左的贯通门、藏青与黄色腰带、蓝色下裙，照 Y502、Y507、Y511 编成的照片算出。',
+      '前面：空色の曲面、黒い上部、左寄りの貫通扉、紺と黄色の帯、青いスカート。Y502・Y507・Y511編成の写真から算出。',
+    ],
+  'Lamp clusters: upper outer-corner rounded-pill headlamps (4x2 cool-white LED array, mat_v3_head with unlit smoked color); lower outer-corner slim horizontal multi-cell red tail slits (mat_v3_tail, ~5.8:1 W:H) recessed in lower blue FRP apron.':
+    [
+      'measured',
+      '灯具：上部外角的前照灯与下部细长的红色尾灯，照正面照片。',
+      '灯具：上部外側の前照灯と、下部の細長い赤い尾灯。正面写真による。',
+    ],
+  'Front LED signs: sign_type_front (96x32, blank unverified run-number cell + 48x32 royal-blue 各停/Local) at z=+0.44, y=3.19 m; sign_dest_front (96x32 元町・中華街) at z=-0.46, y=3.19 m.':
+    [
+      'assumed',
+      '前面显示器：车种与目的地照照片，运行编号没有查到，留空。',
+      '前面表示器：種別と行先は写真による。運行番号は未確認のため空欄です。',
+    ],
+  'Bogies (TS-1019A motor / TS-1020A trailer, 13.80 m centers, 2.10 m wheelbase, 0.86 m wheel diameter, 1.067 m gauge): yaw dampers omitted (preparation boss only). Underfloor boxes on lead cars scaled from Y504 side elevation; no underside photo found.':
+    [
+      'assumed',
+      '转向架按公开数值，没有画抗蛇行减振器；头车车底设备按侧面照片，没有找到车底照片。',
+      '台車は公表値による。ヨーダンパは描いていません。先頭車の床下機器は側面写真により、床下の写真は見つかっていません。',
+    ],
+  'Roof: single centered 5.04 m brushed-silver HVAC unit (y=3.58..4.02 m, side_y504.jpg); cobalt-blue ribbed roof; single-arm pantographs on cars 3 & 7 on blue plinths with knee outward toward nearest gangway end, white arrester, and twin junction boxes.':
+    [
+      'measured',
+      '车顶：居中一台空调、蓝色车顶，3、7 号车的单臂受电弓，照侧面照片。',
+      '屋根上：中央の冷房装置1台、青い屋根、3・7号車のシングルアーム式パンタグラフ。側面写真による。',
+    ],
+  'Driving cab desk reconstructed from observation video noted in fleet-east.md §4.sup (no still Commons cab photograph); exact panel dimensions estimated.':
+    [
+      'assumed',
+      '操纵台按视频重建，没有找到驾驶室照片，面板尺寸是推定。',
+      '運転台は動画をもとに再現。写真は見つからず、寸法は推定です。',
+    ],
+  'Commercial exclusions: circular M corporate logo omitted from front gangway door and side wall; Tokyu Railways / TOQ Vision marks and BayStars headmark excluded; 2024 mascot overlay on side destination LED omitted.':
+    [
+      'omitted',
+      '没有画公司标志、合作广告、球队头标和侧面显示器里的吉祥物。',
+      '社章、広告類、球団のヘッドマーク、側面表示器のマスコットは描いていません。',
+    ],
+  // hankyu-2300
+  'Front sweep-back plan curve, inward-sloping windscreen lower edge, enlarged top twin-pocket 2x4 LED headlight bezel, wider lower tapered marker/tail strips, continuous U-shaped pale-grey lower skirt, wide stainless step treads, car number and cream brow: scaled from front_2400.jpg and quarter_2303.jpg (~20 mm per reading).':
+    [
+      'measured',
+      '车头弧面、前窗斜下缘、灯具、连续的浅灰下裙、踏板、车号与奶白前额：照 2300、2400 号车的照片算出，误差约 20 毫米。',
+      '前面の曲面、窓の斜めの下辺、灯具、ひと続きの薄い灰色のスカート、踏み段、車番、アイボリーの額：写真から算出、誤差約20 mm。',
+    ],
+  'Deep glossy maroon #3e141f (clearcoat 1.0 / clearcoatRoughness 0.05), ivory cream #e8e0cc and PRiVACE gold pinstripe #b59c6b: sampled from sunlit photographs (no official colour code). PRiVACE interior uses pale ash-wood #b39e88, off-white #ebe7dd, olive-moss velour #3f4f22 and matte warm-walnut shells #6e5745.':
+    [
+      'assumed',
+      '栗色、奶白、金线与 PRiVACE 车内的颜色从照片取色，没有公开色号。',
+      'マルーン、アイボリー、金の線と PRiVACE 車内の色は写真から採色。公表された色番号はありません。',
+    ],
+  // hanshin-1000
+  'Door centres (-5.57, 0.00, +5.57 m) and heights (door 1.13..2.98 m, windows 1.93..2.92 m, header 3.04..3.485 m, roof 3.67 m, HVAC top 4.06 m): calibrated on RailFile 1211F/1261F line-scan elevations at 59.9841 px/m, yRail=333.0 px (+/- 4 mm door pitch, +/- 15 mm heights).':
+    [
+      'measured',
+      '车门中心、门窗高度、车顶与空调高度：在 1211、1261 编成的侧面图上量出，高度误差约 15 毫米。',
+      '扉の中心、扉と窓の高さ、屋根と冷房装置の高さ：1211・1261編成の側面図から測定。高さの誤差は約15 mm。',
+    ],
+  'Centre bay 2-pane windows (+/-2.785 m, w=2.70 m), non-cab end 2-pane windows (+/-7.835 m, w=1.67 m), cab-end narrow window (+7.25 m, w=0.44 m), crew door (+8.30 m, w=0.56 m), and cab collar seam (+7.68 m): measured from RailFile 1211F/1261F elevations.':
+    [
+      'measured',
+      '各扇车窗、乘务员门与车头接缝的位置：在 1211、1261 编成的侧面图上量出。',
+      '各窓、乗務員扉、前頭部の継ぎ目の位置：1211・1261編成の側面図から測定。',
+    ],
+  'Re Vermilion #c8332c sampled from re_1202f_orig.jpg (#d5453e) and re_1205.jpg (#be242d); Vivace Orange #de6e24 sampled from or_1608_front.jpg (#d68a3a), or_1212_front.jpg (#b4702a), or_1256_red_re.jpg (#b36626) and RailFile 1211F (#e38546). Switchable via art.ps1 -Livery orange and env HANSHIN_LIVERY=orange.':
+    [
+      'assumed',
+      '朱红与橙色从照片取色，没有公开色号；这里展示朱红。',
+      '朱色とオレンジは写真から採色。公表された色番号はなく、ここでは朱色を表示しています。',
+    ],
+  'Front profile, curved brow (3.73 m), black mask (|z|<=1.18 m), forehead twin LED pill headlight, lower 7-cell dual-function amber/red pill bars, bare-metallic gangway surround, 3 wipers, split skirt and stacked electrical coupler boxes: scaled from front/quarter photos (~20 mm uncertainty).':
+    [
+      'measured',
+      '车头轮廓、黑色面罩、灯具、贯通门边框、雨刷与下裙：照正面和斜前方照片算出，误差约 20 毫米。',
+      '前頭部の輪郭、黒いマスク、灯具、貫通路の枠、ワイパー、スカート：正面と斜め前の写真から算出。誤差約20 mm。',
+    ],
+  'Side LED panel (0.81 x 0.18 m at y=3.16 m, 144x32 square dots, 0.00% aspect error) placed rear bay (-2.785 m) on lead cars 1202/1252 and front bay (+2.785 m) on cars 1002/1102/1302/1052 per RailFile. Exact dot counts unconfirmed.':
+    [
+      'assumed',
+      '侧面显示器 0.81 × 0.18 米，位置照侧面图，点数没有确认。',
+      '側面表示器0.81×0.18 m。位置は側面図により、ドット数は未確認です。',
+    ],
+  'Raised pantograph contact height 5.10 m (single-arm on cars 2/3/5: 1002 & 1102 knees toward +X/1202, 1052 knee toward -X/1252); roof-top details have no overhead photo and follow oblique/side references.':
+    [
+      'assumed',
+      '受电弓接触高 5.10 米是推定；车顶细部没有俯拍照片，照斜拍和侧面照片。',
+      'パンタグラフの接触高さ5.10 mは推定。屋根上の細部は真上からの写真がなく、斜めと側面の写真によります。',
+    ],
+  'Underfloor boxes and SS171M/SS171T bogie details: representative layout; no close-up underside or bogie photograph obtained.':
+    [
+      'assumed',
+      '车底设备箱与转向架细部是有代表性的布置，没有近照。',
+      '床下機器箱と台車の細部は代表的な配置です。近接写真はありません。',
+    ],
+  'Interior ceiling/lamps, unlit 1-line door LED box, rear cab partition layout, and non-cab exterior end wall: representative commuter finishes matching available saloon/cab photos.':
+    [
+      'assumed',
+      '天花板、灯、门上显示、驾驶室隔墙与车端外墙：按同类通勤车做成，与现有照片相符。',
+      '天井、灯具、扉上の表示、乗務員室の仕切り、連結面の外壁：一般的な通勤車の仕様で、手元の写真とは一致します。',
+    ],
+  'Commercial exclusions: no Hanshin corporate emblem, no HANSHIN wordmark, no Kobe-Nara heart/ribbon badge, no Tigers plaques, no SDGs wrap.':
+    [
+      'omitted',
+      '没有画公司标志、公司名字标、球队牌和各种贴膜广告。',
+      '社章、社名ロゴ、球団のプレート、ラッピング広告は描いていません。',
+    ],
+  // jr-east-e353
+  'Alpin White (#e4e7eb) and Azusa Violet (#443cb0, derived from 10-photo sampling median #5d6bba / 6-photo Commons median #665dc4); narrow metallic-grey nose mask (#5e6670) read from front_s107.jpg; no official Munsell/sRGB paint code published.':
+    [
+      'assumed',
+      '白色与紫色从十张照片取色，车头灰色照 S107 编成的正面照片；没有公开的涂料色号。',
+      '白と紫は10枚の写真から採色。前面の灰色はS107編成の正面写真による。塗料の色番号は公表されていません。',
+    ],
+  // osaka-metro-400
+  'Door opening width 1.30 m (161 px / 124.34 px/m = 1.295 m) and full-height colour band width 1.43 m (177-180 px): measured on official PDF al_20_02.pdf p.18 406-01 orthographic elevation.':
+    [
+      'measured',
+      '门宽 1.30 米、色带宽 1.43 米：在官方文件的 406-01 侧面图上量出。',
+      '扉幅1.30 m、色帯の幅1.43 m：公式資料の406-01の側面図から測定。',
+    ],
+  'Door centres (lead [-6.715, -2.305, +2.105, +6.515], mid +-6.615 and +-2.205, uniform 4.41 m pitch) and side window openings (1.40 x 0.76 m, y=2.12-2.88 m): measured on al_20_02.pdf p.18 (tolerance +-0.02 m).':
+    [
+      'measured',
+      '车门中心（间距 4.41 米）与侧窗：在官方文件的侧面图上量出，误差约 0.02 米。',
+      '扉の中心（間隔4.41 m）と側窓：公式資料の側面図から測定。誤差約0.02 m。',
+    ],
+  'Bogie centres (lead [-6.23, +6.13], spacing 12.36 m; mid +-6.15 m, spacing 12.30 m), wheelbase 2.10 m (measured 1.99-2.05 m) and wheel diameter 0.86 m (measured ~0.85 m): no published value found; scaled from al_20_02.pdf p.18.':
+    [
+      'measured',
+      '转向架中心距、轴距与车轮直径：没有找到公开数值，在官方文件的侧面图上量出。',
+      '台車中心間距離、軸距、車輪径：公表値は見つからず、公式資料の側面図から測定。',
+    ],
+  'Third-rail insulated collector beam and TOSHIBA shoe box dimensions: scaled visually from naniwa-subway bogie_shoe.jpg and front_406-18f.jpg (+-0.03 m).':
+    [
+      'measured',
+      '第三轨集电靴的尺寸：按照片目测，误差约 0.03 米。',
+      '第三軌条用の集電靴の寸法：写真から目測。誤差約0.03 m。',
+    ],
+  'Octagonal front chamfer proportions, 4-corner diamond headlamp pods (7 white LEDs outer + 4 red tail optics inner), split windscreen and glowing emerald green rim: scaled from front_406-18f.jpg and al_20_02.pdf p.17.':
+    [
+      'measured',
+      '八角形车头、四角灯组、分开的前窗与绿色发光边框：照正面照片和官方文件算出。',
+      '八角形の前面、四隅の灯具、分割された前面窓、緑に光る枠：正面写真と公式資料から算出。',
+    ],
+  'Side LED bezel 0.84 x 0.20 m enclosing 0.80 x 0.16 m (160x32 square-dot matrix, 0.0% error) and front LED 0.48 x 0.16 m (96x32): FFT dot pitch 9.33 x 9.32 px on led_side_402-07.jpg.':
+    [
+      'measured',
+      '侧面显示器 160 × 32 点、前面 96 × 32 点：按照片上的点距算出。',
+      '側面表示器160×32ドット、前面96×32ドット：写真のドット間隔から算出。',
+    ],
+  'Paint sRGB values (silver_body #b8bdc4, door_green #009358, door_blue #1a46b8, door_grey #6e7378): no official Munsell/sRGB published; sampled from side_406-04.jpg and al_20_02.pdf img_89_81kb.jpg.':
+    [
+      'assumed',
+      '银色车身与绿、蓝、灰门色从照片取色，没有公开色号。',
+      '銀色の車体と緑・青・灰色の扉の色は写真から採色。公表された色番号はありません。',
+    ],
+  'Car 4 (408) fixed 1+1 seat dimensions, spacing and louvered pedestal boxes: scaled visually from inside_cross_408-07.jpg and official layout diagram al_20_02.pdf p.25 (L side faces -X, R side faces +X).':
+    [
+      'measured',
+      '4 号车单人座席的尺寸与间距：照同型车照片和官方布置图目测。',
+      '4号車の1人掛け座席の寸法と間隔：同形車の写真と公式の配置図から目測。',
     ],
 };
 

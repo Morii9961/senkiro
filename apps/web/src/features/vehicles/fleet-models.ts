@@ -164,6 +164,36 @@ const keihanPremium: CarInside = {
   saloon: [saloon([-6.5, 2.45, 0], [4, 2, 0], 22, [-7.5, 5], 3.38)],
 };
 
+const n700sSaloon = (walkX: InteriorSpot['walkX']): CarInside => ({
+  saloon: [saloon([-8.1, 2.56, 0], [7.53, 2.33, 0], 22, walkX, 3.38)],
+});
+const n700sLead: CarInside = {
+  saloon: [saloon([-8.1, 2.56, 0], [2, 2.33, 0], 22, [-9, 1.5], 3.38)],
+  cab: cab([6.74, 3.0, 0.08], [7.64, 2.68, 0], 22, 3.52),
+};
+const n700sMid = n700sSaloon([-9, 9]);
+const y500Lead: CarInside = {
+  saloon: [saloon([6.1, 2.35, 0], [-4.5, 2.22, 0], 21, [-9.1, 7], 3.27)],
+  cab: cab([8.58, 2.5, -0.36], [9.52, 2.04, -0.48], 18, 3.27),
+};
+const y500Mid: CarInside = {
+  saloon: [saloon([6.1, 2.35, 0], [-4.5, 2.22, 0], 21, [-9.1, 9.1], 3.27)],
+};
+const hanshinLead: CarInside = {
+  saloon: [saloon([6, 2.58, 0.05], [-4.5, 2.02, 0], 20, [-8.7, 6.6], 3.26)],
+  cab: cab([7.55, 2.6, -0.45], [8.92, 2.06, -0.4], 17, 2.84),
+};
+const hanshinMid: CarInside = {
+  saloon: [saloon([6, 2.58, 0.05], [-4.5, 2.02, 0], 20, [-8.7, 8.7], 3.26)],
+};
+const om400Lead: CarInside = {
+  saloon: [saloon([3.8, 2.35, 0], [-7.5, 1.9, 0], 20, [-8.3, 6.6], 3.32)],
+  cab: cab([7.88, 2.38, -0.05], [8.62, 2.18, 0.14], 16, 3.43),
+};
+const om400Mid: CarInside = {
+  saloon: [saloon([3.8, 2.35, 0], [-7.5, 1.9, 0], 20, [-8.3, 8.3], 3.32)],
+};
+
 const SHARED_LETTERING = say(
   '同型的车厢共用一个车模，车身上写的是被借用那一节的车号。',
   '同じ形の車両は一つのモデルを共用するため、車体の番号は元の車両のものです。',
@@ -603,6 +633,142 @@ export const FLEET_TRAINS: Readonly<Record<string, FleetTrain>> = {
       ),
       SHARED_LETTERING,
     ],
+  },
+  'sk:vehicle:jp:shinkansen-n700s': {
+    pack: 'jr-central-n700s',
+    set: say('J27 编成，16 辆', 'J27編成、16両', 'Set J27 of 16 cars'),
+    gaugeM: 1.435,
+    ends: [say('博多', '博多', 'Hakata'), say('东京', '東京', 'Tokyo')],
+    cars: [
+      { no: 1, number: '743-27', model: 'lead-1' },
+      { no: 2, number: '747-27', model: 'ordinary-2' },
+      { no: 3, number: '746-527', model: 'ordinary-3' },
+      { no: 4, number: '745-27', model: 'ordinary-4' },
+      { no: 5, number: '745-327', model: 'pantograph-5' },
+      { no: 6, number: '746-27', model: 'ordinary-6' },
+      { no: 7, number: '747-427', model: 'ordinary-7' },
+      { no: 8, number: '735-27', model: 'green-8' },
+      { no: 9, number: '736-27', model: 'green-9' },
+      { no: 10, number: '737-27', model: 'green-10' },
+      { no: 11, number: '746-727', model: 'accessible-11' },
+      { no: 12, number: '745-627', model: 'pantograph-12' },
+      { no: 13, number: '745-527', model: 'ordinary-13' },
+      { no: 14, number: '746-227', model: 'ordinary-14' },
+      { no: 15, number: '747-527', model: 'ordinary-15' },
+      { no: 16, number: '744-27', model: 'lead-16' },
+    ],
+    inside: {
+      'lead-1': n700sLead,
+      'ordinary-2': n700sMid,
+      'ordinary-3': n700sMid,
+      'ordinary-4': n700sMid,
+      'pantograph-5': n700sMid,
+      'ordinary-6': n700sMid,
+      'ordinary-7': n700sMid,
+      'green-8': n700sMid,
+      'green-9': n700sMid,
+      'green-10': n700sMid,
+      'accessible-11': n700sMid,
+      'pantograph-12': n700sMid,
+      'ordinary-13': n700sMid,
+      'ordinary-14': n700sMid,
+      'ordinary-15': n700sMid,
+      'lead-16': n700sLead,
+    },
+    seatFormationId: 'n700s-16car',
+    notes: [],
+  },
+  'sk:vehicle:jp:yokohama-y500': {
+    pack: 'yokohama-y500',
+    set: say('Y512 编成，8 辆', 'Y512編成8両', 'Set Y512 of 8 cars'),
+    gaugeM: 1.067,
+    ends: [
+      say('涩谷', '渋谷', 'Shibuya'),
+      say('元町·中华街', '元町・中華街', 'Motomachi-Chukagai'),
+    ],
+    cars: [
+      { no: 1, number: 'クハY512', model: 'lead' },
+      { no: 2, number: 'デハY542', model: 'mid-siv-wc' },
+      { no: 3, number: 'デハY552', model: 'mid-panto' },
+      { no: 4, number: 'サハY562', model: 'mid-cp' },
+      { no: 5, number: 'サハY572', model: 'mid-cp' },
+      { no: 6, number: 'デハY582', model: 'mid-siv' },
+      { no: 7, number: 'デハY592', model: 'mid-panto-wc' },
+      { no: 8, number: 'クハY502', model: 'lead-rear' },
+    ],
+    inside: {
+      lead: y500Lead,
+      'lead-rear': y500Lead,
+      'mid-siv-wc': y500Mid,
+      'mid-panto': y500Mid,
+      'mid-cp': y500Mid,
+      'mid-siv': y500Mid,
+      'mid-panto-wc': y500Mid,
+    },
+    seatFormationId: 'y500-8car',
+    notes: [SHARED_LETTERING],
+  },
+  'sk:vehicle:jp:hanshin-1000': {
+    pack: 'hanshin-1000',
+    set: say(
+      '1202 编成，基本编成 6 辆，朱红色涂装',
+      '1202編成、基本編成6両、朱色の塗装',
+      'Set 1202, 6-car basic set in the vermilion livery',
+    ),
+    gaugeM: 1.435,
+    ends: [
+      say('大阪梅田、近铁奈良', '大阪梅田・近鉄奈良', 'Osaka-umeda, Kintetsu-Nara'),
+      say('神户三宫', '神戸三宮', 'Kobe-sannomiya'),
+    ],
+    cars: [
+      { no: 1, number: '1202', model: 'lead' },
+      { no: 2, number: '1002', model: 'mid-panto-m1' },
+      { no: 3, number: '1102', model: 'mid-panto-m2' },
+      { no: 4, number: '1302', model: 'mid' },
+      { no: 5, number: '1052', model: 'mid-panto-m3' },
+      { no: 6, number: '1252', model: 'lead-rear' },
+    ],
+    inside: {
+      lead: hanshinLead,
+      'lead-rear': hanshinLead,
+      mid: hanshinMid,
+      'mid-panto-m1': hanshinMid,
+      'mid-panto-m2': hanshinMid,
+      'mid-panto-m3': hanshinMid,
+    },
+    seatFormationId: 'hanshin-1000-6car',
+    notes: [
+      say(
+        '原来的橙色涂装没有单独的车模。',
+        '登場時のオレンジ色の塗装のモデルはありません。',
+        'There is no model in the original orange livery.',
+      ),
+    ],
+  },
+  'sk:vehicle:jp:osaka-metro-400': {
+    pack: 'osaka-metro-400',
+    set: say('01 编成，中央线 6 辆', '01編成、中央線6両', 'Set 01, Chuo Line, 6 cars'),
+    gaugeM: 1.435,
+    ends: [
+      say('长田、学研奈良登美丘', '長田・学研奈良登美ヶ丘', 'Nagata, Gakken Nara-Tomigaoka'),
+      say('宇宙广场、梦洲', 'コスモスクエア・夢洲', 'Cosmosquare, Yumeshima'),
+    ],
+    cars: [
+      { no: 1, number: '409-01', model: 'lead', otherType: true },
+      { no: 2, number: '402-01', model: 'mid' },
+      { no: 3, number: '403-01', model: 'mid-shoe', otherType: true },
+      { no: 4, number: '408-01', model: 'cross' },
+      { no: 5, number: '401-01', model: 'mid-shoe' },
+      { no: 6, number: '406-01', model: 'lead' },
+    ],
+    inside: {
+      lead: om400Lead,
+      mid: om400Mid,
+      'mid-shoe': om400Mid,
+      cross: { saloon: [saloon([4.4, 2.4, 0], [-5, 1.95, 0], 20, [-8.3, 8.3], 3.32)] },
+    },
+    seatFormationId: 'om400-6car',
+    notes: [SHARED_LETTERING],
   },
 };
 
