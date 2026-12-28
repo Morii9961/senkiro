@@ -219,3 +219,77 @@
 ## 9. 在来线指定席特急券（补充）
 
 本节不在本次任务清单里，顺手记一张与新干线版面的区别：[IC 2023/11/27](https://ironclaw.hatenablog.com/entry/2023/11/27/164800)（[图](https://cdn-ak.f.st-hatena.com/images/fotolife/i/ironclaw/20231128/20231128221907.jpg)），2023，空港第2ビル→新宿 成田エクスプレス，清楚，85。标题只写「特　急　券」带下划线；发站名两行写（上「空港第2ビル」，下小一号的「（成田第2第3）」）；其余同 §5。
+
+## 10. 私铁第一批
+
+这一节的纸张各社不同，都不是 JR 的マルス纸。纪念票只能借字段顺序和配色，不能描公司名标志和底纹图样。
+
+### 10.1 近铁（含ひのとり）
+
+| 来源 | 年份 | 券种与区间 | 清晰 | 尺寸 |
+| --- | --- | --- | --- | --- |
+| [紙切れ旅行記](https://himatsubushi2.hatenablog.com/entry/2022/05/03/003000)（[图](https://cdn-ak.f.st-hatena.com/images/fotolife/H/Himatsubushi2/20220416/20220416031833.jpg)），博主，许可未知 | 2021 | ひのとり，特急券・特別車両券，大阪難波→近鉄名古屋 | 清楚 | 约 85（按长宽比） |
+| [のんびり乗り鉄紀行](https://nonnki.hateblo.jp/entry/20240428/1714298322)（[图](https://cdn-ak.f.st-hatena.com/images/fotolife/N/Nonnki/20240428/20240428185513.jpg)），博主，许可未知 | 2024 | 同上 | 清楚 | 约 85 |
+| [fuk-traveler](https://www.fuk-traveler.com/train-ride/kintetsu-hinotori-premium-220512/)（[图](https://www.fuk-traveler.com/wp-content/uploads/2022/06/KINTETSU-LIMITED-EXPRESS-HINOTORI-TICKET-20220512.jpg)），博主，许可未知 | 2022 | ひのとり，近鉄名古屋→大阪難波 | 清楚 | 约 85 |
+| [Commons：Limited express ticket of Kintetsu 20141123A.JPG](https://commons.wikimedia.org/wiki/File:Limited_express_ticket_of_Kintetsu_20141123A.JPG)，Oka21000，CC BY-SA 4.0 | 2014 | 两张：乗車券・特急券・特別車両券、特急券・特別車両券（DX） | 清楚（有 Sample 水印） | 约 85 |
+| [Commons：KINTETSU limited express ticket.jpg](https://commons.wikimedia.org/wiki/File:KINTETSU_limited_express_ticket.jpg)，Oka21000，CC BY-SA 3.0 | 昭和 54 年（1979） | 旧式预印特別急行券 | 清楚 | 长条形打孔纸，不按现行版做 |
+
+现行版面（2021–2024 三张一致）从上到下：
+
+| 顺序 | 内容 | 位置与字号 |
+| --- | --- | --- |
+| 1 | 左上「近畿日本鉄道」（小）；上方居中券种名「特急券・特別車両券」（可加「乗車券・」） | y 7% |
+| 2 | 发站 ➡ 到站，站名下有罗马字；箭头很粗 | y 18%–25%，大 |
+| 3 | 到站下面括号写到达时刻「（hh:mm着）」 | y 30% |
+| 4 | 日期与发车时刻并排，是全卡最大的字；右侧「○○ゆき」 | y 42% |
+| 5 | 三组「n列車／TRAIN、n号車／CAR、nX番／SEAT」，中文大、英文小写在下 | y 55%–65% |
+| 6 | 右侧图标框：ひのとり鸟形、「プレミアム」框（普通席版只有鸟形）；旧版另有禁烟标记、DX 框 | y 55%–62% |
+| 7 | 下方左「〔特急…円・特車…円〕」，右「合计 n n n n 円」 | y 85% |
+| 8 | 发行日时分、车站、框内窗口号；「C制」框在左下偏中；右下编号 `nnnn-nnnn-n` | y 90%–95% |
+
+纸色与底纹：近白纸，细密圆形底纹和大号浅色「KINTETSU」字样；中段有一条宽色带。色带橙色和浅绿两种都见过，**按什么区分未核实**。
+
+### 10.2 南海
+
+已登记的 C09（2026，乗車券・割引特別急行券）和 C10（1977，座席指定券）见 [real-tickets.md](../round-2/real-tickets.md)。新增一张：
+
+| 来源 | 年份 | 券种与区间 | 清晰 | 尺寸 |
+| --- | --- | --- | --- | --- |
+| [IC 2022/07/23](https://ironclaw.hatenablog.com/entry/2022/07/23/172100)（[图](https://cdn-ak.f.st-hatena.com/images/fotolife/i/ironclaw/20220725/20220725002635.jpg)），ironclaw，许可未知 | 2022 | 乗車券・特別急行券，貝塚→難波（特急区间从岸和田起） | 清楚 | 约 85 |
+
+顺序：左上「南海電鉄」，居中「乗車券・特別急行券 Ticket」，右上编号 → 发站 ⇒ 到站（罗马字在下）→ 左侧「Date」和月日，右侧「Car No. Seat」→ 车名与号数（下面一行英文「Ltd.Exp.…」），号车和座位、旁边「スーパー禁煙」两行小字 → 特急区间的站名一行（比乘车区间小）→ 〔发时刻〕〔到时刻〕→ 左侧两行使用说明与英文说明，右侧 `¥合计`，下行括号里「乗¥…・特¥…・S¥…」分项 → 发行日、时刻、车站与窗口号。
+
+纸色与底纹：白纸，粉红色重复图案（车头形小图标）。图案不照画。
+
+### 10.3 小田急
+
+已有 Morii 的 2026 年特急券照片（`ticket-refs/README.md`）。补一张对照：
+
+| 来源 | 年份 | 券种与区间 | 清晰 | 尺寸 |
+| --- | --- | --- | --- | --- |
+| [Commons：Private railway Limited express tickets.jpg](https://commons.wikimedia.org/wiki/File:Private_railway_Limited_express_tickets.jpg)，Sui-setz，Public domain | 2007 | 特別急行券，小田原→新宿（右上一张） | 清楚 | 约 85 |
+
+和 Morii 照片同一套顺序：左上公司名、右上长编号 → 「Ltd. Express Ticket」在「特別急行券」上面 → 站名上方罗马字，中间实心三角 `▶` → 「Date 年.月.日 Dep. hh:mm 発（Arr hh:mm 着）」一行 → 车名号数（括号里车型代号），「Car n 号車」「Seat nX 番」→ 左下「特急料金 n円」、右下发行日、车站窗口号、`IC` 黑框。纸色：粉红细纹底。
+
+### 10.4 名铁（ミューチケット）
+
+| 来源 | 年份 | 内容 | 清晰 | 尺寸 |
+| --- | --- | --- | --- | --- |
+| [Commons：Mu-tickets.jpg](https://commons.wikimedia.org/wiki/File:Mu-tickets.jpg)，Sui-setz，Public domain | 2008 | 两张单程ミューチケット（知立→名鉄岐阜、中部国際空港→岩倉），另一张回数券 | 清楚 | 约 85 |
+
+单程票顺序：左上小字「（名古屋鉄道）」，右上编号 → 居中「μ ミューチケット」（μ 是标志，不照画，用文字）→ 发站 ➡ 到站，大字 → 左侧大号「hh:mm 発」，右侧「○○ ゆき」→ 日期、`n号車`、`nX 番`，座位字号最大 → 左侧可有车次「nnn号」→ 右下金额，底部车站名与编号。
+
+纸色：白纸，黄色重复图案。图案不照画。
+
+2008 年以后是否改版、现行机器发出的纸票长什么样：**未核实**，只找到这一份照片（两张票）。
+
+### 10.5 京阪（PREMIUM CAR 券）
+
+| 来源 | 年份 | 内容 | 清晰 | 尺寸 |
+| --- | --- | --- | --- | --- |
+| [fuk-traveler](https://www.fuk-traveler.com/train-ride/keihan-premiumcar/)（[图](https://www.fuk-traveler.com/wp-content/uploads/2022/08/PREMIUM-CAR-TICKET-20220624.jpg)），博主，许可未知 | 2022 | 出町柳→京橋，500 円，券卖机纸券 | 清楚 | 竖长条，见下 |
+| [yanadalim](https://yanadalim.com/premiumcar2/)（[图](https://yanadalim.com/wp-content/uploads/2017/10/2017-10-20-15.jpg)），博主，许可未知 | 2017 | 三条→天満橋，窗口发售，带二维码 | 清楚 | 同上 |
+
+- 官方式样和尺寸已登记为 TKT-KHN-RES（站端 8.0×11.0 cm，车内端 5.8×8.3 cm）。上面两张是实物照片。
+- 顺序：左上「京阪電車」、右上编号 → 居中「プレミアムカー券」→ `发站 → 到站`，下面罗马字 → 两列 `[hh:mm発]` `[hh:mm着]` → 日期（左）、`-n号車 CAR`、`nnX SEAT` → 「特急nnnn号」→ 「・自動改札機はご利用になれません」→ 右下金额 → `年.月.日発行 時刻`；窗口券另印车站窗口号和经办人姓名，右下有二维码。
+- 纸色：白色热敏纸，浅色细小图案。二维码和图案都不画；经办人姓名不印。
