@@ -27,7 +27,7 @@ export const SAMPLE_MESSAGES: Readonly<Record<Locale, SampleMessages>> = {
     nav: '版式样票',
     heading: '按实物重画的版式',
     notice:
-      '字的大小、位置和行距按实物车票量过。日期、列车、席位、票号都是虚构的，地纹是 SENKIRO 自己画的，不能乘车。',
+      '字的大小、位置和行距按实物车票量过。日期、列车、席位、票号都是虚构的，票价只是示例，不是实际票价，地纹是 SENKIRO 自己画的，不能乘车。',
     choose: '选择票种',
     names: {
       'jr-long-distance': 'JR 长距离乘车券',
@@ -94,7 +94,7 @@ export const SAMPLE_MESSAGES: Readonly<Record<Locale, SampleMessages>> = {
     nav: '様式見本',
     heading: '実物から描き起こした様式',
     notice:
-      '文字の大きさ、位置、行間は実物の乗車券から測りました。日付、列車、座席、券番はすべて架空で、地紋は SENKIRO が描いたものです。乗車には使えません。',
+      '文字の大きさ、位置、行間は実物の乗車券から測りました。日付、列車、座席、券番はすべて架空、金額は見本で実際の運賃・料金ではありません。地紋は SENKIRO が描いたものです。乗車には使えません。',
     choose: '券種を選ぶ',
     names: {
       'jr-long-distance': 'JR 長距離乗車券',
@@ -161,7 +161,7 @@ export const SAMPLE_MESSAGES: Readonly<Record<Locale, SampleMessages>> = {
     nav: 'Layout samples',
     heading: 'Layouts redrawn from real tickets',
     notice:
-      'Type size, positions and line spacing were measured on real tickets. Dates, trains, seats and numbers are invented, and the background pattern is SENKIRO’s own. Not valid for travel.',
+      'Type size, positions and line spacing were measured on real tickets. Dates, trains, seats and numbers are invented, prices are examples and not actual fares, and the background pattern is SENKIRO’s own. Not valid for travel.',
     choose: 'Choose a ticket',
     names: {
       'jr-long-distance': 'JR long-distance fare ticket',

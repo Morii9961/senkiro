@@ -44,6 +44,16 @@ describe('P4-S12-B · layout samples in the Ticket Museum', () => {
     }
   });
 
+  it.each([
+    ['zh-CN', '不是实际票价'],
+    ['ja', '実際の運賃・料金ではありません'],
+    ['en', 'not actual fares'],
+  ] as const)('says beside the ticket that its price is an example (%s)', async (lang, words) => {
+    render(<FaceSamples lang={lang} onFile={() => undefined} onError={() => undefined} />);
+    expect(screen.getByText(SAMPLE_MESSAGES[lang].notice).textContent).toContain(words);
+    await shownTicket('jr-long-distance');
+  });
+
   it('says 未记录 for a fact the specimen does not record, and explains coded values', async () => {
     const { container } = render(
       <FaceSamples lang="zh-CN" onFile={() => undefined} onError={() => undefined} />,
