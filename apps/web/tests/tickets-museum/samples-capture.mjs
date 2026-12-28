@@ -144,7 +144,9 @@ try {
   }
   await context.close();
   assert.deepEqual(problems, []);
-  process.stdout.write(`layout samples: ${IDS.length} tickets: ${IDS.length * 4} screens, ${IDS.length * 2} exports, ${IDS.length} prints → ${out}\n`);
+  process.stdout.write(
+    `layout samples: ${IDS.length} tickets: ${IDS.length * 4} screens, ${IDS.length * 2} exports, ${IDS.length} prints → ${out}\n`,
+  );
 } finally {
   await browser.close();
   await server.close();
