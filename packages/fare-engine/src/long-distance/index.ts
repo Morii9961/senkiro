@@ -1,4 +1,4 @@
-export { quoteLongDistanceFare, quoteTicketsForRoute } from './base-fare.ts';
+export { quoteLongDistanceFare, quoteTicketsForRoute, studentFareYen } from './base-fare.ts';
 export type { LongDistanceFareInput } from './billing.ts';
 export {
   amountOn,
@@ -14,6 +14,24 @@ export {
   quoteThroughConnection,
   type ThroughConnectionInput,
 } from './connections.ts';
+export {
+  type ChargeDates,
+  type ChargeQuote,
+  type ChargeSeason,
+  type ConventionalChargeInput,
+  type ConventionalTariff,
+  chargeSeasonOn,
+  conventionalExpressCharge,
+  type ExpressSeat,
+  type GreenCarChargeInput,
+  greenCarCharge,
+  localGreenCarCharge,
+  type PremiumSeat,
+  reservedSeatCharge,
+  type SeasonCalendar,
+  type ShinkansenChargeInput,
+  shinkansenExpressCharge,
+} from './express-charges.ts';
 export {
   type BillingLeg,
   JR_OPERATORS,

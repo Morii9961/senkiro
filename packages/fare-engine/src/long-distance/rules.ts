@@ -3,13 +3,20 @@ import type { FareExplanationStep, SourceRecord } from '@senkiro/contracts';
 /** The rule texts read for this module. JR companies publish the same 旅客営業規則. */
 const RETRIEVED_AT = '2026-12-22';
 
-function source(slug: string, publisher: string, title: string, url: string, date: string | null) {
+function source(
+  slug: string,
+  publisher: string,
+  title: string,
+  url: string,
+  date: string | null,
+  retrievedAt: string = RETRIEVED_AT,
+) {
   return {
     id: `sk:source:jp:${slug}`,
     title,
     publisher,
     url,
-    retrievedAt: RETRIEVED_AT,
+    retrievedAt,
     sourceDate: date,
     license: 'Official publication. Factual rates and rule references only.',
     licenseUrl: null,
@@ -44,6 +51,7 @@ export const LONG_DISTANCE_SOURCES = {
     '旅客営業規則 第2編第2章 乗車券類の発売',
     `${JR_WEST_RULES}/2026/covenant2-02.pdf`,
     '2026-10-01',
+    '2026-12-28',
   ),
   validity: source(
     'jr-west-passenger-rules-2-4',
@@ -58,6 +66,7 @@ export const LONG_DISTANCE_SOURCES = {
     '旅客営業規則 別表',
     `${JR_WEST_RULES}/2026/covenant_other.pdf`,
     '2026-10-01',
+    '2026-12-28',
   ),
   ticketGuide: source(
     'jr-west-ticket-rules-ebook',
@@ -79,6 +88,21 @@ export const LONG_DISTANCE_SOURCES = {
     '東海道・山陽新幹線 特急料金・グリーン料金の改定',
     'https://jr-central.co.jp/news/release/_pdf/000046069.pdf',
     '2026-10-16',
+  ),
+  chargeTables: source(
+    'jr-central-passenger-rules-table-2',
+    'JR東海',
+    '旅客営業規則 別表第2号（新幹線特急料金）',
+    'https://railway.jr-central.co.jp/ticket-rule/cjr-regulation/_pdf/000045002.pdf',
+    null,
+    '2026-12-28',
+  ),
+  seasonCalendar: source(
+    'jr-west-passenger-rules-tables',
+    'JR西日本',
+    '旅客営業規則 別表（別表第1号の3–第1号の5）',
+    `${JR_WEST_RULES}/2026/covenant_other.pdf`,
+    '2026-10-01',
   ),
   connectionRules: source(
     'jr-central-connection-rules',
@@ -301,6 +325,51 @@ export const LONG_DISTANCE_RULES = {
     source: 'chargeRevision2027',
     articleRef: 'グリーン料金の改定',
     summary: 'Applies to travel from 2027-12-15.',
+  },
+  shinkansenExpress: {
+    source: 'chargeTables',
+    articleRef: '旅客営業規則 第125条第1項第1号イ・別表第2号',
+    summary:
+      'Reserved Shinkansen seat by the station table; 530 yen less without a reserved seat or together with a Green or GranClass seat.',
+  },
+  shinkansenShortExpress: {
+    source: 'fares',
+    articleRef: '旅客営業規則 第57条第1項第1号ニ・第125条第1項第1号イ(ニ)',
+    summary:
+      'Between neighbouring stations and in the listed sections an unreserved seat has a low fixed amount (特定特急券).',
+  },
+  shinkansenAcrossLines: {
+    source: 'fares',
+    articleRef: '旅客営業規則 第125条第1項第1号イ(イ)ｆ・ｉ',
+    summary:
+      'Across Hakata or Shin-Aomori the amounts of both parts are added, less a fixed reduction.',
+  },
+  conventionalExpress: {
+    source: 'fares',
+    articleRef: '旅客営業規則 第57条の3第2項・第125条第1項第1号ロ',
+    summary:
+      'Limited express on conventional lines by operating km, with lower amounts on the listed lines and trains.',
+  },
+  seasonCharge: {
+    source: 'sales',
+    articleRef: '旅客営業規則 第57条の3第1項',
+    summary:
+      'A reserved seat costs 200 yen less in 閑散期, 200 more in 繁忙期 and 400 more in 最繁忙期, by the day of travel.',
+  },
+  greenCar: {
+    source: 'fares',
+    articleRef: '旅客営業規則 第130条第1号',
+    summary: 'Green Car and GranClass charge on express trains, by operating km.',
+  },
+  localGreenCar: {
+    source: 'fares',
+    articleRef: '旅客営業規則 第130条第2号',
+    summary: 'Green Car charge on local trains, by operating km.',
+  },
+  reservedSeat: {
+    source: 'fares',
+    articleRef: '旅客営業規則 第139条の2',
+    summary: 'Reserved seat on a local train.',
   },
   splitBasis: {
     source: 'validity',
