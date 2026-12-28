@@ -7,6 +7,7 @@ import { fireEvent, render, screen, waitFor, within } from '@testing-library/rea
 import { describe, expect, it } from 'vitest';
 import {
   inspectRenderedSvgSafety,
+  MUSEUM_MARK,
   type MuseumFaceContext,
   type TicketExportRecord,
   TicketMuseum,
@@ -65,7 +66,7 @@ describe('P3.5-W4-S6 · operator face styles in the Ticket Museum', () => {
     expect(notes.textContent).toContain('自动匹配：阪急样式');
     expect(notes.textContent).toContain('C07');
     expect(notes.textContent).toContain('A 型 3.0 × 5.75 cm');
-    expect(part.querySelector('svg')?.textContent).toContain(COMMEMORATIVE_WATERMARK);
+    expect(part.querySelector('svg')?.textContent).toContain(MUSEUM_MARK);
   });
 
   it('uses the connection-ticket style for JR + one private railway and prints the first operator as issuer', async () => {
@@ -229,7 +230,7 @@ describe('P3.5-W4-S6 · operator face styles in the Ticket Museum', () => {
     fireEvent.click(screen.getByRole('button', { name: '下载矢量 SVG' }));
     await waitFor(() => expect(exports).toHaveLength(1));
     expect(exports[0]?.filename).toBe('ticket-private-fare-hanshin.svg');
-    expect(exports[0]?.height).toBe(503);
+    expect(exports[0]?.height).toBe(449);
     const svgText = (await exports[0]?.blob.text()) ?? '';
     expect(svgText).toContain('data-face-style="hanshin"');
     expect(inspectRenderedSvgSafety(svgText).ok).toBe(true);

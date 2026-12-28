@@ -1,5 +1,4 @@
 import {
-  COMMEMORATIVE_WATERMARK,
   ContractViolationError,
   type JourneyTicketCandidate,
   type MuseumFareProductKind,
@@ -17,6 +16,7 @@ import {
   faceCanvasOf,
   inspectRenderedSvgSafety,
   japaneseEraDate,
+  MUSEUM_MARK,
   matchFaceStyle,
   referenceStyleFor,
   renderTicketFaceSvg,
@@ -121,12 +121,9 @@ describe('P3.5-W4-S6 operator face styles · rendering', () => {
         expect(artifact.svg, label).toContain(`data-face-kind="${kind}"`);
         const safety = inspectRenderedSvgSafety(artifact.svg);
         expect(safety.ok, label).toBe(true);
-        expect(safety.hasExactWatermark, label).toBe(true);
-        // Watermark appears twice: the ghost diagonal and the solid band.
-        expect(
-          artifact.svg.split(COMMEMORATIVE_WATERMARK).length - 1,
-          label,
-        ).toBeGreaterThanOrEqual(2);
+        expect(safety.hasMuseumMark, label).toBe(true);
+        expect(artifact.svg, label).toContain(`>${MUSEUM_MARK}</text>`);
+        expect(artifact.svg, label).not.toMatch(/SAMPLE|乗車不可/);
         for (const pattern of FORBIDDEN_MARKUP) {
           expect(pattern.test(artifact.svg), `${label} ${pattern}`).toBe(false);
         }
@@ -144,9 +141,8 @@ describe('P3.5-W4-S6 operator face styles · rendering', () => {
     const mars = styledFaceCanvas('jr-ltd-exp-reserved');
     expect(a.sizeBasis).toBe('edmondson');
     expect(mars.sizeBasis).toBe('mars');
-    expect(a.bodyHeight / a.width).toBeCloseTo(3 / 5.75, 2);
-    expect(mars.bodyHeight / mars.width).toBeCloseTo(5.75 / 8.5, 2);
-    expect(a.height - a.bodyHeight).toBe(54);
+    expect(a.height / a.width).toBeCloseTo(3 / 5.75, 2);
+    expect(mars.height / mars.width).toBeCloseTo(5.75 / 8.5, 2);
     expect(faceCanvasOf({ kind: 'jr-fare', styleId: 'jr-west' })).toEqual({
       width: a.width,
       height: a.height,
@@ -228,10 +224,11 @@ describe('P3.5-W4-S6 operator face styles · rendering', () => {
       confirmedConnection: true,
     }).svg;
     expect(legacy).toContain('>JR線<');
-    expect(legacy).toContain('発売当日限り有効');
-    expect(neutral).not.toContain('発売当日限り有効');
+    for (const svg of [legacy, neutral]) {
+      expect(svg).not.toMatch(/限り有効|前途無効/);
+    }
     expect(neutral).toContain('連絡会社線');
-    expect(neutral).toContain(COMMEMORATIVE_WATERMARK);
+    expect(neutral).toContain(MUSEUM_MARK);
     expect(neutral).not.toContain('>JR線<');
     expect(face.issuerLabel).toMatchObject({ value: null, status: 'missing', sourceRef: null });
     expect(face.amountYen).toMatchObject({ value: null, status: 'missing', sourceRef: null });
@@ -269,7 +266,7 @@ describe('P3.5-W4-S6 operator face styles · guards', () => {
     }
   });
 
-  it('lists the printed validity lines and title in the field table of a styled face', () => {
+  it('lists the title of a styled face and leaves its unrecorded conditions empty', () => {
     const { face } = styled('private-fare', 'nankai');
     const rows = describeFaceFields(
       face,
@@ -279,9 +276,12 @@ describe('P3.5-W4-S6 operator face styles · guards', () => {
     const fields = rows.map((row) => row.field);
     expect(fields).toContain('productTitle');
     const conditions = rows.find((row) => row.field === 'conditions');
-    expect(conditions?.value).toBe('発売当日限り有効 · 下車前途無効');
-    expect(conditions?.sourceRef).toBe('C09');
-    expect(conditions?.status).toBe('product-rule');
+    expect(conditions).toEqual({
+      field: 'conditions',
+      status: 'missing',
+      value: null,
+      sourceRef: null,
+    });
 
     const legacy = styled('private-fare', null);
     expect(

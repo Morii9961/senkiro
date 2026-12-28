@@ -545,3 +545,50 @@
   font-size: var(--sk-text-2xs);
   overflow-wrap: anywhere;
 }
+
+.sampleChoice {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sk-space-2);
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.sampleLoading {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 85 / 57.5;
+  margin: 0;
+  background: var(--sk-color-surface-sunken);
+  color: var(--sk-color-text-muted);
+  font-size: var(--sk-text-sm);
+}
+
+/* One ticket on paper, half as large again as a real one so the two cannot be confused. */
+.printSheet {
+  display: none;
+}
+
+@media print {
+  body:has(> .printSheet) > *:not(.printSheet) {
+    display: none;
+  }
+
+  .printSheet {
+    display: block;
+    width: 130mm;
+    max-width: 100%;
+    margin: 0 auto;
+    break-inside: avoid;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .printSheet .specimenFigure {
+    padding: 0;
+    border: 0;
+    background: none;
+  }
+}
