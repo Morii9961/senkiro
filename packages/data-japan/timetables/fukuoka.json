@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "packId": "timetables/fukuoka",
+  "kind": "timetable",
+  "version": "2026.12.26-1",
+  "files": [
+    {
+      "path": "service.json",
+      "bytes": 2132151,
+      "sha256": "f34b1496e8043d4f22ca595b31b8c228b87b2864af7f88c05ef21cd81782c8ed",
+      "mediaType": "application/json"
+    }
+  ],
+  "attributions": [
+    {
+      "text": "出典：福岡市交通局「空港線・箱崎線／七隈線時刻表全駅版」(https://subway.city.fukuoka.lg.jp/subway/about/material.php) CC BY 2.1 JP (https://creativecommons.org/licenses/by/2.1/jp/) を加工してSENKIROが作成。",
+      "url": "https://subway.city.fukuoka.lg.jp/subway/about/material.php",
+      "license": "CC BY 2.1 JP"
+    },
+    {
+      "text": "「国土数値情報（鉄道データ）」（国土交通省）（https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N02-2025.html）をもとに SENKIRO 作成",
+      "url": "https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N02-2025.html",
+      "license": "CC BY 4.0"
+    }
+  ],
+  "builtFrom": {
+    "commit": "3a2eadae783bad9c6d26c3640864153de871a5c2",
+    "command": "node packages/data-japan/timetables/build.mjs <evidence-dir>"
+  }
+}

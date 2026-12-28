@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "packId": "timetables/kobe",
+  "kind": "timetable",
+  "version": "2026.12.26-1",
+  "files": [
+    {
+      "path": "service.json",
+      "bytes": 999418,
+      "sha256": "1c3c1df061a039e10a0d17ad09394d5c95b5c19c40c4874b326d668f5ac254cf",
+      "mediaType": "application/json"
+    }
+  ],
+  "attributions": [
+    {
+      "text": "出典：神戸市交通局「地下鉄 時刻表」(https://kotsu.city.kobe.lg.jp/company/overview/open-data/subway-opendata/) CC BY 2.1 JP (https://creativecommons.org/licenses/by/2.1/jp/) を加工してSENKIROが作成。",
+      "url": "https://kotsu.city.kobe.lg.jp/company/overview/open-data/subway-opendata/",
+      "license": "CC BY 2.1 JP"
+    },
+    {
+      "text": "「国土数値情報（鉄道データ）」（国土交通省）（https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N02-2025.html）をもとに SENKIRO 作成",
+      "url": "https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N02-2025.html",
+      "license": "CC BY 4.0"
+    }
+  ],
+  "builtFrom": {
+    "commit": "3a2eadae783bad9c6d26c3640864153de871a5c2",
+    "command": "node packages/data-japan/timetables/build.mjs <evidence-dir>"
+  }
+}
