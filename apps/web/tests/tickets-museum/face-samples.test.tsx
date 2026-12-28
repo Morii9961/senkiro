@@ -62,6 +62,12 @@ describe('P4-S12-B · layout samples in the Ticket Museum', () => {
       const sheet = document.querySelector('[data-print-sheet]');
       expect(sheet?.parentElement).toBe(document.body);
       expect(sheet?.querySelector('svg')?.textContent).toContain(COMMEMORATIVE_WATERMARK);
+      // The hidden screen copy must not own the pattern the sheet refers to.
+      const ids = [...document.querySelectorAll('svg [id]')].map((element) => element.id);
+      expect(new Set(ids).size).toBe(ids.length);
+      for (const [, id] of (sheet?.innerHTML ?? '').matchAll(/url\(#([^)]+)\)/g)) {
+        expect(sheet?.querySelector(`[id="${id}"]`), id).not.toBeNull();
+      }
     });
     vi.stubGlobal('print', print);
     render(<FaceSamples lang="ja" onFile={() => undefined} onError={() => undefined} />);
