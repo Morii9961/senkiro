@@ -98,6 +98,8 @@ for (const [label, resource] of [
 }
 
 test('a late Keihan response cannot replace the next series @cross @render', async ({ page }) => {
+  // This is about the simplified bodies; the detailed Keihan 8000 would take their place.
+  await withoutDetailedCars(page);
   const delayed = /keihan-8000-.*\.glb$/;
   let release!: () => void;
   const ready = new Promise<void>((resolve) => {
