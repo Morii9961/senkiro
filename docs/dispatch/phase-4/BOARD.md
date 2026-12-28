@@ -2,9 +2,9 @@
 
 > 由 `render-board.mjs` 从 `board.json` 生成，不要手改本文件。
 
-更新时间：2026-12-28 13:30 · 集成线：`integration/phase-4` · 主控：P4-Coord (Codex, 2026-12-28 起；此前 Claude Opus 5.6)
+更新时间：2026-12-28 14:52 · 集成线：`integration/phase-4` · 主控：P4-Coord (Codex, 2026-12-28 起；此前 Claude Opus 5.6)
 
-共 56 单：等前置 5 · 进行中 6 · 待验收 1 · 已合入 44
+共 56 单：等前置 5 · 进行中 5 · 待验收 1 · 退回返修 1 · 已合入 44
 
 ## W0 · 契约与调研
 
@@ -50,7 +50,7 @@
 | [P4-S6-B](s6-b-city-tiles.md) | 重点城市实景接入：六城瓦片、地下站台、列车与案内板 | Claude | Gemini 4 Neon + Opus 5.6 · XHigh | `claude/p4-city-tiles-wiring-1f5652` | P4-S6-B1、P4-S6-E、P4-S7、P3.5-3D-V3 | 已合入 `deb254e` | 六城八线可切换，3D 组 40 条全过，首包 188.9 KiB；五城线路待车模 |
 | [P4-S6-F](s6-f-hubs-wiring.md) | 十处枢纽接入网页，站内 3D 与实景站台互跳 | Claude | Opus 5.6 + Gemini 4 Neon · High | `claude/p4-hubs-wiring-4e5756` | P4-S6-A、P4-S6-D1、P4-S6-D2、P4-S6-D3、P4-S6-G1、P4-S6-G2、P4-S6-G3、P4-S6-G4、P3.5-3D-V3 | 已合入 `a755b0f` | 十三座枢纽通用互跳；入口首包 187 KiB；关闭按钮被遮挡由 P4-FIX1 修 |
 | [P4-S6-E](s6-e-underground-platform.md) | 日本地下站台通用高精套件 | Claude | Opus 5.6 + Gemini 4 Neon · High | `claude/p4-underground-platform-f5eb1d` | P4-S5-A、P3.5-3D-V3 | 已合入 `d317dd5` | 21 件地下站台模组与 99 条扫掠截面已出包 |
-| [P4-S5-C2](s5-e-codex-heavy.md) | N700S | Codex | Gemini 4 Neon + Codex GPT-6.3 Astra · XHigh | `cx/p4-n700s` | P4-S5-C、P4-S5-A-R1、P4-W0-R4 | 进行中 | 十六辆已并入总线并过带包测试；差正式审片、分级和终审 |
+| [P4-S5-C2](s5-e-codex-heavy.md) | N700S | Codex | Gemini 4 Neon + Codex GPT-6.3 Astra · XHigh | `cx/p4-n700s` | P4-S5-C、P4-S5-A-R1、P4-W0-R4 | 退回返修 | 原车已在集成分支。车肩、前窗、灯罩和端门退回返修。16 辆分级仅在本机，换车后重做。 |
 | [P4-S5-C3](s5-c2-c3-fleet-batch-2.md) | 225 系 100 番台与 E259 | Claude | Gemini 4 Neon + Opus 5.6 · High | `claude/p4-fleet-batch-2-aefb12` | P4-S5-C、P4-S5-A-R1、P4-W0-R4 | 已合入 `dd7cad5` | 225 系 100 番台与 E259 都已合入 |
 | [P4-S7](s7-station-systems.md) | 各社风格的三段式站台案内板与动态设施 | Claude | Opus 5.6 + Gemini 4 Neon · High | `claude/p4-station-systems-d71d48` | P3.5-3D-V3 | 已合入 `8ca81b7` | 12 种发车标、17 种站名标、16 种导视牌、动态设施接口 |
 
@@ -82,7 +82,7 @@
 
 | 单号 | 内容 | 主控 | 模型 | 分支 | 前置 | 状态 | 备注 |
 |---|---|---|---|---|---|---|---|
-| [P4-S6-I](codex-compute.md) | 编译器分块流式化，两条全环 | Codex | Codex GPT-6.3 Astra · High | `cx/p4-city-loops` | P4-S6-B1 | 进行中 | 横滨水面功能已并入，瓦片待验收；大阪全环登记后有用例不过，留在原分支；山手线未编 |
+| [P4-S6-I](codex-compute.md) | 编译器分块流式化，两条全环 | Codex | Codex GPT-6.3 Astra · High | `cx/p4-city-loops` | P4-S6-B1 | 进行中 | 先查大阪站误判为天王寺，再处理登记数量。横滨水面待验，山手线未编。 |
 | [P4-S9](codex-compute.md) | 真实时刻表进路线搜索 | Claude | Codex GPT-6.3 Astra · High | `cx/p4-timetables` | P4-S1 | 已合入 `50186e4` | 都营、神户、福冈、名古屋市营四家；网页接线归 P4-S13 |
 | [P4-S10](codex-compute.md) | 全国 JR 营业公里 | Claude | Sonnet 5.6 · High | `claude/p4-operating-km-6cd3f6` | P4-S1、P4-S3 | 已合入 `3bc399f` | 没有现行且可再分发的站间营业公里，不录数据 |
 | [P4-S5-F](codex-compute.md) | 车模细节分级与显存控制 | Claude | Opus 5.6 · High | `claude/p4-fleet-lod-0db41d` | P4-S5-C、P4-S5-A-R1 | 已合入 `48c9c42` | 十款都有分级包；整列帧时与显存待机器恢复后测 |

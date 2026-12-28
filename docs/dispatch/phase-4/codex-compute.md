@@ -26,6 +26,15 @@
 
 ## P4-S6-I · 全环编译
 
+### 12 月 28 日续单 · 只查大阪站误判
+
+- 在已锁定的 `E:\Workteree\SENKIRO\cx-city-loops` 核对分支 `cx/p4-city-loops` 和起点 `ee94ff35`，树干净才用 `git merge --no-ff integration/phase-4` 同步。横滨水面已另行摘入，遇实质冲突交总控。只在本机提交，不推送、不自行合入。
+- 本次只写 `docs/dispatch/reports/p4-city-loops.md` 的新节。允许在仓外证据新目录放临时诊断和日志。不要先改登记数量、断言、线形或业务代码，不重编瓦片。
+- 设置 `SENKIRO_PACKS_DIR=E:\Workteree\SENKIRO-packs`。在 `packages/world-3d-runtime` 直接复现 `tests/city-worlds.test.ts`，核实大阪全环资源确实加载。分别列出该包与 `city-3d-core` 的失败用例，区分站点误判、计数和其他原因。旧记录的条数不一致，以本次实测为准。
+- 跟踪大阪与天王寺的站点标识、站台坐标、轨道里程、最近站选择和环线首尾。用实际数值定位第一处偏差。用天王寺及梅田已有线路作对照，列出最小修复写区和能防回归的断言。若无法复现，写明版本差异与已排除项。报告写明命令、退出码、跳过项和未核实项。交回后停工。
+
+### 原始范围
+
 现状见[城市瓦片报告](../reports/p4-city-tiles-build.md) §5、§6：两条全环只做过干跑。编译器把整个范围的建筑一次读进内存；京都 2.1 GB 的 CityGML 峰值 1.79 GB，山手线解压后约 19.8 GB，现在的写法过不去。
 
 **写区**：`packages/city-3d-compiler/**`、`packages/city-3d-core/src/**`（六座内置城市的 `city-packs/*.json` 除外，那归 P4-S6-B）、`packages/world-3d-motion/**`。

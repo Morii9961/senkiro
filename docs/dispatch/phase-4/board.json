@@ -5,7 +5,7 @@
   "integration_branch": "integration/phase-4",
   "integration_worktree": "E:/SENKIRO/worktrees/integration-phase-4",
   "fork": "38ba910",
-  "updated_at": "2026-12-28T13:30:22+08:00",
+  "updated_at": "2026-12-28T14:52:06+08:00",
   "units": [
     {
       "id": "P4-W0-S1",
@@ -701,10 +701,11 @@
         "packages/rail-3d-assets/blender-src/p4-fleet/n700s/**",
         "packages/rail-3d-assets/src/manifests/p4-fleet-cx.ts"
       ],
-      "status": "in_progress",
-      "note": "十六辆已并入总线并过带包测试；差正式审片、分级和终审",
+      "status": "returned",
+      "note": "原车已在集成分支。车肩、前窗、灯罩和端门退回返修。16 辆分级仅在本机，换车后重做。",
       "launch": "974c6d3",
-      "lane": "codex"
+      "lane": "codex",
+      "head": "c6bde95"
     },
     {
       "id": "P4-S5-C3",
@@ -1157,7 +1158,7 @@
       ],
       "status": "in_progress",
       "lane": "codex",
-      "note": "横滨水面功能已并入，瓦片待验收；大阪全环登记后有用例不过，留在原分支；山手线未编",
+      "note": "先查大阪站误判为天王寺，再处理登记数量。横滨水面待验，山手线未编。",
       "launch": "8b2f3a6"
     },
     {
