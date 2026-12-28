@@ -200,7 +200,9 @@ describe('train lookup on the Route page', () => {
     const fetched = serveTimetables();
     await renderApp('/?module=route&region=kansai', slots);
     await find('[data-route-planner]');
-    expect(fetched.mock.calls.filter(([url]) => String(url).includes('timetables'))).toEqual([]);
+    expect(fetched.mock.calls.filter(([url]) => String(url).includes('timetable-packs'))).toEqual(
+      [],
+    );
   });
 });
 

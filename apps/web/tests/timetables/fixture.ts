@@ -151,7 +151,7 @@ export function restorePinnedIndexes(): void {
 export function serveTimetables(answer: (operator: TimetableOperator) => Response | null = ok) {
   resetTimetables();
   const fetched = vi.fn(async (input: string | URL | Request) => {
-    const operator = /timetables\/([a-z]+)\//.exec(String(input))?.[1] as TimetableOperator;
+    const operator = /timetable-packs\/([a-z]+)\//.exec(String(input))?.[1] as TimetableOperator;
     const response = answer(operator);
     if (response === null) {
       throw new TypeError('Failed to fetch');
