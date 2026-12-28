@@ -38,6 +38,7 @@ export {
   inspectRenderedSvgSafety,
   isTicketFaceStyleId,
   type JrArticle86EndpointEvidence,
+  MUSEUM_MARK,
   type MuseumFaceContext,
   type MuseumFareProductKind,
   type MuseumTicketFace,

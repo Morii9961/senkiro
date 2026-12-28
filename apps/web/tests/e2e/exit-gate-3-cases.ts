@@ -22,7 +22,7 @@ export const storage = (page: Page) => page.locator('[data-journey-storage]');
 export const trackLine = 'sk:line:kansai:jr-west-kyoto';
 export const date = '2026-12-05';
 export const reportPath = resolve('playwright-report/p3-w2-exit-gate');
-export const watermark = 'SAMPLE · 記念用 · 乗車不可';
+export const watermark = 'SENKIRO記念館';
 
 export function watchErrors(page: Page) {
   return collectPageErrors(page);

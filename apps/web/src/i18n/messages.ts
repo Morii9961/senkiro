@@ -401,8 +401,7 @@ const zhCN: Messages = {
     fare: '票价',
     fareNotice: '关西多社运价规则将在 Phase 2 接入；未支持的区间不显示金额。',
     keepsake: '纪念车票',
-    keepsakeNotice:
-      '纪念车票为非有效收藏卡，强制印有「SAMPLE · 記念用 · 乗車不可」水印，不含任何条码。',
+    keepsakeNotice: '纪念车票为非有效收藏卡，票面印有「SENKIRO記念館」，不含任何条码。',
   },
   journey: {
     rides: '乘车记录',
@@ -666,7 +665,7 @@ const ja: Messages = {
     fareNotice: '関西各社の運賃規則は Phase 2 で接続します。未対応の区間は金額を表示しません。',
     keepsake: '記念きっぷ',
     keepsakeNotice:
-      '記念きっぷは乗車に使えないコレクションカードで、「SAMPLE · 記念用 · 乗車不可」の透かしが必ず入り、バーコードは一切含みません。',
+      '記念きっぷは乗車に使えないコレクションカードで、券面に「SENKIRO記念館」と必ず記し、バーコードは一切含みません。',
   },
   journey: {
     rides: '乗車記録',
@@ -944,7 +943,7 @@ const en: Messages = {
       'Kansai multi-operator fare rules arrive in Phase 2; unsupported sections show no amount.',
     keepsake: 'Keepsake tickets',
     keepsakeNotice:
-      'Keepsake tickets are non-valid collectibles. They always carry the "SAMPLE · 記念用 · 乗車不可" watermark and never contain a barcode.',
+      'Keepsake tickets are non-valid collectibles. They always carry the name “SENKIRO記念館” and never contain a barcode.',
   },
   journey: {
     rides: 'Ride records',

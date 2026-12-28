@@ -1,8 +1,8 @@
-import { COMMEMORATIVE_WATERMARK } from '@senkiro/contracts';
 import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import {
   FaceSamples,
+  MUSEUM_MARK,
   PRINTED_SAMPLE_IDS,
   SAMPLE_MESSAGES,
   type TicketExportRecord,
@@ -37,9 +37,9 @@ describe('P4-S12-B · layout samples in the Ticket Museum', () => {
     for (const id of PRINTED_SAMPLE_IDS) {
       fireEvent.click(screen.getByRole('button', { name: ZH.names[id] }));
       const figure = await shownTicket(id);
-      expect(figure.querySelector('svg')?.textContent).toContain(COMMEMORATIVE_WATERMARK);
+      expect(figure.querySelector(`[data-museum-mark="${MUSEUM_MARK}"] path`)).not.toBeNull();
       fireEvent.click(screen.getByRole('button', { name: ZH.exportSvg }));
-      expect(await files.at(-1)?.blob.text()).toContain(COMMEMORATIVE_WATERMARK);
+      expect(await files.at(-1)?.blob.text()).toContain(`data-museum-mark="${MUSEUM_MARK}"`);
       expect(files.at(-1)?.filename).toBe(`senkiro-sample-${id}.svg`);
     }
   });
@@ -57,11 +57,11 @@ describe('P4-S12-B · layout samples in the Ticket Museum', () => {
     expect(cell('stopover')).toContain('余程作废');
   });
 
-  it('prints only the ticket, watermark included, and clears the sheet afterwards', async () => {
+  it('prints only the ticket, museum name included, and clears the sheet afterwards', async () => {
     const print = vi.fn(() => {
       const sheet = document.querySelector('[data-print-sheet]');
       expect(sheet?.parentElement).toBe(document.body);
-      expect(sheet?.querySelector('svg')?.textContent).toContain(COMMEMORATIVE_WATERMARK);
+      expect(sheet?.querySelector(`[data-museum-mark="${MUSEUM_MARK}"] path`)).not.toBeNull();
       // The hidden screen copy must not own the pattern the sheet refers to.
       const ids = [...document.querySelectorAll('svg [id]')].map((element) => element.id);
       expect(new Set(ids).size).toBe(ids.length);

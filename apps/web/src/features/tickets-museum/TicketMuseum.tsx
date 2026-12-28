@@ -1,7 +1,6 @@
 import {
   type AppTheme,
   COMMEMORATIVE_TEMPLATE_IDS,
-  COMMEMORATIVE_WATERMARK,
   type CommemorativeTemplateId,
   type CommemorativeTicket,
   type CommemorativeTicketPartSet,
@@ -50,6 +49,7 @@ import {
   FARE_PRODUCT_SPECS,
   type FaceStyleMatch,
   faceCanvasOf,
+  MUSEUM_MARK,
   type MuseumFaceContext,
   type MuseumFareProductKind,
   type MuseumTicketFace,
@@ -1018,7 +1018,7 @@ export function TicketMuseum({
                     </div>
                     <TicketSpecimen
                       artifact={artifact}
-                      label={`${cardTitle} — ${COMMEMORATIVE_WATERMARK}`}
+                      label={`${cardTitle} — ${MUSEUM_MARK}`}
                       testId={`album-specimen-${ticket.id}`}
                     />
                     {isDetached ? (
@@ -1257,7 +1257,7 @@ export function TicketMuseum({
               {collectBase === 'legacy' && collectPreviewArtifact ? (
                 <TicketSpecimen
                   artifact={collectPreviewArtifact}
-                  label={`${copy.templateNames[collectTemplateId]} — ${COMMEMORATIVE_WATERMARK}`}
+                  label={`${copy.templateNames[collectTemplateId]} — ${MUSEUM_MARK}`}
                   testId="collect-preview-specimen"
                 />
               ) : null}
@@ -1296,7 +1296,7 @@ export function TicketMuseum({
                         </ul>
                         <TicketSpecimen
                           artifact={part.artifact}
-                          label={`${heading} — ${COMMEMORATIVE_WATERMARK}`}
+                          label={`${heading} — ${MUSEUM_MARK}`}
                           testId={`collect-part-${part.kind}`}
                         />
                         <FaceFieldTable
@@ -1412,7 +1412,7 @@ export function TicketMuseum({
 
           <TicketSpecimen
             artifact={posterArtifact}
-            label={`${copy.posterHeading} — ${COMMEMORATIVE_WATERMARK}`}
+            label={`${copy.posterHeading} — ${MUSEUM_MARK}`}
             testId="poster-specimen"
             poster
           />
@@ -1430,7 +1430,7 @@ export function TicketMuseum({
             <div className={styles.museum}>
               <TicketSpecimen
                 artifact={detailArtifact}
-                label={`${detailShownFace !== null ? faceCopy.kindNames[detailShownFace.kind] : copy.templateNames[effectiveDetailTicket.templateId]} — ${COMMEMORATIVE_WATERMARK}`}
+                label={`${detailShownFace !== null ? faceCopy.kindNames[detailShownFace.kind] : copy.templateNames[effectiveDetailTicket.templateId]} — ${MUSEUM_MARK}`}
                 testId="detail-specimen"
               />
               {siblingTickets.length > 1 ? (

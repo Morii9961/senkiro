@@ -22,7 +22,7 @@ const out = path.resolve(
 );
 await mkdir(out, { recursive: true });
 const port = Number(process.env.SENKIRO_TICKET_PREVIEW_PORT ?? 27548);
-const WATERMARK = 'SAMPLE · 記念用 · 乗車不可';
+const MARK = '[data-museum-mark="SENKIRO記念館"]';
 const IDS = ['jr-long-distance', 'jr-loop', 'jr-reserved-seat', 'odakyu-express'];
 
 const server = await createServer({
@@ -75,8 +75,14 @@ try {
       const ticket = await show(page, id);
       const box = await ticket.boundingBox();
       assert(box !== null && box.x >= 0 && box.x + box.width <= width, `${name} ${id}: cut off`);
-      const mark = await ticket.getByText(WATERMARK, { exact: true }).boundingBox();
-      assert(mark !== null && mark.width > box.width * 0.5, `${name} ${id}: watermark too small`);
+      const mark = await ticket.locator(MARK).boundingBox();
+      assert(
+        mark !== null &&
+          mark.width > box.width * 0.18 &&
+          mark.x + mark.width < box.x + box.width &&
+          mark.y + mark.height < box.y + box.height,
+        `${name} ${id}: museum name missing or cut off`,
+      );
       const wide = await page.evaluate(
         () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
       );
@@ -105,7 +111,7 @@ try {
       if (kind === 'png') {
         assert.deepEqual([bytes.readUInt32BE(16), bytes.readUInt32BE(20)], [2720, 1840], id);
       } else {
-        assert(bytes.toString('utf8').includes(`>${WATERMARK}</text>`), id);
+        assert(bytes.toString('utf8').includes('data-museum-mark="SENKIRO記念館"'), id);
       }
     }
     await page.locator('[data-face-samples] [class*="actionsRow"] button').nth(2).click();
