@@ -114,60 +114,90 @@ def side_lcd(car):
 
 
 def privace_seat(m, x, z_center, d, s, count):
-    """Sculpted high-back olive-green velour seat with wrap-around winged ear bolsters."""
+    """Sculpted high-back olive-green velour seat inside a continuous wrap-around walnut shell."""
     sw = 0.43 if count == 2 else 0.46
     gap = 0.03
     total_w = count * sw + (count - 1) * gap
     h = FLOOR + 0.44
     top = FLOOR + 1.18
+    y_p = h + 0.37
+    tilt = d * 0.14  # kit.box: +tilt leans top rearward (-X) when facing +X
+
+    def rx(y):
+        return x - d * (0.296 + (y - y_p) * 0.14)
+
     # Pedestal & base frame
     m.lathe("graphite", (x, FLOOR, z_center), (0, 1, 0), [(0, 0.14), (0.02, 0.13), (0.04, 0.085), (0.29, 0.085)], 20)
     m.box("graphite", x, FLOOR + 0.30, z_center, 0.36, 0.04, total_w - 0.08, 0.01, 2)
+    # Single continuous matte warm-walnut rear shell wrapping full unit width up to top rim
+    m.box("privace_shell", x - d * 0.278, y_p, z_center, 0.036, 0.78, total_w + 0.068, 0.016, 4, tilt)
     for i in range(count):
         zc = z_center + (i - (count - 1) / 2) * (sw + gap)
         # Plush seat cushion & contoured front bullnose
         m.box("privace_velour", x + d * 0.02, h - 0.06, zc, 0.48, 0.135, sw - 0.01, 0.045, 5, d * 0.03)
-        # Tall continuous plush backrest + lumbar bolster
-        m.box("privace_velour", x - d * 0.19, (h + top - 0.06) / 2, zc, 0.13, top - h - 0.04, sw - 0.015, 0.048, 5, -d * 0.16)
-        m.box("privace_velour", x - d * 0.145, h + 0.15, zc, 0.06, 0.15, sw - 0.04, 0.028, 4, -d * 0.14)
-        # Sculpted upper headrest pillow peeking over top rim
-        m.box("privace_velour", x - d * 0.235, top - 0.08, zc, 0.12, 0.25, sw - 0.05, 0.044, 5, -d * 0.13)
-        # Smoothly draped warm ivory headrest cloth (wraps top, hangs down front & back)
-        m.box("headcloth", x - d * 0.188, top - 0.115, zc, 0.024, 0.24, sw - 0.11, 0.011, 3, -d * 0.13)
-        m.box("headcloth", x - d * 0.235, top + 0.036, zc, 0.112, 0.026, sw - 0.11, 0.012, 3, -d * 0.13)
-        m.box("headcloth", x - d * 0.285, top - 0.035, zc, 0.022, 0.12, sw - 0.11, 0.010, 3, -d * 0.14)
-        # Warm muted medium-walnut outer back shell
-        m.box("privace_shell", x - d * 0.272, (h + top - 0.12) / 2, zc, 0.034, top - h - 0.10, sw + 0.01, 0.014, 3, -d * 0.16)
-        # Wrap-around winged ear bolsters on both sides of the headrest (high-back cocoon)
+        # Tall continuous plush olive-green backrest + lumbar bolster (flush inside rear shell)
+        m.box("privace_velour", x - d * 0.195, y_p, zc, 0.13, 0.68, sw - 0.015, 0.046, 5, tilt)
+        m.box("privace_velour", x - d * (0.125 + (h + 0.16 - y_p) * 0.14), h + 0.16, zc, 0.055, 0.15, sw - 0.04, 0.025, 4, tilt)
+        # Upper headrest pillow strictly forward of outer walnut back face
+        y_hr = top - 0.11
+        dy_hr = y_hr - y_p
+        m.box("privace_velour", x - d * (0.192 + dy_hr * 0.14), y_hr, zc, 0.125, 0.22, sw - 0.04, 0.042, 5, tilt)
+        # Soft draped warm ivory headrest cloth on front & top lip only (never pokes through back)
+        y_hf = top - 0.11
+        m.box("headcloth", x - d * (0.126 + (y_hf - y_p) * 0.14), y_hf, zc, 0.024, 0.23, sw - 0.11, 0.010, 3, tilt)
+        y_ht = top + 0.010
+        m.box("headcloth", x - d * (0.188 + (y_ht - y_p) * 0.14), y_ht, zc, 0.122, 0.024, sw - 0.11, 0.011, 3, tilt)
+        # Inner divider / window-side winged ear bolsters
         for ws in BOTH:
             zw = zc + ws * (sw / 2 + 0.008)
             is_aisle_outer = (ws == -s) and ((count == 1) or (i == 0 and s > 0) or (i == count - 1 and s < 0))
             if is_aisle_outer:
-                # Outer aisle wing merges with the full privacy shell below
                 continue
-            wing_t = 0.024
-            m.box("privace_shell", x - d * 0.165, top - 0.17, zw, 0.19, 0.34, wing_t, 0.012, 3, -d * 0.08)
-            # Plush olive-green velour inner ear pad + thin green crown rim
-            m.box("privace_velour", x - d * 0.155, top - 0.17, zw - ws * 0.015, 0.165, 0.30, 0.022, 0.010, 3, -d * 0.08)
-            m.box("privace_velour", x - d * 0.165, top - 0.005, zw - ws * 0.005, 0.165, 0.022, 0.026, 0.010, 3, -d * 0.08)
-    # Full wrap-around matte-walnut aisle privacy wing (waisted profile above armrest, >= 38 mm clear of |z|=0.29)
-    z_aisle = z_center - s * (total_w / 2 + 0.025)
-    # Lower waisted shell panel
-    m.box("privace_shell", x - d * 0.14, h + 0.20, z_aisle, 0.34, 0.40, 0.036, 0.015, 4)
-    # Flared upper wing ear projecting forward beside the passenger's head
-    m.box("privace_shell", x - d * 0.11, top - 0.175, z_aisle, 0.39, 0.35, 0.036, 0.016, 4)
-    # Inner olive-green velour cushion inside the aisle ear wing + green rounded top edge
-    m.box("privace_velour", x - d * 0.105, top - 0.175, z_aisle + s * 0.022, 0.32, 0.30, 0.026, 0.012, 3)
-    m.box("privace_velour", x - d * 0.11, top - 0.004, z_aisle + s * 0.008, 0.31, 0.022, 0.030, 0.010, 3)
-    # Wide U-shaped brushed silver horizontal grab handle curving rearward (keeps >= 38 mm clearance from |z|=0.29)
-    hx = x - d * 0.255
+            y_w = top - 0.17
+            dy_w = y_w - y_p
+            m.box("privace_shell", x - d * (0.16 + dy_w * 0.14), y_w, zw, 0.24, 0.34, 0.024, 0.012, 3, tilt)
+            m.box("privace_velour", x - d * (0.145 + dy_w * 0.14), y_w, zw - ws * 0.014, 0.20, 0.30, 0.022, 0.010, 3, tilt)
+            y_c = top + 0.006
+            m.box("privace_velour", x - d * (0.155 + (y_c - y_p) * 0.14), y_c, zw - ws * 0.006, 0.21, 0.022, 0.028, 0.010, 3, tilt)
+    # Single continuous waisted walnut aisle privacy wing (extruded CCW profile, >= 44 mm clear of |z|=0.29)
+    z_aisle = z_center - s * (total_w / 2 + 0.024)
+    prof_2d = [
+        (rx(h + 0.02), h + 0.02),
+        (x - d * 0.02, h + 0.02),
+        (x + d * 0.075, h + 0.19),
+        (x + d * 0.035, h + 0.30),
+        (x + d * 0.015, h + 0.42),
+        (x + d * 0.035, top - 0.26),
+        (x + d * 0.015, top - 0.03),
+        (x - d * 0.05, top + 0.02),
+        (rx(top + 0.02), top + 0.02),
+    ]
+    pts_w = rounded([(px, py, 0) for px, py in prof_2d], 0.030, 4)
+    m.solid(
+        "privace_shell",
+        [(p.x, p.y, z_aisle - 0.016) for p in pts_w],
+        [(p.x, p.y, z_aisle + 0.016) for p in pts_w],
+    )
+    # Plush olive-green velour inner ear pad + rounded top rim inside aisle wing
+    y_e = top - 0.165
+    dy_e = y_e - y_p
+    m.box("privace_velour", x - d * (0.105 + dy_e * 0.14), y_e, z_aisle + s * 0.020, 0.24, 0.30, 0.024, 0.010, 3, tilt)
+    y_c = top + 0.012
+    m.box("privace_velour", x - d * (0.13 + (y_c - y_p) * 0.14), y_c, z_aisle + s * 0.008, 0.26, 0.024, 0.030, 0.010, 3, tilt)
+    # Wide horizontal U-shaped brushed-silver grab handle on rear outer face (matches privace_inside_wide.jpg)
+    y_h = top - 0.15
+    x_rear = rx(y_h)
+    hx_in = x_rear + d * 0.012
+    hx_out = x_rear - d * 0.056
+    z_h0 = z_aisle + s * 0.045
+    z_h1 = z_aisle + s * 0.255
     m.tube("chrome", rounded([
-        (hx, top - 0.14, z_aisle - s * 0.008),
-        (hx - d * 0.055, top - 0.14, z_aisle - s * 0.010),
-        (hx - d * 0.055, top - 0.33, z_aisle - s * 0.010),
-        (hx, top - 0.33, z_aisle - s * 0.008),
-    ], 0.026, 4), 0.012, 12)
-    # Armrests: muted taupe-brown slab with beveled pale ash-wood cap
+        (hx_in, y_h, z_h0),
+        (hx_out, y_h, z_h0),
+        (hx_out, y_h, z_h1),
+        (hx_in, y_h, z_h1),
+    ], 0.024, 4), 0.011, 12)
+    # Armrests: muted walnut slab with beveled pale ash-wood cap
     arm_zs = [z_center - total_w / 2 - 0.012, z_center + total_w / 2 + 0.012]
     if count == 2:
         arm_zs.append(z_center)
@@ -188,7 +218,8 @@ def saloon_privace(car):
     # 1. Floor: warm khaki-olive ribbed carpet across full width of both cabins + light stone tile vestibule
     m_floor.face("floor_privace", [(-9.05, FLOOR + 0.001, 1.29), (9.05, FLOOR + 0.001, 1.29), (9.05, FLOOR + 0.001, -1.29), (-9.05, FLOOR + 0.001, -1.29)], [(-9, 1.3), (9, 1.3), (9, -1.3), (-9, -1.3)])
     for x0, x1 in ((-9.00, -1.15), (1.15, 9.00)):
-        m_floor.face("carpet", [(x0, FLOOR + 0.0025, 1.26), (x1, FLOOR + 0.0025, 1.26), (x1, FLOOR + 0.0025, -1.26), (x0, FLOOR + 0.0025, -1.26)], [(x0 * 0.8, 0), (x1 * 0.8, 0), (x1 * 0.8, 2.8), (x0 * 0.8, 2.8)])
+        # Swap U/V so carpet ribs run transversely across the aisle (matches real PRiVACE).
+        m_floor.face("carpet", [(x0, FLOOR + 0.0025, 1.26), (x1, FLOOR + 0.0025, 1.26), (x1, FLOOR + 0.0025, -1.26), (x0, FLOOR + 0.0025, -1.26)], [(0, x0 * 1.4), (0, x1 * 1.4), (2.8, x1 * 1.4), (2.8, x0 * 1.4)])
     m_floor.face("aisle", [(-1.15, FLOOR + 0.0028, 1.26), (1.15, FLOOR + 0.0028, 1.26), (1.15, FLOOR + 0.0028, -1.26), (-1.15, FLOOR + 0.0028, -1.26)], [(0, 0), (2, 0), (2, 2), (0, 2)])
     for s in BOTH:
         m_floor.box("inox", 0, FLOOR + 0.004, s * 1.24, 1.29, 0.010, 0.08, 0.002)
@@ -226,6 +257,11 @@ def saloon_privace(car):
     # Wheelchair bay grab rails in +X cabin at x = +1.85, L side (-Z)
     m_fit.tube("chrome", rounded([(1.50, FLOOR + 0.78, -WALL + 0.01), (1.50, FLOOR + 0.78, -WALL + 0.09), (2.20, FLOOR + 0.78, -WALL + 0.09), (2.20, FLOOR + 0.78, -WALL + 0.01)], 0.04, 5), 0.014, 12)
     m_fit.box("maroon", 1.85, FLOOR + 0.78, -WALL + 0.09, 0.56, 0.055, 0.06, 0.02, 4)
+    # Subtle vertical wall pier seams and compact dark coat hooks between windows
+    for s in BOTH:
+        for wx in (-7.625, -6.575, -5.525, -4.475, -3.425, -2.375, 2.375, 3.425, 4.475, 5.525, 6.575, 7.625):
+            m_fit.box("privace_shell", wx, 2.28, s * (WALL - 0.003), 0.012, 1.20, 0.008)
+            m_fit.box("graphite", wx, 2.22, s * (WALL - 0.012), 0.018, 0.068, 0.016, 0.004, 2)
     # 4. Bright ceiling: pale ash-wood cornice, off-white ceiling, cove lighting, translucent frosted glass racks, silver AC grille
     for s in BOTH:
         beam = [(2.96, 1.26), (2.99, 1.18), (3.18, 1.15), (3.30, 1.17), (3.34, 1.26)]
@@ -238,16 +274,22 @@ def saloon_privace(car):
             m_fit.box("alloy", (x0 + x1) / 2, 2.985, s * 0.89, x1 - x0, 0.032, 0.026, 0.008, 3)
         m_ceil.box("privace_white", 0, 3.43, s * 0.72, 18.1, 0.022, 0.82, 0.002)
         m_ceil.box("lamp", 0, 3.412, s * 0.56, 17.8, 0.012, 0.06, 0.004, 2)
-    # Light brushed-silver slatted AC grille (no black strip)
+    # Light brushed-silver slatted AC grille with transverse cross-bars
     m_ceil.box("alloy", 0, 3.46, 0, 18.1, 0.012, 0.62)
     for i in range(9):
         m_ceil.box("sash", 0, 3.428, -0.26 + i * 0.065, 18.1, 0.024, 0.008, 0.002)
-    # 5. End bulkheads & closed gangway doors (cream upper 2/3, narrow center glass, warm taupe lower 1/3)
+    for gx in (-7.2, -5.4, -3.6, -1.8, 0.0, 1.8, 3.6, 5.4, 7.2):
+        m_ceil.box("sash", gx, 3.426, 0, 0.024, 0.026, 0.58, 0.002)
+    # 5. End bulkheads & closed gangway doors (zero overlap header + neutral info bar)
     for d in BOTH:
         ex = d * 9.02
         for s in BOTH:
             m_shell.box("privace_wood", ex, (FLOOR + 3.43) / 2, s * 0.82, 0.04, 3.43 - FLOOR, 0.92, 0.002)
-        m_shell.box("privace_white", ex, 3.24, 0, 0.04, 0.38, 0.76, 0.002)
+        # Width 0.72 fits strictly inside |z|<=0.36 between side bulkheads (kills Z-fighting seam).
+        m_shell.box("privace_white", ex, 3.24, 0, 0.04, 0.38, 0.72, 0.002)
+        # Neutral unbranded vestibule info display frame above end door
+        m_shell.box("frit", ex - d * 0.025, 3.22, 0, 0.016, 0.20, 0.58, 0.006, 2)
+        m_shell.box("cove_light", ex - d * 0.034, 3.22, 0, 0.006, 0.14, 0.52, 0.002)
         m_shell.box("inox", ex + d * 0.02, FLOOR + 0.006, 0, 0.10, 0.012, 0.74, 0.003)
         door = Batch()
         w_d, h_d = 0.74, 1.90
@@ -256,6 +298,7 @@ def saloon_privace(car):
         door.box("privace_shell", xd, FLOOR + 0.36, 0, 0.030, 0.72, w_d, 0.004)
         door.box("privace_white", xd, FLOOR + 1.31, 0, 0.030, 1.18, w_d, 0.004)
         door.box("inox", xd - d * 0.016, FLOOR + 0.72, 0, 0.008, 0.030, w_d - 0.02, 0.003)
+        door.box("frit", xd - d * 0.014, FLOOR + 1.24, 0, 0.010, 1.00, 0.32, 0.03, 4)
         door.box("glass_door", xd, FLOOR + 1.24, 0, 0.034, 0.96, 0.28, 0.03, 4)
         door.emit("gangway_door_" + ("front" if d > 0 else "rear"), (xd, FLOOR, 0), slideZ=0.74)
     # 6. Exterior gold car numbers + continuous gold lower pinstripe (kept outside saloon_ via body_decals)

@@ -67,27 +67,28 @@ def face(car, f):
         (d["half"], d["y1"], 0.065),
         (-d["half"], d["y1"], 0.065),
     ])
-    # Top headlight bezel plate (pale silver/grey rounded rect)
+    # Top twin dark LED pockets recessed directly into the curved maroon forehead (no giant grey plate).
     hl = n["headlight"]
-    hl_outer = loop([
-        (-hl["w"] / 2, hl["y"] - hl["h"] / 2, hl["r"]),
-        (hl["w"] / 2, hl["y"] - hl["h"] / 2, hl["r"]),
-        (hl["w"] / 2, hl["y"] + hl["h"] / 2, hl["r"]),
-        (-hl["w"] / 2, hl["y"] + hl["h"] / 2, hl["r"]),
-    ])
-    # Center strip (between u=0 and u=window inner edge) - continuous maroon across door & headlight!
-    # Cut half-sheets cleanly on both sides of z=0 with door & headlight hole mirrored.
-    u_door = plan.u(d["half"])
+    p_z, p_w, p_h, p_r = hl["pocket"]
+    hl_holes = [
+        loop([
+            (s * p_z - p_w / 2, hl["y"] - p_h / 2, p_r),
+            (s * p_z + p_w / 2, hl["y"] - p_h / 2, p_r),
+            (s * p_z + p_w / 2, hl["y"] + p_h / 2, p_r),
+            (s * p_z - p_w / 2, hl["y"] + p_h / 2, p_r),
+        ])
+        for s in BOTH
+    ]
     window = f.outline(n["window"]["outline"])
     lamp = n["cluster"]
-    # Lower horizontal tapered bezel: outer vertical edge taller slightly? Sleek horizontal trapezoid.
+    # Lower horizontal sleek wedge bezel: taller inner edge near door, visibly tapering down outward.
     uc = plan.u(lamp["z"])
-    lw, lh, tap = lamp["recess"][0] / 2, lamp["recess"][1] / 2, lamp.get("taper", 0.012)
+    lw, lh, tap = lamp["recess"][0] / 2, lamp["recess"][1] / 2, lamp.get("taper", 0.028)
     dish = loop([
-        (uc - lw, lamp["y"] - lh - 0.008, 0.018),
-        (uc + lw, lamp["y"] - lh + tap, 0.018),
-        (uc + lw, lamp["y"] + lh - tap * 0.2, 0.018),
-        (uc - lw, lamp["y"] + lh - 0.006, 0.018),
+        (uc - lw, lamp["y"] - lh, 0.022),
+        (uc + lw, lamp["y"] - lh + tap * 0.45, 0.022),
+        (uc + lw, lamp["y"] + lh - tap, 0.022),
+        (uc - lw, lamp["y"] + lh, 0.022),
     ])
     w, t = n["window"]["frame"]
     inner = offset(window, -w)
@@ -95,7 +96,7 @@ def face(car, f):
 
     # Single continuous curved maroon sheet for seamless normals across the entire front face.
     full_poly = [(-edge, foot), (edge, foot)] + brow[::-1] + [(-u, y) for u, y in brow[1:]]
-    holes = [opening, offset(hl_outer, -0.004)]
+    holes = [opening] + [offset(hh, -0.002) for hh in hl_holes]
     for s in BOTH:
         def on(points):
             return points if s > 0 else mirrored(points)
@@ -115,41 +116,30 @@ def face(car, f):
         m.join("rubber", ring(plan, on(zone), -0.0045), ring(plan, on(inner), 0))
         lower_lamp(f, on, dish, s)
 
-    # Top central headlight bezel & 2x4 LED matrices
-    headlight_box(f, hl, hl_outer)
+    # Top central twin-pocket headlights with slim silver bezels
+    headlight_box(f, hl, hl_holes)
     # Central maroon gangway door leaf
     door(f, opening, d)
 
 
-def headlight_box(f, hl, hl_outer):
-    """Silver rounded plate with 2 side-by-side recessed dark housings, each holding 2x4 round LED lenses.
+def headlight_box(f, hl, holes):
+    """Two dark recessed 2x4 LED headlight pockets set directly in the maroon forehead with slim silver rims.
     Bottom row (4 per side = 8 total) lit cool-warm white on front running; top row dark (high beam off)."""
     m, plan = f.m, f.plan
-    lift = 0.008
-    # Silver outer bezel plate
-    p_z, p_w, p_h, p_r = hl["pocket"]
-    holes = []
-    for s in BOTH:
-        holes.append(loop([
-            (s * p_z - p_w / 2, hl["y"] - p_h / 2, p_r),
-            (s * p_z + p_w / 2, hl["y"] - p_h / 2, p_r),
-            (s * p_z + p_w / 2, hl["y"] + p_h / 2, p_r),
-            (s * p_z - p_w / 2, hl["y"] + p_h / 2, p_r),
-        ]))
-    m.join("lamp_plate", ring(plan, hl_outer, -0.014), ring(plan, hl_outer, lift))
-    fill(m, "lamp_plate", plan, hl_outer, holes, 0.035, lift)
-    # Dark interior pockets & 2x4 round LED cells
+    p_z = hl["pocket"][0]
     dx, dy, r_led = hl["pitchX"], hl["pitchY"], hl["ledR"]
     for s, hole in zip(BOTH, holes):
-        m.join("frit", ring(plan, hole, lift), ring(plan, offset(hole, -0.005), -0.022))
-        fill(m, "frit", plan, offset(hole, -0.005), step=0.035, lift=-0.022)
+        # Slim satin-silver rim hugging the maroon cutout
+        frame(m, "sash", plan, hole, 0.011, 0.008, -0.002)
+        m.join("frit", ring(plan, offset(hole, -0.002), -0.002), ring(plan, offset(hole, -0.008), -0.026))
+        fill(m, "frit", plan, offset(hole, -0.008), step=0.035, lift=-0.026)
         lit_batch = f.lights.setdefault(s, {}).setdefault("top", Batch())
         for row in (0, 1):
             y_led = hl["y"] + (row - 0.5) * dy
             is_lit = row == 0  # Bottom row lit (low beam)
             for col in range(4):
                 z_led = s * p_z + (col - 1.5) * dx
-                c = V(plan.place(z_led, y_led, -0.021))
+                c = V(plan.place(z_led, y_led, -0.024))
                 # Chrome reflector ring
                 m.lathe("inox", c, (1, 0, 0), [(0, r_led + 0.003), (0.010, r_led + 0.003), (0.012, r_led)], 16)
                 b = lit_batch if is_lit else m
@@ -160,21 +150,20 @@ def headlight_box(f, hl, hl_outer):
                     [(0, r_led), (0.008, r_led - 0.001), (0.012, r_led * 0.45)],
                     14,
                 )
-    # Clear cover glass over bezel pockets
-    for hole in holes:
-        fill(f.glass, "lamp_glass", plan, offset(hole, -0.002), step=0.035, lift=lift - 0.001)
+        # Clear flush cover glass over pocket
+        fill(f.glass, "lamp_glass", plan, offset(hole, -0.003), step=0.035, lift=0.001)
 
 
 def lower_lamp(f, on, dish, s):
     """Sleek horizontal tapered lower bezel: upper cool-white marker strip + lower red tail strip."""
     n, m, plan = f.n["cluster"], f.m, f.plan
     deep = -0.026
-    floor = offset(dish, -0.014)
-    m.join("maroon", ring(plan, on(floor), deep), ring(plan, on(offset(dish, -0.003)), -0.003))
-    m.join("maroon", ring(plan, on(offset(dish, -0.003)), -0.003), ring(plan, on(dish), 0))
+    floor = offset(dish, -0.010)
+    m.join("maroon", ring(plan, on(floor), deep), ring(plan, on(offset(dish, -0.002)), -0.002))
+    m.join("maroon", ring(plan, on(offset(dish, -0.002)), -0.002), ring(plan, on(dish), 0))
     fill(m, "frit", plan, on(floor), step=0.04, lift=deep)
-    # Bright chrome rim around tapered housing
-    frame(m, "sash", plan, on(dish), 0.016, 0.012, -0.004)
+    # Slim bright chrome rim around sleek tapered housing
+    frame(m, "sash", plan, on(dish), 0.010, 0.008, -0.003)
     head, tail = Batch(), Batch()
     u = plan.u(n["z"])
     lw, lh = n["strip"]
@@ -315,7 +304,7 @@ def hood(car, f):
     b0, b1 = curve(b0_pts, n2), curve(b1_pts, n2)
 
     def quick(d):
-        return 1 - (1 - min(1, max(0, d / h["run"]))) ** 3.0
+        return 1 - (1 - min(1, max(0, d / h["run"]))) ** 4.2
 
     def x0(z):
         return plan.at(plan.u(z))[0]
@@ -330,9 +319,9 @@ def hood(car, f):
             start = x0(z)
             x = start - (start - rear) * tau
             d = start - x
-            slow = 1 - (1 - tau) ** 1.8
+            slow = 1 - (1 - tau) ** 2.4
             a = slow + (quick(d) - slow) * s ** 3
-            dy = 0.022 * min(1, d / 0.03) ** 0.5 * (1 - a) * (1 - s ** 6)
+            dy = 0.048 * min(1, d / 0.025) ** 0.5 * (1 - a) * (1 - s ** 6)
             row.append((x, y + (d1[i][1] - y) * a + dy, z + (d1[i][0] - z) * a))
         for i in range(1, n2 + 1):
             z, y = b0[i]
@@ -341,7 +330,7 @@ def hood(car, f):
             d = start - x
             a = quick(d)
             s = i / n2
-            roll = 0.012 * min(1, d / 0.025) ** 0.5 * (1 - a) * (1 - s ** 3) * min(1, i / 3)
+            roll = 0.024 * min(1, d / 0.022) ** 0.5 * (1 - a) * (1 - s ** 3) * min(1, i / 3)
             row.append((x, y + (b1[i][1] - y) * a + roll, z + (b1[i][0] - z) * a))
         rows.append(row)
 

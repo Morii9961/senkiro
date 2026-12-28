@@ -514,10 +514,10 @@
       "roughness": 0.48
     },
     "privace_rack": {
-      "color": "aeb8ba",
-      "metallic": 0.1,
-      "roughness": 0.25,
-      "alpha": 0.52
+      "color": "9ab8c0",
+      "metallic": 0.08,
+      "roughness": 0.22,
+      "alpha": 0.42
     },
     "privace_velour": {
       "color": "3f4f22",
