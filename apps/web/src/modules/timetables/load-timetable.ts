@@ -6,7 +6,10 @@ import { readTimetable, type Timetable, timetableSearch } from '@senkiro/route-e
 import { useCallback, useEffect, useState } from 'react';
 import { TIMETABLE_CATALOG, type TimetableOperator } from './catalog.ts';
 
-/** Same layout as `SENKIRO_PACKS_DIR`, below the site or on the host the packs are mounted from. */
+/**
+ * `/timetable-packs/` is what `vite dev` and `vite preview` serve. A host the packs are mounted from
+ * has the layout of `SENKIRO_PACKS_DIR` instead, so there the pack ID is the whole path.
+ */
 export function timetableUrl(
   operator: TimetableOperator,
   pageUrl: string = window.location.href,
@@ -14,10 +17,13 @@ export function timetableUrl(
 ): string {
   const { packId, version } = TIMETABLE_CATALOG[operator].index;
   const external = packsBaseUrl?.trim();
-  const base = external || `${import.meta.env.BASE_URL}packs/`;
+  if (!external) {
+    const local = `${import.meta.env.BASE_URL}timetable-packs/${operator}/${version}/service.json`;
+    return new URL(local, pageUrl).href;
+  }
   return new URL(
     `${packId}/${version}/service.json`,
-    new URL(base.endsWith('/') ? base : `${base}/`, pageUrl),
+    new URL(external.endsWith('/') ? external : `${external}/`, pageUrl),
   ).href;
 }
 

@@ -74,7 +74,7 @@ describe('catalogue', () => {
   it('reads packs below the site or from the mounted host', () => {
     const { version } = TIMETABLE_CATALOG.kobe.index;
     expect(timetableUrl('kobe', 'https://site.test/?a=1', '')).toBe(
-      `https://site.test/packs/timetables/kobe/${version}/service.json`,
+      `https://site.test/timetable-packs/kobe/${version}/service.json`,
     );
     expect(timetableUrl('kobe', 'https://site.test/', 'https://cdn.test/p')).toBe(
       `https://cdn.test/p/timetables/kobe/${version}/service.json`,

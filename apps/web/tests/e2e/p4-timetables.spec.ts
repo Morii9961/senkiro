@@ -1,9 +1,9 @@
 /**
  * P4-S13: real trains of Toei and Kobe on the Route page, departures of Fukuoka and Nagoya in the
  * Atlas, read from the real packs below `SENKIRO_PACKS_DIR` (skipped where they are missing).
- * The packs are answered here, so the spec does not depend on how a site mounts them.
+ * `vite preview` serves them at `/timetable-packs/**`.
  */
-import { existsSync, readFileSync } from 'node:fs';
+import { existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { expect, type Page, test } from '@playwright/test';
 import { TIMETABLE_CATALOG, type TimetableOperator } from '../../src/modules/timetables/catalog.ts';
@@ -19,15 +19,14 @@ const id = (operator: TimetableOperator, name: string) =>
 
 test.skip(!existsSync(fileOf('toei')), 'the timetable packs are not installed');
 
-async function servePacks(page: Page) {
+/** Operators whose pack the page has asked for. */
+function watchPacks(page: Page) {
   const requested: string[] = [];
-  await page.route('**/packs/timetables/**', (route) => {
-    const operator = /timetables\/([a-z]+)\//.exec(route.request().url())?.[1] as TimetableOperator;
-    requested.push(operator);
-    return route.fulfill({
-      contentType: 'application/json',
-      body: readFileSync(fileOf(operator)),
-    });
+  page.on('request', (request) => {
+    const operator = /\/timetable-packs\/([a-z]+)\//.exec(request.url())?.[1];
+    if (operator !== undefined) {
+      requested.push(operator);
+    }
   });
   return requested;
 }
@@ -48,7 +47,7 @@ async function fits(page: Page) {
 const kobe = `/?module=route&region=kansai&from=${id('kobe', '新神戸')}&to=${id('kobe', '西神中央')}`;
 
 test('Kobe: next, last and New Year trains as published', async ({ page }) => {
-  const requested = await servePacks(page);
+  const requested = watchPacks(page);
   await page.goto(`${kobe}&date=2026-12-28&time=12:00`);
   await expect(page.locator('[data-train="last"]')).toContainText('0:32');
   await expect(page.locator('[data-train="last"]')).toContainText('1:07');
@@ -62,7 +61,6 @@ test('Kobe: next, last and New Year trains as published', async ({ page }) => {
 });
 
 test('Toei: chosen in Kanto, with arrival, direction and stops', async ({ page }) => {
-  await servePacks(page);
   await page.goto('/?module=route&region=kanto&date=2026-12-28&time=12:03');
   await page.locator('[data-open-timetable]').click();
   await page.locator('[data-timetable-end="from"]').selectOption(id('toei', '押上'));
@@ -78,7 +76,7 @@ test('Toei: chosen in Kanto, with arrival, direction and stops', async ({ page }
 });
 
 test('Fukuoka and Nagoya: departures by direction from the Atlas search', async ({ page }) => {
-  const requested = await servePacks(page);
+  const requested = watchPacks(page);
   await page.goto('/?region=kansai&date=2026-12-28');
   await page.getByRole('link', { name: /SENKIRO Atlas/ }).click();
   await page.locator('[data-atlas-search] input').fill('中洲川端');
@@ -94,13 +92,12 @@ test('Fukuoka and Nagoya: departures by direction from the Atlas search', async 
 });
 
 test('without a pack or offline the page says so and keeps its other lookups', async ({ page }) => {
-  await page.route('**/packs/timetables/**', (route) => route.abort());
+  await page.route('**/timetable-packs/**', (route) => route.abort());
   await page.goto(`${kobe}&date=2026-12-28&time=12:00`);
   await expect(page.locator('[data-timetable-state="unavailable"]')).toBeVisible();
   await expect(page.locator('[data-train-id]')).toHaveCount(0);
   await expect(page.getByRole('radio', { name: '路线与票价' })).toBeEnabled();
-  await page.unroute('**/packs/timetables/**');
-  await servePacks(page);
+  await page.unroute('**/timetable-packs/**');
   await page.locator('[data-timetable-state="unavailable"] button').click();
   await expect(page.locator('[data-train="next"]')).toBeVisible();
 });
@@ -111,7 +108,6 @@ for (const theme of ['light', 'dark'] as const) {
     ['1440', { width: 1440, height: 900 }],
   ] as const) {
     test(`layout ${size} ${theme}`, async ({ page }) => {
-      await servePacks(page);
       await page.setViewportSize(viewport);
       const lang = size === '375' ? 'ja' : 'en';
       const look = `theme=${theme}&date=2026-12-28`;
