@@ -22,6 +22,7 @@ describe('P4-S12-B printed ticket contract', () => {
       'private-ltd-exp',
       'private-fare',
       'private-free-pass',
+      'jr-free-pass',
     ]);
   });
 

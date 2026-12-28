@@ -79,6 +79,7 @@ export const PRINTED_SAMPLE_IDS = [
   'jr-reserved-seat',
   'odakyu-express',
   'jr-sleeper-express',
+  'jr-pass',
   'hakone-pass',
   'shinano-fare',
   'tobu-vending',
@@ -186,6 +187,27 @@ export const PRINTED_SAMPLES: Readonly<Record<PrintedSampleId, PrintedTicketFace
         sideCode: 'K00',
       }),
       issue('2027-10-10'),
+    ]),
+  },
+  'jr-pass': {
+    ...EMPTY,
+    kind: 'jr-free-pass',
+    layoutId: 'jr-mars-pass',
+    product: sample({
+      name: '北海道＆東日本パス（普通列車限定）',
+      subtitle: '（普通列車乗車券）',
+    }),
+    coverage: sample(['北海道旅客鉄道会社全線', '東日本旅客鉄道会社全線']),
+    validFrom: sample('2027-07-03'),
+    validTo: sample('2027-07-09'),
+    amountYen: sample(11780),
+    remarks: sample([
+      'ＪＲ北海道線、ＪＲ東日本線、青い森鉄道線、いわて銀河鉄道線、北越急行線の普通列車の普通車自由席とＢＲＴがご利用になれます。',
+      'あわせてご案内券もご覧ください。',
+    ]),
+    cardPurchase: sample(true),
+    issues: sample([
+      issue('2027-07-03', { machineCode: '(0-キ)', controlCode: 'S000', sideCode: 'K00' }),
     ]),
   },
   'hakone-pass': {

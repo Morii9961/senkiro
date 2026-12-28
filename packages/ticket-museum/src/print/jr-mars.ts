@@ -114,16 +114,7 @@ export function drawMarsFace(
           shape: (b) => stretch(b, Math.round(b.width * 1.06), Math.round(b.height * 0.86)),
         });
       } else {
-        s.frame(X0 + 2, 63 + DY, 66, 31, 3, 2);
-        s.char('C', X0 + 9, 22, 90 + DY, {
-          set: glyphs.mark,
-          shape: (b) => reduce(b, 25, 25, 0.2),
-          uprights: 1,
-        });
-        s.char('制', X0 + 35, 30, 88 + DY, {
-          ...station,
-          shape: (b) => reduce(b, 31, 26, 0.24),
-        });
+        smallCardMark(s, X0 + 2, 63 + DY, glyphs);
       }
     });
   }
@@ -448,12 +439,33 @@ export function drawMarsFace(
     }
   }
 
+  return {
+    ...marsStock(uid),
+    fields: out.join('') + museumMark(mark, `${MUSEUM_MARK}${suffix}`),
+  };
+}
+
+/** The green 85 mm stock. */
+export function marsStock(uid: string): { readonly defs: string; readonly ground: string } {
   const ground = `sk-mars-${uid}`;
   return {
     defs: marsGround(ground, '#e6efe8', '#a3cfc5'),
     ground: `<rect width="680" height="460" fill="#c9e0d8"/><rect width="680" height="460" fill="url(#${ground})" opacity="0.8"/><rect y="${BAND.top}" width="680" height="${BAND.height}" fill="#a2d2c5"/><rect y="${BAND.top}" width="680" height="${BAND.height}" fill="url(#${ground})" opacity="0.14"/>${jrLetters()}`,
-    fields: out.join('') + museumMark(mark, `${MUSEUM_MARK}${suffix}`),
   };
+}
+
+/** C制 in a box of 66 × 31 dots. */
+export function smallCardMark(s: Strip, x: number, y: number, glyphs: MarsGlyphs): void {
+  s.frame(x, y, 66, 31, 3, 2);
+  s.char('C', x + 7, 22, y + 27, {
+    set: glyphs.mark,
+    shape: (b) => reduce(b, 25, 25, 0.2),
+    uprights: 1,
+  });
+  s.char('制', x + 33, 30, y + 25, {
+    set: glyphs.station,
+    shape: (b) => reduce(b, 31, 26, 0.24),
+  });
 }
 
 /** Name field of six cells: the mark in the first, the name in the other five. */

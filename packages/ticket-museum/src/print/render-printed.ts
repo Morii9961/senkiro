@@ -4,6 +4,7 @@ import { sealRenderedArtifact } from '../sealed-artifact.ts';
 import { decodeGlyphSet } from './glyphs.ts';
 import { drawHakoneFace } from './hakone.ts';
 import { drawMarsFace, type MarsGlyphs } from './jr-mars.ts';
+import { drawJrPassFace } from './jr-pass.ts';
 import { drawOdakyuFace } from './odakyu.ts';
 import { describePrintedFace, validatePrintedTicketFace } from './printed-face.ts';
 import { drawShinanoFace } from './shinano.ts';
@@ -73,6 +74,7 @@ const onSquare =
 
 const LAYOUTS: Readonly<Record<PrintedTicketLayoutId, () => Promise<Draw>>> = {
   'jr-mars-85': onMars(drawMarsFace),
+  'jr-mars-pass': onMars(drawJrPassFace),
   'odakyu-ltd-exp': onSquare(drawOdakyuFace),
   'odakyu-free-pass': onSquare(drawHakoneFace),
   'shinano-fare': onSquare(drawShinanoFace),

@@ -104,6 +104,18 @@ export const PRINTED_LAYOUT_FIELDS: Readonly<
     'jr-reserved-seat': RESERVED_FIELDS,
     'jr-ltd-exp-reserved': RESERVED_FIELDS,
   },
+  'jr-mars-pass': {
+    'jr-free-pass': [
+      'product',
+      'coverage',
+      'validFrom',
+      'validTo',
+      'amountYen',
+      'remarks',
+      'cardPurchase',
+      'issues',
+    ],
+  },
   'odakyu-ltd-exp': { 'private-ltd-exp': PRIVATE_EXPRESS_FIELDS },
   'odakyu-free-pass': {
     'private-free-pass': [

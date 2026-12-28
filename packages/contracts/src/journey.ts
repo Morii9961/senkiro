@@ -269,6 +269,7 @@ export const PRINTED_TICKET_KINDS = [
   'private-ltd-exp',
   'private-fare',
   'private-free-pass',
+  'jr-free-pass',
 ] as const;
 export type PrintedTicketKind = (typeof PRINTED_TICKET_KINDS)[number];
 
@@ -280,6 +281,7 @@ export function isPrintedTicketKind(value: unknown): value is PrintedTicketKind 
 export const PRINTED_TICKET_LAYOUT_IDS = [
   'jr-mars-85',
   'odakyu-ltd-exp',
+  'jr-mars-pass',
   'odakyu-free-pass',
   'shinano-fare',
   'tobu-vending',

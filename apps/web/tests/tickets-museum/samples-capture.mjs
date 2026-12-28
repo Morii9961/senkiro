@@ -29,6 +29,7 @@ const IDS = [
   'jr-reserved-seat',
   'odakyu-express',
   'jr-sleeper-express',
+  'jr-pass',
   'hakone-pass',
   'shinano-fare',
   'tobu-vending',
