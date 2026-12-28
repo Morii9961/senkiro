@@ -49,4 +49,16 @@ export {
 } from './split.ts';
 export { FARE_CITY_ZONES } from './stations.ts';
 export { resolveStopover, type StopoverInput } from './stopover.ts';
+export {
+  type TicketAmount,
+  type TicketAmountKind,
+  type TicketCharge,
+  type TicketEnd,
+  type TicketFact,
+  type TicketFacts,
+  type TicketFactsInput,
+  type TicketStopover,
+  type TicketViaLine,
+  ticketFactsOf,
+} from './ticket-facts.ts';
 export { JR_FARE_VERSION } from './version.ts';

@@ -42,7 +42,8 @@ import { type JrTariff, jrCompanyAddition, jrTariffFare } from './tariffs.ts';
 import { suburbanAreaOf, validityDaysFor } from './validity.ts';
 import { JR_FARE_VERSION } from './version.ts';
 
-interface PricedItem {
+/** One part of a fare with the rule it comes from. */
+export interface PricedItem {
   label: string;
   company: JrCompany | null;
   km: number | null;
@@ -429,7 +430,11 @@ function priceByDistance(route: readonly BillingLeg[]): Pricing {
   return { status: 'OK', items };
 }
 
-function price(input: LongDistanceFareInput, billed: Extract<Billing, { status: 'OK' }>): Pricing {
+/** The parts of the full adult fare over a billed route, before any discount. */
+export function priceFareItems(
+  input: LongDistanceFareInput,
+  billed: Extract<Billing, { status: 'OK' }>,
+): Pricing {
   const { route } = billed;
   const surcharges = sectionSurcharges(route);
   if ('missing' in surcharges) {
@@ -497,7 +502,7 @@ export function quoteLongDistanceFare(input: LongDistanceFareInput): FareQuote {
   if (billed.status !== 'OK') {
     return refuse(billed.status, billed.reason);
   }
-  const pricing = price(input, billed);
+  const pricing = priceFareItems(input, billed);
   if (pricing.status !== 'OK') {
     steps.push(...pricing.steps);
     return refuse(pricing.status, pricing.reason);
