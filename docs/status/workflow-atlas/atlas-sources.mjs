@@ -204,6 +204,7 @@ export const phaseFourDir = 'docs/dispatch/phase-4/';
 // Unit id -> [[merge SHA, label]], one entry per first-parent merge into integration/phase-4.
 export const phaseFourMerges = {
   'P4-S12-A': [['9856e1e', '学割、环线票、料金表与近郊区间']],
+  'P4-S12-B': [['fc4042f', '九张版式样票与纪念馆发行标记']],
   'P4-S12-C': [['2294d05', '车票实物版式与资料来源']],
   'P4-S13': [['ac6b6ed', '四家时刻表接入路线页和站点页']],
   'P4-S8': [['a828350', '车型图鉴页与合并后的字体子集']],

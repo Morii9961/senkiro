@@ -7,7 +7,7 @@
 | 主控 | 负责 | 单号 | 集成分支与工作树 |
 |---|---|---|---|
 | **Codex**（P4-Coord，全权总控）<br>**同一时刻只有一个线程在干活** | 规划、派单、复核、合并、登记、推送；N700S、大阪与山手线全环、横滨水面、实景接车、E5/H5、神户与函馆 | `P4-S5-C2`、`P4-S6-I`、`P4-S14`、`P4-S15`、`P4-S5-E1`、`P4-S6-H`、`P4-EXIT` | `integration/phase-4`<br>`E:\SENKIRO\worktrees\integration-phase-4` |
-| **Claude**（施工） | 车型图鉴、近铁 80000 与小田急 70000、车票规则、四张样票、实票资料、时刻表网页 | `P4-S8`、`P4-S5-E2`、`P4-S12-A/B/C`、`P4-S13` | `claude/p4-<短名>`，只在本机提交，交总控复核合并 |
+| **Claude**（施工） | 车型图鉴、近铁 80000 与小田急 70000、车票规则、九张样票、实票资料、时刻表网页 | `P4-S8`、`P4-S5-E2`、`P4-S12-A/B/C`、`P4-S13` | `claude/p4-<短名>`，只在本机提交，交总控复核合并 |
 | **Gemini**（P4-GM-Coord） | 16 款车批产；先返修 E353、Y500、阪神 1000 | `P4-S5-D1`、`P4-S5-D2`、`P4-S5-D3`、`P4-S5-G` | `integration/phase-4-gemini`<br>`E:\SENKIRO\worktrees\integration-phase-4-gemini` |
 
 车系归属，一款车只属于一条线：

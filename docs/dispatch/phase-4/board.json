@@ -5,7 +5,7 @@
   "integration_branch": "integration/phase-4",
   "integration_worktree": "E:/SENKIRO/worktrees/integration-phase-4",
   "fork": "38ba910",
-  "updated_at": "2026-12-28T14:52:06+08:00",
+  "updated_at": "2026-12-28T21:58:00+08:00",
   "units": [
     {
       "id": "P4-W0-S1",
@@ -1081,9 +1081,10 @@
         "packages/rail-3d-assets/blender-src/p4-fleet/kintetsu-80000/**",
         "packages/rail-3d-assets/blender-src/p4-fleet/odakyu-70000/**"
       ],
-      "status": "in_progress",
+      "status": "returned",
       "lane": "claude",
-      "note": "Claude 已续工。先完成近铁 80000，再做小田急 GSE。",
+      "head": "dad5faf",
+      "note": "近铁 80000 已看四组对照图，退回清理两份脚本及提交历史中的用户目录。小田急 70000 仅预检。",
       "launch": "23310c7",
       "session": "local_31503e64-3be3-485d-9ff0-0dda3160f30b"
     },
@@ -1353,7 +1354,7 @@
     {
       "id": "P4-S12-B",
       "wave": "P4-W7",
-      "title": "车票契约与四张版式样票",
+      "title": "车票契约与九张版式样票",
       "effort": "high",
       "branch": "claude/p4-s12-faces-d170b3",
       "worktree": "E:/Workteree/SENKIRO/p4-s12-faces-d170b3",
@@ -1366,15 +1367,18 @@
         "packages/contracts/src/journey.ts",
         "apps/web/src/assets/fonts/**",
         "apps/web/tests/tickets-museum/**",
-        "packages/contracts/tests/printed-ticket.test.ts"
+        "packages/contracts/tests/printed-ticket.test.ts",
+        "apps/web/src/i18n/messages.ts",
+        "apps/web/tests/e2e/{exit-gate-3-cases.ts,exit-gate-3-scan.mjs,p35v2-tickets.spec.ts}"
       ],
-      "status": "review",
+      "status": "merged",
       "executor": "Claude Opus 5.6",
       "trailer": "Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
       "lane": "claude",
-      "note": "四张样票停在外观终审。标题下划线规则待修。",
+      "note": "九张样票可查看、导出、打印，外观待终审。手写补充券留原分支，收藏与规则接线另派。",
       "launch": "3d39ccf",
-      "head": "6eb0778"
+      "head": "58b0f0b",
+      "merge": "fc4042f"
     },
     {
       "id": "P4-S12-C",
