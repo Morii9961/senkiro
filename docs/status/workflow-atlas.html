@@ -622,8 +622,8 @@ h1 { font-size: clamp(32px, 3.8vw, 59px); line-height: 1.12; letter-spacing: .06
   </dialog>
   <script id="atlas-data" type="application/json">{
   "snapshot": {
-    "hash": "8d0057f57215ad37ebf40d8e441d0af7aff50da1",
-    "date": "2026-12-28T12:07:25+08:00",
+    "hash": "e3e13fc05e6c37e6c8452ced2cfe8e19344efa57",
+    "date": "2026-12-28T12:22:16+08:00",
     "at": "2026-12-17T21:29:56+08:00",
     "summary": "Phase 3.5 第二轮 15 单已合入集成线，E1、E3、E4、E7、E10 已修复。余 7 个 E 项，另列 WebKit 图库风险与发布前验收。main 仍为 a489c20。",
     "path": "docs/status/project-status.json"
@@ -30129,14 +30129,42 @@ h1 { font-size: clamp(32px, 3.8vw, 59px); line-height: 1.12; letter-spacing: .06
             "insertions": 3,
             "deletions": 3
           }
+        },
+        {
+          "hash": "3137b8ae152a53e4edfe417632f1e66487a80151",
+          "parents": [
+            "8d0057f57215ad37ebf40d8e441d0af7aff50da1"
+          ],
+          "date": "2026-12-28T12:20:10+08:00",
+          "author": "Morii9961",
+          "subject": "docs(status): show the lane merges and wave 7 on the workflow atlas",
+          "shortstat": {
+            "files": 2,
+            "insertions": 13595,
+            "deletions": 6323
+          }
+        },
+        {
+          "hash": "e3e13fc05e6c37e6c8452ced2cfe8e19344efa57",
+          "parents": [
+            "3137b8ae152a53e4edfe417632f1e66487a80151"
+          ],
+          "date": "2026-12-28T12:22:16+08:00",
+          "author": "Morii9961",
+          "subject": "docs(phase-4): correct the city count and note the old lab history",
+          "shortstat": {
+            "files": 4,
+            "insertions": 6,
+            "deletions": 5
+          }
         }
       ],
       "signals": [],
       "milestones": [],
       "shortstat": {
-        "files": 564,
-        "insertions": 74296,
-        "deletions": 19035
+        "files": 570,
+        "insertions": 87897,
+        "deletions": 25363
       },
       "touched": [],
       "packages": [],
@@ -35066,7 +35094,7 @@ h1 { font-size: clamp(32px, 3.8vw, 59px); line-height: 1.12; letter-spacing: .06
           "path": "docs/dispatch/phase-4/board.json"
         },
         {
-          "text": "七城八线可切换，3D 组 40 条全过，首包 188.9 KiB；五城线路待车模",
+          "text": "六城八线可切换，3D 组 40 条全过，首包 188.9 KiB；五城线路待车模",
           "path": "docs/dispatch/phase-4/board.json"
         }
       ],
@@ -64543,6 +64571,82 @@ h1 { font-size: clamp(32px, 3.8vw, 59px); line-height: 1.12; letter-spacing: .06
         "world-3d-runtime"
       ],
       "validation": null
+    },
+    {
+      "hash": "3137b8ae152a53e4edfe417632f1e66487a80151",
+      "label": "docs(status): show the lane merges and wave 7 on the workflow atlas",
+      "phase": "P4",
+      "unitId": "P4-Coord",
+      "date": "2026-12-28T12:20:10+08:00",
+      "workspaces": [
+        "api",
+        "web",
+        "city-3d-compiler",
+        "city-3d-core",
+        "contracts",
+        "data-japan",
+        "data-kansai",
+        "data-pipeline",
+        "data-stations",
+        "data-tokyo-3d",
+        "domain-core",
+        "fare-engine",
+        "journey-store",
+        "local-db",
+        "rail-3d-assets",
+        "rail-3d-core",
+        "rail-3d-pipeline",
+        "rail-3d-scene",
+        "rolling-stock",
+        "route-engine",
+        "station-3d",
+        "sync-client",
+        "ticket-museum",
+        "ui-kit",
+        "world-3d-assets",
+        "world-3d-motion",
+        "world-3d-renderer",
+        "world-3d-runtime"
+      ],
+      "validation": null
+    },
+    {
+      "hash": "e3e13fc05e6c37e6c8452ced2cfe8e19344efa57",
+      "label": "docs(phase-4): correct the city count and note the old lab history",
+      "phase": "P4",
+      "unitId": "P4-Coord",
+      "date": "2026-12-28T12:22:16+08:00",
+      "workspaces": [
+        "api",
+        "web",
+        "city-3d-compiler",
+        "city-3d-core",
+        "contracts",
+        "data-japan",
+        "data-kansai",
+        "data-pipeline",
+        "data-stations",
+        "data-tokyo-3d",
+        "domain-core",
+        "fare-engine",
+        "journey-store",
+        "local-db",
+        "rail-3d-assets",
+        "rail-3d-core",
+        "rail-3d-pipeline",
+        "rail-3d-scene",
+        "rolling-stock",
+        "route-engine",
+        "station-3d",
+        "sync-client",
+        "ticket-museum",
+        "ui-kit",
+        "world-3d-assets",
+        "world-3d-motion",
+        "world-3d-renderer",
+        "world-3d-runtime"
+      ],
+      "validation": null
     }
   ],
   "matrix": [
@@ -64723,7 +64827,7 @@ h1 { font-size: clamp(32px, 3.8vw, 59px); line-height: 1.12; letter-spacing: .06
     }
   ],
   "kpis": {
-    "commits": 1615,
+    "commits": 1617,
     "merges": 198,
     "relays": 28,
     "parallelMean": 3,
