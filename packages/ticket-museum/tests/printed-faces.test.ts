@@ -135,6 +135,26 @@ describe('P4-S12-B printed faces', () => {
     });
   });
 
+  it.each([
+    ['cash, no route marks', false, null, true],
+    ['card, route marks', true, { solid: 4, dots: 8 }, false],
+    ['card, no route marks', true, null, true],
+    ['cash, route marks', false, { solid: 4, dots: 8 }, false],
+  ] as const)('underlines the title by the route marks alone: %s', async (_, card, marks, line) => {
+    const { svg } = await renderPrintedTicketSvg(
+      edited('jr-long-distance', {
+        cardPurchase: fact(card),
+        markRow: marks === null ? BLANK : fact(marks),
+      }),
+    );
+    const title = /data-print-field="title" aria-label="乗車券"><path d="([^"]+)"/.exec(svg)?.[1];
+    // One bar four dots high, wider than any stroke of the lettering.
+    const bars = [...(title ?? '').matchAll(/h(\d+)v4h-\1z/g)].filter((m) => Number(m[1]) > 60);
+    expect(bars).toHaveLength(line ? 1 : 0);
+    expect(printedLabels(svg).has('markRow')).toBe(!line);
+    expect(printedLabels(svg).has('cardPurchase')).toBe(card);
+  });
+
   it('tells full fare apart from a discount nobody recorded', async () => {
     const face: PrintedTicketFace = {
       ...PRINTED_SAMPLES['jr-long-distance'],
