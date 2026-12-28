@@ -32,7 +32,12 @@
 
 ## 2. P4-S5-C2 · N700S
 
-`974c6d3` 是 Gemini 写的首个里程碑，资产用例全过，但没有出包，也没有写清单。用 `git worktree add -b cx/p4-n700s <路径> 974c6d3` 接着做，再合进本线最新提交。原工作树 `p4-fleet-n700s-48fa45` 不要改。
+**2026-12-28 续单。** 原始十六辆已合入。只用已锁定的 `E:\Workteree\SENKIRO\cx-n700s`（`cx/p4-n700s`）。先看[报告 §13](../reports/p4-fleet-n700s.md)，确认工作树干净，用 `git merge --no-ff integration/phase-4` 同步。只在本机提交，不推送、不自行合入集成分支。以下历史意见用于复查。
+
+1. 单独读全量测试锁。计时段不启动重任务。按[共用规则 §5](lanes/README.md)检查内存、轮用渲染锁，每批不超过 15 分钟。证据另建新目录，不改旧证据。
+2. 按 40 样本审片，至少交 12 组左实车、右模型的同机位对照。覆盖正前、斜前、侧面、灯组、客室、驾驶室与车顶过渡。逐组写明实拍来源、差异与结论，无法核对处写「未核实」。外观有明显差异先回报。
+3. 旧隔离副本的 `lod.log` 在读取 Git 提交号时失败。仓外 `2026.12.27-1` 目录有 32 个分级文件，缺索引。保留旧目录。在同步后的 `packages/rail-3d-assets` 下设置 `SENKIRO_PACKS_DIR=E:\Workteree\SENKIRO-packs`，运行 `node tools/fleet-lod/build.ts --series jr-central-n700s --version <未占用的新版本> --jobs 2`。再加 `--check` 复核。确认 16 辆各有中、远两级，索引、清单与原车源版本匹配。
+4. 本次写区仅为 `src/manifests/p4-fleet-lod.ts` 的 N700S 段和本单报告。分级工具已交付，允许登记这一段。其他车、共用件、网页与线路配置不动。按共用规则做带包测试、检查和构建，附退出码、并排图路径和终审图。完成后回报总控，等待复核。
 
 **Claude 主控看图后认定要重做的**（图在 `E:\Workteree\SENKIRO-evidence\2026-12-26\p4-fleet-n700s\`）：
 
