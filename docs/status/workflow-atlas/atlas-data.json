@@ -1,7 +1,7 @@
 {
   "snapshot": {
-    "hash": "a70c9268b8a2830cb9628cd6354358a34af86e84",
-    "date": "2026-12-28T13:34:52+08:00",
+    "hash": "9f93cdddd5b32894617654c8a0987d1a319197af",
+    "date": "2026-12-28T21:59:01+08:00",
     "at": "2026-12-17T21:29:56+08:00",
     "summary": "Phase 3.5 第二轮 15 单已合入集成线，E1、E3、E4、E7、E10 已修复。余 7 个 E 项，另列 WebKit 图库风险与发布前验收。main 仍为 a489c20。",
     "path": "docs/status/project-status.json"
@@ -57,7 +57,7 @@
     }
   ],
   "phaseFour": {
-    "updatedAt": "2026-12-28T13:30:22+08:00",
+    "updatedAt": "2026-12-28T21:58:00+08:00",
     "branch": "integration/phase-4"
   },
   "environment": "Blender 5.3.1 已装好并核对（E:\\Program Files\\Blender Foundation\\Blender 5.3）",
@@ -29592,14 +29592,84 @@
             "insertions": 174,
             "deletions": 74
           }
+        },
+        {
+          "hash": "a3b44b394a47881e0a29d44bd6a802811cb012a5",
+          "parents": [
+            "a70c9268b8a2830cb9628cd6354358a34af86e84"
+          ],
+          "date": "2026-12-28T14:00:21+08:00",
+          "author": "Morii9961",
+          "subject": "docs(status): 刷新第四阶段合并记录和分工指令盘",
+          "shortstat": {
+            "files": 2,
+            "insertions": 6002,
+            "deletions": 3118
+          }
+        },
+        {
+          "hash": "ce89dcdebb9d0ba84df787a378c42fd5f591956b",
+          "parents": [
+            "a3b44b394a47881e0a29d44bd6a802811cb012a5"
+          ],
+          "date": "2026-12-28T14:29:29+08:00",
+          "author": "Morii9961",
+          "subject": "docs(phase-4): 记录集成验证、走廊复测与下一单",
+          "shortstat": {
+            "files": 1,
+            "insertions": 16,
+            "deletions": 0
+          }
+        },
+        {
+          "hash": "28848c358c52c5aade28c99707a7756005131825",
+          "parents": [
+            "ce89dcdebb9d0ba84df787a378c42fd5f591956b"
+          ],
+          "date": "2026-12-28T14:52:32+08:00",
+          "author": "Morii9961",
+          "subject": "docs(phase-4): 退回 N700S 外观并安排大阪站误判排查",
+          "shortstat": {
+            "files": 5,
+            "insertions": 32,
+            "deletions": 9
+          }
+        },
+        {
+          "hash": "1ac3d883709a51218836f02cfcb049cd0854bbe4",
+          "parents": [
+            "fc4042ffde88ace51ef8beb6fe85a31544eadfae"
+          ],
+          "date": "2026-12-28T21:44:35+08:00",
+          "author": "Morii9961",
+          "subject": "chore(web): 合入九张版式样票后重新生成字体子集",
+          "shortstat": {
+            "files": 10,
+            "insertions": 19,
+            "deletions": 19
+          }
+        },
+        {
+          "hash": "9f93cdddd5b32894617654c8a0987d1a319197af",
+          "parents": [
+            "1ac3d883709a51218836f02cfcb049cd0854bbe4"
+          ],
+          "date": "2026-12-28T21:59:01+08:00",
+          "author": "Morii9961",
+          "subject": "docs(phase-4): 登记九张版式样票和近铁复核结论",
+          "shortstat": {
+            "files": 9,
+            "insertions": 49,
+            "deletions": 28
+          }
         }
       ],
       "signals": [],
       "milestones": [],
       "shortstat": {
-        "files": 586,
-        "insertions": 88355,
-        "deletions": 25455
+        "files": 613,
+        "insertions": 94473,
+        "deletions": 28629
       },
       "touched": [],
       "packages": [],
@@ -37406,7 +37476,7 @@
           "path": "docs/dispatch/phase-4/board.json"
         },
         {
-          "text": "十六辆已并入总线并过带包测试；差正式审片、分级和终审",
+          "text": "原车已在集成分支。车肩、前窗、灯罩和端门退回返修。16 辆分级仅在本机，换车后重做。",
           "path": "docs/dispatch/phase-4/board.json"
         }
       ],
@@ -41007,7 +41077,7 @@
           "path": "docs/dispatch/phase-4/board.json"
         },
         {
-          "text": "Claude 已续工。先完成近铁 80000，再做小田急 GSE。",
+          "text": "近铁 80000 已看四组对照图，退回清理两份脚本及提交历史中的用户目录。小田急 70000 仅预检。",
           "path": "docs/dispatch/phase-4/board.json"
         }
       ],
@@ -42321,7 +42391,7 @@
           "path": "docs/dispatch/phase-4/board.json"
         },
         {
-          "text": "横滨水面功能已并入，瓦片待验收；大阪全环登记后有用例不过，留在原分支；山手线未编",
+          "text": "先查大阪站误判为天王寺，再处理登记数量。横滨水面待验，山手线未编。",
           "path": "docs/dispatch/phase-4/board.json"
         }
       ],
@@ -45203,8 +45273,8 @@
       "phase": "P4",
       "lane": "parallel-2",
       "wave": "P4-W7",
-      "state": "running",
-      "title": "车票契约与四张版式样票",
+      "state": "merged",
+      "title": "车票契约与九张版式样票",
       "branch": "claude/p4-s12-faces-d170b3",
       "base": "3d39ccf969ad3dda21d9e2633bdb87e51b3c8a16",
       "declaredBase": null,
@@ -45215,16 +45285,428 @@
       "nextCrew": null,
       "relay": null,
       "starts": "3d39ccf969ad3dda21d9e2633bdb87e51b3c8a16",
-      "merges": [],
-      "commits": [],
+      "merges": [
+        {
+          "hash": "fc4042ffde88ace51ef8beb6fe85a31544eadfae",
+          "parents": [
+            "28848c358c52c5aade28c99707a7756005131825",
+            "58b0f0bb0d7dc7488a6a7609b96e2bf30a7883aa"
+          ],
+          "date": "2026-12-28T21:43:38+08:00",
+          "author": "Morii9961",
+          "subject": "merge(phase-4): 纪念票收藏册九张版式样票与发行标记",
+          "kind": "unit",
+          "label": "九张版式样票与纪念馆发行标记",
+          "packages": [
+            "web",
+            "contracts",
+            "ticket-museum"
+          ]
+        }
+      ],
+      "commits": [
+        {
+          "hash": "a81e0b73d8281775254b87f77a9437d1c7e5f8c9",
+          "parents": [
+            "3d39ccf969ad3dda21d9e2633bdb87e51b3c8a16"
+          ],
+          "date": "2026-12-28T13:17:28+08:00",
+          "author": "Morii9961",
+          "subject": "feat(contracts): add printed ticket kinds, layouts and fields (P4-S12-B)",
+          "shortstat": {
+            "files": 2,
+            "insertions": 134,
+            "deletions": 0
+          }
+        },
+        {
+          "hash": "8f4dc614c2fadcff8c1601abc79822912015bd50",
+          "parents": [
+            "a81e0b73d8281775254b87f77a9437d1c7e5f8c9"
+          ],
+          "date": "2026-12-28T13:17:28+08:00",
+          "author": "Morii9961",
+          "subject": "feat(ticket-museum): draw four real-format faces and drop hard-coded validity lines (P4-S12-B)",
+          "shortstat": {
+            "files": 17,
+            "insertions": 2498,
+            "deletions": 64
+          }
+        },
+        {
+          "hash": "a159de48d0f2fe4f0a5cb92d547114865939cb64",
+          "parents": [
+            "8f4dc614c2fadcff8c1601abc79822912015bd50"
+          ],
+          "date": "2026-12-28T13:17:28+08:00",
+          "author": "Morii9961",
+          "subject": "feat(web): show, export and print the layout samples in the museum (P4-S12-B)",
+          "shortstat": {
+            "files": 7,
+            "insertions": 543,
+            "deletions": 2
+          }
+        },
+        {
+          "hash": "dc3d1a146fc2616ef7560e460528fe412525eb51",
+          "parents": [
+            "a159de48d0f2fe4f0a5cb92d547114865939cb64"
+          ],
+          "date": "2026-12-28T13:19:53+08:00",
+          "author": "Morii9961",
+          "subject": "test(web): drive the layout samples on screen, in exports and on paper (P4-S12-B)",
+          "shortstat": {
+            "files": 1,
+            "insertions": 134,
+            "deletions": 0
+          }
+        },
+        {
+          "hash": "af4c1cfd158c09cae17d9a943818ca3a0bd34c0e",
+          "parents": [
+            "dc3d1a146fc2616ef7560e460528fe412525eb51"
+          ],
+          "date": "2026-12-28T13:19:54+08:00",
+          "author": "Morii9961",
+          "subject": "chore(web): regenerate the CJK font subset for the layout samples (P4-S12-B)",
+          "shortstat": {
+            "files": 11,
+            "insertions": 67,
+            "deletions": 67
+          }
+        },
+        {
+          "hash": "a88deb85b9502dee16c6560e542329b15d1f4047",
+          "parents": [
+            "af4c1cfd158c09cae17d9a943818ca3a0bd34c0e"
+          ],
+          "date": "2026-12-28T13:21:22+08:00",
+          "author": "Morii9961",
+          "subject": "fix(ticket-museum): widen the white frame of the fare zone mark (P4-S12-B)",
+          "shortstat": {
+            "files": 1,
+            "insertions": 1,
+            "deletions": 1
+          }
+        },
+        {
+          "hash": "4b1d959993b2c6e968e81227b2e09e9ae6b684c0",
+          "parents": [
+            "a88deb85b9502dee16c6560e542329b15d1f4047"
+          ],
+          "date": "2026-12-28T13:21:22+08:00",
+          "author": "Morii9961",
+          "subject": "fix(web): keep the ticket ground when the sheet and the screen copy share a page (P4-S12-B)",
+          "shortstat": {
+            "files": 2,
+            "insertions": 27,
+            "deletions": 2
+          }
+        },
+        {
+          "hash": "396876234d7b3b53deb6ecb3299efd36690e0b66",
+          "parents": [
+            "4b1d959993b2c6e968e81227b2e09e9ae6b684c0"
+          ],
+          "date": "2026-12-28T13:25:25+08:00",
+          "author": "Morii9961",
+          "subject": "fix(ticket-museum): keep the glyph check in step with the formatter (P4-S12-B)",
+          "shortstat": {
+            "files": 1,
+            "insertions": 2,
+            "deletions": 2
+          }
+        },
+        {
+          "hash": "6eb07786ea4bd5b07631e01a54da82790831b707",
+          "parents": [
+            "396876234d7b3b53deb6ecb3299efd36690e0b66"
+          ],
+          "date": "2026-12-28T13:25:26+08:00",
+          "author": "Morii9961",
+          "subject": "docs(phase-4): report the printed ticket contract and four samples (P4-S12-B)",
+          "shortstat": {
+            "files": 1,
+            "insertions": 96,
+            "deletions": 0
+          }
+        },
+        {
+          "hash": "b23343eb9acd6cfd527af8ff115f311808247816",
+          "parents": [
+            "6eb07786ea4bd5b07631e01a54da82790831b707"
+          ],
+          "date": "2026-12-28T13:30:39+08:00",
+          "author": "Morii9961",
+          "subject": "fix(ticket-museum): match the printed fields to the fare rule facts (P4-S12-B)",
+          "shortstat": {
+            "files": 7,
+            "insertions": 72,
+            "deletions": 10
+          }
+        },
+        {
+          "hash": "f9015122f9dd138392bd796ca783787688b225dd",
+          "parents": [
+            "b23343eb9acd6cfd527af8ff115f311808247816"
+          ],
+          "date": "2026-12-28T13:30:39+08:00",
+          "author": "Morii9961",
+          "subject": "docs(phase-4): map the fare rule facts to the printed ticket fields (P4-S12-B)",
+          "shortstat": {
+            "files": 1,
+            "insertions": 23,
+            "deletions": 2
+          }
+        },
+        {
+          "hash": "619bfe43f5aa62f3635f499670c0198a1368851e",
+          "parents": [
+            "f9015122f9dd138392bd796ca783787688b225dd",
+            "28848c358c52c5aade28c99707a7756005131825"
+          ],
+          "date": "2026-12-28T16:43:13+08:00",
+          "author": "Morii9961",
+          "subject": "chore(merge): bring integration/phase-4 into the ticket faces branch (P4-S12-B)",
+          "shortstat": null
+        },
+        {
+          "hash": "6fa56a09540d67b7b4b966f868bf2ac193edb2dc",
+          "parents": [
+            "619bfe43f5aa62f3635f499670c0198a1368851e"
+          ],
+          "date": "2026-12-28T16:54:10+08:00",
+          "author": "Morii9961",
+          "subject": "feat(ticket-museum): name SENKIRO記念館 as the issuer instead of a drawn watermark (P4-S12-B)",
+          "shortstat": {
+            "files": 24,
+            "insertions": 305,
+            "deletions": 272
+          }
+        },
+        {
+          "hash": "6a472ccce97d6905fb5e22b3c038de452d48fc1b",
+          "parents": [
+            "6fa56a09540d67b7b4b966f868bf2ac193edb2dc"
+          ],
+          "date": "2026-12-28T16:54:13+08:00",
+          "author": "Morii9961",
+          "subject": "feat(web): describe and check the museum name on every ticket output (P4-S12-B)",
+          "shortstat": {
+            "files": 13,
+            "insertions": 48,
+            "deletions": 48
+          }
+        },
+        {
+          "hash": "ac864087e59c0c853fe919ac2a8c7fb859e60e41",
+          "parents": [
+            "6a472ccce97d6905fb5e22b3c038de452d48fc1b"
+          ],
+          "date": "2026-12-28T16:59:34+08:00",
+          "author": "Morii9961",
+          "subject": "feat(ticket-museum): draw the sleeper express ticket (P4-S12-B)",
+          "shortstat": {
+            "files": 8,
+            "insertions": 133,
+            "deletions": 15
+          }
+        },
+        {
+          "hash": "fd083193f514f4c9c3505ad3f02ad6310f1f7532",
+          "parents": [
+            "ac864087e59c0c853fe919ac2a8c7fb859e60e41"
+          ],
+          "date": "2026-12-28T17:07:25+08:00",
+          "author": "Morii9961",
+          "subject": "feat(ticket-museum): draw the Hakone pass, Shinano fare and Tobu vending tickets (P4-S12-B)",
+          "shortstat": {
+            "files": 18,
+            "insertions": 699,
+            "deletions": 87
+          }
+        },
+        {
+          "hash": "4c87c0271dccc12e60b772a9741ef3e47dc7a0ed",
+          "parents": [
+            "fd083193f514f4c9c3505ad3f02ad6310f1f7532"
+          ],
+          "date": "2026-12-28T17:09:40+08:00",
+          "author": "Morii9961",
+          "subject": "feat(ticket-museum): draw the Hokkaido and East Japan pass (P4-S12-B)",
+          "shortstat": {
+            "files": 9,
+            "insertions": 259,
+            "deletions": 11
+          }
+        },
+        {
+          "hash": "4bfda8ebf37921be72a400c744837a88ad581436",
+          "parents": [
+            "4c87c0271dccc12e60b772a9741ef3e47dc7a0ed"
+          ],
+          "date": "2026-12-28T17:11:32+08:00",
+          "author": "Morii9961",
+          "subject": "test(ticket-museum): cover long data and periods on the new tickets (P4-S12-B)",
+          "shortstat": {
+            "files": 1,
+            "insertions": 52,
+            "deletions": 0
+          }
+        },
+        {
+          "hash": "adf6eddd7db9b5964d8a948e3172f15d7d4c9009",
+          "parents": [
+            "4bfda8ebf37921be72a400c744837a88ad581436"
+          ],
+          "date": "2026-12-28T17:14:10+08:00",
+          "author": "Morii9961",
+          "subject": "chore(web): rebuild the font subset for the new ticket texts (P4-S12-B)",
+          "shortstat": {
+            "files": 11,
+            "insertions": 74,
+            "deletions": 74
+          }
+        },
+        {
+          "hash": "53f5504138a44e094927433f853ba1cf5bcf92f3",
+          "parents": [
+            "adf6eddd7db9b5964d8a948e3172f15d7d4c9009"
+          ],
+          "date": "2026-12-28T17:27:58+08:00",
+          "author": "Morii9961",
+          "subject": "test(web): expect ticket exports without the watermark band (P4-S12-B)",
+          "shortstat": {
+            "files": 2,
+            "insertions": 5,
+            "deletions": 4
+          }
+        },
+        {
+          "hash": "30da4e00aa2704a6e7ca854c2da62383070d38da",
+          "parents": [
+            "53f5504138a44e094927433f853ba1cf5bcf92f3"
+          ],
+          "date": "2026-12-28T17:29:32+08:00",
+          "author": "Morii9961",
+          "subject": "docs(phase-4): report the nine ticket faces and the changed marking (P4-S12-B)",
+          "shortstat": {
+            "files": 1,
+            "insertions": 85,
+            "deletions": 60
+          }
+        },
+        {
+          "hash": "09e91c011a98ac6f093751a0a8002fa9116d142a",
+          "parents": [
+            "30da4e00aa2704a6e7ca854c2da62383070d38da"
+          ],
+          "date": "2026-12-28T17:32:03+08:00",
+          "author": "Morii9961",
+          "subject": "test(ticket-museum): tie the title underline to the route marks, not the card mark (P4-S12-B)",
+          "shortstat": {
+            "files": 2,
+            "insertions": 23,
+            "deletions": 3
+          }
+        },
+        {
+          "hash": "9723d673f9f7b0ca9b30ba4577df5ec7b62c579d",
+          "parents": [
+            "09e91c011a98ac6f093751a0a8002fa9116d142a"
+          ],
+          "date": "2026-12-28T17:36:58+08:00",
+          "author": "Morii9961",
+          "subject": "fix(ticket-museum): print the Odakyu tickets on pale green stock (P4-S12-B)",
+          "shortstat": {
+            "files": 2,
+            "insertions": 4,
+            "deletions": 4
+          }
+        },
+        {
+          "hash": "1ed0d9a342f36206233ff6853e9ba7082a4e12ce",
+          "parents": [
+            "9723d673f9f7b0ca9b30ba4577df5ec7b62c579d"
+          ],
+          "date": "2026-12-28T17:36:59+08:00",
+          "author": "Morii9961",
+          "subject": "feat(web): say that sample ticket prices are examples (P4-S12-B)",
+          "shortstat": {
+            "files": 2,
+            "insertions": 13,
+            "deletions": 3
+          }
+        },
+        {
+          "hash": "bfba07fcf732cf259080ca0c0a5afe71ea875e24",
+          "parents": [
+            "1ed0d9a342f36206233ff6853e9ba7082a4e12ce"
+          ],
+          "date": "2026-12-28T17:37:00+08:00",
+          "author": "Morii9961",
+          "subject": "docs(phase-4): note the stock colour, example prices and unverified rows (P4-S12-B)",
+          "shortstat": {
+            "files": 1,
+            "insertions": 5,
+            "deletions": 3
+          }
+        },
+        {
+          "hash": "a71965a70e71f0b62932adbaa571bf353e96d00e",
+          "parents": [
+            "bfba07fcf732cf259080ca0c0a5afe71ea875e24"
+          ],
+          "date": "2026-12-28T17:37:13+08:00",
+          "author": "Morii9961",
+          "subject": "test(web): count the sample captures from the ticket list (P4-S12-B)",
+          "shortstat": {
+            "files": 1,
+            "insertions": 1,
+            "deletions": 1
+          }
+        },
+        {
+          "hash": "de93bb8bb8076c68925eec2ba94ba1bd2f930ab1",
+          "parents": [
+            "a71965a70e71f0b62932adbaa571bf353e96d00e"
+          ],
+          "date": "2026-12-28T17:37:29+08:00",
+          "author": "Morii9961",
+          "subject": "style(web): format the sample capture script (P4-S12-B)",
+          "shortstat": {
+            "files": 1,
+            "insertions": 3,
+            "deletions": 1
+          }
+        },
+        {
+          "hash": "58b0f0bb0d7dc7488a6a7609b96e2bf30a7883aa",
+          "parents": [
+            "de93bb8bb8076c68925eec2ba94ba1bd2f930ab1"
+          ],
+          "date": "2026-12-28T17:41:15+08:00",
+          "author": "Morii9961",
+          "subject": "docs(phase-4): cite the rebuilt font subset commit and the merged fare rules (P4-S12-B)",
+          "shortstat": {
+            "files": 1,
+            "insertions": 2,
+            "deletions": 2
+          }
+        }
+      ],
       "signals": [],
       "milestones": [],
       "shortstat": {
-        "files": 0,
-        "insertions": 0,
-        "deletions": 0
+        "files": 148,
+        "insertions": 5308,
+        "deletions": 738
       },
-      "touched": [],
+      "touched": [
+        "web",
+        "contracts",
+        "ticket-museum"
+      ],
       "packages": [],
       "owned": [
         "`packages/ticket-museum/**`",
@@ -45232,21 +45714,32 @@
         "`packages/contracts/src/journey.ts`",
         "`apps/web/src/assets/fonts/**`",
         "`apps/web/tests/tickets-museum/**`",
-        "`packages/contracts/tests/printed-ticket.test.ts`"
+        "`packages/contracts/tests/printed-ticket.test.ts`",
+        "`apps/web/src/i18n/messages.ts`",
+        "`apps/web/tests/e2e/{exit-gate-3-cases.ts,exit-gate-3-scan.mjs,p35v2-tickets.spec.ts}`"
       ],
       "phase0Details": [],
       "readOnly": [],
       "decisions": [
         {
-          "text": "四张样票停在外观终审。标题下划线规则待修。",
+          "text": "九张样票可查看、导出、打印，外观待终审。手写补充券留原分支，收藏与规则接线另派。",
           "path": "docs/dispatch/phase-4/board.json"
         }
       ],
-      "evidence": [],
+      "evidence": [
+        {
+          "path": "docs/dispatch/reports/p4-s12-faces.md",
+          "text": "| `pnpm check` | 0 | 28 个任务通过 |"
+        }
+      ],
       "links": [
         {
           "path": "docs/dispatch/phase-4/s12-tickets-remake.md",
           "label": "派单书"
+        },
+        {
+          "path": "docs/dispatch/reports/p4-s12-faces.md",
+          "label": "交接报告"
         },
         {
           "path": "docs/dispatch/phase-4/BOARD.md",
@@ -65467,6 +65960,234 @@
         "world-3d-runtime"
       ],
       "validation": null
+    },
+    {
+      "hash": "a3b44b394a47881e0a29d44bd6a802811cb012a5",
+      "label": "docs(status): 刷新第四阶段合并记录和分工指令盘",
+      "phase": "P4",
+      "unitId": "P4-Coord",
+      "date": "2026-12-28T14:00:21+08:00",
+      "workspaces": [
+        "api",
+        "web",
+        "city-3d-compiler",
+        "city-3d-core",
+        "contracts",
+        "data-japan",
+        "data-kansai",
+        "data-pipeline",
+        "data-stations",
+        "data-tokyo-3d",
+        "domain-core",
+        "fare-engine",
+        "journey-store",
+        "local-db",
+        "rail-3d-assets",
+        "rail-3d-core",
+        "rail-3d-pipeline",
+        "rail-3d-scene",
+        "rolling-stock",
+        "route-engine",
+        "station-3d",
+        "sync-client",
+        "ticket-museum",
+        "ui-kit",
+        "world-3d-assets",
+        "world-3d-motion",
+        "world-3d-renderer",
+        "world-3d-runtime"
+      ],
+      "validation": null
+    },
+    {
+      "hash": "ce89dcdebb9d0ba84df787a378c42fd5f591956b",
+      "label": "docs(phase-4): 记录集成验证、走廊复测与下一单",
+      "phase": "P4",
+      "unitId": "P4-Coord",
+      "date": "2026-12-28T14:29:29+08:00",
+      "workspaces": [
+        "api",
+        "web",
+        "city-3d-compiler",
+        "city-3d-core",
+        "contracts",
+        "data-japan",
+        "data-kansai",
+        "data-pipeline",
+        "data-stations",
+        "data-tokyo-3d",
+        "domain-core",
+        "fare-engine",
+        "journey-store",
+        "local-db",
+        "rail-3d-assets",
+        "rail-3d-core",
+        "rail-3d-pipeline",
+        "rail-3d-scene",
+        "rolling-stock",
+        "route-engine",
+        "station-3d",
+        "sync-client",
+        "ticket-museum",
+        "ui-kit",
+        "world-3d-assets",
+        "world-3d-motion",
+        "world-3d-renderer",
+        "world-3d-runtime"
+      ],
+      "validation": null
+    },
+    {
+      "hash": "28848c358c52c5aade28c99707a7756005131825",
+      "label": "docs(phase-4): 退回 N700S 外观并安排大阪站误判排查",
+      "phase": "P4",
+      "unitId": "P4-Coord",
+      "date": "2026-12-28T14:52:32+08:00",
+      "workspaces": [
+        "api",
+        "web",
+        "city-3d-compiler",
+        "city-3d-core",
+        "contracts",
+        "data-japan",
+        "data-kansai",
+        "data-pipeline",
+        "data-stations",
+        "data-tokyo-3d",
+        "domain-core",
+        "fare-engine",
+        "journey-store",
+        "local-db",
+        "rail-3d-assets",
+        "rail-3d-core",
+        "rail-3d-pipeline",
+        "rail-3d-scene",
+        "rolling-stock",
+        "route-engine",
+        "station-3d",
+        "sync-client",
+        "ticket-museum",
+        "ui-kit",
+        "world-3d-assets",
+        "world-3d-motion",
+        "world-3d-renderer",
+        "world-3d-runtime"
+      ],
+      "validation": null
+    },
+    {
+      "hash": "fc4042ffde88ace51ef8beb6fe85a31544eadfae",
+      "label": "九张版式样票与纪念馆发行标记",
+      "phase": "P4",
+      "unitId": "P4-S12-B",
+      "date": "2026-12-28T21:43:38+08:00",
+      "workspaces": [
+        "api",
+        "web",
+        "city-3d-compiler",
+        "city-3d-core",
+        "contracts",
+        "data-japan",
+        "data-kansai",
+        "data-pipeline",
+        "data-stations",
+        "data-tokyo-3d",
+        "domain-core",
+        "fare-engine",
+        "journey-store",
+        "local-db",
+        "rail-3d-assets",
+        "rail-3d-core",
+        "rail-3d-pipeline",
+        "rail-3d-scene",
+        "rolling-stock",
+        "route-engine",
+        "station-3d",
+        "sync-client",
+        "ticket-museum",
+        "ui-kit",
+        "world-3d-assets",
+        "world-3d-motion",
+        "world-3d-renderer",
+        "world-3d-runtime"
+      ],
+      "validation": null
+    },
+    {
+      "hash": "1ac3d883709a51218836f02cfcb049cd0854bbe4",
+      "label": "chore(web): 合入九张版式样票后重新生成字体子集",
+      "phase": "P4",
+      "unitId": "P4-Coord",
+      "date": "2026-12-28T21:44:35+08:00",
+      "workspaces": [
+        "api",
+        "web",
+        "city-3d-compiler",
+        "city-3d-core",
+        "contracts",
+        "data-japan",
+        "data-kansai",
+        "data-pipeline",
+        "data-stations",
+        "data-tokyo-3d",
+        "domain-core",
+        "fare-engine",
+        "journey-store",
+        "local-db",
+        "rail-3d-assets",
+        "rail-3d-core",
+        "rail-3d-pipeline",
+        "rail-3d-scene",
+        "rolling-stock",
+        "route-engine",
+        "station-3d",
+        "sync-client",
+        "ticket-museum",
+        "ui-kit",
+        "world-3d-assets",
+        "world-3d-motion",
+        "world-3d-renderer",
+        "world-3d-runtime"
+      ],
+      "validation": null
+    },
+    {
+      "hash": "9f93cdddd5b32894617654c8a0987d1a319197af",
+      "label": "docs(phase-4): 登记九张版式样票和近铁复核结论",
+      "phase": "P4",
+      "unitId": "P4-Coord",
+      "date": "2026-12-28T21:59:01+08:00",
+      "workspaces": [
+        "api",
+        "web",
+        "city-3d-compiler",
+        "city-3d-core",
+        "contracts",
+        "data-japan",
+        "data-kansai",
+        "data-pipeline",
+        "data-stations",
+        "data-tokyo-3d",
+        "domain-core",
+        "fare-engine",
+        "journey-store",
+        "local-db",
+        "rail-3d-assets",
+        "rail-3d-core",
+        "rail-3d-pipeline",
+        "rail-3d-scene",
+        "rolling-stock",
+        "route-engine",
+        "station-3d",
+        "sync-client",
+        "ticket-museum",
+        "ui-kit",
+        "world-3d-assets",
+        "world-3d-motion",
+        "world-3d-renderer",
+        "world-3d-runtime"
+      ],
+      "validation": null
     }
   ],
   "matrix": [
@@ -65647,8 +66368,8 @@
     }
   ],
   "kpis": {
-    "commits": 1674,
-    "merges": 202,
+    "commits": 1706,
+    "merges": 203,
     "relays": 29,
     "parallelMean": 3,
     "parallelPeak": 4
