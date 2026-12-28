@@ -77,7 +77,7 @@ export const TIMETABLE_COPY: Record<Locale, TimetableCopy> = {
     },
     exact: '真实班次',
     exactHint: '每一班都取自运营方公布的时刻表，不是按发车间隔估算的。',
-    lookupLead: '只查{operator}不用换乘的直达车。其他公司没有逐班资料，请用「路线与票价」。',
+    lookupLead: '目前只查{operator}的直达车，不含换乘。其他公司没有逐班资料，请用「路线与票价」。',
     from: '出发站',
     to: '到达站',
     choose: '选择车站',
@@ -153,7 +153,7 @@ export const TIMETABLE_COPY: Record<Locale, TimetableCopy> = {
     exact: '実際の時刻表',
     exactHint: '運営者が公表した時刻表の列車です。運転間隔からの概算ではありません。',
     lookupLead:
-      '{operator}の乗換なしの直通列車だけを調べます。ほかの会社は列車ごとの資料がないため、「経路と運賃」をご利用ください。',
+      '現在は{operator}の直通列車だけを調べます。乗換は含みません。ほかの会社は列車ごとの資料がないため、「経路と運賃」をご利用ください。',
     from: '出発駅',
     to: '到着駅',
     choose: '駅を選択',
@@ -235,7 +235,7 @@ export const TIMETABLE_COPY: Record<Locale, TimetableCopy> = {
     exact: 'Real train times',
     exactHint: 'Every train comes from the operator’s published timetable, not from an interval.',
     lookupLead:
-      'Direct {operator} trains only, without a change. Other companies publish no train-by-train data here; use “Routes and fares” for them.',
+      'For now this finds direct {operator} trains only, not journeys with a change. Other companies publish no train-by-train data here; use “Routes and fares” for them.',
     from: 'From station',
     to: 'To station',
     choose: 'Choose a station',
