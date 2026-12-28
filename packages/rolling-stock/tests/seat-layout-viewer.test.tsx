@@ -228,4 +228,31 @@ describe('seat navigation', () => {
     }
     expect(unreachable).toEqual([]);
   });
+
+  it('says so while part of a long car is out of sight', () => {
+    const width = vi.spyOn(HTMLElement.prototype, 'scrollWidth', 'get').mockReturnValue(1200);
+    const room = vi.spyOn(HTMLElement.prototype, 'clientWidth', 'get').mockReturnValue(800);
+    show(N700S);
+    const box = get('[data-slot="seat-plan-scroller"]');
+    const marks = () => [
+      box.hasAttribute('data-more-start'),
+      box.hasAttribute('data-more-end'),
+      host.querySelector('[data-slot="seat-plan-more"]') !== null,
+    ];
+    const scrollTo = (left: number) =>
+      act(() => {
+        box.scrollLeft = left;
+        box.dispatchEvent(new Event('scroll'));
+      });
+    expect(marks()).toEqual([false, true, true]);
+    scrollTo(200);
+    expect(marks()).toEqual([true, true, true]);
+    scrollTo(400);
+    expect(marks()).toEqual([true, false, true]);
+    width.mockReturnValue(800);
+    scrollTo(0);
+    expect(marks()).toEqual([false, false, false]);
+    width.mockRestore();
+    room.mockRestore();
+  });
 });

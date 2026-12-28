@@ -12,6 +12,7 @@ import {
   pickEntry,
   selectEntryCandidate,
 } from './exit-gate-3-cases.ts';
+import { DETAILED_CARS, withoutDetailedCars } from './pack-models.ts';
 import { testForSpecFile } from './windows-spec-isolation.ts';
 
 const test = testForSpecFile(import.meta.url);
@@ -43,7 +44,7 @@ function meshLabel(id: string) {
 function watchAssets(page: Page) {
   const requests: string[] = [];
   page.on('request', (request) => {
-    if (/\.glb$|draco_/.test(request.url())) {
+    if (/\.glb$|draco_/.test(request.url()) && !DETAILED_CARS.test(request.url())) {
       requests.push(request.url());
     }
   });
@@ -53,6 +54,7 @@ function watchAssets(page: Page) {
 test('gallery loads no detail assets, then only the selected high LOD @cross @render', async ({
   page,
 }) => {
+  await withoutDetailedCars(page);
   const requests = watchAssets(page);
   await page.goto(gallery);
   const cards = page.locator('[data-series-card]');
@@ -96,6 +98,8 @@ for (const [label, resource] of [
 }
 
 test('a late Keihan response cannot replace the next series @cross @render', async ({ page }) => {
+  // This is about the simplified bodies; the detailed Keihan 8000 would take their place.
+  await withoutDetailedCars(page);
   const delayed = /keihan-8000-.*\.glb$/;
   let release!: () => void;
   const ready = new Promise<void>((resolve) => {

@@ -17,6 +17,10 @@
       "types": "./src/catalog-entry.ts",
       "default": "./src/catalog-entry.ts"
     },
+    "./pack-stage": {
+      "types": "./src/pack-stage/index.ts",
+      "default": "./src/pack-stage/index.ts"
+    },
     "./seat-layout": {
       "types": "./src/seat-layout/index.ts",
       "default": "./src/seat-layout/index.ts"
@@ -32,6 +36,10 @@
       "./catalog": {
         "types": "./dist/catalog-entry.d.ts",
         "default": "./dist/catalog-entry.js"
+      },
+      "./pack-stage": {
+        "types": "./dist/pack-stage/index.d.ts",
+        "default": "./dist/pack-stage/index.js"
       },
       "./seat-layout": {
         "types": "./dist/seat-layout/index.d.ts",
