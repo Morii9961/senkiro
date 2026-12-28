@@ -5,7 +5,7 @@
   "integration_branch": "integration/phase-4",
   "integration_worktree": "E:/SENKIRO/worktrees/integration-phase-4",
   "fork": "38ba910",
-  "updated_at": "2026-12-28T11:59:40+08:00",
+  "updated_at": "2026-12-28T14:52:06+08:00",
   "units": [
     {
       "id": "P4-W0-S1",
@@ -701,10 +701,11 @@
         "packages/rail-3d-assets/blender-src/p4-fleet/n700s/**",
         "packages/rail-3d-assets/src/manifests/p4-fleet-cx.ts"
       ],
-      "status": "in_progress",
-      "note": "十六辆已并入总线并过带包测试；差正式审片、分级和终审",
+      "status": "returned",
+      "note": "原车已在集成分支。车肩、前窗、灯罩和端门退回返修。16 辆分级仅在本机，换车后重做。",
       "launch": "974c6d3",
-      "lane": "codex"
+      "lane": "codex",
+      "head": "c6bde95"
     },
     {
       "id": "P4-S5-C3",
@@ -1082,7 +1083,7 @@
       ],
       "status": "in_progress",
       "lane": "claude",
-      "note": "近铁 80000 外观定形，在做内装；小田急刚开始解算车头。额度中断",
+      "note": "Claude 已续工。先完成近铁 80000，再做小田急 GSE。",
       "launch": "23310c7",
       "session": "local_31503e64-3be3-485d-9ff0-0dda3160f30b"
     },
@@ -1157,7 +1158,7 @@
       ],
       "status": "in_progress",
       "lane": "codex",
-      "note": "横滨水面功能已并入，瓦片待验收；大阪全环登记后有用例不过，留在原分支；山手线未编",
+      "note": "先查大阪站误判为天王寺，再处理登记数量。横滨水面待验，山手线未编。",
       "launch": "8b2f3a6"
     },
     {
@@ -1311,54 +1312,122 @@
       ],
       "owned_paths": [
         "apps/web/src/features/vehicles/**",
-        "packages/rolling-stock/src/pack-stage/**"
+        "packages/rolling-stock/src/pack-stage/**",
+        "apps/web/src/features/journey/WebJourneyViews.tsx",
+        "apps/web/src/assets/fonts/**",
+        "packages/rolling-stock/src/seat-layout/**",
+        "packages/rolling-stock/src/catalog.ts",
+        "packages/rolling-stock/package.json",
+        "packages/rolling-stock/scripts/copy-styles.mjs"
       ],
-      "status": "in_progress",
+      "status": "merged",
       "lane": "claude",
-      "note": "十款车已接入，差同步总线与整套检查；额度中断",
+      "note": "十四款车按车厢查看，支持席位图和缺包回退。车模外观另审。",
       "launch": "653dd85",
-      "session": "local_02cc4571-123c-48f8-9d0b-e88fbe095a3e"
+      "session": "local_02cc4571-123c-48f8-9d0b-e88fbe095a3e",
+      "head": "2188bee",
+      "merge": "a828350"
     },
     {
-      "id": "P4-S12",
+      "id": "P4-S12-A",
       "wave": "P4-W7",
-      "title": "纪念车票重做：真实票种、版式与规则",
+      "title": "学割、环线票、料金表和近郊区间",
       "effort": "high",
-      "branch": "cx/p4-s12",
-      "worktree": null,
+      "branch": "claude/p4-s12-rules-a17f6f",
+      "worktree": "E:/Workteree/SENKIRO/p4-s12-rules-a17f6f",
       "brief": "docs/dispatch/phase-4/s12-tickets-remake.md",
-      "report": "docs/dispatch/reports/p4-tickets-remake.md",
+      "report": "docs/dispatch/reports/p4-s12-rules.md",
+      "depends_on": [],
+      "owned_paths": [
+        "packages/fare-engine/**"
+      ],
+      "status": "merged",
+      "executor": "Claude Opus 5.6",
+      "trailer": "Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
+      "lane": "claude",
+      "note": "只算票价和票面字段。接入票面另派。",
+      "launch": "3d39ccf",
+      "head": "7386c34",
+      "merge": "9856e1e"
+    },
+    {
+      "id": "P4-S12-B",
+      "wave": "P4-W7",
+      "title": "车票契约与四张版式样票",
+      "effort": "high",
+      "branch": "claude/p4-s12-faces-d170b3",
+      "worktree": "E:/Workteree/SENKIRO/p4-s12-faces-d170b3",
+      "brief": "docs/dispatch/phase-4/s12-tickets-remake.md",
+      "report": "docs/dispatch/reports/p4-s12-faces.md",
       "depends_on": [],
       "owned_paths": [
         "packages/ticket-museum/**",
-        "apps/web/src/features/tickets-museum/**"
+        "apps/web/src/features/tickets-museum/**",
+        "packages/contracts/src/journey.ts",
+        "apps/web/src/assets/fonts/**",
+        "apps/web/tests/tickets-museum/**",
+        "packages/contracts/tests/printed-ticket.test.ts"
       ],
-      "status": "planned",
-      "executor": "Codex GPT-6.3 Astra",
-      "trailer": "Co-authored-by: Codex <267193182+codex@users.noreply.github.com>",
-      "lane": "codex",
-      "note": "先做资料；版式不交给只写逻辑的模型"
+      "status": "review",
+      "executor": "Claude Opus 5.6",
+      "trailer": "Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
+      "lane": "claude",
+      "note": "四张样票停在外观终审。标题下划线规则待修。",
+      "launch": "3d39ccf",
+      "head": "6eb0778"
+    },
+    {
+      "id": "P4-S12-C",
+      "wave": "P4-W7",
+      "title": "车票实物版式与资料来源",
+      "effort": "high",
+      "branch": "claude/p4-s12-photos-25d6a1",
+      "worktree": "E:/Workteree/SENKIRO/p4-s12-photos-25d6a1",
+      "brief": "docs/dispatch/phase-4/s12-tickets-remake.md",
+      "report": "docs/mvp-revision-data/round-3/tickets.md",
+      "depends_on": [],
+      "owned_paths": [
+        "docs/mvp-revision-data/round-3/**"
+      ],
+      "status": "merged",
+      "executor": "Claude Sonnet 5.6",
+      "trailer": "Co-Authored-By: Claude Sonnet 5.6 <noreply@anthropic.com>",
+      "lane": "claude",
+      "note": "只登记资料和来源。照片留在仓外。",
+      "launch": "3d39ccf",
+      "head": "24c79cd",
+      "merge": "2294d05"
     },
     {
       "id": "P4-S13",
       "wave": "P4-W7",
       "title": "真实时刻表接进网页",
       "effort": "high",
-      "branch": "cx/p4-s13",
-      "worktree": null,
+      "branch": "claude/p4-s13-timetables-cc8d49",
+      "worktree": "E:/Workteree/SENKIRO/p4-s13-timetables-cc8d49",
       "brief": "docs/dispatch/phase-4/ROADMAP.md",
-      "report": "docs/dispatch/reports/p4-timetables-ui.md",
+      "report": "docs/dispatch/reports/p4-s13-timetables-web.md",
       "depends_on": [
         "P4-S9"
       ],
       "owned_paths": [
-        "apps/web/src/features/route-planner/**"
+        "apps/web/src/features/route/**",
+        "apps/web/src/features/atlas/**",
+        "apps/web/src/modules/timetables/**",
+        "apps/web/vite.config.ts",
+        "apps/web/src/assets/fonts/**",
+        "apps/web/tests/timetables/**",
+        "apps/web/tests/e2e/p4-timetables.spec.ts",
+        "packages/route-engine/**"
       ],
-      "status": "planned",
-      "executor": "Codex GPT-6.3 Astra",
-      "trailer": "Co-authored-by: Codex <267193182+codex@users.noreply.github.com>",
-      "lane": "codex",
-      "note": "都营、神户进路线页，福冈、名古屋进站点页"
+      "status": "merged",
+      "executor": "Claude Opus 5.6",
+      "trailer": "Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
+      "lane": "claude",
+      "note": "都营与神户查直达车，福冈与名古屋查站点发车。关东换乘另排。",
+      "launch": "3d39ccf",
+      "head": "25d5f52",
+      "merge": "ac6b6ed"
     },
     {
       "id": "P4-S14",
@@ -1401,7 +1470,7 @@
       "executor": "Codex GPT-6.3 Astra",
       "trailer": "Co-authored-by: Codex <267193182+codex@users.noreply.github.com>",
       "lane": "codex",
-      "note": "要 Morii 提供存储账号并确认费用"
+      "note": "含四家时刻表包和 VITE_SENKIRO_PACKS_BASE_URL。需确认存储账号与费用。"
     },
     {
       "id": "P4-EXIT",

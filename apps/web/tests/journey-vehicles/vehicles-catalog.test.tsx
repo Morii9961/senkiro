@@ -64,6 +64,38 @@ describe('S3 Vehicle catalog, preview non-mutation, confirmation & deduplication
     );
   });
 
+  it('takes the old stage away when another series is chosen', async () => {
+    const store = new MemoryJourneyStoreFixture(kansaiTrackGraph);
+    const read = await store.readJourney(createTestQuery());
+    if (!read.ok) {
+      throw new Error('no journey');
+    }
+    const panel = (id: string) => {
+      const series = ROLLING_STOCK_CATALOG.find((entry) => entry.id === id);
+      if (!series) {
+        throw new Error(id);
+      }
+      return (
+        <VehicleDetailPanel
+          series={series}
+          snapshot={read.value}
+          trackGraph={kansaiTrackGraph}
+          theme="light"
+          lang="zh-CN"
+          stageComponent={MockStage}
+          onAssignVehicle={vi.fn()}
+          onBack={() => undefined}
+        />
+      );
+    };
+    const { rerender } = render(panel('sk:vehicle:jp:keihan-8000'));
+    rerender(panel('sk:vehicle:jp:kintetsu-80000'));
+    const stages = [...document.querySelectorAll('[data-mock-stage]')];
+    expect(stages.map((stage) => stage.getAttribute('data-mock-stage'))).toEqual([
+      'sk:vehicle:jp:kintetsu-80000',
+    ]);
+  });
+
   it('deduplicates two rides confirming the same vehicle series to 1, and clearing removes the ridden badge', async () => {
     const kyotoLineId = 'sk:line:kansai:jr-west-kyoto' as SkId<'line'>;
     const segs = listLineOrderedSegments(kansaiTrackGraph, kyotoLineId);

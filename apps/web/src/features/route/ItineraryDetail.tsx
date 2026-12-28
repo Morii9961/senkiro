@@ -23,7 +23,7 @@ import {
   stationNumbersFor,
 } from '../official-symbols/rail-marks.tsx';
 import { FareTree } from './FareTree.tsx';
-import { type FareView, stepFreeText } from './ItineraryCard.tsx';
+import { type FareView, legTimesText, stepFreeText } from './ItineraryCard.tsx';
 import styles from './route.module.css';
 import { type RouteCopy, surchargeLabel } from './route-messages.ts';
 import { stationName } from './route-places.ts';
@@ -231,6 +231,7 @@ function RideItem({
     })
     .join(' → ');
   const minutes = String(Math.round(leg.rideMinutes));
+  const legTimes = leg.schedulePrecision === 'timetable' ? legTimesText(leg, leg, copy) : null;
   const stops = leg.stopStationIds;
   return (
     <li
@@ -269,9 +270,11 @@ function RideItem({
         )}
       </p>
       <p className={styles.legMinutes} data-ride-minutes="">
-        {leg.headway === null
-          ? formatTemplate(copy.leg.rideMinutesNoHeadway, { min: minutes })
-          : formatTemplate(copy.leg.rideMinutes, { min: minutes, h: formatHeadway(leg.headway) })}
+        {legTimes !== null
+          ? `${legTimes} · ${copy.card.precision.timetable}`
+          : leg.headway === null
+            ? formatTemplate(copy.leg.rideMinutesNoHeadway, { min: minutes })
+            : formatTemplate(copy.leg.rideMinutes, { min: minutes, h: formatHeadway(leg.headway) })}
       </p>
       {stops.length > 2 ? (
         <details className={styles.stops}>

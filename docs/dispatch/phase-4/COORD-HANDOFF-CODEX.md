@@ -132,7 +132,7 @@ git ls-remote origin refs/heads/integration/phase-4
 
 | 单 | 工作树 | 状态 |
 |---|---|---|
-| P4-S8 图鉴页 | `p4-vehicle-gallery-cb8a99` | 12-28 中午已叫醒续做，正在同步总线和补新车。你接任前它自己合入；接任后它只留在自己分支上，由你合并 |
+| P4-S8 图鉴页 | `p4-vehicle-gallery-cb8a99` | 只在本机分支提交，在该分支的 `lanes/claude/STATUS.md` 交付，由 Codex 总控复核合入 |
 | P4-S5-E2 近铁 80000、小田急 | `p4-panorama-20856b`，`24686f7f`，7 个文件没提交 | 1 月 2 日 Claude 额度重置后继续 |
 
 **在 Gemini 手里的**：E353、Y500、阪神 1000 各一轮返修，之后是九款新车，顺序写在它的 `STATUS.md`。它的周额度也只剩两成。

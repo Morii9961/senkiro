@@ -622,8 +622,8 @@ h1 { font-size: clamp(32px, 3.8vw, 59px); line-height: 1.12; letter-spacing: .06
   </dialog>
   <script id="atlas-data" type="application/json">{
   "snapshot": {
-    "hash": "e3e13fc05e6c37e6c8452ced2cfe8e19344efa57",
-    "date": "2026-12-28T12:22:16+08:00",
+    "hash": "a70c9268b8a2830cb9628cd6354358a34af86e84",
+    "date": "2026-12-28T13:34:52+08:00",
     "at": "2026-12-17T21:29:56+08:00",
     "summary": "Phase 3.5 第二轮 15 单已合入集成线，E1、E3、E4、E7、E10 已修复。余 7 个 E 项，另列 WebKit 图库风险与发布前验收。main 仍为 a489c20。",
     "path": "docs/status/project-status.json"
@@ -679,7 +679,7 @@ h1 { font-size: clamp(32px, 3.8vw, 59px); line-height: 1.12; letter-spacing: .06
     }
   ],
   "phaseFour": {
-    "updatedAt": "2026-12-28T11:59:40+08:00",
+    "updatedAt": "2026-12-28T13:30:22+08:00",
     "branch": "integration/phase-4"
   },
   "environment": "Blender 5.3.1 已装好并核对（E:\\Program Files\\Blender Foundation\\Blender 5.3）",
@@ -27911,7 +27911,8 @@ h1 { font-size: clamp(32px, 3.8vw, 59px); line-height: 1.12; letter-spacing: .06
       "declaredBase": null,
       "worktree": "E:/SENKIRO/worktrees/integration-phase-4",
       "crew": [
-        "Claude"
+        "Claude",
+        "Codex"
       ],
       "nextCrew": null,
       "relay": null,
@@ -30157,14 +30158,70 @@ h1 { font-size: clamp(32px, 3.8vw, 59px); line-height: 1.12; letter-spacing: .06
             "insertions": 6,
             "deletions": 5
           }
+        },
+        {
+          "hash": "6bacbf76bf52a18165142849299bfe5b31a473f2",
+          "parents": [
+            "e3e13fc05e6c37e6c8452ced2cfe8e19344efa57"
+          ],
+          "date": "2026-12-28T12:26:28+08:00",
+          "author": "Morii9961",
+          "subject": "docs(status): refresh the workflow atlas after the handoff notes",
+          "shortstat": {
+            "files": 2,
+            "insertions": 222,
+            "deletions": 14
+          }
+        },
+        {
+          "hash": "542a208dbb757f5f2991352992958cf60747cd7b",
+          "parents": [
+            "6bacbf76bf52a18165142849299bfe5b31a473f2"
+          ],
+          "date": "2026-12-28T12:30:27+08:00",
+          "author": "Morii9961",
+          "subject": "docs(phase-4): add the layout notes and fare checks from ten real tickets to P4-S12",
+          "shortstat": {
+            "files": 2,
+            "insertions": 52,
+            "deletions": 4
+          }
+        },
+        {
+          "hash": "3d39ccf969ad3dda21d9e2633bdb87e51b3c8a16",
+          "parents": [
+            "542a208dbb757f5f2991352992958cf60747cd7b"
+          ],
+          "date": "2026-12-28T12:36:13+08:00",
+          "author": "Morii9961",
+          "subject": "docs(phase-4): 记录总控接任和车型图鉴页交付方式",
+          "shortstat": {
+            "files": 1,
+            "insertions": 10,
+            "deletions": 0
+          }
+        },
+        {
+          "hash": "a70c9268b8a2830cb9628cd6354358a34af86e84",
+          "parents": [
+            "a828350956560b86633648f0e6f280187f30aba9"
+          ],
+          "date": "2026-12-28T13:34:52+08:00",
+          "author": "Morii9961",
+          "subject": "docs(phase-4): 登记 Claude 六单、四次合入和车票复核结论",
+          "shortstat": {
+            "files": 11,
+            "insertions": 174,
+            "deletions": 74
+          }
         }
       ],
       "signals": [],
       "milestones": [],
       "shortstat": {
-        "files": 570,
-        "insertions": 87897,
-        "deletions": 25363
+        "files": 586,
+        "insertions": 88355,
+        "deletions": 25455
       },
       "touched": [],
       "packages": [],
@@ -30181,8 +30238,8 @@ h1 { font-size: clamp(32px, 3.8vw, 59px); line-height: 1.12; letter-spacing: .06
           "label": "Phase 4 看板"
         },
         {
-          "path": "docs/dispatch/phase-4/COORD-HANDOFF.md",
-          "label": "主控交接总纲"
+          "path": "docs/dispatch/phase-4/COORD-HANDOFF-CODEX.md",
+          "label": "主控交接说明"
         },
         {
           "path": "docs/dispatch/phase-4/README.md",
@@ -41572,7 +41629,7 @@ h1 { font-size: clamp(32px, 3.8vw, 59px); line-height: 1.12; letter-spacing: .06
           "path": "docs/dispatch/phase-4/board.json"
         },
         {
-          "text": "近铁 80000 外观定形，在做内装；小田急刚开始解算车头。额度中断",
+          "text": "Claude 已续工。先完成近铁 80000，再做小田急 GSE。",
           "path": "docs/dispatch/phase-4/board.json"
         }
       ],
@@ -44935,7 +44992,7 @@ h1 { font-size: clamp(32px, 3.8vw, 59px); line-height: 1.12; letter-spacing: .06
       "phase": "P4",
       "lane": "parallel-7",
       "wave": "P4-W6",
-      "state": "running",
+      "state": "merged",
       "title": "车型图鉴页接入新车模与展示台",
       "branch": "claude/p4-vehicle-gallery-cb8a99",
       "base": "653dd854286975ec9d1ccbf603eb11e3fd693fe1",
@@ -44947,8 +45004,548 @@ h1 { font-size: clamp(32px, 3.8vw, 59px); line-height: 1.12; letter-spacing: .06
       "nextCrew": null,
       "relay": null,
       "starts": "653dd854286975ec9d1ccbf603eb11e3fd693fe1",
-      "merges": [],
-      "commits": [],
+      "merges": [
+        {
+          "hash": "a828350956560b86633648f0e6f280187f30aba9",
+          "parents": [
+            "ac6b6ed6c27b92a076e27da30d1b453b9b760932",
+            "2188bee69f1a72a430e7e4e4429173ca2e6181a4"
+          ],
+          "date": "2026-12-28T13:26:59+08:00",
+          "author": "Morii9961",
+          "subject": "merge(phase-4): 车型图鉴页与重新生成的字体子集",
+          "kind": "unit",
+          "label": "车型图鉴页与合并后的字体子集",
+          "packages": [
+            "web",
+            "rolling-stock"
+          ]
+        }
+      ],
+      "commits": [
+        {
+          "hash": "006ba1b56a691ad8132e2c672ce3e726e7079f90",
+          "parents": [
+            "653dd854286975ec9d1ccbf603eb11e3fd693fe1"
+          ],
+          "date": "2026-12-27T10:22:26+08:00",
+          "author": "Morii9961",
+          "subject": "feat(rolling-stock): show detailed train cars in a photo studio",
+          "shortstat": {
+            "files": 15,
+            "insertions": 2531,
+            "deletions": 0
+          }
+        },
+        {
+          "hash": "e21bffa5e6cbb63faf3f578995c1864a8cce0e49",
+          "parents": [
+            "006ba1b56a691ad8132e2c672ce3e726e7079f90"
+          ],
+          "date": "2026-12-27T10:25:48+08:00",
+          "author": "Morii9961",
+          "subject": "fix(rolling-stock): keep the studio wall on the line where the floor ends",
+          "shortstat": {
+            "files": 2,
+            "insertions": 17,
+            "deletions": 5
+          }
+        },
+        {
+          "hash": "6551b5a17ab5cf2167aabca3ea823151a228fdc6",
+          "parents": [
+            "e21bffa5e6cbb63faf3f578995c1864a8cce0e49"
+          ],
+          "date": "2026-12-27T10:25:48+08:00",
+          "author": "Morii9961",
+          "subject": "feat(rolling-stock): add E235-1000, E233-0, E233-3000 and E259 to the catalog",
+          "shortstat": {
+            "files": 4,
+            "insertions": 312,
+            "deletions": 2
+          }
+        },
+        {
+          "hash": "5a01e39714ce5dbfb364b6bb9f20c6ad629f74cd",
+          "parents": [
+            "6551b5a17ab5cf2167aabca3ea823151a228fdc6"
+          ],
+          "date": "2026-12-27T10:31:40+08:00",
+          "author": "Morii9961",
+          "subject": "feat(web): show modelled trains car by car, from outside, inside and as a seat map",
+          "shortstat": {
+            "files": 8,
+            "insertions": 1371,
+            "deletions": 17
+          }
+        },
+        {
+          "hash": "3f97ad768360bf995f07ec58589400b4541f4549",
+          "parents": [
+            "5a01e39714ce5dbfb364b6bb9f20c6ad629f74cd"
+          ],
+          "date": "2026-12-27T10:32:57+08:00",
+          "author": "Morii9961",
+          "subject": "test(web): cover the vehicle views in the browser, with and without the packs",
+          "shortstat": {
+            "files": 6,
+            "insertions": 186,
+            "deletions": 13
+          }
+        },
+        {
+          "hash": "320f8c1a5d4166756fbf5225a03918b0c100f50a",
+          "parents": [
+            "3f97ad768360bf995f07ec58589400b4541f4549"
+          ],
+          "date": "2026-12-27T10:33:28+08:00",
+          "author": "Morii9961",
+          "subject": "docs(phase-4): start the report on the vehicle gallery",
+          "shortstat": {
+            "files": 1,
+            "insertions": 55,
+            "deletions": 0
+          }
+        },
+        {
+          "hash": "75a51a76052ef52ec06b01a05c7752266a5e714e",
+          "parents": [
+            "320f8c1a5d4166756fbf5225a03918b0c100f50a"
+          ],
+          "date": "2026-12-27T10:37:13+08:00",
+          "author": "Morii9961",
+          "subject": "wip(rolling-stock): light the stage like the review pictures",
+          "shortstat": {
+            "files": 5,
+            "insertions": 306,
+            "deletions": 74
+          }
+        },
+        {
+          "hash": "3c9b21fbc6a13f54a8af7022b032bb0971bb490d",
+          "parents": [
+            "75a51a76052ef52ec06b01a05c7752266a5e714e"
+          ],
+          "date": "2026-12-27T10:56:12+08:00",
+          "author": "Morii9961",
+          "subject": "wip(rolling-stock): calm the stage light, store ceiling heights, note the progress",
+          "shortstat": {
+            "files": 7,
+            "insertions": 100,
+            "deletions": 73
+          }
+        },
+        {
+          "hash": "560ce47cb316f53ee647cee3c44d1c8e9a591231",
+          "parents": [
+            "3c9b21fbc6a13f54a8af7022b032bb0971bb490d",
+            "12c9f9429294724653b90b301737f111500a4648"
+          ],
+          "date": "2026-12-27T15:47:59+08:00",
+          "author": "Morii9961",
+          "subject": "Merge origin/integration/phase-4 into claude/p4-vehicle-gallery-cb8a99",
+          "shortstat": null
+        },
+        {
+          "hash": "83d83254ddbd837097ec09a04075a9b91fbd427e",
+          "parents": [
+            "560ce47cb316f53ee647cee3c44d1c8e9a591231"
+          ],
+          "date": "2026-12-27T15:49:05+08:00",
+          "author": "Morii9961",
+          "subject": "test(rolling-stock): count the catalog instead of fixing its total",
+          "shortstat": {
+            "files": 2,
+            "insertions": 8,
+            "deletions": 3
+          }
+        },
+        {
+          "hash": "ea230c9b413b49c64b0dda678d4605c0b9b89aea",
+          "parents": [
+            "83d83254ddbd837097ec09a04075a9b91fbd427e"
+          ],
+          "date": "2026-12-27T15:56:16+08:00",
+          "author": "Morii9961",
+          "subject": "feat(rolling-stock): bring the stage light in line with the review pictures",
+          "shortstat": {
+            "files": 1,
+            "insertions": 29,
+            "deletions": 24
+          }
+        },
+        {
+          "hash": "805c2b98792f001e4c6e1cb2167cdc766402f41b",
+          "parents": [
+            "ea230c9b413b49c64b0dda678d4605c0b9b89aea"
+          ],
+          "date": "2026-12-27T15:58:45+08:00",
+          "author": "Morii9961",
+          "subject": "chore(web): regenerate the subset fonts for the vehicle views",
+          "shortstat": {
+            "files": 11,
+            "insertions": 67,
+            "deletions": 67
+          }
+        },
+        {
+          "hash": "5edafc9831b5ae09e36bbc8b94d2bb2cf314c8d1",
+          "parents": [
+            "805c2b98792f001e4c6e1cb2167cdc766402f41b"
+          ],
+          "date": "2026-12-27T16:21:57+08:00",
+          "author": "Morii9961",
+          "subject": "fix(web): take the old stage away when another train is chosen",
+          "shortstat": {
+            "files": 2,
+            "insertions": 33,
+            "deletions": 1
+          }
+        },
+        {
+          "hash": "81c8007b4efe19736b927b9c192af1c86d3d6ea0",
+          "parents": [
+            "5edafc9831b5ae09e36bbc8b94d2bb2cf314c8d1"
+          ],
+          "date": "2026-12-27T16:30:52+08:00",
+          "author": "Morii9961",
+          "subject": "perf(rolling-stock): build the shaders of the mirror image before drawing it",
+          "shortstat": {
+            "files": 3,
+            "insertions": 71,
+            "deletions": 4
+          }
+        },
+        {
+          "hash": "b95790eee554b34cf2dd9fc45462dd679dad3ff8",
+          "parents": [
+            "81c8007b4efe19736b927b9c192af1c86d3d6ea0"
+          ],
+          "date": "2026-12-27T16:35:07+08:00",
+          "author": "Morii9961",
+          "subject": "docs(phase-4): compare the stage with the review pictures",
+          "shortstat": {
+            "files": 1,
+            "insertions": 62,
+            "deletions": 15
+          }
+        },
+        {
+          "hash": "ba8909b526cb5a6db628d169f941cc41bf9f1f1c",
+          "parents": [
+            "b95790eee554b34cf2dd9fc45462dd679dad3ff8",
+            "717fded99070fe78375de59f7dae9488222225f5"
+          ],
+          "date": "2026-12-27T16:43:38+08:00",
+          "author": "Morii9961",
+          "subject": "Merge integration/phase-4 into claude/p4-vehicle-gallery-cb8a99",
+          "shortstat": null
+        },
+        {
+          "hash": "a3aa0a637511e072079d094c147d350a99f0bb9b",
+          "parents": [
+            "ba8909b526cb5a6db628d169f941cc41bf9f1f1c"
+          ],
+          "date": "2026-12-27T16:43:42+08:00",
+          "author": "Morii9961",
+          "subject": "feat(web): give four trains their seat maps and the Hankyu set its PRiVACE car",
+          "shortstat": {
+            "files": 3,
+            "insertions": 42,
+            "deletions": 16
+          }
+        },
+        {
+          "hash": "7d05518add3621b810920e51d5018edc3d1ce17e",
+          "parents": [
+            "a3aa0a637511e072079d094c147d350a99f0bb9b"
+          ],
+          "date": "2026-12-27T16:54:43+08:00",
+          "author": "Morii9961",
+          "subject": "fix(rolling-stock): leave the shadow under the car away while the track is empty",
+          "shortstat": {
+            "files": 3,
+            "insertions": 20,
+            "deletions": 6
+          }
+        },
+        {
+          "hash": "d2ee6dfca63b45a7014c2676b9e47a5550995871",
+          "parents": [
+            "7d05518add3621b810920e51d5018edc3d1ce17e"
+          ],
+          "date": "2026-12-27T20:46:30+08:00",
+          "author": "Morii9961",
+          "subject": "docs(phase-4): record the vehicle page checks",
+          "shortstat": {
+            "files": 1,
+            "insertions": 19,
+            "deletions": 14
+          }
+        },
+        {
+          "hash": "fa3f5cdd93538fd5239711f74a4bf8e183838500",
+          "parents": [
+            "d2ee6dfca63b45a7014c2676b9e47a5550995871"
+          ],
+          "date": "2026-12-27T20:54:18+08:00",
+          "author": "Morii9961",
+          "subject": "feat(rolling-stock): show that a wide seat plan goes on past its edge",
+          "shortstat": {
+            "files": 6,
+            "insertions": 141,
+            "deletions": 28
+          }
+        },
+        {
+          "hash": "4886a8e1c6bdcbb7436eea9284b9e5bda26d5b3e",
+          "parents": [
+            "fa3f5cdd93538fd5239711f74a4bf8e183838500"
+          ],
+          "date": "2026-12-27T20:54:19+08:00",
+          "author": "Morii9961",
+          "subject": "feat(web): take the modelled trains from the manifest and add three",
+          "shortstat": {
+            "files": 4,
+            "insertions": 376,
+            "deletions": 26
+          }
+        },
+        {
+          "hash": "3df6d3c64808d8b3b2b24dedf50d576ea07c5301",
+          "parents": [
+            "4886a8e1c6bdcbb7436eea9284b9e5bda26d5b3e"
+          ],
+          "date": "2026-12-27T20:58:24+08:00",
+          "author": "Morii9961",
+          "subject": "feat(web): show that a long formation goes on past its edge",
+          "shortstat": {
+            "files": 4,
+            "insertions": 30,
+            "deletions": 3
+          }
+        },
+        {
+          "hash": "d369c9424707a94cb48d93998875205615059561",
+          "parents": [
+            "3df6d3c64808d8b3b2b24dedf50d576ea07c5301",
+            "0738447f26e0ef264327d4249ff98b5ead22baac"
+          ],
+          "date": "2026-12-27T20:58:25+08:00",
+          "author": "Morii9961",
+          "subject": "Merge branch 'integration/phase-4' into claude/p4-vehicle-gallery-cb8a99",
+          "shortstat": null
+        },
+        {
+          "hash": "b0c0cf5518fd9f6e655be045d9c66556157a9787",
+          "parents": [
+            "d369c9424707a94cb48d93998875205615059561"
+          ],
+          "date": "2026-12-27T21:02:57+08:00",
+          "author": "Morii9961",
+          "subject": "feat(web): open the saloon and cab of the E353 and the Keihan 8000",
+          "shortstat": {
+            "files": 4,
+            "insertions": 243,
+            "deletions": 18
+          }
+        },
+        {
+          "hash": "0291ebfc2a4e144f3d663c6d276e1240d0c20d3b",
+          "parents": [
+            "b0c0cf5518fd9f6e655be045d9c66556157a9787"
+          ],
+          "date": "2026-12-27T21:04:26+08:00",
+          "author": "Morii9961",
+          "subject": "chore(web): regenerate the subset fonts for the added trains",
+          "shortstat": {
+            "files": 12,
+            "insertions": 68,
+            "deletions": 68
+          }
+        },
+        {
+          "hash": "614c6819a158b684b30655aaccd3433937a82422",
+          "parents": [
+            "0291ebfc2a4e144f3d663c6d276e1240d0c20d3b"
+          ],
+          "date": "2026-12-27T21:04:27+08:00",
+          "author": "Morii9961",
+          "subject": "docs(phase-4): record the five trains that joined the vehicle page",
+          "shortstat": {
+            "files": 1,
+            "insertions": 23,
+            "deletions": 4
+          }
+        },
+        {
+          "hash": "9bf8007dc4207a0cfaa4d0f2ac7656e18de0a8e6",
+          "parents": [
+            "614c6819a158b684b30655aaccd3433937a82422",
+            "ba16d435a40c4378fc8946522ee620f7b196de77"
+          ],
+          "date": "2026-12-27T21:04:27+08:00",
+          "author": "Morii9961",
+          "subject": "Merge branch 'integration/phase-4' into claude/p4-vehicle-gallery-cb8a99",
+          "shortstat": null
+        },
+        {
+          "hash": "f0ca8d30dcd6f186053093c97618facc9a59979a",
+          "parents": [
+            "9bf8007dc4207a0cfaa4d0f2ac7656e18de0a8e6",
+            "02c79e304194f09335d01b2f51d85c5299e6490c"
+          ],
+          "date": "2026-12-27T21:08:55+08:00",
+          "author": "Morii9961",
+          "subject": "Merge branch 'integration/phase-4' into claude/p4-vehicle-gallery-cb8a99",
+          "shortstat": null
+        },
+        {
+          "hash": "6f9c4e064201ecdfbca81574196d88a9d4733993",
+          "parents": [
+            "f0ca8d30dcd6f186053093c97618facc9a59979a",
+            "36ae927347e9f054cbdababfe57a881aed382e7e"
+          ],
+          "date": "2026-12-27T22:01:53+08:00",
+          "author": "Morii9961",
+          "subject": "Merge branch 'integration/phase-4' into claude/p4-vehicle-gallery-cb8a99",
+          "shortstat": null
+        },
+        {
+          "hash": "059e3b6b62b6a618ea19d0cc2416ac303d9b31e6",
+          "parents": [
+            "6f9c4e064201ecdfbca81574196d88a9d4733993"
+          ],
+          "date": "2026-12-27T22:08:04+08:00",
+          "author": "Morii9961",
+          "subject": "feat(web): read the detailed trains from the same place as the 3D world",
+          "shortstat": {
+            "files": 4,
+            "insertions": 57,
+            "deletions": 17
+          }
+        },
+        {
+          "hash": "9d3f9bf8bb4d40a6af5d76313698d35a2336c9fb",
+          "parents": [
+            "059e3b6b62b6a618ea19d0cc2416ac303d9b31e6",
+            "3137b8ae152a53e4edfe417632f1e66487a80151"
+          ],
+          "date": "2026-12-28T12:21:20+08:00",
+          "author": "Morii9961",
+          "subject": "Merge branch 'integration/phase-4' into claude/p4-vehicle-gallery-cb8a99",
+          "shortstat": null
+        },
+        {
+          "hash": "301319996ccf61d97fd8d0cf395e2e437357ed4a",
+          "parents": [
+            "9d3f9bf8bb4d40a6af5d76313698d35a2336c9fb"
+          ],
+          "date": "2026-12-28T12:26:36+08:00",
+          "author": "Morii9961",
+          "subject": "feat(web): show the N700S, Y500, Hanshin 1000 and Osaka Metro 400 car by car",
+          "shortstat": {
+            "files": 4,
+            "insertions": 434,
+            "deletions": 44
+          }
+        },
+        {
+          "hash": "b2c69afeb08f00a4cf4adbda29a3cd9e60e6dad1",
+          "parents": [
+            "301319996ccf61d97fd8d0cf395e2e437357ed4a"
+          ],
+          "date": "2026-12-28T12:30:42+08:00",
+          "author": "Morii9961",
+          "subject": "chore(web): regenerate the subset fonts for the four added trains",
+          "shortstat": {
+            "files": 11,
+            "insertions": 67,
+            "deletions": 67
+          }
+        },
+        {
+          "hash": "7690113d9a3706f9ed2a387ee8b5ed5e8abb16fa",
+          "parents": [
+            "b2c69afeb08f00a4cf4adbda29a3cd9e60e6dad1"
+          ],
+          "date": "2026-12-28T12:30:42+08:00",
+          "author": "Morii9961",
+          "subject": "fix(web): look at the desk from the driver's place of the N700S",
+          "shortstat": {
+            "files": 1,
+            "insertions": 1,
+            "deletions": 1
+          }
+        },
+        {
+          "hash": "c7556995b3907568ed29e9461847e25ad6441d3e",
+          "parents": [
+            "7690113d9a3706f9ed2a387ee8b5ed5e8abb16fa"
+          ],
+          "date": "2026-12-28T12:34:34+08:00",
+          "author": "Morii9961",
+          "subject": "fix(web): show windscreen and desk from the driver's place of the N700S",
+          "shortstat": {
+            "files": 1,
+            "insertions": 1,
+            "deletions": 1
+          }
+        },
+        {
+          "hash": "461fbaef847f1e01ceb8af24e64a994e5225e4ec",
+          "parents": [
+            "c7556995b3907568ed29e9461847e25ad6441d3e",
+            "542a208dbb757f5f2991352992958cf60747cd7b"
+          ],
+          "date": "2026-12-28T12:34:35+08:00",
+          "author": "Morii9961",
+          "subject": "Merge branch 'integration/phase-4' into claude/p4-vehicle-gallery-cb8a99",
+          "shortstat": null
+        },
+        {
+          "hash": "e43bc2ab3cd7d5c7b90deb90e6f4de307eeaaa2a",
+          "parents": [
+            "461fbaef847f1e01ceb8af24e64a994e5225e4ec"
+          ],
+          "date": "2026-12-28T12:59:58+08:00",
+          "author": "Morii9961",
+          "subject": "test(web): keep the detailed Keihan 8000 out of the test on simplified bodies",
+          "shortstat": {
+            "files": 1,
+            "insertions": 2,
+            "deletions": 0
+          }
+        },
+        {
+          "hash": "72ebd2f6efd575e472cc85d5bf81295e5f56c43d",
+          "parents": [
+            "e43bc2ab3cd7d5c7b90deb90e6f4de307eeaaa2a"
+          ],
+          "date": "2026-12-28T13:20:10+08:00",
+          "author": "Morii9961",
+          "subject": "docs(phase-4): hand the vehicle page over with its checks",
+          "shortstat": {
+            "files": 2,
+            "insertions": 56,
+            "deletions": 24
+          }
+        },
+        {
+          "hash": "2188bee69f1a72a430e7e4e4429173ca2e6181a4",
+          "parents": [
+            "72ebd2f6efd575e472cc85d5bf81295e5f56c43d"
+          ],
+          "date": "2026-12-28T13:20:45+08:00",
+          "author": "Morii9961",
+          "subject": "docs(phase-4): say which corridor runs other work disturbed",
+          "shortstat": {
+            "files": 2,
+            "insertions": 2,
+            "deletions": 2
+          }
+        }
+      ],
       "signals": [],
       "milestones": [
         {
@@ -44981,15 +45578,24 @@ h1 { font-size: clamp(32px, 3.8vw, 59px); line-height: 1.12; letter-spacing: .06
         }
       ],
       "shortstat": {
-        "files": 0,
-        "insertions": 0,
-        "deletions": 0
+        "files": 132,
+        "insertions": 6730,
+        "deletions": 637
       },
-      "touched": [],
+      "touched": [
+        "web",
+        "rolling-stock"
+      ],
       "packages": [],
       "owned": [
         "`apps/web/src/features/vehicles/**`",
-        "`packages/rolling-stock/src/pack-stage/**`"
+        "`packages/rolling-stock/src/pack-stage/**`",
+        "`apps/web/src/features/journey/WebJourneyViews.tsx`",
+        "`apps/web/src/assets/fonts/**`",
+        "`packages/rolling-stock/src/seat-layout/**`",
+        "`packages/rolling-stock/src/catalog.ts`",
+        "`packages/rolling-stock/package.json`",
+        "`packages/rolling-stock/scripts/copy-styles.mjs`"
       ],
       "phase0Details": [],
       "readOnly": [],
@@ -44999,7 +45605,7 @@ h1 { font-size: clamp(32px, 3.8vw, 59px); line-height: 1.12; letter-spacing: .06
           "path": "docs/dispatch/phase-4/board.json"
         },
         {
-          "text": "十款车已接入，差同步总线与整套检查；额度中断",
+          "text": "十四款车按车厢查看，支持席位图和缺包回退。车模外观另审。",
           "path": "docs/dispatch/phase-4/board.json"
         }
       ],
@@ -45008,6 +45614,10 @@ h1 { font-size: clamp(32px, 3.8vw, 59px); line-height: 1.12; letter-spacing: .06
         {
           "path": "docs/dispatch/phase-4/s8-vehicle-gallery.md",
           "label": "派单书"
+        },
+        {
+          "path": "docs/dispatch/reports/p4-vehicle-gallery.md",
+          "label": "交接报告"
         },
         {
           "path": "docs/dispatch/phase-4/BOARD.md",
@@ -45025,20 +45635,208 @@ h1 { font-size: clamp(32px, 3.8vw, 59px); line-height: 1.12; letter-spacing: .06
       }
     },
     {
-      "id": "P4-S12",
+      "id": "P4-S12-A",
       "phase": "P4",
       "lane": "parallel-1",
       "wave": "P4-W7",
-      "state": "waiting",
-      "title": "纪念车票重做：真实票种、版式与规则",
-      "branch": "cx/p4-s12",
-      "base": null,
-      "declaredBase": null,
-      "worktree": null,
-      "crew": [],
-      "nextCrew": "Codex",
+      "state": "merged",
+      "title": "学割、环线票、料金表和近郊区间",
+      "branch": "claude/p4-s12-rules-a17f6f",
+      "base": "3d39ccf969ad3dda21d9e2633bdb87e51b3c8a16",
+      "declaredBase": "3d39ccf969ad3dda21d9e2633bdb87e51b3c8a16",
+      "worktree": "E:/Workteree/SENKIRO/p4-s12-rules-a17f6f",
+      "crew": [
+        "Claude"
+      ],
+      "nextCrew": null,
       "relay": null,
-      "starts": null,
+      "starts": "3d39ccf969ad3dda21d9e2633bdb87e51b3c8a16",
+      "merges": [
+        {
+          "hash": "9856e1e05752ca3618efd1bfd61cc48b876f3821",
+          "parents": [
+            "3d39ccf969ad3dda21d9e2633bdb87e51b3c8a16",
+            "7386c3471d744ebdeabf70369a78bd05db777555"
+          ],
+          "date": "2026-12-28T13:26:10+08:00",
+          "author": "Morii9961",
+          "subject": "merge(phase-4): 车票规则与票面计算",
+          "kind": "unit",
+          "label": "学割、环线票、料金表与近郊区间",
+          "packages": [
+            "fare-engine"
+          ]
+        }
+      ],
+      "commits": [
+        {
+          "hash": "7e14c5948f626ee195ef774959705efdc418bda6",
+          "parents": [
+            "3d39ccf969ad3dda21d9e2633bdb87e51b3c8a16"
+          ],
+          "date": "2026-12-28T12:49:57+08:00",
+          "author": "Morii9961",
+          "subject": "feat(fare-engine): price student tickets and one-way loop tickets for P4-S12",
+          "shortstat": {
+            "files": 6,
+            "insertions": 149,
+            "deletions": 28
+          }
+        },
+        {
+          "hash": "314283a02e820ff7738c02f7ab41b8630796784f",
+          "parents": [
+            "7e14c5948f626ee195ef774959705efdc418bda6"
+          ],
+          "date": "2026-12-28T12:56:46+08:00",
+          "author": "Morii9961",
+          "subject": "test(fare-engine): fix three real tickets and the student and loop rules as cases",
+          "shortstat": {
+            "files": 1,
+            "insertions": 216,
+            "deletions": 0
+          }
+        },
+        {
+          "hash": "a7c3ce362e162e652d249cb1b9d2c0379f080db3",
+          "parents": [
+            "314283a02e820ff7738c02f7ab41b8630796784f"
+          ],
+          "date": "2026-12-28T13:04:03+08:00",
+          "author": "Morii9961",
+          "subject": "feat(fare-engine): add express, Green Car, GranClass and seat charges with their seasons",
+          "shortstat": {
+            "files": 7,
+            "insertions": 1355,
+            "deletions": 11
+          }
+        },
+        {
+          "hash": "a3de69f36a9678eba98294c2e7202481dca2ec65",
+          "parents": [
+            "a7c3ce362e162e652d249cb1b9d2c0379f080db3"
+          ],
+          "date": "2026-12-28T13:06:23+08:00",
+          "author": "Morii9961",
+          "subject": "feat(fare-engine): check the five suburban areas and leave Sendai on a Tsubasa",
+          "shortstat": {
+            "files": 3,
+            "insertions": 66,
+            "deletions": 0
+          }
+        },
+        {
+          "hash": "b242bdd17ff561516e49ee8af329e68badd931f3",
+          "parents": [
+            "a3de69f36a9678eba98294c2e7202481dca2ec65"
+          ],
+          "date": "2026-12-28T13:08:35+08:00",
+          "author": "Morii9961",
+          "subject": "feat(fare-engine): turn a priced ticket into the facts its face shows",
+          "shortstat": {
+            "files": 4,
+            "insertions": 537,
+            "deletions": 3
+          }
+        },
+        {
+          "hash": "075ca0a965aafe1444af54bce013b987f4dff2d9",
+          "parents": [
+            "b242bdd17ff561516e49ee8af329e68badd931f3"
+          ],
+          "date": "2026-12-28T13:11:54+08:00",
+          "author": "Morii9961",
+          "subject": "fix(fare-engine): cite the season calendar and keep one source record for the tables",
+          "shortstat": {
+            "files": 3,
+            "insertions": 7,
+            "deletions": 7
+          }
+        },
+        {
+          "hash": "7386c3471d744ebdeabf70369a78bd05db777555",
+          "parents": [
+            "075ca0a965aafe1444af54bce013b987f4dff2d9"
+          ],
+          "date": "2026-12-28T13:13:22+08:00",
+          "author": "Morii9961",
+          "subject": "docs(phase-4): report the ticket rules of P4-S12-A",
+          "shortstat": {
+            "files": 1,
+            "insertions": 154,
+            "deletions": 0
+          }
+        }
+      ],
+      "signals": [],
+      "milestones": [],
+      "shortstat": {
+        "files": 25,
+        "insertions": 2484,
+        "deletions": 49
+      },
+      "touched": [
+        "fare-engine"
+      ],
+      "packages": [],
+      "owned": [
+        "`packages/fare-engine/**`"
+      ],
+      "phase0Details": [],
+      "readOnly": [],
+      "decisions": [
+        {
+          "text": "只算票价和票面字段。接入票面另派。",
+          "path": "docs/dispatch/phase-4/board.json"
+        }
+      ],
+      "evidence": [
+        {
+          "path": "docs/dispatch/reports/p4-s12-rules.md",
+          "text": "| `pnpm check` | 0 | 1,734 个文件，28 个类型检查任务成功（26 个取自缓存） |"
+        }
+      ],
+      "links": [
+        {
+          "path": "docs/dispatch/phase-4/s12-tickets-remake.md",
+          "label": "派单书"
+        },
+        {
+          "path": "docs/dispatch/reports/p4-s12-rules.md",
+          "label": "交接报告"
+        },
+        {
+          "path": "docs/dispatch/phase-4/BOARD.md",
+          "label": "Phase 4 看板"
+        },
+        {
+          "path": "docs/dispatch/phase-4/README.md",
+          "label": "阶段调度归档"
+        }
+      ],
+      "p4Dispatch": {
+        "role": "S12-A",
+        "lane": "Claude",
+        "executor": "Claude Opus 5.6 · High"
+      }
+    },
+    {
+      "id": "P4-S12-B",
+      "phase": "P4",
+      "lane": "parallel-2",
+      "wave": "P4-W7",
+      "state": "running",
+      "title": "车票契约与四张版式样票",
+      "branch": "claude/p4-s12-faces-d170b3",
+      "base": "3d39ccf969ad3dda21d9e2633bdb87e51b3c8a16",
+      "declaredBase": null,
+      "worktree": "E:/Workteree/SENKIRO/p4-s12-faces-d170b3",
+      "crew": [
+        "Claude"
+      ],
+      "nextCrew": null,
+      "relay": null,
+      "starts": "3d39ccf969ad3dda21d9e2633bdb87e51b3c8a16",
       "merges": [],
       "commits": [],
       "signals": [],
@@ -45052,13 +45850,17 @@ h1 { font-size: clamp(32px, 3.8vw, 59px); line-height: 1.12; letter-spacing: .06
       "packages": [],
       "owned": [
         "`packages/ticket-museum/**`",
-        "`apps/web/src/features/tickets-museum/**`"
+        "`apps/web/src/features/tickets-museum/**`",
+        "`packages/contracts/src/journey.ts`",
+        "`apps/web/src/assets/fonts/**`",
+        "`apps/web/tests/tickets-museum/**`",
+        "`packages/contracts/tests/printed-ticket.test.ts`"
       ],
       "phase0Details": [],
       "readOnly": [],
       "decisions": [
         {
-          "text": "先做资料；版式不交给只写逻辑的模型",
+          "text": "四张样票停在外观终审。标题下划线规则待修。",
           "path": "docs/dispatch/phase-4/board.json"
         }
       ],
@@ -45078,39 +45880,358 @@ h1 { font-size: clamp(32px, 3.8vw, 59px); line-height: 1.12; letter-spacing: .06
         }
       ],
       "p4Dispatch": {
-        "role": "S12",
-        "lane": "Codex",
-        "executor": "Codex GPT-6.3 Astra · High"
+        "role": "S12-B",
+        "lane": "Claude",
+        "executor": "Claude Opus 5.6 · High"
       }
     },
     {
-      "id": "P4-S13",
+      "id": "P4-S12-C",
       "phase": "P4",
-      "lane": "parallel-2",
+      "lane": "parallel-3",
       "wave": "P4-W7",
-      "state": "waiting",
-      "title": "真实时刻表接进网页",
-      "branch": "cx/p4-s13",
-      "base": null,
+      "state": "merged",
+      "title": "车票实物版式与资料来源",
+      "branch": "claude/p4-s12-photos-25d6a1",
+      "base": "3d39ccf969ad3dda21d9e2633bdb87e51b3c8a16",
       "declaredBase": null,
-      "worktree": null,
-      "crew": [],
-      "nextCrew": "Codex",
+      "worktree": "E:/Workteree/SENKIRO/p4-s12-photos-25d6a1",
+      "crew": [
+        "Claude"
+      ],
+      "nextCrew": null,
       "relay": null,
-      "starts": null,
-      "merges": [],
-      "commits": [],
+      "starts": "3d39ccf969ad3dda21d9e2633bdb87e51b3c8a16",
+      "merges": [
+        {
+          "hash": "2294d05b1f7a72ba5a8cf38c088e16be2572ed4e",
+          "parents": [
+            "9856e1e05752ca3618efd1bfd61cc48b876f3821",
+            "24c79cd2edd9c6b99fc83fc3e55cfc28eb2b8352"
+          ],
+          "date": "2026-12-28T13:26:11+08:00",
+          "author": "Morii9961",
+          "subject": "merge(phase-4): 车票实物版式资料",
+          "kind": "unit",
+          "label": "车票实物版式与资料来源",
+          "packages": []
+        }
+      ],
+      "commits": [
+        {
+          "hash": "6112f2af36249d1877b15fd5fead4263cfa52c64",
+          "parents": [
+            "3d39ccf969ad3dda21d9e2633bdb87e51b3c8a16"
+          ],
+          "date": "2026-12-28T12:55:25+08:00",
+          "author": "Morii9961",
+          "subject": "docs(phase-4): 记录 GranClass 与绿色车厢券的实票版式来源",
+          "shortstat": {
+            "files": 1,
+            "insertions": 141,
+            "deletions": 0
+          }
+        },
+        {
+          "hash": "5055a27899c043d97cc6aa112d38505dea5bca44",
+          "parents": [
+            "6112f2af36249d1877b15fd5fead4263cfa52c64"
+          ],
+          "date": "2026-12-28T12:57:00+08:00",
+          "author": "Morii9961",
+          "subject": "docs(phase-4): 记录新干线特急券、合成券与入场券的实票版式",
+          "shortstat": {
+            "files": 1,
+            "insertions": 80,
+            "deletions": 0
+          }
+        },
+        {
+          "hash": "ec47214044ccbe3988b0fa9801e450a4ebfe94dc",
+          "parents": [
+            "5055a27899c043d97cc6aa112d38505dea5bca44"
+          ],
+          "date": "2026-12-28T13:02:48+08:00",
+          "author": "Morii9961",
+          "subject": "docs(phase-4): 记录近铁、南海、小田急、名铁、京阪的实票版式",
+          "shortstat": {
+            "files": 1,
+            "insertions": 74,
+            "deletions": 0
+          }
+        },
+        {
+          "hash": "24c79cd2edd9c6b99fc83fc3e55cfc28eb2b8352",
+          "parents": [
+            "ec47214044ccbe3988b0fa9801e450a4ebfe94dc"
+          ],
+          "date": "2026-12-28T13:14:49+08:00",
+          "author": "Morii9961",
+          "subject": "docs(phase-4): 记录第二批私铁实票版式、三个问题结论和未找到项",
+          "shortstat": {
+            "files": 1,
+            "insertions": 165,
+            "deletions": 0
+          }
+        }
+      ],
       "signals": [],
       "milestones": [],
       "shortstat": {
-        "files": 0,
-        "insertions": 0,
+        "files": 4,
+        "insertions": 460,
         "deletions": 0
       },
       "touched": [],
       "packages": [],
       "owned": [
-        "`apps/web/src/features/route-planner/**`"
+        "`docs/mvp-revision-data/round-3/**`"
+      ],
+      "phase0Details": [],
+      "readOnly": [],
+      "decisions": [
+        {
+          "text": "只登记资料和来源。照片留在仓外。",
+          "path": "docs/dispatch/phase-4/board.json"
+        }
+      ],
+      "evidence": [],
+      "links": [
+        {
+          "path": "docs/dispatch/phase-4/s12-tickets-remake.md",
+          "label": "派单书"
+        },
+        {
+          "path": "docs/mvp-revision-data/round-3/tickets.md",
+          "label": "交接报告"
+        },
+        {
+          "path": "docs/dispatch/phase-4/BOARD.md",
+          "label": "Phase 4 看板"
+        },
+        {
+          "path": "docs/dispatch/phase-4/README.md",
+          "label": "阶段调度归档"
+        }
+      ],
+      "p4Dispatch": {
+        "role": "S12-C",
+        "lane": "Claude",
+        "executor": "Claude Sonnet 5.6 · High"
+      }
+    },
+    {
+      "id": "P4-S13",
+      "phase": "P4",
+      "lane": "parallel-4",
+      "wave": "P4-W7",
+      "state": "merged",
+      "title": "真实时刻表接进网页",
+      "branch": "claude/p4-s13-timetables-cc8d49",
+      "base": "3d39ccf969ad3dda21d9e2633bdb87e51b3c8a16",
+      "declaredBase": null,
+      "worktree": "E:/Workteree/SENKIRO/p4-s13-timetables-cc8d49",
+      "crew": [
+        "Claude"
+      ],
+      "nextCrew": null,
+      "relay": null,
+      "starts": "3d39ccf969ad3dda21d9e2633bdb87e51b3c8a16",
+      "merges": [
+        {
+          "hash": "ac6b6ed6c27b92a076e27da30d1b453b9b760932",
+          "parents": [
+            "2294d05b1f7a72ba5a8cf38c088e16be2572ed4e",
+            "25d5f52fa060f52734f0fe22c3cfbd981463e351"
+          ],
+          "date": "2026-12-28T13:26:11+08:00",
+          "author": "Morii9961",
+          "subject": "merge(phase-4): 四家时刻表接入路线页与站点页",
+          "kind": "unit",
+          "label": "四家时刻表接入路线页和站点页",
+          "packages": [
+            "web",
+            "route-engine"
+          ]
+        }
+      ],
+      "commits": [
+        {
+          "hash": "7270bb9f5c883e28c74232deadef0c94cbe592e8",
+          "parents": [
+            "3d39ccf969ad3dda21d9e2633bdb87e51b3c8a16"
+          ],
+          "date": "2026-12-28T12:51:56+08:00",
+          "author": "Morii9961",
+          "subject": "feat(web): 路线页和站点页接入四家真实时刻表（界面初版，测试未完）",
+          "shortstat": {
+            "files": 24,
+            "insertions": 2821,
+            "deletions": 145
+          }
+        },
+        {
+          "hash": "b152ee32ce7f118c99daf2b81a2bf5171dd91f66",
+          "parents": [
+            "7270bb9f5c883e28c74232deadef0c94cbe592e8"
+          ],
+          "date": "2026-12-28T12:55:35+08:00",
+          "author": "Morii9961",
+          "subject": "test(web): 覆盖真实时刻表的查询、退回和两页布局",
+          "shortstat": {
+            "files": 4,
+            "insertions": 433,
+            "deletions": 14
+          }
+        },
+        {
+          "hash": "59c218713b2a27579d3ab9ba2af0f4a64798ef89",
+          "parents": [
+            "b152ee32ce7f118c99daf2b81a2bf5171dd91f66"
+          ],
+          "date": "2026-12-28T12:57:15+08:00",
+          "author": "Morii9961",
+          "subject": "fix(web): 班次行在手机上换行更清楚，补都营与估算方案截图用例",
+          "shortstat": {
+            "files": 3,
+            "insertions": 63,
+            "deletions": 14
+          }
+        },
+        {
+          "hash": "1e0fdf7c66d2967ace2585584fd98c80de8776a1",
+          "parents": [
+            "59c218713b2a27579d3ab9ba2af0f4a64798ef89"
+          ],
+          "date": "2026-12-28T13:00:06+08:00",
+          "author": "Morii9961",
+          "subject": "fix(web): 站点页日期与运行日按钮顶端对齐",
+          "shortstat": {
+            "files": 1,
+            "insertions": 1,
+            "deletions": 1
+          }
+        },
+        {
+          "hash": "b2810c139cf3b93824cf57bfc3f76ca0db54e826",
+          "parents": [
+            "1e0fdf7c66d2967ace2585584fd98c80de8776a1"
+          ],
+          "date": "2026-12-28T13:00:06+08:00",
+          "author": "Morii9961",
+          "subject": "chore(web): 重新生成字体子集（合并时需再生成）",
+          "shortstat": {
+            "files": 11,
+            "insertions": 67,
+            "deletions": 67
+          }
+        },
+        {
+          "hash": "ad7fdb99bbf0de59c76005e77bd02845b2ebcbc6",
+          "parents": [
+            "b2810c139cf3b93824cf57bfc3f76ca0db54e826"
+          ],
+          "date": "2026-12-28T13:06:08+08:00",
+          "author": "Morii9961",
+          "subject": "docs(dispatch): P4-S13 交接报告初稿（站点页用例待补跑）",
+          "shortstat": {
+            "files": 1,
+            "insertions": 109,
+            "deletions": 0
+          }
+        },
+        {
+          "hash": "ce08db97b52b7495482e1b32278918a071f924fb",
+          "parents": [
+            "ad7fdb99bbf0de59c76005e77bd02845b2ebcbc6"
+          ],
+          "date": "2026-12-28T13:07:41+08:00",
+          "author": "Morii9961",
+          "subject": "feat(web): 本地预览在 /timetable-packs/ 提供时刻表包",
+          "shortstat": {
+            "files": 6,
+            "insertions": 123,
+            "deletions": 34
+          }
+        },
+        {
+          "hash": "6726a70d051da4ee75377d138973675ac3ad614f",
+          "parents": [
+            "ce08db97b52b7495482e1b32278918a071f924fb"
+          ],
+          "date": "2026-12-28T13:07:42+08:00",
+          "author": "Morii9961",
+          "subject": "fix(web): 写明目前只查直达车、不含换乘",
+          "shortstat": {
+            "files": 1,
+            "insertions": 3,
+            "deletions": 3
+          }
+        },
+        {
+          "hash": "e2f84e43f6cfc881c2b6bbfb01538a5cdbb3e309",
+          "parents": [
+            "6726a70d051da4ee75377d138973675ac3ad614f"
+          ],
+          "date": "2026-12-28T13:09:28+08:00",
+          "author": "Morii9961",
+          "subject": "chore(web): 按新文案重新生成字体子集",
+          "shortstat": {
+            "files": 10,
+            "insertions": 19,
+            "deletions": 19
+          }
+        },
+        {
+          "hash": "84be222eafb02e1c0936a2f10a8914b4d8da0b95",
+          "parents": [
+            "e2f84e43f6cfc881c2b6bbfb01538a5cdbb3e309"
+          ],
+          "date": "2026-12-28T13:16:33+08:00",
+          "author": "Morii9961",
+          "subject": "test(web): 时刻表测试夹具改用新的包路径",
+          "shortstat": {
+            "files": 2,
+            "insertions": 4,
+            "deletions": 2
+          }
+        },
+        {
+          "hash": "25d5f52fa060f52734f0fe22c3cfbd981463e351",
+          "parents": [
+            "84be222eafb02e1c0936a2f10a8914b4d8da0b95"
+          ],
+          "date": "2026-12-28T13:22:52+08:00",
+          "author": "Morii9961",
+          "subject": "docs(dispatch): P4-S13 交接报告定稿",
+          "shortstat": {
+            "files": 1,
+            "insertions": 34,
+            "deletions": 20
+          }
+        }
+      ],
+      "signals": [],
+      "milestones": [],
+      "shortstat": {
+        "files": 64,
+        "insertions": 3677,
+        "deletions": 319
+      },
+      "touched": [
+        "web",
+        "route-engine"
+      ],
+      "packages": [],
+      "owned": [
+        "`apps/web/src/features/route/**`",
+        "`apps/web/src/features/atlas/**`",
+        "`apps/web/src/modules/timetables/**`",
+        "`apps/web/vite.config.ts`",
+        "`apps/web/src/assets/fonts/**`",
+        "`apps/web/tests/timetables/**`",
+        "`apps/web/tests/e2e/p4-timetables.spec.ts`",
+        "`packages/route-engine/**`"
       ],
       "phase0Details": [],
       "readOnly": [],
@@ -45120,15 +46241,32 @@ h1 { font-size: clamp(32px, 3.8vw, 59px); line-height: 1.12; letter-spacing: .06
           "path": "docs/dispatch/phase-4/board.json"
         },
         {
-          "text": "都营、神户进路线页，福冈、名古屋进站点页",
+          "text": "都营与神户查直达车，福冈与名古屋查站点发车。关东换乘另排。",
           "path": "docs/dispatch/phase-4/board.json"
         }
       ],
-      "evidence": [],
+      "evidence": [
+        {
+          "path": "docs/dispatch/reports/p4-s13-timetables-web.md",
+          "text": "|`pnpm check`|0|28 项|"
+        },
+        {
+          "path": "docs/dispatch/reports/p4-s13-timetables-web.md",
+          "text": "|`pnpm build`|0|28 项，入口首包 193.77 kB（gzip），改前 193.44。之后只改过测试文件|"
+        },
+        {
+          "path": "docs/dispatch/reports/p4-s13-timetables-web.md",
+          "text": "|`pnpm --filter @senkiro/web fonts:check`|0|9 个子集，2518 字全覆盖|"
+        }
+      ],
       "links": [
         {
           "path": "docs/dispatch/phase-4/ROADMAP.md",
           "label": "派单书"
+        },
+        {
+          "path": "docs/dispatch/reports/p4-s13-timetables-web.md",
+          "label": "交接报告"
         },
         {
           "path": "docs/dispatch/phase-4/BOARD.md",
@@ -45141,14 +46279,14 @@ h1 { font-size: clamp(32px, 3.8vw, 59px); line-height: 1.12; letter-spacing: .06
       ],
       "p4Dispatch": {
         "role": "S13",
-        "lane": "Codex",
-        "executor": "Codex GPT-6.3 Astra · High"
+        "lane": "Claude",
+        "executor": "Claude Opus 5.6 · High"
       }
     },
     {
       "id": "P4-S14",
       "phase": "P4",
-      "lane": "parallel-3",
+      "lane": "parallel-5",
       "wave": "P4-W7",
       "state": "waiting",
       "title": "实景线路接上新车模",
@@ -45210,7 +46348,7 @@ h1 { font-size: clamp(32px, 3.8vw, 59px); line-height: 1.12; letter-spacing: .06
     {
       "id": "P4-S15",
       "phase": "P4",
-      "lane": "parallel-4",
+      "lane": "parallel-6",
       "wave": "P4-W7",
       "state": "waiting",
       "title": "资源包上线与更新",
@@ -45244,7 +46382,7 @@ h1 { font-size: clamp(32px, 3.8vw, 59px); line-height: 1.12; letter-spacing: .06
           "path": "docs/dispatch/phase-4/board.json"
         },
         {
-          "text": "要 Morii 提供存储账号并确认费用",
+          "text": "含四家时刻表包和 VITE_SENKIRO_PACKS_BASE_URL。需确认存储账号与费用。",
           "path": "docs/dispatch/phase-4/board.json"
         }
       ],
@@ -64647,6 +65785,310 @@ h1 { font-size: clamp(32px, 3.8vw, 59px); line-height: 1.12; letter-spacing: .06
         "world-3d-runtime"
       ],
       "validation": null
+    },
+    {
+      "hash": "6bacbf76bf52a18165142849299bfe5b31a473f2",
+      "label": "docs(status): refresh the workflow atlas after the handoff notes",
+      "phase": "P4",
+      "unitId": "P4-Coord",
+      "date": "2026-12-28T12:26:28+08:00",
+      "workspaces": [
+        "api",
+        "web",
+        "city-3d-compiler",
+        "city-3d-core",
+        "contracts",
+        "data-japan",
+        "data-kansai",
+        "data-pipeline",
+        "data-stations",
+        "data-tokyo-3d",
+        "domain-core",
+        "fare-engine",
+        "journey-store",
+        "local-db",
+        "rail-3d-assets",
+        "rail-3d-core",
+        "rail-3d-pipeline",
+        "rail-3d-scene",
+        "rolling-stock",
+        "route-engine",
+        "station-3d",
+        "sync-client",
+        "ticket-museum",
+        "ui-kit",
+        "world-3d-assets",
+        "world-3d-motion",
+        "world-3d-renderer",
+        "world-3d-runtime"
+      ],
+      "validation": null
+    },
+    {
+      "hash": "542a208dbb757f5f2991352992958cf60747cd7b",
+      "label": "docs(phase-4): add the layout notes and fare checks from ten real tickets to P4-S12",
+      "phase": "P4",
+      "unitId": "P4-Coord",
+      "date": "2026-12-28T12:30:27+08:00",
+      "workspaces": [
+        "api",
+        "web",
+        "city-3d-compiler",
+        "city-3d-core",
+        "contracts",
+        "data-japan",
+        "data-kansai",
+        "data-pipeline",
+        "data-stations",
+        "data-tokyo-3d",
+        "domain-core",
+        "fare-engine",
+        "journey-store",
+        "local-db",
+        "rail-3d-assets",
+        "rail-3d-core",
+        "rail-3d-pipeline",
+        "rail-3d-scene",
+        "rolling-stock",
+        "route-engine",
+        "station-3d",
+        "sync-client",
+        "ticket-museum",
+        "ui-kit",
+        "world-3d-assets",
+        "world-3d-motion",
+        "world-3d-renderer",
+        "world-3d-runtime"
+      ],
+      "validation": null
+    },
+    {
+      "hash": "3d39ccf969ad3dda21d9e2633bdb87e51b3c8a16",
+      "label": "docs(phase-4): 记录总控接任和车型图鉴页交付方式",
+      "phase": "P4",
+      "unitId": "P4-Coord",
+      "date": "2026-12-28T12:36:13+08:00",
+      "workspaces": [
+        "api",
+        "web",
+        "city-3d-compiler",
+        "city-3d-core",
+        "contracts",
+        "data-japan",
+        "data-kansai",
+        "data-pipeline",
+        "data-stations",
+        "data-tokyo-3d",
+        "domain-core",
+        "fare-engine",
+        "journey-store",
+        "local-db",
+        "rail-3d-assets",
+        "rail-3d-core",
+        "rail-3d-pipeline",
+        "rail-3d-scene",
+        "rolling-stock",
+        "route-engine",
+        "station-3d",
+        "sync-client",
+        "ticket-museum",
+        "ui-kit",
+        "world-3d-assets",
+        "world-3d-motion",
+        "world-3d-renderer",
+        "world-3d-runtime"
+      ],
+      "validation": null
+    },
+    {
+      "hash": "9856e1e05752ca3618efd1bfd61cc48b876f3821",
+      "label": "学割、环线票、料金表与近郊区间",
+      "phase": "P4",
+      "unitId": "P4-S12-A",
+      "date": "2026-12-28T13:26:10+08:00",
+      "workspaces": [
+        "api",
+        "web",
+        "city-3d-compiler",
+        "city-3d-core",
+        "contracts",
+        "data-japan",
+        "data-kansai",
+        "data-pipeline",
+        "data-stations",
+        "data-tokyo-3d",
+        "domain-core",
+        "fare-engine",
+        "journey-store",
+        "local-db",
+        "rail-3d-assets",
+        "rail-3d-core",
+        "rail-3d-pipeline",
+        "rail-3d-scene",
+        "rolling-stock",
+        "route-engine",
+        "station-3d",
+        "sync-client",
+        "ticket-museum",
+        "ui-kit",
+        "world-3d-assets",
+        "world-3d-motion",
+        "world-3d-renderer",
+        "world-3d-runtime"
+      ],
+      "validation": null
+    },
+    {
+      "hash": "2294d05b1f7a72ba5a8cf38c088e16be2572ed4e",
+      "label": "车票实物版式与资料来源",
+      "phase": "P4",
+      "unitId": "P4-S12-C",
+      "date": "2026-12-28T13:26:11+08:00",
+      "workspaces": [
+        "api",
+        "web",
+        "city-3d-compiler",
+        "city-3d-core",
+        "contracts",
+        "data-japan",
+        "data-kansai",
+        "data-pipeline",
+        "data-stations",
+        "data-tokyo-3d",
+        "domain-core",
+        "fare-engine",
+        "journey-store",
+        "local-db",
+        "rail-3d-assets",
+        "rail-3d-core",
+        "rail-3d-pipeline",
+        "rail-3d-scene",
+        "rolling-stock",
+        "route-engine",
+        "station-3d",
+        "sync-client",
+        "ticket-museum",
+        "ui-kit",
+        "world-3d-assets",
+        "world-3d-motion",
+        "world-3d-renderer",
+        "world-3d-runtime"
+      ],
+      "validation": null
+    },
+    {
+      "hash": "ac6b6ed6c27b92a076e27da30d1b453b9b760932",
+      "label": "四家时刻表接入路线页和站点页",
+      "phase": "P4",
+      "unitId": "P4-S13",
+      "date": "2026-12-28T13:26:11+08:00",
+      "workspaces": [
+        "api",
+        "web",
+        "city-3d-compiler",
+        "city-3d-core",
+        "contracts",
+        "data-japan",
+        "data-kansai",
+        "data-pipeline",
+        "data-stations",
+        "data-tokyo-3d",
+        "domain-core",
+        "fare-engine",
+        "journey-store",
+        "local-db",
+        "rail-3d-assets",
+        "rail-3d-core",
+        "rail-3d-pipeline",
+        "rail-3d-scene",
+        "rolling-stock",
+        "route-engine",
+        "station-3d",
+        "sync-client",
+        "ticket-museum",
+        "ui-kit",
+        "world-3d-assets",
+        "world-3d-motion",
+        "world-3d-renderer",
+        "world-3d-runtime"
+      ],
+      "validation": null
+    },
+    {
+      "hash": "a828350956560b86633648f0e6f280187f30aba9",
+      "label": "车型图鉴页与合并后的字体子集",
+      "phase": "P4",
+      "unitId": "P4-S8",
+      "date": "2026-12-28T13:26:59+08:00",
+      "workspaces": [
+        "api",
+        "web",
+        "city-3d-compiler",
+        "city-3d-core",
+        "contracts",
+        "data-japan",
+        "data-kansai",
+        "data-pipeline",
+        "data-stations",
+        "data-tokyo-3d",
+        "domain-core",
+        "fare-engine",
+        "journey-store",
+        "local-db",
+        "rail-3d-assets",
+        "rail-3d-core",
+        "rail-3d-pipeline",
+        "rail-3d-scene",
+        "rolling-stock",
+        "route-engine",
+        "station-3d",
+        "sync-client",
+        "ticket-museum",
+        "ui-kit",
+        "world-3d-assets",
+        "world-3d-motion",
+        "world-3d-renderer",
+        "world-3d-runtime"
+      ],
+      "validation": null
+    },
+    {
+      "hash": "a70c9268b8a2830cb9628cd6354358a34af86e84",
+      "label": "docs(phase-4): 登记 Claude 六单、四次合入和车票复核结论",
+      "phase": "P4",
+      "unitId": "P4-Coord",
+      "date": "2026-12-28T13:34:52+08:00",
+      "workspaces": [
+        "api",
+        "web",
+        "city-3d-compiler",
+        "city-3d-core",
+        "contracts",
+        "data-japan",
+        "data-kansai",
+        "data-pipeline",
+        "data-stations",
+        "data-tokyo-3d",
+        "domain-core",
+        "fare-engine",
+        "journey-store",
+        "local-db",
+        "rail-3d-assets",
+        "rail-3d-core",
+        "rail-3d-pipeline",
+        "rail-3d-scene",
+        "rolling-stock",
+        "route-engine",
+        "station-3d",
+        "sync-client",
+        "ticket-museum",
+        "ui-kit",
+        "world-3d-assets",
+        "world-3d-motion",
+        "world-3d-renderer",
+        "world-3d-runtime"
+      ],
+      "validation": null
     }
   ],
   "matrix": [
@@ -64827,9 +66269,9 @@ h1 { font-size: clamp(32px, 3.8vw, 59px); line-height: 1.12; letter-spacing: .06
     }
   ],
   "kpis": {
-    "commits": 1617,
-    "merges": 198,
-    "relays": 28,
+    "commits": 1674,
+    "merges": 202,
+    "relays": 29,
     "parallelMean": 3,
     "parallelPeak": 4
   }
