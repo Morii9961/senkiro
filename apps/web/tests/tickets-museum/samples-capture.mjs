@@ -119,7 +119,8 @@ try {
       await (await wait).saveAs(file);
       const bytes = await readFile(file);
       if (kind === 'png') {
-        assert.deepEqual([bytes.readUInt32BE(16), bytes.readUInt32BE(20)], [2720, 1840], id);
+        const size = id === 'tobu-vending' ? [1840, 960] : [2720, 1840];
+        assert.deepEqual([bytes.readUInt32BE(16), bytes.readUInt32BE(20)], size, id);
       } else {
         assert(bytes.toString('utf8').includes('data-museum-mark="SENKIRO記念館"'), id);
       }
