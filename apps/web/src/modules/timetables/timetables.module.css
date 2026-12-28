@@ -302,13 +302,6 @@
   text-align: left;
 }
 
-.stops thead th,
-.hours thead th {
-  color: var(--sk-color-text-subtle);
-  font-size: var(--sk-text-2xs);
-  text-align: left;
-}
-
 /* ── Departures of a station ─────────────────────────────────────────────────── */
 
 .board {
@@ -332,6 +325,13 @@
   padding: var(--sk-space-1) var(--sk-space-2) var(--sk-space-1) 0;
   border-bottom: var(--sk-hairline) solid var(--sk-color-hairline);
   vertical-align: baseline;
+}
+
+.stops thead th,
+.hours thead th {
+  color: var(--sk-color-text-subtle);
+  font-size: var(--sk-text-2xs);
+  text-align: left;
 }
 
 .stops tbody th {

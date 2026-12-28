@@ -2,10 +2,7 @@ import { createHash } from 'node:crypto';
 import type { SkId } from '@senkiro/contracts';
 import type { Timetable, TimetableCall } from '@senkiro/route-engine';
 import { vi } from 'vitest';
-import {
-  TIMETABLE_CATALOG,
-  type TimetableOperator,
-} from '../../src/modules/timetables/catalog.ts';
+import { TIMETABLE_CATALOG, type TimetableOperator } from '../../src/modules/timetables/catalog.ts';
 import { resetTimetables } from '../../src/modules/timetables/load-timetable.ts';
 
 /** ID of a station by the operator's spelling, from the catalogue of the app. */
@@ -72,7 +69,11 @@ export function fixtureTimetable(operator: TimetableOperator): Timetable {
       ...base,
       calendars: [
         { ...calendar('toei-0', 'weekday'), startDate: '2026-11-21', endDate: '2027-12-31' },
-        { ...calendar('toei-1', 'saturday_holiday'), startDate: '2026-11-21', endDate: '2027-12-31' },
+        {
+          ...calendar('toei-1', 'saturday_holiday'),
+          startDate: '2026-11-21',
+          endDate: '2027-12-31',
+        },
       ],
       trips: [
         trip('t1', '浅草線', 'toei-0', [
@@ -135,6 +136,17 @@ export function fixtureTimetable(operator: TimetableOperator): Timetable {
   };
 }
 
+const PINNED = new Map(
+  Object.values(TIMETABLE_CATALOG).map(({ index }) => [index, index.files] as const),
+);
+
+/** Back to the indexes the app ships. */
+export function restorePinnedIndexes(): void {
+  for (const [index, files] of PINNED) {
+    index.files = files;
+  }
+}
+
 /** Answers pack downloads with the fixtures, pinned in place of the real index. */
 export function serveTimetables(answer: (operator: TimetableOperator) => Response | null = ok) {
   resetTimetables();
@@ -151,13 +163,13 @@ export function serveTimetables(answer: (operator: TimetableOperator) => Respons
     const bytes = bytesOf(operator);
     const [file] = TIMETABLE_CATALOG[operator].index.files;
     if (file !== undefined) {
-      vi.spyOn(TIMETABLE_CATALOG[operator].index, 'files', 'get').mockReturnValue([
+      TIMETABLE_CATALOG[operator].index.files = [
         {
           ...file,
           bytes: bytes.length,
           sha256: createHash('sha256').update(bytes).digest('hex'),
         },
-      ]);
+      ];
     }
   }
   return fetched;
