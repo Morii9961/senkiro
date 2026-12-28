@@ -484,6 +484,64 @@
       "roughness": 0.25,
       "emission": 0.9,
       "texture": true
+    },
+    "gold": {
+      "paint": true,
+      "color": "b59c6b",
+      "metallic": 0.55,
+      "roughness": 0.28,
+      "clearcoat": 0.92,
+      "clearcoatRoughness": 0.06
+    },
+    "walnut": {
+      "color": "5c3d28",
+      "metallic": 0,
+      "roughness": 0.34
+    },
+    "privace_wood": {
+      "color": "b39e88",
+      "metallic": 0,
+      "roughness": 0.52
+    },
+    "privace_shell": {
+      "color": "49372a",
+      "metallic": 0,
+      "roughness": 0.5
+    },
+    "privace_white": {
+      "color": "ebe7dd",
+      "metallic": 0,
+      "roughness": 0.48
+    },
+    "privace_rack": {
+      "color": "9ab8c0",
+      "metallic": 0.08,
+      "roughness": 0.22,
+      "alpha": 0.42
+    },
+    "privace_velour": {
+      "color": "3f4f22",
+      "metallic": 0,
+      "roughness": 0.92
+    },
+    "floor_privace": {
+      "color": "584c3d",
+      "metallic": 0,
+      "roughness": 0.72
+    },
+    "carpet": {
+      "color": "ffffff",
+      "metallic": 0,
+      "roughness": 0.92,
+      "texture": true
+    },
+    "side_led": {
+      "color": "ffffff",
+      "metallic": 0,
+      "roughness": 0.25,
+      "emission": 1.35,
+      "texture": true,
+      "flatSpecular": true
     }
   },
   "defaults": {
@@ -6038,6 +6096,263 @@
         "flange": 0.027,
         "clear": [[[-8.85, 1.17, -0.29], [8.85, 2.95, 0.29]]],
         "glazing": [[-2.485, 2.05], [3.925, 2.05], [-7.6, 2.05]],
+        "contactHeight": 5.1
+      }
+    },
+    "privace": {
+      "file": "privace.glb",
+      "number": "2359",
+      "position": 4,
+      "privace": {
+        "lcdMaterial": "side_led",
+        "numberRect": [1940, 1060, 104, 444],
+        "endNumberRect": [1940, 1060, 104, 444]
+      },
+      "body": {
+        "front": 9.1485,
+        "lining": {
+          "material": "privace_wood"
+        },
+        "beads": {
+          "main": []
+        }
+      },
+      "sides": {
+        "L": [
+          {
+            "from": -9.1485,
+            "to": -7.625,
+            "panes": [{ "x": -8.15, "w": 0.65, "y": 2.4, "h": 0.94, "r": 0.085 }]
+          },
+          {
+            "from": -7.625,
+            "to": -6.575,
+            "panes": [{ "x": -7.1, "w": 0.65, "y": 2.4, "h": 0.94, "r": 0.085 }]
+          },
+          {
+            "from": -6.575,
+            "to": -5.525,
+            "panes": [{ "x": -6.05, "w": 0.65, "y": 2.4, "h": 0.94, "r": 0.085 }]
+          },
+          {
+            "from": -5.525,
+            "to": -4.475,
+            "panes": [{ "x": -5.0, "w": 0.65, "y": 2.4, "h": 0.94, "r": 0.085 }]
+          },
+          {
+            "from": -4.475,
+            "to": -3.425,
+            "panes": [{ "x": -3.95, "w": 0.65, "y": 2.4, "h": 0.94, "r": 0.085 }]
+          },
+          {
+            "from": -3.425,
+            "to": -2.375,
+            "panes": [{ "x": -2.9, "w": 0.65, "y": 2.4, "h": 0.94, "r": 0.085 }]
+          },
+          {
+            "from": -2.375,
+            "to": -0.65,
+            "panes": [{ "x": -1.85, "w": 0.65, "y": 2.4, "h": 0.94, "r": 0.085 }]
+          },
+          {
+            "from": -0.65,
+            "to": 0.65,
+            "panes": [{ "x": 0.0, "w": 1.2999, "y": 2.06, "h": 1.85, "r": 0.02, "open": true }]
+          },
+          {
+            "from": 0.65,
+            "to": 2.375,
+            "panes": [{ "x": 1.85, "w": 0.65, "y": 2.4, "h": 0.94, "r": 0.085 }]
+          },
+          {
+            "from": 2.375,
+            "to": 3.425,
+            "panes": [{ "x": 2.9, "w": 0.65, "y": 2.4, "h": 0.94, "r": 0.085 }]
+          },
+          {
+            "from": 3.425,
+            "to": 4.475,
+            "panes": [{ "x": 3.95, "w": 0.65, "y": 2.4, "h": 0.94, "r": 0.085 }]
+          },
+          {
+            "from": 4.475,
+            "to": 5.525,
+            "panes": [{ "x": 5.0, "w": 0.65, "y": 2.4, "h": 0.94, "r": 0.085 }]
+          },
+          {
+            "from": 5.525,
+            "to": 6.575,
+            "panes": [{ "x": 6.05, "w": 0.65, "y": 2.4, "h": 0.94, "r": 0.085 }]
+          },
+          {
+            "from": 6.575,
+            "to": 7.625,
+            "panes": [{ "x": 7.1, "w": 0.65, "y": 2.4, "h": 0.94, "r": 0.085 }]
+          },
+          {
+            "from": 7.625,
+            "to": 9.1485,
+            "panes": [{ "x": 8.15, "w": 0.65, "y": 2.4, "h": 0.94, "r": 0.085 }]
+          }
+        ],
+        "R": "L"
+      },
+      "doors": {
+        "x": [0.0],
+        "header": {
+          "bottom": 2.975,
+          "w": 1.53,
+          "material": "walnut",
+          "section": [[2.975, 1.379], [2.975, 1.3], [3.01, 1.285], [3.29, 1.285], [3.29, 1.379]],
+          "strips": [["alloy", 2.99, 1.29, 0.02, 0.024]],
+          "housings": []
+        }
+      },
+      "sideSign": [],
+      "decals": [],
+      "fittings": [],
+      "saloon": {
+        "kit": "transverse",
+        "floorY": 1.15,
+        "wallZ": 1.268,
+        "seat": {
+          "width": 0.9,
+          "wallGap": 0.04,
+          "depth": 0.5,
+          "height": 0.43,
+          "backTop": 0.85,
+          "backT": 0.1,
+          "lean": 0.08,
+          "plain": "velour",
+          "pattern": "velour_dot",
+          "edge": 0.06,
+          "middle": 0.06,
+          "arm": {
+            "panel": [[0, 0]],
+            "t": 0.04,
+            "band": "alloy",
+            "cap": "wood_light",
+            "capL": 0.3
+          },
+          "pedestal": { "material": "graphite", "r": 0.05 }
+        },
+        "rows": [],
+        "benches": [],
+        "floor": { "from": -9.05, "to": 9.05, "uv": 1.0, "patches": [] },
+        "cornice": {
+          "material": "walnut",
+          "section": [[2.96, 1.268], [3.0, 1.268]],
+          "panels": []
+        },
+        "ceiling": {
+          "from": -9.05,
+          "to": 9.05,
+          "panels": 1,
+          "cove": [[3.3, 1.268], [3.31, 1.268]],
+          "glow": { "y": 3.4, "z": 1.2, "h": 0.01, "w": 0.01 },
+          "lens": { "x": [], "y": 3.3, "z": 1.1, "w": 0.1, "rise": 0.01, "d": 0.05, "sag": 0 },
+          "y": 3.45,
+          "edge": 1.2,
+          "slot": 1.0,
+          "duct": 0.3,
+          "vanes": 2
+        },
+        "rack": { "y": 1.85, "front": 0.9, "t": 0.02, "cheek": 0.1, "material": "walnut" },
+        "racks": [],
+        "straps": {
+          "y": 1.8,
+          "z": 0.4,
+          "pitch": 0.3,
+          "drop": 0.2,
+          "ring": 0.05,
+          "hang": 0.3,
+          "spans": []
+        },
+        "trim": { "w": 0.02, "low": 0.7 },
+        "poles": [],
+        "hangers": [],
+        "frames": [],
+        "plates": [],
+        "ends": []
+      },
+      "bogies": {
+        "motors": false
+      },
+      "underfloor": {
+        "cabinets": {
+          "L": [
+            [1.6, 2.5, 0.58, 1.06, 3, "sealed", "under_dark"],
+            [-1.75, 1.0, 0.58, 1.16, 1, "sealed", "service"]
+          ],
+          "R": [
+            [-4.02, 1.15, 0.62, 1.16, 1, "sealed", "service"],
+            [-1.58, 1.15, 0.62, 1.16, 1, "sealed", "service"],
+            [1.6, 2.5, 0.62, 1.12, 3, "sealed", "service"],
+            [3.25, 0.5, 0.55, 0.96, 1, "sealed", "under_dark"],
+            [4.15, 1.0, 0.62, 1.16, 1, "sealed", "service"]
+          ]
+        },
+        "tanks": [
+          [3.35, 4.55, 0.58, -0.98, 0.22, false, "service"],
+          [-4.5, -3.3, 0.58, -0.98, 0.22, false, "service"]
+        ],
+        "trunkZ": 0.3,
+        "fittings": [
+          { "type": "cables", "x0": -5.2, "x1": 5.2, "z": 0.3 },
+          { "type": "cables", "x0": -5.2, "x1": 5.2, "z": -0.42 }
+        ]
+      },
+      "hvac": [
+        {
+          "type": "vault",
+          "node": "hvac_front",
+          "x": 2.435,
+          "length": 3.56,
+          "half": 0.78,
+          "spring": 3.7,
+          "crest": 3.845,
+          "base": 3.6,
+          "material": "hvac",
+          "taper": 0.05,
+          "plates": [[-1.7, -0.7, "hvac"], [-0.64, 0.82, "hvac"], [0.88, 1.7, "hvac"]],
+          "plateIn": 0.06,
+          "grids": [
+            { "x": 0.08, "w": 1.24, "z": [0.34, 0.66], "cols": 24, "rows": 8 },
+            { "x": -1.18, "w": 0.78, "z": [0.28, 0.62], "cols": 14, "rows": 6 }
+          ],
+          "seams": [-0.67, 0.85],
+          "lugs": [-1.5, -0.5, 0.5, 1.5]
+        },
+        {
+          "type": "vault",
+          "node": "hvac_rear",
+          "x": -2.435,
+          "length": 3.56,
+          "half": 0.78,
+          "spring": 3.7,
+          "crest": 3.845,
+          "base": 3.6,
+          "material": "hvac",
+          "taper": 0.05,
+          "plates": [[0.7, 1.7, "hvac"], [-0.82, 0.64, "hvac"], [-1.7, -0.88, "hvac"]],
+          "plateIn": 0.06,
+          "grids": [
+            { "x": -0.08, "w": 1.24, "z": [0.34, 0.66], "cols": 24, "rows": 8 },
+            { "x": 1.18, "w": 0.78, "z": [0.28, 0.62], "cols": 14, "rows": 6 }
+          ],
+          "seams": [0.67, -0.85],
+          "lugs": [-1.5, -0.5, 0.5, 1.5]
+        }
+      ],
+      "roof": {
+        "fittings": []
+      },
+      "audit": {
+        "length": 18.297,
+        "steel": false,
+        "flange": 0.027,
+        "clear": [[[-8.85, 1.17, -0.29], [8.85, 2.95, 0.29]]],
+        "glazing": [[-5.0, 2.35], [5.0, 2.35], [-7.1, 2.35]],
         "contactHeight": 5.1
       }
     }

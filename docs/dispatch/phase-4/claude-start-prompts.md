@@ -88,3 +88,41 @@ SENKIRO 是日本铁路网页应用（AGPL-3.0，数据必须有出处与许可�
 > 检查：报告里的链接逐条打开过；`pnpm check` 退出 0。每笔提交只有一行署名 `Co-Authored-By: Claude Sonnet 5.6 <noreply@anthropic.com>`；`--no-ff` 合并提交不加署名。自己检查后合入 `integration/phase-4`（工作树 `E:\SENKIRO\worktrees\integration-phase-4`），合入前先同步；不碰 `main`，不推送，不改看板，不用子代理。
 >
 > 额度按 5 小时窗口算，查完一家就提交一次。完工或卡住时用 `SendMessage` 发给主控 `local_67448231-5a02-4f92-818a-d35f7119e113`，写明分支 HEAD、合并哈希、结论和没核实的地方。
+
+## 接手 Codex 三单（2026-12-27 21:20）
+
+顺序是 S9、S6-I、C2：先收离合入最近的，再收后面的单在等的。三单都从原 Codex 分支切出新分支。
+
+> 共同规则：先读 `docs/dispatch/phase-4/README.md` §3、§7 与 `lanes/README.md` §5、§6。Codex 的交接写在 `docs/dispatch/phase-4/lanes/codex/STATUS.md`，先核对再接着做，它写「未取退出码」「未运行」的都要重跑。原 `cx/*` 分支和工作树只读。每做完一步就提交，只带一行 `Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>`，纯合并不带；已有的 Codex 提交保留原署名。不用子代理。整套测试和计时先取锁，断市电时不测耗时。做完同步总线、重跑检查，`--no-ff` 合入 `integration/phase-4`，不推送，用 `SendMessage` 向主控汇报提交号、真实退出码、图路径和未核实项。5 小时额度用到约 90% 时先提交，写明从哪里接着做。
+
+### P4-S9 真实时刻表
+
+- 模型：Opus 5.6 · High；从 `cx/p4-timetables`（`4a1c8c9c`）切出，短名 `p4-timetables`；会话短名 `p4-s9`
+
+> 你接手 P4-S9（派单书 `docs/dispatch/phase-4/codex-compute.md` 的 S9 一节）。四家时刻表已经转换并抽查，剩下收尾：
+> 1. 合进最新总线。上次带资源包的测试有 1 条失败，是因为 E235-1000 的分级清单还指向旧包，总线已更新，要在同步后实跑确认。
+> 2. 重跑并记录退出码：`contracts`、`domain`、`data-japan`、`route-engine`、`@senkiro/web` 的单元测试，带资源包的资产测试，`pnpm check`、`pnpm build`。
+> 3. 核对两处语义：快车跳过的小站会不会被误屏蔽；名古屋的结果能不能看出只有发车时刻。有错就修并加用例。
+> 4. 市营各家没有截止日，名古屋部分旧表是否现行没有核实，写进报告，不猜。
+> 网页接线不在这一单，合入后由主控另开。
+
+### P4-S6-I 两条全环与水面处理
+
+- 模型：Opus 5.6 · High；从 `cx/p4-city-loops`（`ee94ff35`）切出，短名 `p4-city-loops`；会话短名 `p4-s6-i`
+
+> 你接手 P4-S6-I（派单书 `docs/dispatch/phase-4/codex-compute.md` 的 S6-I 一节，报告 `docs/dispatch/reports/p4-city-loops.md` §9–10）。按这个顺序：
+> 1. **M4 横滨水面**：提交 `66bde4bd`。核对新包 `2026.12.27-1`、索引和原 1,557 个碎片的回补，取得 `verify` 的真实退出码，出水面与跨水桥段的审片图。通过就**先单独合入**，神户与函馆在等；不带上没验收的全环登记。
+> 2. **M2 大阪全环**：484 块已编出，补取校验退出码，看三维画面，跑登记与连续运行测试，合入。
+> 3. **M3 山手线全环**：平面已通过，还没编译。编译前核对提交内存与磁盘，不和计时跑重叠。
+> 4. **M5** 不用编译，范围定为方案 A：千代田、中央、港、新宿、涩谷、文京、台东。
+
+### P4-S5-C2 N700S
+
+- 模型：Opus 5.6 · XHigh；从 `cx/p4-n700s`（`8704d28f`）切出，短名 `p4-n700s`；会话短名 `p4-s5-c2x`
+
+> 你接手 P4-S5-C2（派单书 `docs/dispatch/phase-4/s5-e-codex-heavy.md` §2，报告 `docs/dispatch/reports/p4-fleet-n700s.md` §13）。J27 的 16 辆已出包 `2026.12.27-1`，审计与校验通过，还没有终审：
+> 1. 合进最新总线，核对包内每件的哈希与清单。
+> 2. 逐张对照实车照片：车头五角度、灯组、整列侧面、三类客室、驾驶室、侧屏与车内屏。每组实车与模型并排成一张，一眼看得出差别就改，改了就升版本重出。11 号车不能启动 Blender 审片的问题先查清。
+> 3. 用 `tools/fleet-lod/build.ts` 出分级包。上次在没有 Git 仓库的目录里跑报错，要在工作树里跑。
+> 4. 跑带资源包的资产测试、`pnpm check`、`pnpm build`。
+> 代表图发给主控转 Morii 终审，不停下等。

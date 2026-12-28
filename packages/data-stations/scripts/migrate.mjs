@@ -62,16 +62,24 @@ write(
 export const shinjukuLinks: StationHubDataset['links'] = ${print(links)};
 `,
 );
+// The streets outside the ticket halls are entered by hand and joined on after the converted lists.
+const fields = Object.entries(metadata).map(([key, value]) => {
+  const text = print(value);
+  return key === 'levels' || key === 'sources'
+    ? `${key}: ${text.slice(0, -2)},\n...shinjukuStreets.${key}]`
+    : `${key}: ${text}`;
+});
 write(
   'shinjuku',
   `${header}
 import { shinjukuLinks } from './shinjuku-links.ts';
 import { shinjukuPlaces } from './shinjuku-places.ts';
+import { shinjukuStreets } from './shinjuku-streets.ts';
 
 export const shinjukuHubDataset: StationHubDataset = {
-${print(metadata).slice(2, -2)},
-  places: shinjukuPlaces,
-  links: shinjukuLinks,
+${fields.join(',\n')},
+  places: [...shinjukuPlaces, ...shinjukuStreets.places],
+  links: [...shinjukuLinks, ...shinjukuStreets.links],
 };
 
 export const shinjukuHub = { dataset: shinjukuHubDataset, planNorth: '${SHINJUKU.north}' } as const;

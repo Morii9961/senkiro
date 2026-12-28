@@ -27,6 +27,8 @@ export interface LongDistanceLeg extends PathLeg {
    * from its operating km (Shinkansen Shin-Iwakuni–Tokuyama, Article 69 (3)). `null` = unknown.
    */
   fareKm?: number | null;
+  /** Ridden on a limited express of a conventional line; Article 156 (2) ホ asks for it. */
+  isLimitedExpress?: boolean;
 }
 
 /** What pricing needs of a leg; also used for sections that are billed over another line. */
@@ -38,6 +40,8 @@ export interface BillingLeg {
   fareKm?: number | null;
   isShinkansen: boolean;
   lineClass: LineClass;
+  /** Ridden on a limited express of a conventional line; Article 156 (2) ホ asks for it. */
+  isLimitedExpress?: boolean;
 }
 
 /**
@@ -96,7 +100,23 @@ export interface RouteIssue {
   reason: string;
 }
 
-const SAME_STATION = 'Origin and destination are the same station.';
+const SAME_STATION =
+  'Origin and destination are the same station, and the route is not one closed loop between them.';
+
+/**
+ * Whether a route comes back to its first station without touching any other station twice. One
+ * ticket covers it: Article 68 (4) cuts at the station that closes the loop, which is the end.
+ */
+export function isClosedLoop(route: readonly BillingLeg[]): boolean {
+  const [first, last] = [route[0], route.at(-1)];
+  return (
+    first !== undefined &&
+    last !== undefined &&
+    route.length > 1 &&
+    samePlace(first.fromStationId, last.toStationId) &&
+    cutAtLoopsAndTurnbacks(route).length === 1
+  );
+}
 
 /** The first problem that keeps a route from being read as one JR calculation route. */
 export function findRouteIssue(
@@ -142,7 +162,7 @@ export function findRouteIssue(
       };
     }
   }
-  return samePlace(originStationId, destinationStationId)
+  return samePlace(originStationId, destinationStationId) && !isClosedLoop(route)
     ? { status: 'NOT_APPLICABLE', reason: SAME_STATION }
     : null;
 }
@@ -249,13 +269,16 @@ function foldsBack(before: BillingLeg, after: BillingLeg): boolean {
   if (before.isShinkansen === after.isShinkansen) {
     return false;
   }
-  const positions = corridorPositions([
-    before.fromStationId,
-    before.toStationId,
-    after.toStationId,
-  ]);
+  const ends = [before.fromStationId, before.toStationId, after.toStationId];
+  const positions = corridorPositions(ends);
   const [from = 0, junction = 0, to = 0] = positions ?? [];
-  return positions !== null && Math.sign(from - junction) === Math.sign(to - junction);
+  if (positions === null || Math.sign(from - junction) !== Math.sign(to - junction)) {
+    return false;
+  }
+  // Tokyo–Atami: the Shinkansen and the conventional line are different lines (Article 16-2 starts
+  // at Atami), so only a stretch west of Atami is ridden twice.
+  const [atami = -1] = corridorPositions([RULE_STATIONS.熱海, ...ends]) ?? [];
+  return Math.max(junction, Math.min(from, to)) > atami;
 }
 
 /** Corridor stations a Shinkansen leg runs past without a stop on the route. */
@@ -280,10 +303,13 @@ function passedStations({ fromStationId, toStationId, isShinkansen }: BillingLeg
  * where no leg ends, so its two tickets cannot be told apart.
  */
 export function closesLoopInsideLeg(route: readonly BillingLeg[]): boolean {
+  // The way inside central Tokyo is free only for a route that passes through, not for a loop that
+  // starts and ends there.
+  const isLoop = isClosedLoop(route);
   return cutAtLoopsAndTurnbacks(route).some((part) => {
     const visited = new Set<StationId>();
     return part.some((leg) => {
-      const passed = passedStations(leg).filter((id) => !CENTRAL_TOKYO_NETWORK.has(id));
+      const passed = passedStations(leg).filter((id) => isLoop || !CENTRAL_TOKYO_NETWORK.has(id));
       const isClosed = passed.some((id) => visited.has(id));
       for (const id of [placeOf(leg.fromStationId), ...passed]) {
         visited.add(id);

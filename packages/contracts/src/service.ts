@@ -71,6 +71,8 @@ export interface StopTime extends BaseEntity<'stoptime'> {
   stationId: SkId<'station'>;
   sequence: number;
   /** `HH:MM[:SS]`; hours may exceed 23 for after-midnight service (e.g. `24:35`). */
+  /** Single published event when the operator does not distinguish arrival and departure. */
+  publishedTime?: string;
   arrivalTime: string | null;
   departureTime: string | null;
   platformNumber: string | null;
@@ -97,7 +99,56 @@ export interface OperationalStatus {
   dataNature: DataNature;
 }
 
+/** ISO service dates. Midnight does not change the date of a 24:xx or 25:xx stop. */
+export interface ServiceCalendar {
+  readonly calendarId: string;
+  /** Monday first. GTFS exceptions, not a national holiday guess, override these flags. */
+  readonly weekdays: readonly boolean[];
+  readonly startDate: string | null;
+  readonly endDate: string | null;
+  readonly addedDates: readonly string[];
+  readonly removedDates: readonly string[];
+  /** Municipal weekday/weekend tables use the local holiday calendar. */
+  readonly dayType?: HeadwayBand['dayType'];
+}
+
+export function serviceCalendarRunsOn(
+  calendar: ServiceCalendar,
+  date: string,
+  localDay?: 'weekday' | 'saturday' | 'holiday',
+): boolean | null {
+  const day = new Date(`${date}T00:00:00Z`);
+  if (!Number.isFinite(day.getTime()) || day.toISOString().slice(0, 10) !== date) {
+    return null;
+  }
+  if (calendar.removedDates.includes(date)) {
+    return false;
+  }
+  if (calendar.addedDates.includes(date)) {
+    return true;
+  }
+  if (
+    (calendar.startDate !== null && date < calendar.startDate) ||
+    (calendar.endDate !== null && date > calendar.endDate)
+  ) {
+    return false;
+  }
+  if (calendar.dayType === undefined) {
+    return calendar.weekdays[(day.getUTCDay() + 6) % 7] ?? null;
+  }
+  if (calendar.dayType === 'daily') {
+    return true;
+  }
+  if (localDay === undefined) {
+    return null;
+  }
+  return calendar.dayType === 'saturday_holiday'
+    ? localDay !== 'weekday'
+    : calendar.dayType === localDay;
+}
+
 export interface ServiceGraph {
+  calendars?: readonly ServiceCalendar[];
   servicePatterns: ServicePattern[];
   trips: Trip[];
   stopTimes: StopTime[];

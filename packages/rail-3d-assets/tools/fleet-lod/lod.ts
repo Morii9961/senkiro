@@ -26,14 +26,16 @@ import {
 } from './geometry.ts';
 import { decodePng, encodePng, mean, type Picture, type PictureKind, shrink } from './png.ts';
 import {
+  DOOR_PAINT,
   INSIDE,
-  isUnderlay,
+  LABELS_OUTSIDE,
   type LevelRule,
   type LodLevel,
   RULES,
   SIGNAL_MATERIALS,
   SKIN,
-  UNDERLAY_SINK_M,
+  STICKERS,
+  sinkM,
 } from './rules.ts';
 
 export interface GlbStats {
@@ -136,6 +138,8 @@ interface Part {
   readonly source: string;
   readonly node: Node;
   readonly material: Material;
+  /** Whether paint of doors lies on the same node. */
+  readonly striped: boolean;
   /** In the axes of `node`. */
   readonly soup: Soup;
 }
@@ -154,8 +158,16 @@ export async function makeLevel(source: Uint8Array, level: LodLevel): Promise<Ui
   }
 
   // Pictures first: whether a material still has one decides whether its triangles need uv.
+  const stickers = new Set(
+    root
+      .listNodes()
+      .filter((n) => LABELS_OUTSIDE.test(n.getName()))
+      .flatMap((n) => n.getMesh()?.listPrimitives() ?? [])
+      .map((p) => p.getMaterial())
+      .filter((m) => m?.getName() === 'mat_v3_labels'),
+  );
   for (const m of root.listMaterials()) {
-    reducePictures(m, rule);
+    reducePictures(m, rule, stickers.has(m) ? STICKERS : m.getName());
   }
 
   const parts: Part[] = [];
@@ -166,7 +178,9 @@ export async function makeLevel(source: Uint8Array, level: LodLevel): Promise<Ui
       continue;
     }
     const own = rule.keep.test(name);
-    for (const p of node.getMesh()?.listPrimitives() ?? []) {
+    const primitives = node.getMesh()?.listPrimitives() ?? [];
+    const striped = primitives.some((p) => DOOR_PAINT.test(p.getMaterial()?.getName() ?? ''));
+    for (const p of primitives) {
       const material = p.getMaterial();
       if (!material) {
         throw new Error(`${name} has a mesh without a material.`);
@@ -180,6 +194,7 @@ export async function makeLevel(source: Uint8Array, level: LodLevel): Promise<Ui
         source: name,
         node: own ? node : shell,
         material,
+        striped,
         soup: own ? soup : move(soup, node.getWorldMatrix()),
       });
     }
@@ -254,9 +269,8 @@ export async function makeLevel(source: Uint8Array, level: LodLevel): Promise<Ui
 function coarsen(part: Part, rule: LevelRule, level: LodLevel): Soup {
   const { source, material } = part;
   const at = part.node.getWorldTranslation();
-  const soup = isUnderlay(source, material.getName())
-    ? sink(part.soup, UNDERLAY_SINK_M, at)
-    : part.soup;
+  const depth = sinkM(source, material.getName(), part.striped);
+  const soup = depth > 0 ? sink(part.soup, depth, at) : part.soup;
   const errorM = INSIDE.test(source)
     ? rule.insideErrorM
     : SKIN.test(source)
@@ -341,11 +355,14 @@ function picture(t: Texture): Picture {
   return p;
 }
 
-/** Shrinks the pictures of a material, or puts their mean into its factors. */
-function reducePictures(m: Material, rule: LevelRule): void {
+/**
+ * Shrinks the pictures of a material, or puts their mean into its factors. `name` is the material
+ * whose size it takes.
+ */
+function reducePictures(m: Material, rule: LevelRule, name: string): void {
   // A lit panel without its picture would shine as a blank white plate.
   const least = m.getEmissiveTexture() ? 128 : 0;
-  const longest = rule.pictures.find(([name]) => name.test(m.getName()))?.[1] ?? least;
+  const longest = rule.pictures.find(([of]) => of.test(name))?.[1] ?? least;
   if (longest > 0) {
     resize(m.getBaseColorTexture(), longest, 'color');
     resize(m.getEmissiveTexture(), longest, 'color');

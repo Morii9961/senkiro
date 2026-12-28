@@ -1398,6 +1398,7 @@
       ]
     }
   ],
+  "stationHalls": ["osaka"],
   "stationSignage": {
     "temma": {
       "threeLetterCode": null,

@@ -4,6 +4,7 @@ import { lazy, Suspense, useCallback, useEffect, useMemo, useState } from 'react
 import { useAppSearch, useUpdateSearch } from '../../app/hooks.ts';
 import { JOURNEY_WEB } from '../../i18n/journey-web.ts';
 import styles from '../../modules/modules.module.css';
+import { packModelsUrl } from '../../modules/rail-3d/pack-url.ts';
 import { useShellSlots } from '../../slots/slots.tsx';
 import { installFootprintSeed } from '../atlas/journey/footprint-debug.ts';
 import { JourneyWorkspace } from './JourneyWorkspace.tsx';
@@ -38,6 +39,14 @@ const TicketMuseum = lazy(() =>
     default: TicketMuseum,
   })),
 );
+
+/** The same place the 3D world reads its trains from, see `world-source.ts`. */
+const trainPacksUrl = () =>
+  packModelsUrl(
+    `${import.meta.env.BASE_URL}world-3d`,
+    window.location.href,
+    import.meta.env.VITE_SENKIRO_PACKS_BASE_URL || import.meta.env.VITE_SENKIRO_PACK_BASE_URL,
+  );
 
 export function WebJourneyViews() {
   const { lang, region, theme, view } = useAppSearch();
@@ -226,6 +235,7 @@ function JourneyDataViews({ session }: { session: WebJourneySession }) {
           theme={theme}
           lang={lang}
           stageComponent={RollingStockStage}
+          packsUrl={trainPacksUrl()}
           busy={assigning}
           selectedSeriesId={vehicle ?? null}
           onSelectSeries={(id) => update({ vehicle: id ?? undefined })}

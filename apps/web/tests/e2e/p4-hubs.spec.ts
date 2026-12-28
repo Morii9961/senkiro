@@ -130,6 +130,27 @@ test('a lift-only route with an unconfirmed step offers the confirmed way', asyn
   await expect(result(page).getByText('未核实', { exact: true })).toHaveCount(0);
 });
 
+test('a way the model lacks streets for says so, and the plan marks steps within a floor', async ({
+  page,
+}) => {
+  await page.goto(
+    '/?hub=shibuya&hubFrom=sk:place:shibuya:jr-east-platform-1-2&hubTo=sk:place:shibuya:tokyo-metro-hikarie-lobby',
+  );
+  await expect(page.locator('[data-route-via-paid-area="only_way_in_model"]')).toContainText(
+    '不代表现实中必须进站',
+    { timeout: 30_000 },
+  );
+
+  await page.goto('/?hub=ikebukuro&level=B1F');
+  await explorer(page).getByRole('button', { name: '平面图', exact: true }).click();
+  const steps = page.locator('[data-link-id="sk:link:ikebukuro:west-end-steps"]');
+  await expect(steps).toHaveAccessibleName(/台阶/, { timeout: 30_000 });
+  await expect(explorer(page).getByRole('region', { name: '图例' })).toContainText('台阶');
+  await steps.focus();
+  await page.keyboard.press('Enter');
+  await expect(steps).toHaveAttribute('aria-pressed', 'true');
+});
+
 test('on a phone the open list leaves the map’s own buttons free', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 664 });
   await page.goto('/?region=kanto');

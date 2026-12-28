@@ -1,14 +1,18 @@
+import type { CityPackConfig } from '@senkiro/city-3d-core';
 import type { Locale } from '@senkiro/contracts';
 import styles from './cockpit.module.css';
 import { WORLD_3D_MESSAGES } from './messages.ts';
-import { WORLD_CITY } from './world-source.ts';
 
 /** Every source the city pack declares, word for word, and what in the scene is not measured. */
 export function SourcesDrawer({
   open,
+  city,
+  underground,
   lang,
   onClose,
 }: {
+  readonly city: CityPackConfig | null;
+  readonly underground: boolean;
   readonly open: boolean;
   readonly lang: Locale;
   readonly onClose: () => void;
@@ -40,7 +44,7 @@ export function SourcesDrawer({
         <section>
           <h3>{drawer.honestyTitle}</h3>
           <ul>
-            {drawer.honesty.map((line) => (
+            {[...drawer.honesty, ...(underground ? drawer.underground : [])].map((line) => (
               <li key={line}>{line}</li>
             ))}
           </ul>
@@ -48,7 +52,7 @@ export function SourcesDrawer({
         <section>
           <h3>{drawer.dataTitle}</h3>
           <ul lang="ja">
-            {WORLD_CITY.attributions.map((a) => (
+            {city?.attributions.map((a) => (
               <li key={a.id} data-world-3d-attribution={a.id}>
                 <a href={a.url} target="_blank" rel="noreferrer">
                   {a.text}

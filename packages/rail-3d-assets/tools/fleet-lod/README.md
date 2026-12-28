@@ -49,6 +49,6 @@ Four things to mind:
 
 1. Pictures shrink by the mean of the area each pixel covers, colours in linear light. Where a level has no picture, its mean goes into the factors of the material.
 2. Loose parts below a size disappear, then `meshoptimizer` removes edges up to an error in metres. The skin has a much tighter limit, because stripes lie only millimetres in front of the steel. Lamps keep at least three quarters of their surface.
-3. Two layers have paint only 1 to 1.5 mm above them: the roof and the core of a door. They sink 5 mm into the car, or they would flicker through from about 80 m on, as they do on the originals (`isUnderlay` in `rules.ts`).
+3. Some layers have paint only 0.4 to 1.5 mm above them: the roof, the core of a door, and the sheet of a door with stripes or a second colour on it (`DOOR_PAINT`). They sink 5 mm into the car (10 mm for the core of a striped door), or they would flicker through, as they do on the originals from about 80 m on (`sinkM` in `rules.ts`).
 4. Triangles that cannot be seen from any of 49 directions outside are dropped.
 5. Draco, as in the originals.

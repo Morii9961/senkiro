@@ -10,7 +10,9 @@
  *   2. fewest gate passes      — never leave a paid area and come back in;
  *   3. fewest floors changed   — a lift past three floors counts three;
  *   4. fewest boardings        — consecutive stairs / escalator / lift links of one kind are
- *                                one ride, so one lift through three floors beats two lifts;
+ *                                one ride, so one lift through three floors beats two lifts.
+ *                                A slope to another floor counts as one too, unless it is
+ *                                known to have no steps: nothing says it is easier than stairs;
  *   5. (`step_free` only) fewest links whose step-free status no source confirms;
  *   6. fewest segments;
  *   7. (`standard` only) a mild preference escalator < stairs < lift, so lifts stay free for
@@ -159,7 +161,8 @@ function edgeCost(
   const gate = link.kind === 'gate' ? 1 : 0;
   const unconfirmed = mode === 'step_free' && effectiveStepFree(link) === null ? 1 : 0;
   const vertical = isVerticalLinkKind(link.kind);
-  const boarding = vertical && ride !== link.kind ? 1 : 0;
+  const climb = vertical ? ride !== link.kind : edge.floorSpan > 0 && link.hasSteps !== false;
+  const boarding = climb ? 1 : 0;
   const segment = vertical ? boarding : 1;
   const preference = mode === 'standard' && boarding === 1 ? (PREFERENCE[link.kind] ?? 0) : 0;
   return [foreign, gate, edge.floorSpan, boarding, unconfirmed, segment, preference];
