@@ -1,11 +1,17 @@
 /** `/world-3d/**` straight from the packages that own the files: every file 200, anything else 404. */
 // @vitest-environment node
-import { statSync } from 'node:fs';
+import { mkdirSync, mkdtempSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { createServer, type Server } from 'node:http';
 import type { AddressInfo } from 'node:net';
+import { tmpdir } from 'node:os';
+import { dirname, join } from 'node:path';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
+import { WORLD_CORRIDORS } from '../../src/features/rail-3d/world-corridors.ts';
 import {
+  EXTERNAL_PACKS,
+  externalWorld3dMounts,
   listWorld3dFiles,
+  WORLD_3D_PACKS,
   world3dMiddleware,
 } from '../../src/modules/rail-3d/vite/world-3d-assets.ts';
 
@@ -69,7 +75,13 @@ describe('world-3d static files', () => {
   });
 
   it('never lets the page fallback pass for a missing tile, and stays inside its folders', async () => {
-    for (const path of ['packs/tokyo-yamanote-west/none.senk3d', '..%2Fpackage.json', '']) {
+    for (const path of [
+      'packs/tokyo-yamanote-west/none.senk3d',
+      '..%2Fpackage.json',
+      'packs/tokyo-yamanote-west/%E0%A4%A',
+      '%',
+      '',
+    ]) {
       const response = await fetch(`${base}/world-3d/${path}`);
       expect(response.status, path).toBe(404);
       await response.body?.cancel();
@@ -80,5 +92,41 @@ describe('world-3d static files', () => {
     const other = await fetch(`${base}/other`);
     expect(other.status).toBe(200);
     await other.body?.cancel();
+  });
+});
+
+describe('packs outside the repository', () => {
+  let dir = '';
+  beforeAll(() => {
+    dir = mkdtempSync(join(tmpdir(), 'senkiro-packs-'));
+    for (const file of [
+      'osaka-namba/pack-manifest.json',
+      'p4-fleet/some-series/1/lead.glb',
+      'p4-fleet-lod/some-series/2/lead.mid.glb',
+      'p4-station-kit/underground/1/kit.glb',
+      'private/notes.txt',
+    ]) {
+      mkdirSync(dirname(join(dir, file)), { recursive: true });
+      writeFileSync(join(dir, file), file);
+    }
+  });
+  afterAll(() => rmSync(dir, { recursive: true, force: true }));
+
+  it('mounts the known ones that are there, and nothing else in that folder', () => {
+    expect([...listWorld3dFiles(externalWorld3dMounts(dir)).keys()].sort()).toEqual([
+      'models/p4-fleet-lod/some-series/2/lead.mid.glb',
+      'models/p4-fleet/some-series/1/lead.glb',
+      'models/p4-station-kit/underground/1/kit.glb',
+      'packs/osaka-namba/pack-manifest.json',
+    ]);
+  });
+
+  it('is empty, not an error, without the folder', () => {
+    expect(externalWorld3dMounts(join(dir, 'none')).size).toBe(0);
+  });
+
+  it('knows the pack of every corridor', () => {
+    const packs = [...new Set(WORLD_CORRIDORS.map((c) => c.cityId))].sort();
+    expect([...WORLD_3D_PACKS, ...EXTERNAL_PACKS].sort()).toEqual(packs);
   });
 });

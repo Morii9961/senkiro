@@ -175,7 +175,7 @@ Add-Block 0 1024 1024 256 $paper
 Add-Block 330 1024 400 256 'd8322a'
 Write-Centered 'SOS' 330 1034 400 120 $paper; Write-Centered '非常通報器' 330 1180 400 62 $paper
 foreach($i in 0,1){$x=170+$i*730; Add-Stroke $x 1070 $x 1200 26 $ink; Add-Poly @(($x-60),1180,($x+60),1180,$x,1250) $ink}
-$codes='クハE233-24','モハE232-24','モハE233-224','サハE233-524','サロE233-24','サロE232-24'
+$codes='クハE233-24','モハE232-24','モハE233-224','サハE233-524','サロE233-2','サロE232-2'
 $cars='1','3','7','6','4','5'
 foreach($i in 0..5){
     # Grey end-wall plate: car number, no-smoking sign, car code.
@@ -242,6 +242,11 @@ Add-Poly @(1900,1230,1960,1168,2020,1230) 'ffc814'; Write-Centered '!' 1920 1172
 foreach($i in 0..2){Add-Block 1892 (1250+22*$i) (136-30*$i) 8 '6d747b'}
 Add-Block 1088 1952 768 96 '33363a'
 Write-Label 'お手洗・洗面所' 1106 1956 52 $paper; Write-Label 'Toilet' 1560 1966 40 $paper
+# Notice above the door push button: text over a yellow arrow.
+Add-Block 0 1290 120 182 '4b4f52'
+Write-Centered 'ドアボタン' 4 1298 112 20 $paper
+foreach($i in 0,1){Add-Block (16+6*$i) (1328+14*$i) (88-12*$i) 6 'c9cdd0'}
+Add-Stroke 60 1366 60 1440 14 'ffd21e'; Add-Stroke 36 1420 60 1448 12 'ffd21e'; Add-Stroke 84 1420 60 1448 12 'ffd21e'
 Save-Art 'labels'
 
 # Clipped decals: lettering directly on steel, paint, glass and floor.
@@ -250,14 +255,14 @@ foreach($i in 0..5){
     $y=128*$i
     Write-Label $codes[$i].Substring(0,2) 14 ($y+38) 66 '33373b'
     Write-Label $codes[$i].Substring(2) 152 ($y+4) 104 '33373b'
-    Write-Centered $cars[$i] (1024+160*$i) 0 156 126 $paper
+    Add-Round (1024+160*$i) 0 156 156 14 '6b7178'; Write-Centered $cars[$i] (1024+160*$i) 2 156 122 $paper
 }
 # Additional car codes and numbers for car 2 (モハE233-24) and car 12 (クハE232-24) in free space.
 foreach($k in 0,1){
     $y=1080+128*$k; $t=@('モハE233-24','クハE232-24')[$k]; $c=@('2','12')[$k]
     Write-Label $t.Substring(0,2) 14 ($y+38) 66 '33373b'
     Write-Label $t.Substring(2) 152 ($y+4) 104 '33373b'
-    Write-Centered $c (160*$k) 1344 156 126 $paper
+    Add-Round (160*$k) 1344 156 156 14 '6b7178'; Write-Centered $c (160*$k) 1346 156 122 $paper
 }
 Add-Round 1024 164 152 152 8 '1f63c0'; Add-Pram 1024 164 152 $paper '1f63c0'
 Add-Round 1184 164 152 152 8 '1f63c0'; Add-Wheelchair 1184 164 152 $paper '1f63c0'
@@ -278,8 +283,10 @@ foreach($q in @(1,1),@(1,-1)){Add-Stroke (1152-80*$q[0]) (448-80*$q[1]) (1152+80
 Write-Label '八トタ' 1290 326 56 '33373b'
 Write-Label 'T24' 1290 396 40 '33373b'
 # Green window sticker for the priority seats.
-Add-Round 1360 164 456 152 10 '2c8a3c'; Write-Centered '優先席' 1360 166 456 84 $paper
-foreach($i in 0..3){Add-Disc (1430+105*$i) 262 22 $paper; Add-Stroke (1430+105*$i) 280 (1430+105*$i) 300 24 $paper}
+Add-Round 1560 322 456 310 8 '23803a'; Write-Centered '優先席' 1560 326 456 96 $paper
+Add-Block 1560 432 456 118 '8fd0c4'
+foreach($i in 0..4){$x=1606+90*$i; Add-Disc $x 454 28 '1d6a35'; Add-Stroke $x 474 ($x-10) 506 24 '1d6a35'; Add-Stroke ($x-10) 508 ($x+18) 512 14 '1d6a35'; Add-Stroke ($x+18) 512 ($x+18) 538 10 '1d6a35'}
+Write-Centered 'Priority Seat' 1560 564 456 44 $paper
 Add-Wheelchair 1024 640 512 'ffffff' 'clear'
 Add-Pram 1536 640 512 'ffffff' 'clear'
 Write-Centered 'T24' 1024 1262 512 150 'f4f6f8'

@@ -40,8 +40,7 @@ export const STYLE_MESSAGES: Readonly<Record<Locale, StyleMessages>> = {
     colourNoEvidence: '调研没有找到这家公司票面的纸色，这里用中性纸色，只取版式。',
     originalNote: '版式为 SENKIRO 原创，不模仿具体公司。',
     sizeNote: (label) => `尺寸按日本通用规格近似：${label}`,
-    antiForgeryNote:
-      '永久水印“SAMPLE · 記念用 · 乗車不可”，不画条码、QR 码、磁条，不用任何公司标志。',
+    antiForgeryNote: '票面印“SENKIRO記念館”，不画条码、QR 码、磁条，不用任何公司标志。',
     detailLabel: '版式',
     detailLegacy: '原版式（保存时未记录版式）',
     previewOnlyNote: '这里切换只用于预览和导出；已保存的纪念票保持原样。',
@@ -67,8 +66,7 @@ export const STYLE_MESSAGES: Readonly<Record<Locale, StyleMessages>> = {
       'この会社の券面の色は調査で見つかっていないため、紙色は中性色で、様式のみ参考にしています。',
     originalNote: 'SENKIRO オリジナル様式で、特定の会社を模していません。',
     sizeNote: (label) => `寸法は日本の共通規格による近似：${label}`,
-    antiForgeryNote:
-      '「SAMPLE · 記念用 · 乗車不可」の常設透かし。バーコード・QR・磁気帯・社章は描きません。',
+    antiForgeryNote: '券面に「SENKIRO記念館」と印字。バーコード・QR・磁気帯・社章は描きません。',
     detailLabel: '様式',
     detailLegacy: '元の様式（保存時に様式の記録なし）',
     previewOnlyNote: 'ここでの切替はプレビューと書き出し用です。保存済みの記念券は変わりません。',
@@ -97,7 +95,7 @@ export const STYLE_MESSAGES: Readonly<Record<Locale, StyleMessages>> = {
     originalNote: 'SENKIRO’s own layout; it imitates no company.',
     sizeNote: (label) => `Size approximated from Japanese generic stock: ${label}`,
     antiForgeryNote:
-      'Permanent “SAMPLE · 記念用 · 乗車不可” watermark; no barcode, QR code, magnetic stripe or company mark.',
+      'Printed with “SENKIRO記念館”; no barcode, QR code, magnetic stripe or company mark.',
     detailLabel: 'Face style',
     detailLegacy: 'Original look (saved without a style)',
     previewOnlyNote:

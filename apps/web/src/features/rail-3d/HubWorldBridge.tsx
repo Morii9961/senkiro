@@ -1,14 +1,10 @@
 import { formatTemplate } from '@senkiro/ui-kit';
 import { useAppSearch, useUpdateSearch } from '../../app/hooks.ts';
-import {
-  buildHubWorldSearchPatch,
-  type HubWorldBridgeTarget,
-  resolveHubWorldBridgeTarget,
-} from './coverage.ts';
+import { type HubWorldBridgeTarget, resolveHubWorldBridgeTarget } from './coverage.ts';
 import { RAIL_3D_ENTRY_MESSAGES } from './entry-messages.ts';
 import styles from './HubWorldBridge.module.css';
 import { useRail3dStore } from './rail-3d-store.ts';
-import { captureAtlasReturnSnapshot } from './return-snapshot.ts';
+import { enterWorldFromHub } from './return-snapshot.ts';
 
 /**
  * Data-driven bridge from any registered in-station platform or verified street exit into the
@@ -28,13 +24,8 @@ export function HubWorldBridge() {
   }
   const copy = RAIL_3D_ENTRY_MESSAGES[search.lang].shinjukuBridge;
 
-  const enterWorld = (resolved: HubWorldBridgeTarget) => {
-    // Opened from a link, there is no map to go back to yet: leaving 3D should end at this one.
-    if (useRail3dStore.getState().returnSnapshot === null) {
-      captureAtlasReturnSnapshot(search);
-    }
-    update(buildHubWorldSearchPatch(resolved));
-  };
+  const enterWorld = (resolved: HubWorldBridgeTarget) =>
+    enterWorldFromHub(resolved, search, update);
 
   if (target.kind === 'exit') {
     const label = target.exit.label[search.lang];

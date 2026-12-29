@@ -253,7 +253,8 @@ for (const fault of faults) {
       }
       const panel = {
         atlas_404: 'bad_tile',
-        missing_model: 'runtime_error',
+        // Trains are packs that are installed separately; the panel offers the other cities.
+        missing_model: 'missing_pack',
         offline: 'runtime_error',
       }[fault as string];
       await expect(page.locator(`[data-rail-3d-fallback="${panel ?? fault}"]`)).toBeVisible({

@@ -1,11 +1,12 @@
 import {
-  COMMEMORATIVE_WATERMARK,
+  type COMMEMORATIVE_WATERMARK,
   type CommemorativeTicket,
   type Locale,
   resolveLocalizedName,
 } from '@senkiro/contracts';
 import {
   escapeXml,
+  MUSEUM_MARK,
   type TicketRenderOptions,
   validateCommemorativeTicketStrict,
   validateRenderOptions,
@@ -196,8 +197,8 @@ function renderTemplateChrome(spec: TicketTemplateSpec, uid: string): string {
     return `
       <rect width="${w}" height="${h}" fill="${p.ground}" />
       <rect width="${w}" height="${h}" fill="url(#seiji-guilloche-${uid})" />
-      <rect x="16" y="14" width="${w - 32}" height="${h - 78}" rx="8" fill="none" stroke="${p.frame}" stroke-width="1.6" />
-      <rect x="22" y="20" width="${w - 44}" height="${h - 90}" rx="5" fill="none" stroke="${p.ruleStroke}" stroke-width="1" />
+      <rect x="16" y="14" width="${w - 32}" height="${h - 48}" rx="8" fill="none" stroke="${p.frame}" stroke-width="1.6" />
+      <rect x="22" y="20" width="${w - 44}" height="${h - 60}" rx="5" fill="none" stroke="${p.ruleStroke}" stroke-width="1" />
       <rect x="22" y="20" width="${w - 44}" height="68" rx="5" fill="rgba(31, 100, 88, 0.08)" />
       <line x1="22" y1="88" x2="${w - 22}" y2="88" stroke="${p.frame}" stroke-width="1.2" />
     `;
@@ -208,17 +209,17 @@ function renderTemplateChrome(spec: TicketTemplateSpec, uid: string): string {
     const notchD = spec.punchNotch.depth;
     return `
       <rect width="${w}" height="${h}" fill="url(#showa-grain-${uid})" />
-      <rect x="18" y="16" width="${w - 50}" height="${h - 78}" rx="3" fill="none" stroke="${p.frame}" stroke-width="1.8" />
+      <rect x="18" y="16" width="${w - 50}" height="${h - 48}" rx="3" fill="none" stroke="${p.frame}" stroke-width="1.8" />
       <line x1="18" y1="84" x2="${w - 32}" y2="84" stroke="${p.frame}" stroke-width="1.2" />
       <path d="M ${w} ${notchCy - notchR} L ${w - notchD * 0.62} ${notchCy - notchR * 0.45} Q ${w - notchD} ${notchCy} ${w - notchD * 0.62} ${notchCy + notchR * 0.45} L ${w} ${notchCy + notchR}" fill="none" stroke="${p.frame}" stroke-width="2.2" />
     `;
   }
   return `
     <rect width="${w}" height="${h}" fill="${p.groundAccent}" />
-    <rect x="18" y="16" width="${w - 36}" height="${h - 80}" rx="8" fill="${p.ground}" />
-    <rect x="18" y="16" width="${w - 36}" height="${h - 80}" rx="8" fill="url(#maroon-weave-${uid})" />
-    <rect x="26" y="24" width="${w - 52}" height="${h - 96}" rx="5" fill="none" stroke="${p.frame}" stroke-width="1.8" />
-    <rect x="31" y="29" width="${w - 62}" height="${h - 106}" rx="3" fill="none" stroke="${p.frame}" stroke-width="0.9" opacity="0.7" />
+    <rect x="18" y="16" width="${w - 36}" height="${h - 50}" rx="8" fill="${p.ground}" />
+    <rect x="18" y="16" width="${w - 36}" height="${h - 50}" rx="8" fill="url(#maroon-weave-${uid})" />
+    <rect x="26" y="24" width="${w - 52}" height="${h - 66}" rx="5" fill="none" stroke="${p.frame}" stroke-width="1.8" />
+    <rect x="31" y="29" width="${w - 62}" height="${h - 76}" rx="3" fill="none" stroke="${p.frame}" stroke-width="0.9" opacity="0.7" />
     <rect x="26" y="24" width="${w - 52}" height="74" rx="4" fill="${p.groundAccent}" />
     <line x1="26" y1="98" x2="${w - 26}" y2="98" stroke="${p.frame}" stroke-width="1.5" />
   `;
@@ -330,12 +331,7 @@ export function buildTicketSvgInner(
         <text x="0" y="11" fill="${p.stampInk}" font-family="${FONT_SANS}" font-size="9" font-weight="700" text-anchor="middle" dominant-baseline="central">${escapeXml(copy.stampBottom)}</text>
       </g>
 
-      <g transform="translate(${w / 2}, ${h * 0.48}) rotate(-14)" opacity="0.92">
-        <text x="0" y="0" fill="${p.watermarkGhost}" font-family="${FONT_MONO}" font-size="28" font-weight="700" letter-spacing="0.16em" text-anchor="middle" dominant-baseline="central">${escapeXml(COMMEMORATIVE_WATERMARK)}</text>
-      </g>
-
-      <rect x="0" y="${spec.watermarkBandY}" width="${w}" height="${spec.watermarkBandHeight}" fill="${p.watermarkBandBg}" />
-      <text x="${w / 2}" y="${spec.watermarkBandY + spec.watermarkBandHeight / 2}" fill="${p.watermarkBandText}" font-family="${FONT_MONO}" font-size="16" font-weight="700" letter-spacing="0.16em" text-anchor="middle" dominant-baseline="central">${escapeXml(COMMEMORATIVE_WATERMARK)}</text>
+      <text x="${w - marginX}" y="${h - 17}" fill="${p.inkMuted}" font-family="${FONT_SANS}" font-size="13" text-anchor="end" dominant-baseline="central">${MUSEUM_MARK}</text>
     </g>
     <path d="${ticketSilhouettePath(spec)}" fill="none" stroke="${p.frame}" stroke-width="1.4" opacity="0.72" />
   `;
@@ -345,7 +341,7 @@ export function buildTicketSvgInner(
 
 /**
  * Single public entry point to render any commemorative ticket to safe, self-contained SVG.
- * Always embeds `SAMPLE · 記念用 · 乗車不可` in vector geometry/text with zero barcodes.
+ * Always prints `SENKIRO記念館` in the lower right corner and never a barcode.
  */
 export function renderTicketSvg(
   rawTicket: unknown,
@@ -357,7 +353,7 @@ export function renderTicketSvg(
   const { spec, defs, body } = buildTicketSvgInner(ticket, locale, uid);
 
   const svg = [
-    `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${spec.width} ${spec.height}" width="${spec.width}" height="${spec.height}" role="img" aria-label="${escapeXml(`${spec.title[locale]} — ${COMMEMORATIVE_WATERMARK}`)}">`,
+    `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${spec.width} ${spec.height}" width="${spec.width}" height="${spec.height}" role="img" aria-label="${escapeXml(`${spec.title[locale]} — ${MUSEUM_MARK}`)}">`,
     `  <defs>${defs}</defs>`,
     `  ${body}`,
     `</svg>`,

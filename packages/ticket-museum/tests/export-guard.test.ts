@@ -17,6 +17,7 @@ import {
   exportTicketPng,
   exportTicketSvg,
   inspectRenderedSvgSafety,
+  MUSEUM_MARK,
   type RenderedSvgArtifact,
   rasterizeSvgToPng,
   renderPosterSvg,
@@ -139,16 +140,16 @@ describe('sealed SVG & PNG export guards', () => {
       const blob = createSvgBlob(rendered);
       expect(blob.type).toBe('image/svg+xml;charset=utf-8');
       const directBlob = exportTicketSvg(ticket, { locale: 'zh-CN', theme: 'dark' });
-      expect(await directBlob.text()).toContain(COMMEMORATIVE_WATERMARK);
+      expect(await directBlob.text()).toContain(MUSEUM_MARK);
     }
 
     const posterInput = makePosterInput(makeTicket('kansai-maroon'));
     const posterRendered = renderPosterSvg(posterInput, { locale: 'en', theme: 'light' });
     expect(Object.isFrozen(posterRendered)).toBe(true);
     const posterBlob = createSvgBlob(posterRendered);
-    expect(await posterBlob.text()).toContain(COMMEMORATIVE_WATERMARK);
+    expect(await posterBlob.text()).toContain(MUSEUM_MARK);
     const directPosterBlob = exportPosterSvg(posterInput, { locale: 'ja', theme: 'dark' });
-    expect(await directPosterBlob.text()).toContain(COMMEMORATIVE_WATERMARK);
+    expect(await directPosterBlob.text()).toContain(MUSEUM_MARK);
   });
 
   it('rejects unverified plain objects, spread clones, and proxies on both SVG and PNG export', async () => {
@@ -177,15 +178,19 @@ describe('sealed SVG & PNG export guards', () => {
 
   it('rejects hidden, out-of-bounds, comment-only, or stripped watermarks in inspectRenderedSvgSafety and exports', async () => {
     const hiddenVariants = [
-      `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 460"><!-- ${COMMEMORATIVE_WATERMARK} --></svg>`,
-      `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 460"><desc>${COMMEMORATIVE_WATERMARK}</desc></svg>`,
-      `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 460"><text x="430" y="430" font-size="16" opacity="0">${COMMEMORATIVE_WATERMARK}</text></svg>`,
-      `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 460"><text x="430" y="430" font-size="16" display="none">${COMMEMORATIVE_WATERMARK}</text></svg>`,
-      `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 460"><text x="430" y="430" font-size="16" visibility="hidden">${COMMEMORATIVE_WATERMARK}</text></svg>`,
-      `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 460"><text x="430" y="430" font-size="16" fill="none">${COMMEMORATIVE_WATERMARK}</text></svg>`,
-      `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 460"><text x="430" y="430" font-size="0">${COMMEMORATIVE_WATERMARK}</text></svg>`,
-      `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 460"><text x="430" y="9999" font-size="16">${COMMEMORATIVE_WATERMARK}</text></svg>`,
-      `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 460"><text x="430" y="430" font-size="16">SAMPLE</text></svg>`,
+      `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 460"><!-- ${MUSEUM_MARK} --></svg>`,
+      `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 460"><desc>${MUSEUM_MARK}</desc></svg>`,
+      `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 460"><text x="430" y="430" font-size="16" opacity="0">${MUSEUM_MARK}</text></svg>`,
+      `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 460"><text x="430" y="430" font-size="16" display="none">${MUSEUM_MARK}</text></svg>`,
+      `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 460"><text x="430" y="430" font-size="16" visibility="hidden">${MUSEUM_MARK}</text></svg>`,
+      `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 460"><text x="430" y="430" font-size="16" fill="none">${MUSEUM_MARK}</text></svg>`,
+      `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 460"><text x="430" y="430" font-size="0">${MUSEUM_MARK}</text></svg>`,
+      `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 460"><text x="430" y="9999" font-size="16">${MUSEUM_MARK}</text></svg>`,
+      `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 460"><text x="430" y="430" font-size="16">${COMMEMORATIVE_WATERMARK}</text></svg>`,
+      // Printer dots: outside the ticket, too small, and under a transparent group.
+      `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 460"><g data-museum-mark="${MUSEUM_MARK}" aria-label="x"><path d="M700 470h150v1h-150z" fill="#231a1c"/></g></svg>`,
+      `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 460"><g data-museum-mark="${MUSEUM_MARK}" aria-label="x"><path d="M700 400h15v1h-15z" fill="#231a1c"/></g></svg>`,
+      `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 460"><g data-museum-mark="${MUSEUM_MARK}" aria-label="x" opacity="0"><path d="M600 400h150v1h-150z" fill="#231a1c"/></g></svg>`,
     ];
 
     for (const svg of hiddenVariants) {

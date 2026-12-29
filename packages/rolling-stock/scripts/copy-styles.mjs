@@ -2,6 +2,7 @@ import { copyFile, mkdir } from 'node:fs/promises';
 
 const STYLES = [
   ['ui', 'RollingStockStage.module.css'],
+  ['pack-stage', 'PackStage.module.css'],
   ['seat-layout', 'SeatLayoutViewer.module.css'],
 ];
 

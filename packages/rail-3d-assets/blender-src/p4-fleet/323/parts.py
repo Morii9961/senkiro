@@ -1,403 +1,625 @@
-"""JR West 323 series (set LS21): painted weather-steel front, 3-unit teardrop lamps,
-4 wipers, twin WAU708B roof HVAC units, circular orange handstraps, car 4 warm lamps,
-car 8 lumbar-cushioned dividers, and yaw-damper-free 0.5M bogies.
+"""JR West 323 series (set LS21): compound-curved Loft nose (common/section_loft.py),
+C2-continuous wide rounded dark mask with sweeping orange arc & lower brown/orange pinstripes,
+soft ~11.5-deg tilted flush almond 3-unit teardrop lamps with full crimson tail lens,
+uncoated brushed stainless wrap-around skirt, 4 wipers, twin WAU708B roof HVAC units,
+warm golden-yellow circular handstraps & stanchions, car 4 warm lamps, car 8 lumbar cushions,
+roof HV details, and yaw-damper-free 0.5M bogies.
 
 NO JR logos or Osaka Loop Line trademark rings anywhere.
 """
 import bogie_323
 import bpy
 import cab_desk
-from kit import BOTH, SIDES, UP, Batch, V, cos, outline, pi, rounded, sin
-from surface import Plan, box, fill, frame, loop, mirrored, offset, ring
+from kit import BOTH, SIDES, UP, Batch, V, cos, pi, plain, rounded, sin
+from section_loft import Loft
 
 UP_V = V(UP)
 
 
-def _curve(points, n):
-    from kit import spline
-    p = [(q.x, q.y) for q in spline([(a, b, 0) for a, b in points], 10)]
-    run = [0]
-    for a, b in zip(p, p[1:]):
-        run.append(run[-1] + ((a[0] - b[0]) ** 2 + (a[1] - b[1]) ** 2) ** .5)
-    out = []
-    for i in range(n + 1):
-        d = run[-1] * i / n
-        j = next((k for k in range(1, len(run)) if run[k] >= d - 1e-9), len(run) - 1)
-        t = (d - run[j - 1]) / max(1e-9, run[j] - run[j - 1])
-        out.append((p[j - 1][0] + (p[j][0] - p[j - 1][0]) * t, p[j - 1][1] + (p[j][1] - p[j - 1][1]) * t))
-    return out
+def _c2_arc(z, z_flat, z_end, y_flat, y_end, power=1.0):
+    """Single monotonic C1/C2 cosine-blend curve with zero intermediate plateaus/waves."""
+    if z <= z_flat:
+        return y_flat
+    if z >= z_end:
+        return y_end
+    t = ((z - z_flat) / max(1e-9, z_end - z_flat)) ** power
+    return y_flat + (y_end - y_flat) * (0.5 - 0.5 * cos(pi * t))
 
 
-class Front323:
-    def __init__(self, car):
-        self.n = car["nose"]
-        self.plan = Plan(self.n["plan"])
-        self.m, self.glass, self.fit = Batch(), Batch(), Batch()
-        self.lights = {}
+def _build_stations():
+    """Symmetric cross-sections (x, [(half_width, height), ...]) from crown (v=0) to bumper lip (v=11).
 
-
-def _lamp_housing(f, s, on):
-    """Swept rounded almond/teardrop black housing measured from zoomed crops of LS01/LS02/LS20/LS21.
-
-    Per side:
-    - Unit 1 (outboard wedge): prismatic RED tail lens -> light_tail_L / light_tail_R (mat_v3_tail)
-    - Unit 2 (middle round pod): 7 circular LEDs (1 center + 6 hex), cool WHITE half of head.png
-    - Unit 3 (inner/lower round pod): 7 circular LEDs (1 center + 6 hex), warm AMBER half of head.png
+    Matches body.py side wall at x=9.40 (crown 3.63, eave 3.38, width 2.95, lower taper below 1.73).
+    Both u=0,1 sit at x=9.40 for flat side tangent; u=5,6 both sit at x=9.800 so dx/dz == 0
+    across the center (eliminating any vertical V-crease at z=0).
     """
-    plan, m = f.plan, f.m
-    n = f.n["lamps"]
-    u_in, u_out = plan.u(n["zIn"]), plan.u(n["zOut"])
-    y_in, y_out = n["yIn"], n["yOut"]
-    hh = n["halfH"]
-    # Almond / teardrop contour leaning slightly downward towards the center line
-    contour = loop([
-        (u_in, y_in - hh * .82, .055),
-        (u_out, y_out - hh * .96, .085),
-        (u_out + .018, y_out + hh * .96, .090),
-        (u_in, y_in + hh * .82, .062),
-    ], n=8)
-    back = -.042
-    # Matte black recessed housing
-    m.join("lamp_case", ring(plan, on(offset(contour, -.018)), back), ring(plan, on(contour), .004))
-    fill(m, "lamp_case", plan, on(offset(contour, -.018)), step=.04, lift=back)
-    frame(m, "lamp_case", plan, on(contour), .018, .009, back)
-
-    # Unit 1: outboard prismatic red tail lens (clear gap from middle 7-LED pod!)
-    tail_b = Batch()
-    u_t0 = u_in + (u_out - u_in) * .665
-    t_loop = loop([
-        (u_t0, (y_in + y_out) * .5 - hh * .66, .022),
-        (u_out - .022, y_out - hh * .68, .048),
-        (u_out - .014, y_out + hh * .68, .052),
-        (u_t0, (y_in + y_out) * .5 + hh * .66, .022),
-    ], n=6)
-    fill(tail_b, "tail", plan, on(t_loop), step=.03, lift=-.010)
-    tail_b.join("tail", ring(plan, on(t_loop), -.026), ring(plan, on(t_loop), -.010))
-    # Subtle vertical prism flutes behind clear cover glass for red tail depth
-    for k in range(1, 5):
-        uk = u_t0 + (u_out - .020 - u_t0) * (k / 5.0)
-        p0 = V(plan.place(s * uk, (y_in + y_out) * .5 - hh * .55, -.007))
-        p1 = V(plan.place(s * uk, (y_in + y_out) * .5 + hh * .55, -.007))
-        m.rod("lamp_case", p0, p1, .0022, 6)
-
-    # Units 2 & 3: round 7-LED pods (1 center + 6 hexagonal ring), both on mat_v3_head with split UVs
-    head_b = Batch()
-    pods = [
-        (plan.u(n["midPod"][0]), n["midPod"][1], n["midPod"][2], .25),     # middle -> cool white left half
-        (plan.u(n["innerPod"][0]), n["innerPod"][1], n["innerPod"][2], .75),  # inner -> warm amber right half
+    ys = [3.630, 3.608, 3.550, 3.495, 3.380, 2.950, 2.400, 1.930, 1.730, 1.450, 1.035, 1.035]
+    s0 = [
+        (0.000, ys[0]), (0.620, ys[1]), (1.220, ys[2]), (1.405, ys[3]),
+        (1.470, ys[4]), (1.470, ys[5]), (1.470, ys[6]), (1.470, ys[7]),
+        (1.469, ys[8]), (1.454, ys[9]), (1.425, ys[10]), (0.000, ys[11]),
     ]
-    for uc, yc, r, uv_u in pods:
-        x0, z0, nx, nz = plan.at(s * uc)
-        c = V((x0 - nx * .028, yc, z0 - nz * .028))
-        axis = (nx, 0, nz)
-        # Bright metallic reflector bezel ring
-        m.lathe("inox", c, axis, [(0, r), (.016, r), (.018, r - .007), (.006, r - .010)], 28)
-        m.lathe("lamp_reflector", c + V(axis) * .003, axis, [(0, r - .009), (.002, r - .009)], 24)
-        # 1 center + 6 hex LED dies
-        pitch = r * .50
-        bead_r = r * .21
-        dies = [(0.0, 0.0)] + [(pitch * cos(i * pi / 3), pitch * sin(i * pi / 3)) for i in range(6)]
-        right = V((-nz, 0, nx))
-        for du, dv in dies:
-            p = c + V(axis) * .010 + right * du + UP_V * dv
-            start_f = len(head_b.faces)
-            head_b.lathe("head", p, axis, [(0, bead_r), (.005, bead_r * .92), (.008, bead_r * .5)], 12)
-            # Map every vertex UV into the dedicated half of head.png (white vs warm amber).
-            for fi in range(start_f, len(head_b.faces)):
-                idx, _ = head_b.attrs[fi]
-                head_b.attrs[fi] = (idx, [(uv_u, .5) for _ in head_b.faces[fi]])
 
-    # Clear protective cover glass over the almond lamp housing
-    fill(f.glass, "lamp_cover", plan, on(offset(contour, -.010)), step=.035, lift=.007)
-    f.lights[s] = {"head": head_b, "tail": tail_b}
-    return contour
+    def scaled(x, roof_s, side_s, low_s):
+        out = []
+        for idx, (z, y) in enumerate(s0):
+            if idx == 0 or idx == 11:
+                out.append((0.0, y))
+            elif idx <= 3:
+                out.append((z * roof_s, y))
+            elif idx <= 7:
+                out.append((z * side_s, y))
+            else:
+                out.append((z * low_s, y))
+        return (x, out)
+
+    return [
+        (9.400, s0),                         # u=0 body seam
+        (9.400, s0),                         # u=1 flat side tangent lock
+        scaled(9.575, 0.90, 0.962, 0.960),   # u=2 sweeping shoulder
+        scaled(9.715, 0.72, 0.840, 0.845),   # u=3 generous rounded corner pillar
+        scaled(9.782, 0.48, 0.585, 0.590),   # u=4 curved front face
+        scaled(9.800, 0.24, 0.285, 0.285),   # u=5 flat center tangent lock (dx/dz = 0)
+        scaled(9.800, 0.00, 0.000, 0.000),   # u=6 centerline closure (z=0)
+    ]
 
 
-def _face(car, f):
-    """Painted weather-steel front: orange outer frame arch + cheeks, dark slate-grey central mask,
-    silver-beige waist band & lower orange/brown curves, central gangway door, two wrap windscreens."""
-    n, m, plan = f.n, f.m, f.plan
-    edge = plan.length
-    foot = n["foot"]
-    gw = n["door"]["half"]
-    # Outer orange frame wraps from arch crown (y=3.60) down sides to waist (y=1.06)
-    outer_sheet = [(-edge, foot), (edge, foot), (edge, 3.60), (-edge, 3.60)]
-    mu = plan.u(n["maskHalf"])
-    mask_poly = loop([
-        (-mu, 1.59, .05), (mu, 1.59, .05),
-        (mu, 3.55, .14), (-mu, 3.55, .14),
-    ], n=8)
-    door_hole = loop([
-        (-gw, n["door"]["y0"], .04), (gw, n["door"]["y0"], .04),
-        (gw, n["door"]["y1"], .05), (-gw, n["door"]["y1"], .05),
-    ], n=6)
-    w_holes = []
-    for s in BOTH:
-        w = n["window"]
-        pts = [(plan.u(w["zIn"]), w["y0"], .05), (plan.u(w["zOut"]), w["y0"], .08),
-               (plan.u(w["zOut"]), w["y1"], .11), (plan.u(w["zIn"]), w["y1"], .06)]
-        wp = loop(pts, n=8)
-        w_holes.append(wp if s > 0 else mirrored(wp))
+def _rake_dx(y):
+    """Single smooth analytic dome/rake/belly profile (zero piecewise plateaus/hard ridges).
 
-    # Build almond lamp cutout loops so recessed lamp pods sit genuinely behind the nose stripes!
-    ln = n["lamps"]
-    u_in, u_out = plan.u(ln["zIn"]), plan.u(ln["zOut"])
-    y_in, y_out, hh = ln["yIn"], ln["yOut"], ln["halfH"]
-    lamp_base = loop([
-        (u_in, y_in - hh * .82, .055),
-        (u_out, y_out - hh * .96, .085),
-        (u_out + .018, y_out + hh * .96, .090),
-        (u_in, y_in + hh * .82, .062),
-    ], n=8)
-    lamp_holes = [offset(lamp_base, -.004), mirrored(offset(lamp_base, -.004))]
+    Peak belly at y=1.56 m gives dx=+0.020 -> max X=9.8200 m -> body length 19.5700 m.
+    Upper windscreen gently rakes back and curves continuously into the roof brow at y=3.63.
+    """
+    if y >= 1.56:
+        t = min(1.0, (y - 1.56) / (3.63 - 1.56))
+        # Smooth continuous dome curve from belly peak into roof crown (zero hard crease)
+        return 0.020 - 0.145 * (t ** 1.35) - 0.145 * (t ** 4.2)
+    t = min(1.0, (1.56 - y) / (1.56 - 1.035))
+    return 0.020 - 0.044 * (t ** 1.8)
 
-    # Orange outer surround frame (punched for central mask, gangway door, and almond lamps)
-    fill(m, "front_orange", plan, outer_sheet, [mask_poly, door_hole, *lamp_holes], step=.07, lift=0.0)
-    # Central dark grey mask plate (cutouts for gangway door, windscreens, AND almond lamps!)
-    fill(m, "front_mask", plan, mask_poly, [door_hole, *w_holes, *lamp_holes], step=.06, lift=.003)
 
-    # Lower horizontal livery bands across the front cheeks (clipped tightly to almond lamp holes)
+class Nose323(Loft):
+    """Compound-curved JR West 323 nose built on common/section_loft.Loft (zero edits to common/)."""
+
+    def __init__(self):
+        super().__init__(_build_stations())
+
+    def point(self, u, v, side=1):
+        p = super().point(u, v, side)
+        t = max(0.0, min(1.0, (p.x - 9.400) / 0.380))
+        w = t * t * (3.0 - 2.0 * t)
+        return V((p.x + _rake_dx(p.y) * w, p.y, p.z))
+
+    def normal(self, u, v, side=1):
+        # Smoothly blend lateral normal component to 0 across z=0 so mirroring never shows a V-seam.
+        p = self.point(u, v, side)
+        if abs(p.z) < 0.002 or u >= self.u_max - 1e-4:
+            # Purely longitudinal/vertical normal along the center symmetry plane
+            dv = self.point(u, min(self.v_max, v + 0.006), 1) - self.point(u, max(0.0, v - 0.006), 1)
+            n = V((-dv.y, dv.x, 0.0)).normalized()
+            return n if n.x >= 0 else -n
+        return super().normal(u, v, side)
+
+    def z_of(self, u, v_ref=6.0):
+        return self.point(u, v_ref, 1).z
+
+    def u_for_z(self, z_target, v_ref=6.0, lo=0.0, hi=None):
+        hi = self.u_max if hi is None else hi
+        if z_target >= self.z_of(lo, v_ref):
+            return lo
+        if z_target <= self.z_of(hi, v_ref):
+            return hi
+        a, b = lo, hi
+        for _ in range(28):
+            mid = 0.5 * (a + b)
+            if self.z_of(mid, v_ref) > z_target:
+                a = mid
+            else:
+                b = mid
+        return 0.5 * (a + b)
+
+    def v_for_y(self, u, y_target, lo=0.0, hi=10.0):
+        if y_target >= self.point(u, lo, 1).y:
+            return lo
+        if y_target <= self.point(u, hi, 1).y:
+            return hi
+        a, b = lo, hi
+        for _ in range(28):
+            mid = 0.5 * (a + b)
+            if self.point(u, mid, 1).y > y_target:
+                a = mid
+            else:
+                b = mid
+        return 0.5 * (a + b)
+
+    def emit(self, batch, name):
+        """Match custom split vertex normals robustly across float32 conversion and remove_doubles."""
+        mesh = batch.emit(name).data
+        qmap = {(round(k[0], 4), round(k[1], 4), round(k[2], 4)): n for k, n in self.normals.items()}
+        keys = list(self.normals.keys())
+        vals = list(self.normals.values())
+        resolved = []
+        for v in mesh.vertices:
+            co = v.co
+            n = qmap.get((round(co[0], 4), round(co[1], 4), round(co[2], 4)))
+            if n is None:
+                best_i, best_d = 0, float("inf")
+                for i, p in enumerate(keys):
+                    d = (p[0] - co[0]) ** 2 + (p[1] - co[1]) ** 2 + (p[2] - co[2]) ** 2
+                    if d < best_d:
+                        best_d, best_i = d, i
+                n = vals[best_i]
+            resolved.append(n)
+        mesh.normals_split_custom_set_from_vertices(resolved)
+        return mesh
+
+
+# Wide rounded slate-grey mask + smooth C2 stripe curves (verified on front_ls01.jpg & quarter_ls21.jpg).
+_MASK_Z_OUT = 1.345
+_ORG_Z_OUT = 1.408
+
+
+def _low_brown_top_y(z):
+    return _c2_arc(z, 0.72, 1.475, 1.375, 1.800, power=1.5)
+
+
+def _low_brown_bot_y(z):
+    t = max(0.0, min(1.0, z / 1.475))
+    return _low_brown_top_y(z) - (0.042 + 0.028 * (t ** 1.6))
+
+
+def _low_org_bot_y(z):
+    t = max(0.0, min(1.0, z / 1.475))
+    return _low_brown_bot_y(z) - (0.052 + 0.008 * t)
+
+
+def _mask_bot_y(z):
+    return _c2_arc(z, 0.34, 1.408, 1.660, 2.240, power=1.15)
+
+
+def _org_bot_y(z):
+    return _mask_bot_y(z) - 0.070
+
+
+def _mask_top_y(z):
+    """Wide, full upper mask with generous rounded quarter-ellipse shoulders (front_ls01.jpg)."""
+    if z <= 0.90:
+        return 3.525 - 0.022 * (z / 0.90) ** 2
+    t = min(1.0, (z - 0.90) / (_MASK_Z_OUT - 0.90))
+    return 3.503 - 0.455 * (1.0 - max(0.0, 1.0 - t * t) ** 0.5)
+
+
+def _org_top_y(z):
+    """Concentric orange outer border hugging the wide rounded mask top (~0.065 m wide)."""
+    if z <= 0.90:
+        return 3.588 - 0.022 * (z / 0.90) ** 2
+    t = min(1.0, (z - 0.90) / (_ORG_Z_OUT - 0.90))
+    return 3.566 - 0.518 * (1.0 - max(0.0, 1.0 - t * t) ** 0.5)
+
+
+def _win_y_span(z):
+    """Generous wrap-around windscreen matching widened front_mask (z in [0.47, 1.24])."""
+    y_bot = 2.13 + 0.13 * max(0.0, (z - 0.47) / 0.77) ** 1.35
+    if z <= 0.89:
+        y_top = 3.385 - 0.018 * (z / 0.89) ** 2
+    else:
+        t = min(1.0, (z - 0.89) / (1.24 - 0.89))
+        y_top = 3.367 - 0.34 * (1.0 - max(0.0, 1.0 - t * t) ** 0.5)
+    if z > 1.14:
+        t = min(1.0, (z - 1.14) / 0.10)
+        y_bot += 0.11 * (1.0 - max(0.0, 1.0 - t * t) ** 0.5)
+    return y_bot, max(y_bot, y_top)
+
+
+def _loft_uv_from_zy(loft, z, y):
+    u = loft.u_for_z(abs(z), 6.0)
+    v = loft.v_for_y(u, y, 0.0, 10.0)
+    return u, v
+
+
+def _loft_pt(loft, z, y, lift=0.0):
+    s = 1 if z >= 0 else -1
+    u, v = _loft_uv_from_zy(loft, z, y)
+    return loft.point(u, v, s) + loft.normal(u, v, s) * lift
+
+
+def _build_skin(loft):
+    """Build smooth compound-curved painted nose skin + glazing using Loft.skin (steps=24, across=9)."""
+    skin_b = Batch()
+    glass_b = Batch()
+
+    u_org = loft.u_for_z(_ORG_Z_OUT, 6.0)
+    u_mask = loft.u_for_z(_MASK_Z_OUT, 6.0)
+    u_win_out = loft.u_for_z(1.24, 6.0)
+    u_win_in = loft.u_for_z(0.47, 6.0)
+    u_door = loft.u_for_z(0.25, 6.0)
+
+    def z_u(u):
+        return loft.z_of(u, 6.0)
+
+    def lower_brown(u):
+        z = z_u(u)
+        return (loft.v_for_y(u, _low_brown_top_y(z)), loft.v_for_y(u, _low_brown_bot_y(z)))
+
+    def lower_orange(u):
+        z = z_u(u)
+        return (loft.v_for_y(u, _low_brown_bot_y(z)), loft.v_for_y(u, _low_org_bot_y(z)))
+
+    def side_org_arc(u):
+        z = z_u(u)
+        return (loft.v_for_y(u, _org_top_y(z)), loft.v_for_y(u, _org_bot_y(z)))
+
+    def top_org_band(u):
+        z = z_u(u)
+        return (loft.v_for_y(u, _org_top_y(z)), loft.v_for_y(u, _mask_top_y(z)))
+
+    def bot_org_band(u):
+        z = z_u(u)
+        return (loft.v_for_y(u, _mask_bot_y(z)), loft.v_for_y(u, _org_bot_y(z)))
+
+    def mask_full(u):
+        z = z_u(u)
+        return (loft.v_for_y(u, _mask_top_y(z)), loft.v_for_y(u, _mask_bot_y(z)))
+
+    def mask_above_win(u):
+        z = z_u(u)
+        _, wt = _win_y_span(z)
+        return (loft.v_for_y(u, _mask_top_y(z)), loft.v_for_y(u, wt))
+
+    def win_band(u):
+        z = z_u(u)
+        wb, wt = _win_y_span(z)
+        return (loft.v_for_y(u, wt), loft.v_for_y(u, wb))
+
+    def mask_below_win(u):
+        z = z_u(u)
+        wb, _ = _win_y_span(z)
+        return (loft.v_for_y(u, wb), loft.v_for_y(u, _mask_bot_y(z)))
+
+    def mask_above_door_win(u):
+        z = z_u(u)
+        return (loft.v_for_y(u, _mask_top_y(z)), loft.v_for_y(u, 2.88))
+
+    def door_win_band(u):
+        return (loft.v_for_y(u, 2.88), loft.v_for_y(u, 1.84))
+
+    def mask_below_door_win(u):
+        z = z_u(u)
+        return (loft.v_for_y(u, 1.84), loft.v_for_y(u, _mask_bot_y(z)))
+
     bands = [
-        ("front_orange", 1.544, 1.593, .005),
-        ("front_silver", 1.348, 1.544, .0045),
-        ("front_brown", 1.313, 1.348, .0055),
-        ("front_orange", 1.268, 1.313, .005),
-        ("front_silver", foot, 1.268, .004),
+        (0.0, loft.u_max, lower_brown, (skin_b, "front_brown")),
+        (0.0, loft.u_max, lower_orange, (skin_b, "front_orange")),
+        (u_org, u_mask, side_org_arc, (skin_b, "front_orange")),
+        (u_mask, loft.u_max, top_org_band, (skin_b, "front_orange")),
+        (u_mask, loft.u_max, bot_org_band, (skin_b, "front_orange")),
+        (u_mask, u_win_out, mask_full, (skin_b, "front_mask")),
+        (u_win_out, u_win_in, mask_above_win, (skin_b, "front_mask")),
+        (u_win_out, u_win_in, win_band, (glass_b, "cab_glass")),
+        (u_win_out, u_win_in, mask_below_win, (skin_b, "front_mask")),
+        (u_win_in, u_door, mask_full, (skin_b, "front_mask")),
+        (u_door, loft.u_max, mask_above_door_win, (skin_b, "front_mask")),
+        (u_door, loft.u_max, door_win_band, (glass_b, "cab_glass")),
+        (u_door, loft.u_max, mask_below_door_win, (skin_b, "front_mask")),
     ]
-    for mat, y0, y1, dz in bands:
-        if y1 > n["door"]["y0"] and y0 < n["door"]["y1"]:
-            for s in BOTH:
-                p = [(gw, y0), (edge, y0), (edge, y1), (gw, y1)]
-                lh = lamp_base if s > 0 else mirrored(lamp_base)
-                poly = p if s > 0 else mirrored(p)
-                if y1 > 1.40 and y0 < 1.74:
-                    # Clip strictly outside the almond contour using exact cheek cutouts
-                    inner_p = [(gw, y0), (u_in, y0), (u_in, y1), (gw, y1)]
-                    outer_p = [(u_out + .018, y0), (edge, y0), (edge, y1), (u_out + .018, y1)]
-                    fill(m, mat, plan, inner_p if s > 0 else mirrored(inner_p), step=.06, lift=dz)
-                    fill(m, mat, plan, outer_p if s > 0 else mirrored(outer_p), step=.06, lift=dz)
-                    # Continuous band strip beneath the lamp opening up to its lower curve
-                    if y0 < 1.41:
-                        low_p = [(u_in, y0), (u_out + .018, y0), (u_out + .018, min(y1, 1.405)), (u_in, min(y1, 1.405))]
-                        fill(m, mat, plan, low_p if s > 0 else mirrored(low_p), step=.06, lift=dz)
-                else:
-                    fill(m, mat, plan, poly, step=.08, lift=dz)
-        else:
-            fill(m, mat, plan, [(-edge, y0), (edge, y0), (edge, y1), (-edge, y1)], step=.08, lift=dz)
 
-    # Windscreen bezels & glazing
-    for s, wp in zip(BOTH, w_holes):
-        frame(m, "rubber", plan, wp, .024, .012, -.004)
-        fill(f.glass, "cab_glass", plan, offset(wp, -.018), step=.06, lift=-.005)
-        m.join("rubber", ring(plan, offset(wp, -.020), -.012), ring(plan, offset(wp, -.016), .002))
-
-    # Swept almond lamps cut/mounted on both lower cheeks over the stripe zone
-    for s in BOTH:
-        on = (lambda pts, s=s: pts if s > 0 else mirrored(pts))
-        _lamp_housing(f, s, on)
-
-    # Central gangway door (no Osaka Loop trademark ring-dot logo!)
-    _gangway_door(f, door_hole, n["door"])
-
-    # Orange cheeks sweep slightly upward at rear edge to meet the side wall neatly
-    for s in BOTH:
-        x_end, z_end, _, _ = plan.at(s * edge)
-        m.box("front_orange", x_end - .01, (1.59 + 3.60) / 2, z_end - s * .005, .03, 3.60 - 1.59, .012)
+    loft.skin((skin_b, "front_silver"), bands, steps=24, across=9)
+    return skin_b, glass_b
 
 
-def _gangway_door(f, opening, d):
-    m, plan, fit = f.m, f.plan, f.fit
-    back = -.012
-    leaf = offset(opening, -.008)
-    win = loop([
-        (-d["winW"] / 2, d["winY0"], .06),
-        (d["winW"] / 2, d["winY0"], .06),
-        (d["winW"] / 2, d["winY1"], .06),
-        (-d["winW"] / 2, d["winY1"], .06),
-    ], n=6)
-    fill(m, "rubber", plan, opening, [offset(win, -.02)], .08, -.020)
-    fill(m, "front_mask", plan, leaf, [offset(win, -.006)], .06, back)
-    # Matching horizontal waist bands across the gangway door lower panel (continuous with cheeks)
-    for mat, y0, y1, dl in (
-        ("front_orange", 1.544, 1.593, .005),
-        ("front_silver", 1.348, 1.544, .0045),
-        ("front_brown", 1.313, 1.348, .0055),
-        ("front_orange", 1.268, 1.313, .005),
-        ("front_silver", d["y0"] + .006, 1.268, .004),
-    ):
-        fill(m, mat, plan, [(-d["half"] + .008, y0), (d["half"] - .008, y0), (d["half"] - .008, y1), (-d["half"] + .008, y1)], step=.07, lift=back + dl)
-    frame(m, "rubber", plan, win, .022, .009, back - .002)
-    fill(f.glass, "cab_glass", plan, offset(win, -.020), step=.06, lift=back - .006)
-    # Silver handle on viewer's left (+Z) edge near waist
-    hz, hy = d["half"] - .08, 1.80
-    box(fit, "inox", plan, hz, hy, .024, .14, back, back + .012, .006)
-    # Projecting steel step plate below door seal
-    xp = plan.at(0)[0]
-    fit.box("inox", xp + .03, d["y0"] - .01, 0, .10, .024, 2 * d["half"] - .04, .005)
+def _add_window_and_door_seams(loft, fit):
+    """Crisp continuous rubber gaskets (no center V-kink) & clear gangway door handle/step."""
+    # Left & right wrap-around windscreen gaskets
+    for side in BOTH:
+        top_pts = [_loft_uv_from_zy(loft, 0.47 + 0.77 * i / 14, _win_y_span(0.47 + 0.77 * i / 14)[1]) for i in range(15)]
+        bot_pts = [_loft_uv_from_zy(loft, 0.47 + 0.77 * i / 14, _win_y_span(0.47 + 0.77 * i / 14)[0]) for i in range(14, -1, -1)]
+        loft.seam(fit, "rubber", top_pts + bot_pts + [top_pts[0]], side, radius=0.017)
+
+    # Gangway door continuous perimeter loop across -0.33..+0.33 (eliminates z=0 V-miter!)
+    door_pts = (
+        [_loft_pt(loft, -0.33 + 0.66 * i / 10, 2.99, 0.004) for i in range(11)]
+        + [_loft_pt(loft, 0.33, 2.99 - 1.80 * i / 10, 0.004) for i in range(1, 11)]
+        + [_loft_pt(loft, 0.33 - 0.66 * i / 10, 1.19, 0.004) for i in range(1, 11)]
+        + [_loft_pt(loft, -0.33, 1.19 + 1.80 * i / 10, 0.004) for i in range(1, 11)]
+    )
+    fit.tube("rubber", door_pts, 0.010, 8)
+
+    # Gangway door window continuous rounded gasket (straight bottom across z=0, zero V-dip!)
+    win_loop = (
+        [_loft_pt(loft, -0.25 + 0.50 * i / 10, 2.88, 0.004) for i in range(11)]
+        + [_loft_pt(loft, 0.25, 2.88 - 1.04 * i / 8, 0.004) for i in range(1, 9)]
+        + [_loft_pt(loft, 0.25 - 0.50 * i / 10, 1.84, 0.004) for i in range(1, 11)]
+        + [_loft_pt(loft, -0.25, 1.84 + 1.04 * i / 8, 0.004) for i in range(1, 9)]
+    )
+    fit.tube("rubber", win_loop, 0.015, 8)
+
+    # Gangway door handle cleanly below window bottom-left corner (y=1.72, z=+0.275 — zero overlap!)
+    hp = _loft_pt(loft, 0.275, 1.72, 0.012)
+    fit.box("inox", hp.x, hp.y, hp.z, 0.016, 0.11, 0.020, 0.004)
+    # Clean stainless threshold step plate forward & narrower than vertical door seams (no black end seams!)
+    sp = _loft_pt(loft, 0.0, 1.185, 0.026)
+    fit.box("inox", sp.x + 0.012, sp.y, 0.0, 0.072, 0.020, 0.56, 0.005)
 
 
-def _hood(car, f):
-    """Silver-grey fairing curving from body roof end (x=9.40) to the front orange arch top (y=3.60..3.68)."""
-    plan, m = f.plan, f.m
-    rear = f.n["roofEnd"]
-    zs = [1.469 * i / 18 for i in range(-18, 19)]
-    front_row = []
-    rear_row = []
-    mid_row = []
-    for z in zs:
-        u = plan.u(z)
-        xf, zf, _, _ = plan.at(u)
-        t = abs(z) / 1.469
-        # Front top arch height: gentle rounded brow showing silver hood fairing clearly from straight-on
-        yf = 3.58 - .20 * (t ** 2.2)
-        yr = 3.635 - .25 * (t ** 2.1)
-        front_row.append((xf, yf, zf))
-        mid_row.append(((xf + rear) / 2 + .045 * (1 - t * t), (yf + yr) / 2 + .085 * (1 - t * t), zf))
-        rear_row.append((rear, yr, zf))
-    m.strip("front_silver", front_row, mid_row)
-    m.strip("front_silver", mid_row, rear_row)
-    # Close upper cheek underside lip
-    m.strip("front_mask", [(x - .02, y - .015, z) for x, y, z in front_row], front_row)
+def _curved_lamps(loft, chin, glass):
+    """Soft ~11.5-deg tilted thin flush almond 3-unit teardrop lamps with full crimson tail lens."""
+    lights = {}
+    z_in, y_in = 0.62, 1.57
+    z_out, y_out = 1.16, 1.68  # atan2(0.11, 0.54) = 11.5 deg (calm real-323 slope!)
+    slope = (y_out - y_in) / (z_out - z_in)
+    zc, yc = 0.5 * (z_in + z_out), 0.5 * (y_in + y_out)
+
+    def contour(scale_y=1.0, z_pad=0.0):
+        pts = []
+        n = 32
+        hz = 0.5 * (z_out - z_in) + z_pad
+        for i in range(n):
+            th = 2.0 * pi * i / n
+            dz = hz * cos(th)
+            t = 0.5 * (cos(th) + 1.0)
+            hh = (0.088 + 0.024 * t) * scale_y
+            pts.append((zc + dz, yc + slope * dz + hh * sin(th)))
+        return pts
+
+    outer_zy = contour(1.0, 0.0)
+    inner_zy = contour(0.89, -0.012)
+    # Thin outer silver trim ring echoing front_ls01.jpg sleek bezel
+    trim_zy = contour(1.04, 0.006)
+
+    for s, side in SIDES:
+        # Thin flush matte-black housing + slender silver rim
+        ring_back = [_loft_pt(loft, s * z, y, 0.001) for z, y in outer_zy]
+        ring_front = [_loft_pt(loft, s * z, y, 0.007) for z, y in outer_zy]
+        ring_in = [_loft_pt(loft, s * z, y, 0.003) for z, y in inner_zy]
+        chin.join("lamp_case", ring_back if s > 0 else ring_back[::-1], ring_front if s > 0 else ring_front[::-1])
+        chin.join("lamp_case", ring_front if s > 0 else ring_front[::-1], ring_in if s > 0 else ring_in[::-1])
+        chin.face("lamp_case", ring_in if s > 0 else ring_in[::-1])
+        trim_pts = [_loft_pt(loft, s * z, y, 0.005) for z, y in trim_zy]
+        chin.tube("inox", trim_pts + [trim_pts[0]], 0.0035, 6)
+
+        # Unit 1: FULL plump rounded crimson tail lens filling outboard ~46% of the almond bowl
+        tail_b = Batch()
+        t_zy = []
+        # Follow inner almond upper & lower curve smoothly from z=0.955 out to z=1.142
+        inner_top = [(z, y) for z, y in inner_zy if z >= 0.945 and y >= yc + slope * (z - zc)]
+        inner_bot = [(z, y) for z, y in inner_zy if z >= 0.945 and y < yc + slope * (z - zc)]
+        inner_top.sort(key=lambda p: p[0])
+        inner_bot.sort(key=lambda p: p[0], reverse=True)
+        for z, y in inner_top + inner_bot:
+            t_zy.append((z * 0.996, yc + slope * (z * 0.996 - zc) + (y - (yc + slope * (z - zc))) * 0.92))
+        t_back = [_loft_pt(loft, s * z, y, 0.004) for z, y in t_zy]
+        t_front = [_loft_pt(loft, s * z, y, 0.0085) for z, y in t_zy]
+        tail_b.join("tail", t_back if s > 0 else t_back[::-1], t_front if s > 0 else t_front[::-1])
+        tail_b.face("tail", t_front if s > 0 else t_front[::-1])
+
+        # Units 2 & 3: middle cool-white + inner lower warm-amber 7-LED hex pods aligned to 11.5 deg
+        head_b = Batch()
+        pods = [
+            (0.875, yc + slope * (0.875 - zc), 0.044, 0.25),
+            (0.745, yc + slope * (0.745 - zc), 0.042, 0.75),
+        ]
+        for pz, py, r, uv_u in pods:
+            u, v = _loft_uv_from_zy(loft, s * pz, py)
+            nrm = loft.normal(u, v, s)
+            c = loft.point(u, v, s) + nrm * 0.0035
+            axis = tuple(nrm)
+            chin.lathe("inox", c, axis, [(0, r), (0.0055, r), (0.0065, r - 0.005), (0.0025, r - 0.008)], 24)
+            chin.lathe("lamp_reflector", c + nrm * 0.0015, axis, [(0, r - 0.007), (0.0015, r - 0.007)], 22)
+            right = UP_V.cross(nrm).normalized()
+            up_loc = nrm.cross(right).normalized()
+            pitch = r * 0.50
+            bead_r = r * 0.21
+            dies = [(0.0, 0.0)] + [(pitch * cos(i * pi / 3), pitch * sin(i * pi / 3)) for i in range(6)]
+            for du, dv in dies:
+                p = c + nrm * 0.004 + right * du + up_loc * dv
+                start_f = len(head_b.faces)
+                head_b.lathe("head", p, axis, [(0, bead_r), (0.0025, bead_r * 0.90), (0.0045, bead_r * 0.48)], 12)
+                for fi in range(start_f, len(head_b.faces)):
+                    idx, _ = head_b.attrs[fi]
+                    head_b.attrs[fi] = (idx, [(uv_u, 0.5) for _ in head_b.faces[fi]])
+
+        cov = [_loft_pt(loft, s * z, y, 0.010) for z, y in contour(0.95, -0.004)]
+        glass.face("lamp_cover", cov if s > 0 else cov[::-1])
+        lights[s] = {"head": head_b, "tail": tail_b}
+
+    return lights
 
 
-def _signs(f):
-    """Front type sign (above gangway door, center) + destination sign (right windscreen, driver's side -Z)."""
-    plan = f.plan
+def _signs(loft, car):
     for key, node_name, mat in (
         ("typeSign", "sign_type_front", "front_type"),
         ("destSign", "sign_dest_front", "destination"),
     ):
-        d = f.n[key]
+        d = car["nose"][key]
         b = Batch()
-        u = plan.u(d["z"])
-        x, z, nx, nz = plan.at(u)
-        right = V((nz, 0, -nx))  # viewer's right when facing the nose
-        c = V((x + nx * d.get("lift", .007), d["y"], z + nz * d.get("lift", .007)))
-        # Oriented dark recessed bezel backing parallel to the nose curve
-        nrm = V((nx, 0, nz))
-        b.panel("sign_case", c + nrm * .002, right, UP_V, d["w"] + .04, d["h"] + .04)
-        b.panel(mat, c + nrm * .007, right, UP_V, d["w"], d["h"])
+        u, v = _loft_uv_from_zy(loft, d["z"], d["y"])
+        s = 1 if d["z"] >= 0 else -1
+        nrm = loft.normal(u, v, s)
+        right = UP_V.cross(nrm).normalized()
+        up_loc = nrm.cross(right).normalized()
+        c = loft.point(u, v, s) + nrm * d.get("lift", 0.005)
+        b.panel("sign_case", c + nrm * 0.001, right, up_loc, d["w"] + 0.036, d["h"] + 0.036)
+        b.panel(mat, c + nrm * 0.005, right, up_loc, d["w"], d["h"])
         b.emit(node_name)
 
 
-def _wipers(f):
-    """All 4 measured wipers on front_ls01.jpg:
-    - left (+Z, assistant): twin-arm pantograph
-    - center (gangway door top-left +Z): compact single-arm
-    - right_aux (-Z, driver inner): single-arm backup
-    - right (-Z, driver outer): twin-arm pantograph
-    """
-    plan = f.plan
-    for item in f.n["wipers"]:
+def _wipers(loft, car):
+    for item in car["nose"]["wipers"]:
         w = Batch()
         pz, py = item["pivot"]
         tz, ty = item["tip"]
-        def pt(z, y, lift):
-            return V(plan.place(plan.u(z), y, lift))
-        base = pt(pz, py, .004)
-        top_p = pt(pz, py, .042)
-        tip = pt(tz, ty, .036)
-        w.rod("rubber", base, top_p, .018, 16)
-        w.rod("frit", top_p, tip, .008, 10)
+        base = _loft_pt(loft, pz, py, 0.004)
+        top_p = _loft_pt(loft, pz, py, 0.036)
+        tip = _loft_pt(loft, tz, ty, 0.030)
+        w.rod("rubber", base, top_p, 0.017, 14)
+        w.rod("frit", top_p, tip, 0.0075, 10)
         if item.get("twin"):
-            p2 = pt(pz + item["twin"], py - .005, .038)
-            w.rod("frit", p2, tip, .006, 8)
+            p2 = _loft_pt(loft, pz + item["twin"], py - 0.005, 0.032)
+            w.rod("frit", p2, tip, 0.0055, 8)
         bl = item["blade"]
-        a = pt(tz + bl[0] * .5, ty - bl[1] * .5, .026)
-        b = pt(tz - bl[0] * .5, ty + bl[1] * .5, .026)
-        w.rod("rubber", a, b, .009, 10)
-        w.box("cast", tip.x, tip.y, tip.z, .016, .022, .022, .004)
+        a = _loft_pt(loft, tz + bl[0] * 0.5, ty - bl[1] * 0.5, 0.022)
+        b = _loft_pt(loft, tz - bl[0] * 0.5, ty + bl[1] * 0.5, 0.022)
+        w.rod("rubber", a, b, 0.0085, 10)
+        w.box("cast", tip.x, tip.y, tip.z, 0.015, 0.020, 0.020, 0.004)
         w.emit("cab_wiper_" + item["name"], tuple(base))
 
 
-def _skirt_and_coupler(f):
-    """Warm silver-beige apron/skirt (y=0.11..1.01), coupler cutout notch, bolted hatches, Shibata tight-lock coupler."""
-    k, m = f.n["skirt"], f.m
-    x0, y0, y1 = k["x"], k["y0"], k["y1"]
-    hw, nhw, ny = k["halfW"], k["notchHalfW"], k["notchTop"]
-    # Front skirt with central rounded cutout notch for tight-lock coupler
-    def apron_x(z):
-        return x0 - k["sweep"] * (abs(z) ** 2.2)
+def _windscreen_decals(loft, car):
+    fit = Batch()
+    for d in car["nose"].get("decals", []):
+        u, v = _loft_uv_from_zy(loft, d["z"], d["y"])
+        s = 1 if d["z"] >= 0 else -1
+        nrm = loft.normal(u, v, s)
+        right = UP_V.cross(nrm).normalized()
+        up_loc = nrm.cross(right).normalized()
+        c = loft.point(u, v, s) + nrm * 0.006
+        fit.plate(tuple(c), tuple(right), d["w"], d["h"], d["rect"], up=tuple(up_loc), k="decals")
+    return fit
 
-    for s in BOTH:
-        # Outer full-height skirt panels flanking the coupler notch
-        zs_out = [nhw + (hw - nhw) * i / 8 for i in range(9)]
-        for a, b in ((y0, y1),):
-            r0 = [(apron_x(z), a, s * z) for z in zs_out]
-            r1 = [(apron_x(z), b, s * z) for z in zs_out]
-            r0b = [(p[0] - .025, p[1], p[2]) for p in r0]
-            r1b = [(p[0] - .025, p[1], p[2]) for p in r1]
-            m.strip("front_silver", *((r0, r1) if s < 0 else (r1, r0)))
-            m.strip("graphite", *((r1b, r0b) if s < 0 else (r0b, r1b)))
-        # Side return wing curving back towards the front bogie/crew step
-        xe = apron_x(hw)
-        wing = [(xe - d, y) for d, y in ((0, y0), (.52, y0 + .08), (.60, y1), (0, y1))]
-        m.solid("front_silver", *[[(x, y, s * (hw - t)) for x, y in wing] for t in ((0, .025) if s > 0 else (.025, 0))])
-        # Lower chin edge bar under coupler notch
-        zs_mid = [nhw * i / 6 for i in range(7)]
-        if ny < y1:
-            r0 = [(apron_x(z), y0, s * z) for z in zs_mid]
-            r1 = [(apron_x(z), y0 + .16, s * z) for z in zs_mid]
-            m.strip("front_silver", *((r0, r1) if s < 0 else (r1, r0)))
-        # Flush recessed inspection hatch outline (no protruding thick slab)
-        hz = (nhw + hw) * .52
-        m.box("seam", apron_x(hz) + .001, (y0 + y1) * .5, s * hz, .003, .44, .32, .001)
-        m.box("front_silver", apron_x(hz) + .002, (y0 + y1) * .5, s * hz, .003, .42, .30, .001)
-    # Recessed dark shelf behind bumper/coupler notch
-    m.box("graphite", x0 - .22, .72, 0, .08, .54, 2 * nhw + .10, .01)
-    # Horizontal bumper shelf ledge connecting nose sheet to skirt
-    m.box("front_silver", x0 - .14, 1.035, 0, .28, .055, 2.74, .012)
-    # White set numeral "21" on lower center apron below coupler
-    m.plate((x0 + .012, .24, 0), (0, 0, -1), .20, .13, [1024, 576, 384, 256], k="decals")
-    # Twin vertical spring-box dampers and brake hoses flanking coupler
-    for s in BOTH:
-        m.box("cast", x0 - .14, .78, s * .42, .12, .32, .10, .01)
-        m.tube("rubber", [(x0 - .08, .88, s * .30), (x0 - .02, .64, s * .32), (x0 - .06, .48, s * .24)], .016, 8)
-        m.box("cast", x0 - .06, .47, s * .24, .04, .04, .04, .006)
 
-    # Tight-lock Shibata coupler (face at +10.00 m, y = 0.77 m) + lower electrical coupler box
-    c = f.n["coupler"]
+def _skirt_and_coupler(loft, chin, car):
+    """Sleek uncoated brushed-stainless wrap-around skirt hugging the curved nose belly,
+    tapered lower sweep, crisp rounded outer corners, and deep Shibata coupler cavity.
+    """
+    k = car["nose"]["skirt"]
+    y0_base, y1 = k["y0"], k["y1"]  # 0.16..0.96
+    nhw = k["notchHalfW"]            # 0.59
+
+    def y_bot_at(z):
+        # Subtle upward sweep toward outer corner for authentic non-boxy profile
+        az = abs(z)
+        if az <= 1.05:
+            return y0_base
+        t = min(1.0, (az - 1.05) / (1.425 - 1.05))
+        return y0_base + 0.038 * (t ** 1.8)
+
+    def skirt_xz(z, y):
+        u = loft.u_for_z(abs(z), 10.0)
+        p = loft.point(u, 10.0, 1)
+        t_y = (y1 - y) / max(1e-6, y1 - y0_base)
+        # Smooth compound tuck downward & gentle corner pull-in matching body side taper
+        return p.x - 0.012 - 0.055 * (t_y ** 1.3), abs(p.z)
+
+    # Tight recessed shadow slot directly beneath the curved nose bumper (3 cm deep, clean edge)
+    zs_all = [1.425 * i / 14 for i in range(-14, 15)]
+    gap_top = [(skirt_xz(z, y1)[0] - 0.035, 1.035, (-1 if z < 0 else 1) * skirt_xz(z, y1)[1] * 0.985) for z in zs_all]
+    gap_bot = [(skirt_xz(z, y1)[0] - 0.035, y1 - 0.005, (-1 if z < 0 else 1) * skirt_xz(z, y1)[1] * 0.985) for z in zs_all]
+    chin.strip("graphite", gap_bot, gap_top)
+    lip_f = [loft.point(loft.u_for_z(abs(z), 10.0), 10.0, -1 if z < 0 else 1) for z in zs_all]
+    chin.strip("front_silver", gap_top, lip_f)
+    # Side closing strips from nose bottom (1.035) to body side bottom (0.93)
+    for s in BOTH:
+        pts_hi = [loft.point(u, 10.0, s) for u in [i * 0.25 for i in range(9)]]
+        pts_lo = [(p.x, 0.93, p.z - s * 0.025) for p in pts_hi]
+        st = len(chin.faces)
+        chin.strip("brushed", pts_lo if s > 0 else pts_hi, pts_hi if s > 0 else pts_lo)
+        chin.face_out(st, s)
+
+    # Uncoated brushed stainless wrap-around outer skirt wings flanking the deep coupler recess
+    zs_out = [nhw + (1.425 - nhw) * i / 12 for i in range(13)]
+    for s in BOTH:
+        yb_row = [y_bot_at(z) for z in zs_out]
+        r_bot = [(skirt_xz(z, yb)[0], yb, s * skirt_xz(z, yb)[1]) for z, yb in zip(zs_out, yb_row)]
+        r_top = [(skirt_xz(z, y1)[0], y1, s * skirt_xz(z, y1)[1]) for z in zs_out]
+        r_bot_b = [(p[0] - 0.026, p[1], p[2] - s * 0.012) for p in r_bot]
+        r_top_b = [(p[0] - 0.026, p[1], p[2] - s * 0.012) for p in r_top]
+        st = len(chin.faces)
+        chin.strip("brushed", *( (r_bot, r_top) if s < 0 else (r_top, r_bot) ))
+        chin.face_out(st, s)
+        chin.strip("graphite", *( (r_top_b, r_bot_b) if s < 0 else (r_bot_b, r_top_b) ))
+        st2 = len(chin.faces)
+        chin.strip("brushed", *( (r_top, r_top_b) if s < 0 else (r_top_b, r_top) ))
+        chin.strip("brushed", *( (r_bot_b, r_bot) if s < 0 else (r_bot, r_bot_b) ))
+        chin.strip("brushed",
+                   [(r_bot[0][0], yb_row[0], s * nhw), (r_top[0][0], y1, s * nhw)][::(1 if s > 0 else -1)],
+                   [(r_bot_b[0][0], yb_row[0], s * nhw), (r_top_b[0][0], y1, s * nhw)][::(1 if s > 0 else -1)])
+        # Smooth swept return wing wrapping back 0.65 m toward bogie
+        xe, ze = skirt_xz(1.425, y1)
+        xb, _ = skirt_xz(1.425, yb_row[-1])
+        wing = [(xb, yb_row[-1]), (xb - 0.56, yb_row[-1] + 0.07), (xe - 0.66, y1), (xe, y1)]
+        chin.solid("brushed", *[[(x, y, s * (ze - t)) for x, y in wing] for t in ((0.0, 0.026) if s > 0 else (0.026, 0.0))])
+        # Thin flush dark inspection-hatch seam outline + 2 bolt dots
+        hz0, hz1 = nhw + 0.13, 1.20
+        hy0, hy1 = y0_base + 0.14, y1 - 0.12
+        hp = [(skirt_xz(z, y)[0] + 0.0025, y, s * z) for z, y in ((hz0, hy0), (hz1, hy0), (hz1, hy1), (hz0, hy1), (hz0, hy0))]
+        chin.tube("seam", hp, 0.0026, 6)
+        for bz, by in ((hz0 + 0.04, hy0 + 0.04), (hz1 - 0.04, hy0 + 0.04)):
+            bx, _ = skirt_xz(bz, by)
+            chin.rod("cast", (bx, by, s * bz), (bx + 0.005, by, s * bz), 0.008, 8)
+
+    # Full-piece lower stainless chin bar below the deep coupler recess
+    zs_mid = [nhw * i / 8 for i in range(-8, 9)]
+    mb = [(skirt_xz(z, y0_base)[0], y0_base, (-1 if z < 0 else 1) * skirt_xz(z, y0_base)[1]) for z in zs_mid]
+    mt = [(skirt_xz(z, 0.30)[0], 0.30, (-1 if z < 0 else 1) * skirt_xz(z, 0.30)[1]) for z in zs_mid]
+    chin.strip("brushed", mt, mb)
+    mbb = [(p[0] - 0.026, p[1], p[2]) for p in mb]
+    mtb = [(p[0] - 0.026, p[1], p[2]) for p in mt]
+    chin.strip("graphite", mbb, mtb)
+    chin.strip("brushed", mtb, mt)
+
+    # White set numeral "21" centered cleanly on the lower brushed apron
+    nx_pos, _ = skirt_xz(0.0, 0.22)
+    chin.plate((nx_pos + 0.004, 0.225, 0.0), (0, 0, -1), 0.18, 0.11, [1024, 576, 384, 256], k="decals")
+
+    # Deep recessed dark coupler bay + twin louvered spring-damper housings + brake hoses
+    chin.box("graphite", nx_pos - 0.36, 0.64, 0.0, 0.12, 0.66, 2 * nhw + 0.12, 0.01)
+    for s in BOTH:
+        chin.box("alloy", nx_pos - 0.22, 0.66, s * 0.38, 0.14, 0.36, 0.12, 0.012)
+        for j in range(3):
+            chin.box("rubber", nx_pos - 0.148, 0.56 + j * 0.08, s * 0.38, 0.01, 0.025, 0.075, 0.002)
+        chin.tube("rubber", [(nx_pos - 0.12, 0.86, s * 0.26), (nx_pos - 0.04, 0.60, s * 0.28), (nx_pos - 0.08, 0.44, s * 0.20)], 0.015, 8)
+        chin.box("cast", nx_pos - 0.08, 0.43, s * 0.20, 0.04, 0.04, 0.04, 0.006)
+
+    c = car["nose"]["coupler"]
     cx, cy = c["face"], c["y"]
-    m.rod("cast", (cx - .65, cy, 0), (cx - .14, cy, 0), .080, 24)
-    m.box("graphite", cx - .12, cy, 0, .20, .28, .26, .03, 4)
-    m.box("cast", cx - .15, cy - .22, 0, .18, .12, .24, .02, 3)
-    for dz in (-.07, 0.0, .07):
-        m.rod("alloy", (cx - .06, cy - .22, dz), (cx - .04, cy - .22, dz), .012, 10)
-    face = [(-.14, .16), (-.10, .19), (.10, .19), (.14, .16), (.14, -.16), (-.14, -.16)]
-    m.solid("rusty", *[[(u, cy + b, a) for a, b in face] for u in (cx - .036, cx - .006)])
-    m.lathe("cast", (cx - .012, cy, .055), (1, 0, 0), [(0, .072), (.016, .064), (.032, .038), (.004, .024)], 28)
-    m.lathe("rubber", (cx - .006, cy, -.068), (1, 0, 0), [(0, .048), (.002, .048)], 24)
+    chin.rod("cast", (cx - 0.72, cy, 0.0), (cx - 0.14, cy, 0.0), 0.080, 24)
+    chin.box("graphite", cx - 0.12, cy, 0.0, 0.20, 0.28, 0.26, 0.03, 4)
+    chin.box("cast", cx - 0.15, cy - 0.22, 0.0, 0.18, 0.12, 0.24, 0.02, 3)
+    for dz in (-0.07, 0.0, 0.07):
+        chin.rod("alloy", (cx - 0.06, cy - 0.22, dz), (cx - 0.04, cy - 0.22, dz), 0.012, 10)
+    face = [(-0.14, 0.16), (-0.10, 0.19), (0.10, 0.19), (0.14, 0.16), (0.14, -0.16), (-0.14, -0.16)]
+    chin.solid("rusty", *[[(u, cy + b, a) for a, b in face] for u in (cx - 0.036, cx - 0.006)])
+    chin.lathe("cast", (cx - 0.012, cy, 0.055), (1, 0, 0), [(0, 0.072), (0.016, 0.064), (0.032, 0.038), (0.004, 0.024)], 28)
+    chin.lathe("rubber", (cx - 0.006, cy, -0.068), (1, 0, 0), [(0, 0.048), (0.002, 0.048)], 24)
 
 
-def _windscreen_decals(f):
-    """LS21 sticker on left windscreen (+Z), car number WITHOUT JR logo on right windscreen (-Z)."""
-    plan, m = f.plan, f.fit
-    for d in f.n.get("decals", []):
-        u = plan.u(d["z"])
-        x, z, nx, nz = plan.at(u)
-        m.plate((x + nx * .004, d["y"], z + nz * .004), (nz, 0, -nx), d["w"], d["h"], d["rect"], k="decals")
+def _rear_gangway_window_trim(car):
+    """Crisp dark window bezel & glass contour on the rear interior gangway door (visible in 33-car8-saloon)."""
+    m = Batch()
+    x = car["body"]["rear"] + 0.04
+    w, h, y = 0.34, 1.15, 2.28
+    m.panel("cab_glass", (x, y, 0.0), (0, 0, 1), UP, w, h)
+    for dz in (-w / 2, w / 2):
+        m.box("rubber", x, y, dz, 0.025, h + 0.03, 0.022, 0.004)
+    for dy in (-h / 2, h / 2):
+        m.box("rubber", x, y + dy, 0.0, 0.025, 0.022, w + 0.03, 0.004)
+    m.emit("saloon_gangway_win_trim")
 
 
 def _build_front(car):
-    f = Front323(car)
-    _face(car, f)
-    _hood(car, f)
-    _signs(f)
-    _wipers(f)
-    _skirt_and_coupler(f)
-    _windscreen_decals(f)
-    f.m.emit("cab_front_assembly")
-    f.glass.emit("cab_windscreen")
-    f.fit.emit("cab_front_fittings")
-    for s, side in SIDES:
-        f.lights[s]["head"].emit("light_head_" + side)
-        f.lights[s]["tail"].emit("light_tail_" + side)
+    with plain():
+        loft = Nose323()
+        skin_b, glass_b = _build_skin(loft)
+        chin = Batch()
+        _add_window_and_door_seams(loft, chin)
+        lights = _curved_lamps(loft, chin, glass_b)
+        _skirt_and_coupler(loft, chin, car)
+        fit = _windscreen_decals(loft, car)
+        _signs(loft, car)
+        _wipers(loft, car)
+
+        loft.emit(skin_b, "cab_front_assembly")
+        chin.emit("cab_chin")
+        glass_b.emit("cab_windscreen")
+        fit.emit("cab_front_fittings")
+        for s, side in SIDES:
+            lights[s]["head"].emit("light_head_" + side)
+            lights[s]["tail"].emit("light_tail_" + side)
 
 
 def _wau708b(node, cx):
-    """WAU708B roof HVAC unit (2 per car on JR West 323): smooth white-grey FRP vault with side slot louvers."""
     m = Batch()
-    half_l, half_w, base, top = 2.05, .92, 3.55, 3.96
+    half_l, half_w, base, top = 2.05, 0.92, 3.55, 3.96
     n = 18
 
     def sec(w, high, k=2.8):
@@ -406,104 +628,94 @@ def _wau708b(node, cx):
             t = pi * i / n
             c, q = cos(t), sin(t)
             out.append((base + (high - base) * abs(q) ** (2 / k), -w * (abs(c) ** (2 / k)) * (1 if c > 0 else -1)))
-        return [(base - .05, -w), *out, (base - .05, w)]
+        return [(base - 0.05, -w), *out, (base - 0.05, w)]
 
     rows = [
-        [(cx - half_l, y, z) for y, z in sec(half_w * .88, base + (top - base) * .72, 2.4)],
-        [(cx - half_l + .24, y, z) for y, z in sec(half_w, top, 2.9)],
-        [(cx + half_l - .24, y, z) for y, z in sec(half_w, top, 2.9)],
-        [(cx + half_l, y, z) for y, z in sec(half_w * .88, base + (top - base) * .72, 2.4)],
+        [(cx - half_l, y, z) for y, z in sec(half_w * 0.88, base + (top - base) * 0.72, 2.4)],
+        [(cx - half_l + 0.24, y, z) for y, z in sec(half_w, top, 2.9)],
+        [(cx + half_l - 0.24, y, z) for y, z in sec(half_w, top, 2.9)],
+        [(cx + half_l, y, z) for y, z in sec(half_w * 0.88, base + (top - base) * 0.72, 2.4)],
     ]
     for a, b in zip(rows, rows[1:]):
         m.strip("hvac", a, b)
     m.face("hvac", rows[0][::-1])
     m.face("hvac", rows[-1])
-    # Two grey side louver grille bays per side
     for s in BOTH:
-        for dx in (-.95, .95):
+        for dx in (-0.95, 0.95):
             u = cx + dx
-            m.box("alloy", u, base + .18, s * (half_w + .004), 1.35, .24, .010, .003)
+            m.box("alloy", u, base + 0.18, s * (half_w + 0.004), 1.35, 0.24, 0.010, 0.003)
             for row in range(4):
                 for col in range(7):
-                    m.box("rubber", u + (col - 3) * .17, base + .10 + row * .05, s * (half_w + .009), .12, .024, .004, .001)
-    # Top exhaust fan grilles
+                    m.box("rubber", u + (col - 3) * 0.17, base + 0.10 + row * 0.05, s * (half_w + 0.009), 0.12, 0.024, 0.004, 0.001)
     for dx in (-1.05, 1.05):
-        m.rod("graphite", (cx + dx, top + .001, 0), (cx + dx, top + .008, 0), .34, 32)
+        m.rod("graphite", (cx + dx, top + 0.001, 0), (cx + dx, top + 0.008, 0), 0.34, 32)
         for i in range(9):
-            dz = (i - 4) * .065
-            hl = max(.04, (.34 ** 2 - dz * dz) ** .5)
-            m.box("hvac", cx + dx, top + .011, dz, 2 * hl, .006, .012)
+            dz = (i - 4) * 0.065
+            hl = max(0.04, (0.34 ** 2 - dz * dz) ** 0.5)
+            m.box("hvac", cx + dx, top + 0.011, dz, 2 * hl, 0.006, 0.012)
     m.emit(node, (cx, base, 0))
 
 
 def _door_header_stripes(car):
-    """Signature 19-bar vertical red/orange/yellow stripe decal above every passenger door (y=3.16..3.37)."""
     m = Batch()
     for s in BOTH:
         for x in car["doors"]["x"]:
-            m.plate((x, 3.265, s * 1.4712), (s, 0, 0), 1.42, .21, [0, 0, 1024, 160], k="labels")
+            m.plate((x, 3.265, s * 1.4712), (s, 0, 0), 1.42, 0.21, [0, 0, 1024, 160], k="labels")
     m.emit("door_header_stripes")
 
 
 def _round_handstraps(car):
-    """Circular orange handstraps (verified on interior_m322_2.jpg — NOT triangular!) along aisle and cross-bars."""
     m = Batch()
     for item in car.get("roundStraps", []):
         a, b, z, y, count = item["from"], item["to"], item["z"], item["y"], item["count"]
-        drop = item.get("drop", .21)
+        drop = item.get("drop", 0.21)
         belt_mat = item.get("belt", "strap_belt")
         ring_mat = item.get("ring", "strap_orange")
         for s in ((-1, 1) if item.get("side") is None else ((-1,) if item["side"] == "L" else (1,))):
-            m.rod("inox", (a, y, s * z), (b, y, s * z), .015, 14)
+            m.rod("inox", (a, y, s * z), (b, y, s * z), 0.015, 14)
             for i in range(max(2, round((b - a) / 1.4)) + 1):
-                u = a + .04 + (b - a - .08) * i / max(2, round((b - a) / 1.4))
-                m.tube("inox", rounded([(u, y, s * z), (u, y + .16, s * z), (u, 3.31, s * (z + .04))], .04, 4), .010, 8)
+                u = a + 0.04 + (b - a - 0.08) * i / max(2, round((b - a) / 1.4))
+                m.tube("inox", rounded([(u, y, s * z), (u, y + 0.16, s * z), (u, 3.31, s * (z + 0.04))], 0.04, 4), 0.010, 8)
             for i in range(count):
-                u = a + (b - a) * (i + .5) / count
+                u = a + (b - a) * (i + 0.5) / count
                 h = y - drop
-                m.box(belt_mat, u, (y + h) / 2, s * z, .026, drop, .006, .002)
-                m.box("rubber", u, y, s * z, .032, .040, .040, .010, 2)
-                # Smooth circular orange ring
-                r = .062
+                m.box(belt_mat, u, (y + h) / 2, s * z, 0.026, drop, 0.006, 0.002)
+                m.box("strap_collar", u, y, s * z, 0.032, 0.042, 0.042, 0.010, 2)
+                r = 0.062
                 pts = [(u + r * cos(k * pi / 14), h - r + r * sin(k * pi / 14), s * z) for k in range(29)]
-                m.tube(ring_mat, pts, .0105, 12)
+                m.tube(ring_mat, pts, 0.0105, 12)
     for item in car.get("roundCrossStraps", []):
         x, y, half, count = item["x"], item["y"], item["half"], item["count"]
         belt_mat = item.get("belt", "strap_belt")
-        m.rod("inox", (x, y, -half), (x, y, half), .013, 12)
+        m.rod("inox", (x, y, -half), (x, y, half), 0.013, 12)
         for s in BOTH:
-            m.tube("inox", rounded([(x, y, s * half), (x, y + .12, s * half), (x, 3.27, s * (half - .04))], .04, 4), .010, 8)
+            m.tube("inox", rounded([(x, y, s * half), (x, y + 0.12, s * half), (x, 3.27, s * (half - 0.04))], 0.04, 4), 0.010, 8)
         for i in range(count):
-            z = -half + 2 * half * (i + .5) / count
-            h = y - .19
-            m.box(belt_mat, x, (y + h) / 2, z, .006, .19, .026, .002)
-            r = .060
+            z = -half + 2 * half * (i + 0.5) / count
+            h = y - 0.19
+            m.box(belt_mat, x, (y + h) / 2, z, 0.006, 0.19, 0.026, 0.002)
+            r = 0.060
             pts = [(x, h - r + r * sin(k * pi / 14), z + r * cos(k * pi / 14)) for k in range(29)]
-            m.tube("strap_orange", pts, .0105, 12)
+            m.tube("strap_orange", pts, 0.0105, 12)
     if m.faces:
         m.emit("tsurikawa")
 
 
 def _car8_lumbar_pads(car):
-    """Car 8 (lead-rear) standing-bay white dividers carry 2 horizontal rounded capsule lumbar cushions
-    mounted strictly inside the door-facing surface of the full-height white divider."""
     if not car.get("lumbarPads"):
         return
     m = Batch()
     for x, d in car["lumbarPads"]:
         for s in BOTH:
             for y in (1.74, 2.00):
-                # Capsule (stadium profile): width 0.30 m (z=1.00..1.30 inside divider edge), height 0.11 m
-                z0, z1, r = 1.055, 1.245, .055
-                m.box("lumbar_green", x + d * .036, y, s * ((z0 + z1) / 2), .046, r * 2, z1 - z0, .016, 4)
+                z0, z1, r = 1.055, 1.245, 0.055
+                m.box("lumbar_green", x + d * 0.036, y, s * ((z0 + z1) / 2), 0.046, r * 2, z1 - z0, 0.016, 4)
                 for ze in (z0, z1):
-                    m.rod("lumbar_green", (x + d * .013, y, s * ze), (x + d * .059, y, s * ze), r, 20)
+                    m.rod("lumbar_green", (x + d * 0.013, y, s * ze), (x + d * 0.059, y, s * ze), r, 20)
     m.emit("saloon_lumbar_pads")
 
 
 def _roof_hv_details(car):
-    """Add mounting pad under isolated roof insulators, HV bus cable runs between arrester/box/insulator/panto,
-    and link the panto_single damper piston tip cleanly up to the lower arm."""
     p_list = []
     if car.get("pantograph"):
         p_list.append(car["pantograph"])
@@ -518,41 +730,37 @@ def _roof_hv_details(car):
         px = p["pivot"]
         kx, ky = p["knee"]
         y_frame = p.get("frame", 3.79)
-        # Connect damper piston tip (common/roof.py puts it at (px+0.84, y+0.16/-, -0.05)) to lower arm
-        tip_y = y_frame + (.045 if folded else .16)
-        tip_x = px + .84
+        tip_y = y_frame + (0.045 if folded else 0.16)
+        tip_x = px + 0.84
         t = (tip_x - px) / max(1e-6, kx - px)
-        arm_y = (y_frame + .04) + t * (ky - (y_frame + .04))
-        m.rod("cast", (sgn * tip_x, tip_y, sgn * (-.05)), (sgn * tip_x, arm_y, 0.0), .020, 12)
-        m.rod("cast", (sgn * tip_x, arm_y, -.045), (sgn * tip_x, arm_y, .045), .028, 12)
-        # Base pad under the isolated end insulator + HV cable tying arrester -> panto frame -> insulator
-        # Note: spec.json places arrester (z=0.48) and insulator (z=0.55) at +Z on all cars.
-        ix, iz = sgn * 8.55, .55
-        iy = camber(car, .55)
-        m.box("cast", ix, iy + .008, iz, .20, .032, .20, .008, 2)
-        ax, az = sgn * 5.75, .48
-        ay = camber(car, .48)
-        m.rod("cast", (ax, ay + .44, az), (ax, ay + .48, az), .030, 12)
+        arm_y = (y_frame + 0.04) + t * (ky - (y_frame + 0.04))
+        m.rod("cast", (sgn * tip_x, tip_y, sgn * (-0.05)), (sgn * tip_x, arm_y, 0.0), 0.020, 12)
+        m.rod("cast", (sgn * tip_x, arm_y, -0.045), (sgn * tip_x, arm_y, 0.045), 0.028, 12)
+        ix, iz = sgn * 8.55, 0.55
+        iy = camber(car, 0.55)
+        m.box("cast", ix, iy + 0.008, iz, 0.20, 0.032, 0.20, 0.008, 2)
+        ax, az = sgn * 5.75, 0.48
+        ay = camber(car, 0.48)
+        m.rod("cast", (ax, ay + 0.44, az), (ax, ay + 0.48, az), 0.030, 12)
         m.tube("rubber", [
-            (ax, ay + .46, az),
-            (sgn * 6.02, ay + .34, .50),
-            (sgn * 6.32, y_frame, .52),
-        ], .014, 8)
+            (ax, ay + 0.46, az),
+            (sgn * 6.02, ay + 0.34, 0.50),
+            (sgn * 6.32, y_frame, 0.52),
+        ], 0.014, 8)
         m.tube("rubber", [
-            (sgn * 8.08, y_frame, .52),
-            (sgn * 8.32, iy + .18, .535),
-            (ix, iy + .14, iz),
-        ], .014, 8)
+            (sgn * 8.08, y_frame, 0.52),
+            (sgn * 8.32, iy + 0.18, 0.535),
+            (ix, iy + 0.14, iz),
+        ], 0.014, 8)
     m.emit("roof_hv_details")
 
 
 def _apply_car4_warm_lamps(car):
-    """Car 4 (women-only) uses warmer interior LED lighting."""
     if car.get("warmLamp") and "mat_v3_lamp" in bpy.data.materials:
         mat = bpy.data.materials["mat_v3_lamp"]
         bs = mat.node_tree.nodes.get("Principled BSDF").inputs
-        bs["Base Color"].default_value = (1.0, .86, .66, 1.0)
-        bs["Emission Color"].default_value = (1.0, .80, .54, 1.0)
+        bs["Base Color"].default_value = (1.0, 0.86, 0.66, 1.0)
+        bs["Emission Color"].default_value = (1.0, 0.80, 0.54, 1.0)
 
 
 def build(car):
@@ -566,4 +774,5 @@ def build(car):
     _apply_car4_warm_lamps(car)
     if car.get("nose"):
         _build_front(car)
+        _rear_gangway_window_trim(car)
         cab_desk.build(car)

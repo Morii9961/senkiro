@@ -4,9 +4,17 @@
  * "京都" lists the Kyoto Station complex under complexes and Hankyu Kyoto-kawaramachi
  * under individual stations, each saying which complex (if any) it belongs to.
  */
-import type { AppRegion, Locale } from '@senkiro/contracts';
+import { type AppRegion, isSkId, type Locale } from '@senkiro/contracts';
 import { formatTemplate, safeLineColor } from '@senkiro/ui-kit';
-import { type CSSProperties, type ReactNode, useId, useMemo, useState } from 'react';
+import {
+  type CSSProperties,
+  lazy,
+  type ReactNode,
+  Suspense,
+  useId,
+  useMemo,
+  useState,
+} from 'react';
 import { useAppSearch, useMessages, useUpdateSearch } from '../../app/hooks.ts';
 import type { Messages } from '../../i18n/messages.ts';
 import styles from './atlas.module.css';
@@ -20,6 +28,11 @@ import {
   searchAtlas,
 } from './atlas-index.ts';
 import { hiddenSet, useAtlasUi } from './atlas-store.ts';
+
+/** Without its chunk (offline) the search works as before, only without these stations. */
+const StationFinder = lazy(() =>
+  import('../../modules/timetables/StationFinder.tsx').catch(() => ({ default: () => null })),
+);
 
 function Highlighted({ text, query }: { text: string; query: string }) {
   const range = highlightRange(text, query);
@@ -242,6 +255,17 @@ export function AtlasSearch({ index, region }: AtlasSearchProps) {
           ) : null}
         </div>
       )}
+      <Suspense fallback={null}>
+        <StationFinder
+          query={trimmed}
+          lang={lang}
+          onSelect={(id) => {
+            if (isSkId(id, 'station')) {
+              update({ station: id, complex: undefined, line: undefined });
+            }
+          }}
+        />
+      </Suspense>
     </section>
   );
 }

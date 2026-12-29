@@ -18,6 +18,7 @@ import {
   encodeTerrainGrid,
   type GeoidSampler,
   type TileIndex,
+  tileIndexForJprcs,
   tileKey,
 } from '@senkiro/city-3d-core';
 import { encodeCompiledCityTile } from '../pack-format.ts';
@@ -91,6 +92,8 @@ export interface CompilePackOptions {
   /** Lets an interrupted compile continue with the tiles it had finished. */
   readonly checkpoints?: CheckpointStore;
   readonly scratchDir?: string;
+  /** Only enable for a coastal scope whose DEM voids have been checked as water. */
+  readonly coastalWater?: boolean;
 }
 
 export interface CompilePackResult {
@@ -226,6 +229,29 @@ async function compileTiles(
   log(
     `OSM: ${features.roads.length} road runs, ${features.sidewalks.length} footways, ${features.crossings.length} crossings, ${features.railways.length} rail runs, ${features.points.length} points`,
   );
+  // Keep DEM, buildings, instances and GI untouched. Only street surfaces can span
+  // the void, joining their original land samples to the water datum at missing corners.
+  const streetField = options.coastalWater
+    ? new TerrainField((tile) => {
+        const grid = field.grid(tile);
+        return { ...grid, heights: grid.heights.map((h) => (Number.isNaN(h) ? 0 : h)) };
+      })
+    : field;
+  if (options.coastalWater) {
+    const bridges = features.overhead.filter(
+      (b) => b.roadBridge && crossesWater(b.points, field, terrainTiles),
+    );
+    log(`OSM: coastal road bridge runs ${bridges.length}`);
+    for (const b of bridges) {
+      features.roads.push({
+        ...b,
+        highway: 'bridge',
+        tags: { bridge: 'yes' },
+        sidewalkLeft: false,
+        sidewalkRight: false,
+      });
+    }
+  }
   const scene = new StreetSceneCompiler(features, scenePoints, [
     ...new Set(config.osmSources.map((s) => s.attributionId)),
   ]);
@@ -259,6 +285,7 @@ async function compileTiles(
   const store = options.checkpoints;
   const fingerprint = fingerprintOf({
     compiler: COMPILER_VERSION,
+    ...(options.coastalWater ? { coastalWater: 'tp-zero' } : {}),
     config,
     tiles,
     ortho: orthoOpts,
@@ -299,7 +326,7 @@ async function compileTiles(
     }
     const buildings = await buckets.read(tile);
     const bldg = compileBuildingTile(tile, buildings, field);
-    const street = scene.compileTile(tile, field);
+    const street = scene.compileTile(tile, field, streetField);
     const attributionIds = [
       ...new Set([
         ...t.attributionIds,
@@ -330,8 +357,14 @@ async function compileTiles(
       giProbes: await writeFile(paths.giProbes, encodeGiProbeVolume(baked.volume)),
       ortho: await writeFile(`${paths.dir}/${orthoFileName(tile)}`, orthoImg.jpeg),
     };
-    const minZ = Math.min(t.stats.minHeightM ?? 0, ...bldg.buildings.map((b) => b.baseZ));
+    const hasWater = options.coastalWater && t.stats.noData > 0;
+    const minZ = Math.min(
+      hasWater ? 0 : Infinity,
+      t.stats.minHeightM ?? 0,
+      ...bldg.buildings.map((b) => b.baseZ),
+    );
     const maxZ = Math.max(
+      hasWater ? DRAPE_OFFSETS_M.curbTop : -Infinity,
       t.stats.maxHeightM ?? 0,
       bldg.stats.maxTopTpM ?? Number.NEGATIVE_INFINITY,
     );
@@ -491,4 +524,28 @@ function summariseLedger(guard: DatasetHeightGuard): PackManifest['heightLedger'
     ...e,
     datasetKey: count > 1 ? `${e.datasetKey} (${count} tiles)` : e.datasetKey,
   }));
+}
+
+/** Check the entire mapped bridge once so a tile boundary never truncates its road ribbon. */
+function crossesWater(
+  points: readonly number[],
+  field: TerrainField,
+  tiles: ReadonlyMap<string, CompiledTerrainTile>,
+): boolean {
+  for (let i = 2; i < points.length; i += 2) {
+    const x = points[i - 2] as number;
+    const y = points[i - 1] as number;
+    const dx = (points[i] as number) - x;
+    const dy = (points[i + 1] as number) - y;
+    const steps = Math.max(1, Math.ceil(Math.hypot(dx, dy) / 2.5));
+    for (let j = 0; j <= steps; j++) {
+      const e = x + (dx * j) / steps;
+      const n = y + (dy * j) / steps;
+      const { tx, ty } = tileIndexForJprcs(e, n);
+      if (tiles.has(`${tx}_${ty}`) && Number.isNaN(field.tryHeightAt(e, n))) {
+        return true;
+      }
+    }
+  }
+  return false;
 }

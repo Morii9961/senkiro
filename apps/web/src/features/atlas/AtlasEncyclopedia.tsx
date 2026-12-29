@@ -17,7 +17,7 @@ import {
   type ThroughService,
 } from '@senkiro/contracts';
 import { formatTemplate, LineSymbol, ProvenanceTag, StationNumberBadge } from '@senkiro/ui-kit';
-import { type ReactNode, Suspense } from 'react';
+import { lazy, type ReactNode, Suspense } from 'react';
 import { useAppSearch, useMessages, useUpdateSearch } from '../../app/hooks.ts';
 import { getHub, hubOpening } from '../../data/hubs.ts';
 import type { Messages } from '../../i18n/messages.ts';
@@ -37,6 +37,13 @@ import { type AtlasIndex, complexOperators, exclusionDisplay, nameOf } from './a
 import { ATLAS_EXTRA_MESSAGES, shortOperatorLabel } from './atlas-messages.ts';
 import { useAtlasUi } from './atlas-store.ts';
 import { lineSymbolFor, symbolCreditsFor } from './official-symbols.ts';
+
+/** Departures of stations on no regional map (P4-S13). Without the chunk: «not found», as before. */
+const StationTimetable = lazy(() =>
+  import('../../modules/timetables/StationTimetable.tsx').catch(() => ({
+    default: ({ children }: { children: ReactNode }) => children,
+  })),
+);
 
 type Update = ReturnType<typeof useUpdateSearch>;
 
@@ -786,7 +793,7 @@ function ComplexEntry({ ctx, complex }: { ctx: EntryContext; complex: StationCom
 }
 
 export function AtlasEncyclopedia({ index }: { index: AtlasIndex }) {
-  const { lang, station, complex, line } = useAppSearch();
+  const { lang, station, complex, line, date } = useAppSearch();
   const m = useMessages();
   const update = useUpdateSearch();
   const setPanelOpen = useShellUi((state) => state.setPanelOpen);
@@ -826,6 +833,12 @@ export function AtlasEncyclopedia({ index }: { index: AtlasIndex }) {
       ? index.complexes.get(parentComplexId)
       : undefined;
 
+  const missing = (
+    <p className={styles.notice} role="note" data-entry-missing="">
+      {formatTemplate(m.atlas.entry.notFound, { id: selected })}
+    </p>
+  );
+
   return (
     <article className={styles.entry} data-atlas-entry={kind} data-entry-id={selected}>
       <button
@@ -849,11 +862,22 @@ export function AtlasEncyclopedia({ index }: { index: AtlasIndex }) {
               complex: nameOf(backComplex.names, lang) ?? backComplex.id,
             })}`}
       </button>
-      {body ?? (
-        <p className={styles.notice} role="note" data-entry-missing="">
-          {formatTemplate(m.atlas.entry.notFound, { id: selected })}
-        </p>
-      )}
+      {body ??
+        (station?.startsWith('sk:station:jp:') ? (
+          <Suspense fallback={null}>
+            <StationTimetable
+              key={station}
+              stationId={station}
+              lang={lang}
+              date={date}
+              onDate={(next) => update({ date: next }, { replace: true })}
+            >
+              {missing}
+            </StationTimetable>
+          </Suspense>
+        ) : (
+          missing
+        ))}
     </article>
   );
 }

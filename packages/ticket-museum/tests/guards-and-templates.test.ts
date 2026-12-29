@@ -75,7 +75,7 @@ describe('three commemorative templates & strict security guards', () => {
 
         const safety = inspectRenderedSvgSafety(rendered.svg);
         expect(safety.ok).toBe(true);
-        expect(safety.hasExactWatermark).toBe(true);
+        expect(safety.hasMuseumMark).toBe(true);
         expect(safety.forbiddenMatches).toEqual([]);
         expect(rendered.svg).not.toContain('…');
         expect(rendered.svg).not.toContain('...');
