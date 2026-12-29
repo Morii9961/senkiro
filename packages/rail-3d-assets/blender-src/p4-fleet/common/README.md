@@ -6,7 +6,7 @@ Axes are glTF metres: +X towards car 1, +Y up, +Z right, rail top Y=0. L is −Z
 
 ## Making a train
 
-1. Copy the nearest series folder: `e235-000` (bench saloon, twin pantograph), `e235-1000` (moulded saloon, crew door, double deck), `e233-0` (moulded saloon with coved ceiling, shared cab, single-arm pantograph, double deck with end rooms) or `hankyu-9300` (painted body, transverse seats, gangway door in the front, standard gauge). Do not copy the lamps of `e235-000`: it repeats an older model whose head and tail lamps are wrong. Measure lamps for every new train on photos with the head lamps lit and with the tail lamps lit.
+1. Copy the nearest series folder: `e235-000` (bench saloon, twin pantograph), `e235-1000` (moulded saloon, crew door, double deck), `e233-0` (moulded saloon with coved ceiling, shared cab, single-arm pantograph, double deck with end rooms) or `hankyu-9300` (painted body, transverse seats, gangway door in the front, standard gauge). Measure lamps for every new train on photos with the head lamps lit and with the tail lamps lit.
 2. Collect sharp photos first: front, square side elevation, roof, bogie, cab, saloon, car end. Measure openings, stripes and equipment on the side elevation; use the published body length as the scale.
 3. Fill `spec.json` with `cars.mid` only and run build, audit and a 10-sample review. An ordinary intermediate car needs no Python.
 4. Write the signs and screens in `displays.json`, see [Screens](#screens).
@@ -40,7 +40,7 @@ Use `pwsh` 7; Windows PowerShell reads these files in the wrong encoding. Cars b
 | `body.inset` | Narrows every side fitting from the 2.95 m body of the first series, for a train of another width. Only body, doors and saloon are moved; underframe, roof equipment and `parts.py` use true coordinates |
 | `body.eaveSkin`, `body.roofInner` | Colour of the roof shoulder; `roofInner` may be a polyline [[y, z], …] under a low shoulder |
 | `sides.L/R` | Bays from rear to front. `panes` {x, w, y, h, r, corner, tint, reveal, open}; `bars` [dx, w, depth, material] and `blinds` [dx, w, drop] behind a wide pane; `mullions` [x, y, h, …]; `finish`, `beads`, `lining`, `low`, `high` override the body per bay |
-| `doors` | `kind` double or single; `x`; `leaf`, `height`, `centerY`, `glass`, `skin`, `leafLabels`, `edgeStrip`, `header`, `displays`, `threshold`, `jamb`, `surround`; single leaves need `slide` ±1. Painted trains: see [Painted bodies](#painted-bodies) |
+| `doors` | `kind` double or single; `x`; `leaf`, `height`, `centerY`, `glass`, `skin`, `leafLabels`, `edgeStrip`, `header`, `displays`, `threshold`, `jamb`, `surround`; optional `perDoor` in `x` order (each entry overrides `leaf` and/or `opening`, `{}` inherits both); single leaves need `slide` ±1. Painted trains: see [Painted bodies](#painted-bodies) |
 | `crewDoor`, `nose` | Lead car. `crewDoor.type` recessed, flush or painted; `nose` blends the body into the cab cap |
 | `decals`, `fittings`, `sideSign` | Outside plates, small parts (`doorButton`, `speaker`, `pilot`, `jackCover`, `cock`, `doorLamp`) and the destination sign. `sideSign` may be a list; give each its own `node` and `material` |
 | `gangway` | End sheet, bellows and drawgear. `frame` closes the open ends of skin, lining and roof, `post` is the width of its corner posts. `window` cuts a window beside the bellows, `endPlate` closes the end up to the roof line in the body colour, `lintel` [y0, half width, y1] sets the strip above the bulkhead |

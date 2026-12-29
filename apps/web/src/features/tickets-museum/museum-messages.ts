@@ -113,8 +113,7 @@ export const MUSEUM_MESSAGES: Readonly<Record<Locale, MuseumMessages>> = {
   'zh-CN': {
     moduleTitle: '纪念票收藏册',
     moduleSubtitle: '仿照各公司真实乘车券版式的非有效纪念车票与本地高清旅程海报',
-    honestyBanner:
-      '纪念车票永久绘制「SAMPLE · 記念用 · 乗車不可」，仅作个人纪念与足迹收藏，不包含任何条码或可乘车凭证。',
+    honestyBanner: '纪念用，不能乘车。票面印有「SENKIRO記念館」，不含任何条码。',
     navAlbum: '收藏册',
     navCollect: '新建收藏票',
     loading: '正在读取本地乘车记录与纪念票收藏…',
@@ -186,7 +185,7 @@ export const MUSEUM_MESSAGES: Readonly<Record<Locale, MuseumMessages>> = {
     moduleTitle: '記念きっぷ収蔵帳',
     moduleSubtitle: '各社の実際の乗車券様式にならった無効な記念きっぷとローカル高精細ポスター',
     honestyBanner:
-      '記念きっぷには常に「SAMPLE · 記念用 · 乗車不可」を描画します。乗車券としては使えず、バーコード等は一切含みません。',
+      '記念用です。乗車には使えません。券面には「SENKIRO記念館」と記し、バーコードは一切含みません。',
     navAlbum: '収蔵帳',
     navCollect: '新しく収蔵する',
     loading: 'ローカルの乗車記録と記念きっぷを読み込み中…',
@@ -260,7 +259,7 @@ export const MUSEUM_MESSAGES: Readonly<Record<Locale, MuseumMessages>> = {
     moduleSubtitle:
       'Non-valid keepsake tickets modelled on real operator faces & local HD journey posters',
     honestyBanner:
-      'Every keepsake permanently draws "SAMPLE · 記念用 · 乗車不可" into its artwork and disables all barcodes, QR, Aztec, Code128, and PDF417.',
+      'Keepsakes only, not valid for travel. Every ticket is printed with “SENKIRO記念館” and never carries a barcode.',
     navAlbum: 'Album',
     navCollect: 'Collect Ticket',
     loading: 'Loading local ride records and saved keepsake tickets…',

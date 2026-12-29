@@ -501,6 +501,86 @@
   font-size: var(--sk-text-2xs);
 }
 
+.noTrain {
+  margin: 0;
+  padding: var(--sk-space-2) var(--sk-space-3);
+  font-size: var(--sk-text-xs);
+  line-height: var(--sk-leading-body);
+}
+
+.cities {
+  display: grid;
+  margin: var(--sk-space-2) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.drawerBody .cities {
+  gap: 0;
+}
+
+.drawerBody .cities li {
+  padding: 0;
+}
+
+.city {
+  display: grid;
+  grid-template-columns: 5.5rem 1fr;
+  gap: 0 var(--sk-space-3);
+  width: 100%;
+  padding: var(--sk-space-3) 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: var(--sk-color-text);
+  font: inherit;
+  font-size: var(--sk-text-sm);
+  text-align: left;
+  cursor: pointer;
+}
+
+.city strong {
+  grid-row: span 3;
+  font-family: var(--sk-font-serif);
+  font-size: var(--sk-text-md);
+}
+
+.city small {
+  display: block;
+  color: var(--sk-color-text-muted);
+  font-size: var(--sk-text-2xs);
+}
+
+.city em {
+  grid-column: 2;
+  color: var(--sk-color-seal);
+  font-size: var(--sk-text-2xs);
+  font-style: normal;
+}
+
+.city:hover {
+  background: var(--sk-color-surface-sunken);
+}
+
+.city:disabled {
+  background: transparent;
+  cursor: default;
+}
+
+.city[data-installed="false"] {
+  color: var(--sk-color-text-muted);
+}
+
+.city[aria-current] {
+  border-left: 3px solid var(--sk-color-seal);
+  padding-left: var(--sk-space-2);
+}
+
+.city:focus-visible {
+  outline: 2px solid var(--sk-color-focus);
+  outline-offset: -2px;
+}
+
 @media (max-width: 60rem) {
   .top {
     flex-direction: column-reverse;

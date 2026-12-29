@@ -1,0 +1,1479 @@
+{
+  "format": "senkiro-train-displays/1",
+  "series": "n700s",
+  "about": "Screen contents of the JR Central N700S 0-series model (Set J27, 16 cars). All default frames show one real train: Nozomi 11 for Hakata.",
+  "train": {
+    "number": "11A",
+    "type": "のぞみ",
+    "typeEn": "NOZOMI",
+    "trainNumber": "11",
+    "destination": "博多",
+    "destinationEn": "Hakata",
+    "line": "東海道・山陽新幹線",
+    "day": "2026-12-26",
+    "station": "東京",
+    "stationEn": "Tokyo",
+    "stationNumber": null,
+    "time": "07:33",
+    "departs": "07:30",
+    "next": "品川",
+    "nextArrivals": {
+      "品川": "07:36",
+      "新横浜": "07:47",
+      "名古屋": "09:09",
+      "京都": "09:44",
+      "新大阪": "10:00",
+      "博多": "12:30",
+      "新神戸": "10:14",
+      "岡山": "10:46",
+      "福山": "11:03",
+      "広島": "11:27",
+      "小倉": "12:13"
+    },
+    "source": ["timetable"],
+    "note": "11A, 07:33 between Tokyo and Shinagawa. All reserved on 26 December. No evidence that this particular set ran the service."
+  },
+  "sources": {
+    "timetable": {
+      "url": "https://timetable.jr-odekake.net/train-timetable/3431?date=20261226",
+      "author": "JR West",
+      "licence": "all rights reserved; facts only",
+      "date": "read 2026-12-26",
+      "shows": "Nozomi 11, N700S, Hakata, all seats reserved 25 Dec to 5 Jan."
+    },
+    "side-nozomi-en": {
+      "url": "https://commons.wikimedia.org/wiki/File:SN-Nagoya-station-platform-008.jpg",
+      "author": "HQA02330",
+      "licence": "CC BY-SA 4.0",
+      "date": "read 2026-12-26",
+      "shows": "N700S Car 9 side LED in English: yellow left block NOZOMI / 88, black right field white destination and green Reserved."
+    },
+    "side-hikari-jp": {
+      "url": "https://commons.wikimedia.org/wiki/File:SN-Nagoya-station-platform-004.jpg",
+      "author": "HQA02330",
+      "licence": "CC BY-SA 4.0",
+      "date": "read 2026-12-26",
+      "shows": "N700S side LED Japanese reserved layout: coloured left block (name/number), white destination top right, green seat class bottom right + no-smoking icon."
+    },
+    "side-hikari-next": {
+      "url": "https://commons.wikimedia.org/wiki/File:SN-Nagoya-station-platform-012.jpg",
+      "author": "HQA02330",
+      "licence": "CC BY-SA 4.0",
+      "date": "read 2026-12-26",
+      "shows": "N700S side LED next-station frame: coloured left block, white destination top right, yellow-green 次は <station> bottom right."
+    },
+    "side-kyoto": {
+      "url": "https://commons.wikimedia.org/wiki/File:JR_Central_N700S_logo_and_destination_indicator_Kyoto_20180727.jpg",
+      "author": "Hahifuheho",
+      "licence": "CC0",
+      "date": "2018-07-27",
+      "shows": "N700S side full-colour LED bezel proportions and placement beside passenger door."
+    },
+    "end-led-mynavi": {
+      "url": "https://news.mynavi.jp/article/20180310-n700s/",
+      "author": "Mynavi News",
+      "licence": "all rights reserved; observation only",
+      "date": "2018-03-10",
+      "shows": "Photos 032 & 051: interior cabin end-door wide horizontal LED display (blue car box, green seat class, yellow-green train name, orange destination, blue-violet rule, scrolling orange stops)."
+    },
+    "cab-mynavi": {
+      "url": "https://news.mynavi.jp/article/20180310-n700s/",
+      "author": "Mynavi News",
+      "licence": "all rights reserved; observation only",
+      "date": "2018-03-10",
+      "shows": "Photos 014-016: N700S confirmation test train driving desk: left vertical gauges & digital ATC speed, central 16-car formation monitor, right angled monitors."
+    }
+  },
+  "fonts": {
+    "jp": ["BIZ UDPGothic", "bold"],
+    "jpr": ["BIZ UDPGothic", "regular"],
+    "en": ["Arial", "bold"],
+    "enr": ["Arial", "regular"],
+    "sym": ["Arial", "bold"],
+    "led": ["Consolas", "bold"]
+  },
+  "inks": {
+    "k": "off",
+    "W": "f4f7ff",
+    "Y": "e8c418",
+    "D": "121418",
+    "G": "38cc68",
+    "L": "a6e63a",
+    "O": "f28a24",
+    "R": "e02a2a",
+    "B": "2d6ce0",
+    "C": "42c4e8"
+  },
+  "notPhotographed": [
+    "Side LED showing Nozomi 11 for Hakata directly: layout taken from Nagoya 004/008/012 with train text updated to Nozomi 11 Hakata.",
+    "Non-reserved (自由席) side LED frame and Kodama side LED frame.",
+    "Production J-formation driving cab screens (MyNavi photos show the 9000-series confirmation test train).",
+    "Frame rotation order and exact dwell seconds (set to null).",
+    "English end display on this service.",
+    "Live ATC, speed, voltage and driving console pages. Cab monitors left dark."
+  ],
+  "screens": {
+    "sideDest": {
+      "nodes": [
+        "sign_dest_side_L",
+        "sign_dest_side_R",
+        "sign_dest_side_rear_L",
+        "sign_dest_side_rear_R"
+      ],
+      "material": "side_led",
+      "kind": "led",
+      "dots": [168, 48],
+      "dotPx": 8,
+      "margin": [0, 0],
+      "counted": "Estimated raster. Nagoya 008 lit field about 135 x 38 px, case 145 x 43 px. Cannot resolve individual diode count. Use 168 x 48 square dots and a separate bezel.",
+      "default": "nozomi-next",
+      "rotation": ["nozomi-jp", "nozomi-next", "nozomi-en"],
+      "frames": {
+        "nozomi-jp": {
+          "content": {
+            "type": "のぞみ",
+            "destination": "博多",
+            "seatClass": "指定席"
+          },
+          "seconds": null,
+          "source": ["side-nozomi-en", "side-hikari-jp", "timetable"],
+          "zones": [
+            {
+              "rect": [0, 0, 64, 48],
+              "color": "d4b214"
+            }
+          ],
+          "text": [
+            {
+              "s": "のぞみ",
+              "font": "jp",
+              "box": [4, 5, 56, 17],
+              "ink": "D"
+            },
+            {
+              "s": "11",
+              "font": "en",
+              "box": [18, 25, 28, 17],
+              "ink": "D"
+            },
+            {
+              "s": "博多",
+              "font": "jp",
+              "box": [82, 4, 68, 22],
+              "ink": "W"
+            },
+            {
+              "s": "指定席",
+              "font": "jp",
+              "box": [82, 30, 56, 14],
+              "ink": "G"
+            }
+          ],
+          "composed": "Photographed Nagoya layout, service and station substituted from timetable."
+        },
+        "nozomi-next": {
+          "content": {
+            "type": "のぞみ",
+            "destination": "博多",
+            "next": "品川"
+          },
+          "seconds": null,
+          "source": ["side-nozomi-en", "side-hikari-next", "timetable"],
+          "zones": [
+            {
+              "rect": [0, 0, 64, 48],
+              "color": "d4b214"
+            }
+          ],
+          "text": [
+            {
+              "s": "のぞみ",
+              "font": "jp",
+              "box": [4, 5, 56, 17],
+              "ink": "D"
+            },
+            {
+              "s": "11",
+              "font": "en",
+              "box": [18, 25, 28, 17],
+              "ink": "D"
+            },
+            {
+              "s": "博多",
+              "font": "jp",
+              "box": [82, 4, 68, 22],
+              "ink": "W"
+            },
+            {
+              "s": "次は 品川",
+              "font": "jp",
+              "box": [74, 30, 82, 14],
+              "ink": "L"
+            }
+          ],
+          "composed": "Photographed Nagoya layout, service and station substituted from timetable."
+        },
+        "nozomi-en": {
+          "content": {
+            "type": "のぞみ",
+            "typeEn": "NOZOMI",
+            "destination": "博多",
+            "destinationEn": "Hakata",
+            "seatClass": "Reserved"
+          },
+          "seconds": null,
+          "source": ["side-nozomi-en", "timetable"],
+          "zones": [
+            {
+              "rect": [0, 0, 64, 48],
+              "color": "d4b214"
+            }
+          ],
+          "text": [
+            {
+              "s": "NOZOMI",
+              "font": "en",
+              "box": [4, 6, 56, 15],
+              "ink": "D"
+            },
+            {
+              "s": "11",
+              "font": "en",
+              "box": [18, 25, 28, 17],
+              "ink": "D"
+            },
+            {
+              "s": "Hakata",
+              "font": "en",
+              "box": [76, 5, 82, 20],
+              "ink": "W"
+            },
+            {
+              "s": "Reserved",
+              "font": "enr",
+              "box": [80, 30, 68, 13],
+              "ink": "G"
+            }
+          ],
+          "composed": "Photographed Nagoya layout, service and station substituted from timetable."
+        }
+      }
+    },
+    "endLed1": {
+      "nodes": ["saloon_lcd_end_front", "saloon_lcd_end_rear"],
+      "material": "end_led",
+      "kind": "lcd",
+      "canvas": [1280, 200],
+      "default": "nozomi-stops",
+      "rotation": ["nozomi-stops"],
+      "frames": {
+        "nozomi-stops": {
+          "content": {
+            "type": "のぞみ",
+            "destination": "博多",
+            "next": "品川"
+          },
+          "seconds": null,
+          "source": ["end-led-mynavi", "timetable"],
+          "elements": [
+            {
+              "t": "rect",
+              "box": [0, 0, 1280, 200],
+              "color": "06080c"
+            },
+            {
+              "t": "round",
+              "box": [24, 14, 72, 66],
+              "radius": 8,
+              "color": "1c4db8"
+            },
+            {
+              "t": "text",
+              "s": "1",
+              "font": "jp",
+              "box": [44, 23, 32, 48],
+              "color": "f4f7ff"
+            },
+            {
+              "t": "text",
+              "s": "指定席",
+              "font": "jp",
+              "box": [156, 22, 140, 48],
+              "color": "38cc68"
+            },
+            {
+              "t": "text",
+              "s": "のぞみ 11号",
+              "font": "jp",
+              "box": [330, 18, 330, 54],
+              "color": "a6e63a"
+            },
+            {
+              "t": "text",
+              "s": "博多行",
+              "font": "jp",
+              "box": [696, 18, 220, 54],
+              "color": "f28a24"
+            },
+            {
+              "t": "rect",
+              "box": [20, 92, 1240, 6],
+              "color": "3858c8"
+            },
+            {
+              "t": "text",
+              "s": "停車駅：品川、新横浜、名古屋",
+              "font": "jp",
+              "box": [32, 111, 1216, 76],
+              "color": "f59828"
+            }
+          ],
+          "composed": "Mynavi 032 layout with service and first visible stops for 11A; scroll speed and cycle unknown."
+        }
+      },
+      "bind": {
+        "position": 1
+      }
+    },
+    "endLed2": {
+      "nodes": ["saloon_lcd_end_front", "saloon_lcd_end_rear"],
+      "material": "end_led_2",
+      "kind": "lcd",
+      "canvas": [1280, 200],
+      "default": "nozomi-stops",
+      "rotation": ["nozomi-stops"],
+      "frames": {
+        "nozomi-stops": {
+          "content": {
+            "type": "のぞみ",
+            "destination": "博多",
+            "next": "品川"
+          },
+          "seconds": null,
+          "source": ["end-led-mynavi", "timetable"],
+          "elements": [
+            {
+              "t": "rect",
+              "box": [0, 0, 1280, 200],
+              "color": "06080c"
+            },
+            {
+              "t": "round",
+              "box": [24, 14, 72, 66],
+              "radius": 8,
+              "color": "1c4db8"
+            },
+            {
+              "t": "text",
+              "s": "2",
+              "font": "jp",
+              "box": [44, 23, 32, 48],
+              "color": "f4f7ff"
+            },
+            {
+              "t": "text",
+              "s": "指定席",
+              "font": "jp",
+              "box": [156, 22, 140, 48],
+              "color": "38cc68"
+            },
+            {
+              "t": "text",
+              "s": "のぞみ 11号",
+              "font": "jp",
+              "box": [330, 18, 330, 54],
+              "color": "a6e63a"
+            },
+            {
+              "t": "text",
+              "s": "博多行",
+              "font": "jp",
+              "box": [696, 18, 220, 54],
+              "color": "f28a24"
+            },
+            {
+              "t": "rect",
+              "box": [20, 92, 1240, 6],
+              "color": "3858c8"
+            },
+            {
+              "t": "text",
+              "s": "停車駅：品川、新横浜、名古屋",
+              "font": "jp",
+              "box": [32, 111, 1216, 76],
+              "color": "f59828"
+            }
+          ],
+          "composed": "Mynavi 032 layout with service and first visible stops for 11A; scroll speed and cycle unknown."
+        }
+      },
+      "bind": {
+        "position": 2
+      }
+    },
+    "endLed3": {
+      "nodes": ["saloon_lcd_end_front", "saloon_lcd_end_rear"],
+      "material": "end_led_3",
+      "kind": "lcd",
+      "canvas": [1280, 200],
+      "default": "nozomi-stops",
+      "rotation": ["nozomi-stops"],
+      "frames": {
+        "nozomi-stops": {
+          "content": {
+            "type": "のぞみ",
+            "destination": "博多",
+            "next": "品川"
+          },
+          "seconds": null,
+          "source": ["end-led-mynavi", "timetable"],
+          "elements": [
+            {
+              "t": "rect",
+              "box": [0, 0, 1280, 200],
+              "color": "06080c"
+            },
+            {
+              "t": "round",
+              "box": [24, 14, 72, 66],
+              "radius": 8,
+              "color": "1c4db8"
+            },
+            {
+              "t": "text",
+              "s": "3",
+              "font": "jp",
+              "box": [44, 23, 32, 48],
+              "color": "f4f7ff"
+            },
+            {
+              "t": "text",
+              "s": "指定席",
+              "font": "jp",
+              "box": [156, 22, 140, 48],
+              "color": "38cc68"
+            },
+            {
+              "t": "text",
+              "s": "のぞみ 11号",
+              "font": "jp",
+              "box": [330, 18, 330, 54],
+              "color": "a6e63a"
+            },
+            {
+              "t": "text",
+              "s": "博多行",
+              "font": "jp",
+              "box": [696, 18, 220, 54],
+              "color": "f28a24"
+            },
+            {
+              "t": "rect",
+              "box": [20, 92, 1240, 6],
+              "color": "3858c8"
+            },
+            {
+              "t": "text",
+              "s": "停車駅：品川、新横浜、名古屋",
+              "font": "jp",
+              "box": [32, 111, 1216, 76],
+              "color": "f59828"
+            }
+          ],
+          "composed": "Mynavi 032 layout with service and first visible stops for 11A; scroll speed and cycle unknown."
+        }
+      },
+      "bind": {
+        "position": 3
+      }
+    },
+    "endLed4": {
+      "nodes": ["saloon_lcd_end_front", "saloon_lcd_end_rear"],
+      "material": "end_led_4",
+      "kind": "lcd",
+      "canvas": [1280, 200],
+      "default": "nozomi-stops",
+      "rotation": ["nozomi-stops"],
+      "frames": {
+        "nozomi-stops": {
+          "content": {
+            "type": "のぞみ",
+            "destination": "博多",
+            "next": "品川"
+          },
+          "seconds": null,
+          "source": ["end-led-mynavi", "timetable"],
+          "elements": [
+            {
+              "t": "rect",
+              "box": [0, 0, 1280, 200],
+              "color": "06080c"
+            },
+            {
+              "t": "round",
+              "box": [24, 14, 72, 66],
+              "radius": 8,
+              "color": "1c4db8"
+            },
+            {
+              "t": "text",
+              "s": "4",
+              "font": "jp",
+              "box": [44, 23, 32, 48],
+              "color": "f4f7ff"
+            },
+            {
+              "t": "text",
+              "s": "指定席",
+              "font": "jp",
+              "box": [156, 22, 140, 48],
+              "color": "38cc68"
+            },
+            {
+              "t": "text",
+              "s": "のぞみ 11号",
+              "font": "jp",
+              "box": [330, 18, 330, 54],
+              "color": "a6e63a"
+            },
+            {
+              "t": "text",
+              "s": "博多行",
+              "font": "jp",
+              "box": [696, 18, 220, 54],
+              "color": "f28a24"
+            },
+            {
+              "t": "rect",
+              "box": [20, 92, 1240, 6],
+              "color": "3858c8"
+            },
+            {
+              "t": "text",
+              "s": "停車駅：品川、新横浜、名古屋",
+              "font": "jp",
+              "box": [32, 111, 1216, 76],
+              "color": "f59828"
+            }
+          ],
+          "composed": "Mynavi 032 layout with service and first visible stops for 11A; scroll speed and cycle unknown."
+        }
+      },
+      "bind": {
+        "position": 4
+      }
+    },
+    "endLed5": {
+      "nodes": ["saloon_lcd_end_front", "saloon_lcd_end_rear"],
+      "material": "end_led_5",
+      "kind": "lcd",
+      "canvas": [1280, 200],
+      "default": "nozomi-stops",
+      "rotation": ["nozomi-stops"],
+      "frames": {
+        "nozomi-stops": {
+          "content": {
+            "type": "のぞみ",
+            "destination": "博多",
+            "next": "品川"
+          },
+          "seconds": null,
+          "source": ["end-led-mynavi", "timetable"],
+          "elements": [
+            {
+              "t": "rect",
+              "box": [0, 0, 1280, 200],
+              "color": "06080c"
+            },
+            {
+              "t": "round",
+              "box": [24, 14, 72, 66],
+              "radius": 8,
+              "color": "1c4db8"
+            },
+            {
+              "t": "text",
+              "s": "5",
+              "font": "jp",
+              "box": [44, 23, 32, 48],
+              "color": "f4f7ff"
+            },
+            {
+              "t": "text",
+              "s": "指定席",
+              "font": "jp",
+              "box": [156, 22, 140, 48],
+              "color": "38cc68"
+            },
+            {
+              "t": "text",
+              "s": "のぞみ 11号",
+              "font": "jp",
+              "box": [330, 18, 330, 54],
+              "color": "a6e63a"
+            },
+            {
+              "t": "text",
+              "s": "博多行",
+              "font": "jp",
+              "box": [696, 18, 220, 54],
+              "color": "f28a24"
+            },
+            {
+              "t": "rect",
+              "box": [20, 92, 1240, 6],
+              "color": "3858c8"
+            },
+            {
+              "t": "text",
+              "s": "停車駅：品川、新横浜、名古屋",
+              "font": "jp",
+              "box": [32, 111, 1216, 76],
+              "color": "f59828"
+            }
+          ],
+          "composed": "Mynavi 032 layout with service and first visible stops for 11A; scroll speed and cycle unknown."
+        }
+      },
+      "bind": {
+        "position": 5
+      }
+    },
+    "endLed6": {
+      "nodes": ["saloon_lcd_end_front", "saloon_lcd_end_rear"],
+      "material": "end_led_6",
+      "kind": "lcd",
+      "canvas": [1280, 200],
+      "default": "nozomi-stops",
+      "rotation": ["nozomi-stops"],
+      "frames": {
+        "nozomi-stops": {
+          "content": {
+            "type": "のぞみ",
+            "destination": "博多",
+            "next": "品川"
+          },
+          "seconds": null,
+          "source": ["end-led-mynavi", "timetable"],
+          "elements": [
+            {
+              "t": "rect",
+              "box": [0, 0, 1280, 200],
+              "color": "06080c"
+            },
+            {
+              "t": "round",
+              "box": [24, 14, 72, 66],
+              "radius": 8,
+              "color": "1c4db8"
+            },
+            {
+              "t": "text",
+              "s": "6",
+              "font": "jp",
+              "box": [44, 23, 32, 48],
+              "color": "f4f7ff"
+            },
+            {
+              "t": "text",
+              "s": "指定席",
+              "font": "jp",
+              "box": [156, 22, 140, 48],
+              "color": "38cc68"
+            },
+            {
+              "t": "text",
+              "s": "のぞみ 11号",
+              "font": "jp",
+              "box": [330, 18, 330, 54],
+              "color": "a6e63a"
+            },
+            {
+              "t": "text",
+              "s": "博多行",
+              "font": "jp",
+              "box": [696, 18, 220, 54],
+              "color": "f28a24"
+            },
+            {
+              "t": "rect",
+              "box": [20, 92, 1240, 6],
+              "color": "3858c8"
+            },
+            {
+              "t": "text",
+              "s": "停車駅：品川、新横浜、名古屋",
+              "font": "jp",
+              "box": [32, 111, 1216, 76],
+              "color": "f59828"
+            }
+          ],
+          "composed": "Mynavi 032 layout with service and first visible stops for 11A; scroll speed and cycle unknown."
+        }
+      },
+      "bind": {
+        "position": 6
+      }
+    },
+    "endLed7": {
+      "nodes": ["saloon_lcd_end_front", "saloon_lcd_end_rear"],
+      "material": "end_led_7",
+      "kind": "lcd",
+      "canvas": [1280, 200],
+      "default": "nozomi-stops",
+      "rotation": ["nozomi-stops"],
+      "frames": {
+        "nozomi-stops": {
+          "content": {
+            "type": "のぞみ",
+            "destination": "博多",
+            "next": "品川"
+          },
+          "seconds": null,
+          "source": ["end-led-mynavi", "timetable"],
+          "elements": [
+            {
+              "t": "rect",
+              "box": [0, 0, 1280, 200],
+              "color": "06080c"
+            },
+            {
+              "t": "round",
+              "box": [24, 14, 72, 66],
+              "radius": 8,
+              "color": "1c4db8"
+            },
+            {
+              "t": "text",
+              "s": "7",
+              "font": "jp",
+              "box": [44, 23, 32, 48],
+              "color": "f4f7ff"
+            },
+            {
+              "t": "text",
+              "s": "指定席",
+              "font": "jp",
+              "box": [156, 22, 140, 48],
+              "color": "38cc68"
+            },
+            {
+              "t": "text",
+              "s": "のぞみ 11号",
+              "font": "jp",
+              "box": [330, 18, 330, 54],
+              "color": "a6e63a"
+            },
+            {
+              "t": "text",
+              "s": "博多行",
+              "font": "jp",
+              "box": [696, 18, 220, 54],
+              "color": "f28a24"
+            },
+            {
+              "t": "rect",
+              "box": [20, 92, 1240, 6],
+              "color": "3858c8"
+            },
+            {
+              "t": "text",
+              "s": "停車駅：品川、新横浜、名古屋",
+              "font": "jp",
+              "box": [32, 111, 1216, 76],
+              "color": "f59828"
+            }
+          ],
+          "composed": "Mynavi 032 layout with service and first visible stops for 11A; scroll speed and cycle unknown."
+        }
+      },
+      "bind": {
+        "position": 7
+      }
+    },
+    "endLed8": {
+      "nodes": ["saloon_lcd_end_front", "saloon_lcd_end_rear"],
+      "material": "end_led_8",
+      "kind": "lcd",
+      "canvas": [1280, 200],
+      "default": "nozomi-stops",
+      "rotation": ["nozomi-stops"],
+      "frames": {
+        "nozomi-stops": {
+          "content": {
+            "type": "のぞみ",
+            "destination": "博多",
+            "next": "品川"
+          },
+          "seconds": null,
+          "source": ["end-led-mynavi", "timetable"],
+          "elements": [
+            {
+              "t": "rect",
+              "box": [0, 0, 1280, 200],
+              "color": "06080c"
+            },
+            {
+              "t": "round",
+              "box": [24, 14, 72, 66],
+              "radius": 8,
+              "color": "1c4db8"
+            },
+            {
+              "t": "text",
+              "s": "8",
+              "font": "jp",
+              "box": [44, 23, 32, 48],
+              "color": "f4f7ff"
+            },
+            {
+              "t": "text",
+              "s": "指定席",
+              "font": "jp",
+              "box": [156, 22, 140, 48],
+              "color": "38cc68"
+            },
+            {
+              "t": "text",
+              "s": "のぞみ 11号",
+              "font": "jp",
+              "box": [330, 18, 330, 54],
+              "color": "a6e63a"
+            },
+            {
+              "t": "text",
+              "s": "博多行",
+              "font": "jp",
+              "box": [696, 18, 220, 54],
+              "color": "f28a24"
+            },
+            {
+              "t": "rect",
+              "box": [20, 92, 1240, 6],
+              "color": "3858c8"
+            },
+            {
+              "t": "text",
+              "s": "停車駅：品川、新横浜、名古屋",
+              "font": "jp",
+              "box": [32, 111, 1216, 76],
+              "color": "f59828"
+            }
+          ],
+          "composed": "Mynavi 032 layout with service and first visible stops for 11A; scroll speed and cycle unknown."
+        }
+      },
+      "bind": {
+        "position": 8
+      }
+    },
+    "endLed9": {
+      "nodes": ["saloon_lcd_end_front", "saloon_lcd_end_rear"],
+      "material": "end_led_9",
+      "kind": "lcd",
+      "canvas": [1280, 200],
+      "default": "nozomi-stops",
+      "rotation": ["nozomi-stops"],
+      "frames": {
+        "nozomi-stops": {
+          "content": {
+            "type": "のぞみ",
+            "destination": "博多",
+            "next": "品川"
+          },
+          "seconds": null,
+          "source": ["end-led-mynavi", "timetable"],
+          "elements": [
+            {
+              "t": "rect",
+              "box": [0, 0, 1280, 200],
+              "color": "06080c"
+            },
+            {
+              "t": "round",
+              "box": [24, 14, 72, 66],
+              "radius": 8,
+              "color": "1c4db8"
+            },
+            {
+              "t": "text",
+              "s": "9",
+              "font": "jp",
+              "box": [44, 23, 32, 48],
+              "color": "f4f7ff"
+            },
+            {
+              "t": "text",
+              "s": "指定席",
+              "font": "jp",
+              "box": [156, 22, 140, 48],
+              "color": "38cc68"
+            },
+            {
+              "t": "text",
+              "s": "のぞみ 11号",
+              "font": "jp",
+              "box": [330, 18, 330, 54],
+              "color": "a6e63a"
+            },
+            {
+              "t": "text",
+              "s": "博多行",
+              "font": "jp",
+              "box": [696, 18, 220, 54],
+              "color": "f28a24"
+            },
+            {
+              "t": "rect",
+              "box": [20, 92, 1240, 6],
+              "color": "3858c8"
+            },
+            {
+              "t": "text",
+              "s": "停車駅：品川、新横浜、名古屋",
+              "font": "jp",
+              "box": [32, 111, 1216, 76],
+              "color": "f59828"
+            }
+          ],
+          "composed": "Mynavi 032 layout with service and first visible stops for 11A; scroll speed and cycle unknown."
+        }
+      },
+      "bind": {
+        "position": 9
+      }
+    },
+    "endLed10": {
+      "nodes": ["saloon_lcd_end_front", "saloon_lcd_end_rear"],
+      "material": "end_led_10",
+      "kind": "lcd",
+      "canvas": [1280, 200],
+      "default": "nozomi-stops",
+      "rotation": ["nozomi-stops"],
+      "frames": {
+        "nozomi-stops": {
+          "content": {
+            "type": "のぞみ",
+            "destination": "博多",
+            "next": "品川"
+          },
+          "seconds": null,
+          "source": ["end-led-mynavi", "timetable"],
+          "elements": [
+            {
+              "t": "rect",
+              "box": [0, 0, 1280, 200],
+              "color": "06080c"
+            },
+            {
+              "t": "round",
+              "box": [24, 14, 72, 66],
+              "radius": 8,
+              "color": "1c4db8"
+            },
+            {
+              "t": "text",
+              "s": "10",
+              "font": "jp",
+              "box": [34, 23, 51, 48],
+              "color": "f4f7ff"
+            },
+            {
+              "t": "text",
+              "s": "指定席",
+              "font": "jp",
+              "box": [156, 22, 140, 48],
+              "color": "38cc68"
+            },
+            {
+              "t": "text",
+              "s": "のぞみ 11号",
+              "font": "jp",
+              "box": [330, 18, 330, 54],
+              "color": "a6e63a"
+            },
+            {
+              "t": "text",
+              "s": "博多行",
+              "font": "jp",
+              "box": [696, 18, 220, 54],
+              "color": "f28a24"
+            },
+            {
+              "t": "rect",
+              "box": [20, 92, 1240, 6],
+              "color": "3858c8"
+            },
+            {
+              "t": "text",
+              "s": "停車駅：品川、新横浜、名古屋",
+              "font": "jp",
+              "box": [32, 111, 1216, 76],
+              "color": "f59828"
+            }
+          ],
+          "composed": "Mynavi 032 layout with service and first visible stops for 11A; scroll speed and cycle unknown."
+        }
+      },
+      "bind": {
+        "position": 10
+      }
+    },
+    "endLed11": {
+      "nodes": ["saloon_lcd_end_front", "saloon_lcd_end_rear"],
+      "material": "end_led_11",
+      "kind": "lcd",
+      "canvas": [1280, 200],
+      "default": "nozomi-stops",
+      "rotation": ["nozomi-stops"],
+      "frames": {
+        "nozomi-stops": {
+          "content": {
+            "type": "のぞみ",
+            "destination": "博多",
+            "next": "品川"
+          },
+          "seconds": null,
+          "source": ["end-led-mynavi", "timetable"],
+          "elements": [
+            {
+              "t": "rect",
+              "box": [0, 0, 1280, 200],
+              "color": "06080c"
+            },
+            {
+              "t": "round",
+              "box": [24, 14, 72, 66],
+              "radius": 8,
+              "color": "1c4db8"
+            },
+            {
+              "t": "text",
+              "s": "11",
+              "font": "jp",
+              "box": [34, 23, 51, 48],
+              "color": "f4f7ff"
+            },
+            {
+              "t": "text",
+              "s": "指定席",
+              "font": "jp",
+              "box": [156, 22, 140, 48],
+              "color": "38cc68"
+            },
+            {
+              "t": "text",
+              "s": "のぞみ 11号",
+              "font": "jp",
+              "box": [330, 18, 330, 54],
+              "color": "a6e63a"
+            },
+            {
+              "t": "text",
+              "s": "博多行",
+              "font": "jp",
+              "box": [696, 18, 220, 54],
+              "color": "f28a24"
+            },
+            {
+              "t": "rect",
+              "box": [20, 92, 1240, 6],
+              "color": "3858c8"
+            },
+            {
+              "t": "text",
+              "s": "停車駅：品川、新横浜、名古屋",
+              "font": "jp",
+              "box": [32, 111, 1216, 76],
+              "color": "f59828"
+            }
+          ],
+          "composed": "Mynavi 032 layout with service and first visible stops for 11A; scroll speed and cycle unknown."
+        }
+      },
+      "bind": {
+        "position": 11
+      }
+    },
+    "endLed12": {
+      "nodes": ["saloon_lcd_end_front", "saloon_lcd_end_rear"],
+      "material": "end_led_12",
+      "kind": "lcd",
+      "canvas": [1280, 200],
+      "default": "nozomi-stops",
+      "rotation": ["nozomi-stops"],
+      "frames": {
+        "nozomi-stops": {
+          "content": {
+            "type": "のぞみ",
+            "destination": "博多",
+            "next": "品川"
+          },
+          "seconds": null,
+          "source": ["end-led-mynavi", "timetable"],
+          "elements": [
+            {
+              "t": "rect",
+              "box": [0, 0, 1280, 200],
+              "color": "06080c"
+            },
+            {
+              "t": "round",
+              "box": [24, 14, 72, 66],
+              "radius": 8,
+              "color": "1c4db8"
+            },
+            {
+              "t": "text",
+              "s": "12",
+              "font": "jp",
+              "box": [34, 23, 51, 48],
+              "color": "f4f7ff"
+            },
+            {
+              "t": "text",
+              "s": "指定席",
+              "font": "jp",
+              "box": [156, 22, 140, 48],
+              "color": "38cc68"
+            },
+            {
+              "t": "text",
+              "s": "のぞみ 11号",
+              "font": "jp",
+              "box": [330, 18, 330, 54],
+              "color": "a6e63a"
+            },
+            {
+              "t": "text",
+              "s": "博多行",
+              "font": "jp",
+              "box": [696, 18, 220, 54],
+              "color": "f28a24"
+            },
+            {
+              "t": "rect",
+              "box": [20, 92, 1240, 6],
+              "color": "3858c8"
+            },
+            {
+              "t": "text",
+              "s": "停車駅：品川、新横浜、名古屋",
+              "font": "jp",
+              "box": [32, 111, 1216, 76],
+              "color": "f59828"
+            }
+          ],
+          "composed": "Mynavi 032 layout with service and first visible stops for 11A; scroll speed and cycle unknown."
+        }
+      },
+      "bind": {
+        "position": 12
+      }
+    },
+    "endLed13": {
+      "nodes": ["saloon_lcd_end_front", "saloon_lcd_end_rear"],
+      "material": "end_led_13",
+      "kind": "lcd",
+      "canvas": [1280, 200],
+      "default": "nozomi-stops",
+      "rotation": ["nozomi-stops"],
+      "frames": {
+        "nozomi-stops": {
+          "content": {
+            "type": "のぞみ",
+            "destination": "博多",
+            "next": "品川"
+          },
+          "seconds": null,
+          "source": ["end-led-mynavi", "timetable"],
+          "elements": [
+            {
+              "t": "rect",
+              "box": [0, 0, 1280, 200],
+              "color": "06080c"
+            },
+            {
+              "t": "round",
+              "box": [24, 14, 72, 66],
+              "radius": 8,
+              "color": "1c4db8"
+            },
+            {
+              "t": "text",
+              "s": "13",
+              "font": "jp",
+              "box": [34, 23, 51, 48],
+              "color": "f4f7ff"
+            },
+            {
+              "t": "text",
+              "s": "指定席",
+              "font": "jp",
+              "box": [156, 22, 140, 48],
+              "color": "38cc68"
+            },
+            {
+              "t": "text",
+              "s": "のぞみ 11号",
+              "font": "jp",
+              "box": [330, 18, 330, 54],
+              "color": "a6e63a"
+            },
+            {
+              "t": "text",
+              "s": "博多行",
+              "font": "jp",
+              "box": [696, 18, 220, 54],
+              "color": "f28a24"
+            },
+            {
+              "t": "rect",
+              "box": [20, 92, 1240, 6],
+              "color": "3858c8"
+            },
+            {
+              "t": "text",
+              "s": "停車駅：品川、新横浜、名古屋",
+              "font": "jp",
+              "box": [32, 111, 1216, 76],
+              "color": "f59828"
+            }
+          ],
+          "composed": "Mynavi 032 layout with service and first visible stops for 11A; scroll speed and cycle unknown."
+        }
+      },
+      "bind": {
+        "position": 13
+      }
+    },
+    "endLed14": {
+      "nodes": ["saloon_lcd_end_front", "saloon_lcd_end_rear"],
+      "material": "end_led_14",
+      "kind": "lcd",
+      "canvas": [1280, 200],
+      "default": "nozomi-stops",
+      "rotation": ["nozomi-stops"],
+      "frames": {
+        "nozomi-stops": {
+          "content": {
+            "type": "のぞみ",
+            "destination": "博多",
+            "next": "品川"
+          },
+          "seconds": null,
+          "source": ["end-led-mynavi", "timetable"],
+          "elements": [
+            {
+              "t": "rect",
+              "box": [0, 0, 1280, 200],
+              "color": "06080c"
+            },
+            {
+              "t": "round",
+              "box": [24, 14, 72, 66],
+              "radius": 8,
+              "color": "1c4db8"
+            },
+            {
+              "t": "text",
+              "s": "14",
+              "font": "jp",
+              "box": [34, 23, 51, 48],
+              "color": "f4f7ff"
+            },
+            {
+              "t": "text",
+              "s": "指定席",
+              "font": "jp",
+              "box": [156, 22, 140, 48],
+              "color": "38cc68"
+            },
+            {
+              "t": "text",
+              "s": "のぞみ 11号",
+              "font": "jp",
+              "box": [330, 18, 330, 54],
+              "color": "a6e63a"
+            },
+            {
+              "t": "text",
+              "s": "博多行",
+              "font": "jp",
+              "box": [696, 18, 220, 54],
+              "color": "f28a24"
+            },
+            {
+              "t": "rect",
+              "box": [20, 92, 1240, 6],
+              "color": "3858c8"
+            },
+            {
+              "t": "text",
+              "s": "停車駅：品川、新横浜、名古屋",
+              "font": "jp",
+              "box": [32, 111, 1216, 76],
+              "color": "f59828"
+            }
+          ],
+          "composed": "Mynavi 032 layout with service and first visible stops for 11A; scroll speed and cycle unknown."
+        }
+      },
+      "bind": {
+        "position": 14
+      }
+    },
+    "endLed15": {
+      "nodes": ["saloon_lcd_end_front", "saloon_lcd_end_rear"],
+      "material": "end_led_15",
+      "kind": "lcd",
+      "canvas": [1280, 200],
+      "default": "nozomi-stops",
+      "rotation": ["nozomi-stops"],
+      "frames": {
+        "nozomi-stops": {
+          "content": {
+            "type": "のぞみ",
+            "destination": "博多",
+            "next": "品川"
+          },
+          "seconds": null,
+          "source": ["end-led-mynavi", "timetable"],
+          "elements": [
+            {
+              "t": "rect",
+              "box": [0, 0, 1280, 200],
+              "color": "06080c"
+            },
+            {
+              "t": "round",
+              "box": [24, 14, 72, 66],
+              "radius": 8,
+              "color": "1c4db8"
+            },
+            {
+              "t": "text",
+              "s": "15",
+              "font": "jp",
+              "box": [34, 23, 51, 48],
+              "color": "f4f7ff"
+            },
+            {
+              "t": "text",
+              "s": "指定席",
+              "font": "jp",
+              "box": [156, 22, 140, 48],
+              "color": "38cc68"
+            },
+            {
+              "t": "text",
+              "s": "のぞみ 11号",
+              "font": "jp",
+              "box": [330, 18, 330, 54],
+              "color": "a6e63a"
+            },
+            {
+              "t": "text",
+              "s": "博多行",
+              "font": "jp",
+              "box": [696, 18, 220, 54],
+              "color": "f28a24"
+            },
+            {
+              "t": "rect",
+              "box": [20, 92, 1240, 6],
+              "color": "3858c8"
+            },
+            {
+              "t": "text",
+              "s": "停車駅：品川、新横浜、名古屋",
+              "font": "jp",
+              "box": [32, 111, 1216, 76],
+              "color": "f59828"
+            }
+          ],
+          "composed": "Mynavi 032 layout with service and first visible stops for 11A; scroll speed and cycle unknown."
+        }
+      },
+      "bind": {
+        "position": 15
+      }
+    },
+    "endLed16": {
+      "nodes": ["saloon_lcd_end_front", "saloon_lcd_end_rear"],
+      "material": "end_led_16",
+      "kind": "lcd",
+      "canvas": [1280, 200],
+      "default": "nozomi-stops",
+      "rotation": ["nozomi-stops"],
+      "frames": {
+        "nozomi-stops": {
+          "content": {
+            "type": "のぞみ",
+            "destination": "博多",
+            "next": "品川"
+          },
+          "seconds": null,
+          "source": ["end-led-mynavi", "timetable"],
+          "elements": [
+            {
+              "t": "rect",
+              "box": [0, 0, 1280, 200],
+              "color": "06080c"
+            },
+            {
+              "t": "round",
+              "box": [24, 14, 72, 66],
+              "radius": 8,
+              "color": "1c4db8"
+            },
+            {
+              "t": "text",
+              "s": "16",
+              "font": "jp",
+              "box": [34, 23, 51, 48],
+              "color": "f4f7ff"
+            },
+            {
+              "t": "text",
+              "s": "指定席",
+              "font": "jp",
+              "box": [156, 22, 140, 48],
+              "color": "38cc68"
+            },
+            {
+              "t": "text",
+              "s": "のぞみ 11号",
+              "font": "jp",
+              "box": [330, 18, 330, 54],
+              "color": "a6e63a"
+            },
+            {
+              "t": "text",
+              "s": "博多行",
+              "font": "jp",
+              "box": [696, 18, 220, 54],
+              "color": "f28a24"
+            },
+            {
+              "t": "rect",
+              "box": [20, 92, 1240, 6],
+              "color": "3858c8"
+            },
+            {
+              "t": "text",
+              "s": "停車駅：品川、新横浜、名古屋",
+              "font": "jp",
+              "box": [32, 111, 1216, 76],
+              "color": "f59828"
+            }
+          ],
+          "composed": "Mynavi 032 layout with service and first visible stops for 11A; scroll speed and cycle unknown."
+        }
+      },
+      "bind": {
+        "position": 16
+      }
+    }
+  }
+}

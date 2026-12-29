@@ -11,6 +11,7 @@ export type Rail3dFallbackKind =
   | 'webgl2_unavailable'
   | 'context_lost'
   | 'bad_tile'
+  | 'missing_pack'
   | 'runtime_error';
 
 export interface Rail3dHudMessages {
@@ -256,6 +257,7 @@ export const RAIL_3D_HUD_MESSAGES: Readonly<Record<Locale, Rail3dHudMessages>> =
         webgl2_unavailable: '浏览器未启用 WebGL2，已隔离降级',
         context_lost: 'WebGL 渲染上下文已中断',
         bad_tile: '走廊空间数据异常，已安全停止渲染',
+        missing_pack: '缺少这座城市的 3D 数据包',
         runtime_error: '3D 走廊渲染发生故障，已安全隔离',
       },
       descriptions: {
@@ -268,6 +270,8 @@ export const RAIL_3D_HUD_MESSAGES: Readonly<Record<Locale, Rail3dHudMessages>> =
         context_lost:
           '图形驱动或标签页切换导致 WebGL 上下文丢失。等待恢复或立即返回 2D Atlas 与站内平面图。',
         bad_tile: '检测到空间分块完整性异常，已中止 3D 场景渲染并保护业务状态。',
+        missing_pack:
+          '这条线路的街区、车站或列车模型没有安装在当前环境，因此不显示任何替代画面。可以换一座城市，或返回 2D 地图。',
         runtime_error: '3D 视口运行异常已被隔离，不影响 2D 线网地图与关西路由/运价功能。',
       },
       returnAtlas: '返回 2D Atlas',
@@ -453,6 +457,7 @@ export const RAIL_3D_HUD_MESSAGES: Readonly<Record<Locale, Rail3dHudMessages>> =
         webgl2_unavailable: 'WebGL2 を利用できないため縮退表示しました',
         context_lost: 'WebGL コンテキストが失われました',
         bad_tile: '空間タイル検証エラーのため描画を停止しました',
+        missing_pack: 'この都市の 3D データがありません',
         runtime_error: '3D ビューの障害を隔離しました',
       },
       descriptions: {
@@ -465,6 +470,8 @@ export const RAIL_3D_HUD_MESSAGES: Readonly<Record<Locale, Rail3dHudMessages>> =
         context_lost:
           'GPU コンテキストが中断されました。復帰を待つか 2D Atlas・駅構内図へ戻ってください。',
         bad_tile: '空間データの不整合を検出したため 3D 描画を安全に停止しました。',
+        missing_pack:
+          'この路線の街区、駅、車両のデータがこの環境に入っていないため、代わりの画面は表示しません。別の都市を選ぶか、2D 地図へ戻ってください。',
         runtime_error: '3D ビュー内の例外は隔離されており、2D 路線図と関西機能に影響しません。',
       },
       returnAtlas: '2D Atlas へ戻る',
@@ -651,6 +658,7 @@ export const RAIL_3D_HUD_MESSAGES: Readonly<Record<Locale, Rail3dHudMessages>> =
         webgl2_unavailable: 'WebGL2 unavailable — degraded safely',
         context_lost: 'WebGL context was lost',
         bad_tile: 'Corridor spatial tile check failed',
+        missing_pack: 'The 3D data of this city is not installed',
         runtime_error: '3D viewport fault isolated',
       },
       descriptions: {
@@ -664,6 +672,8 @@ export const RAIL_3D_HUD_MESSAGES: Readonly<Record<Locale, Rail3dHudMessages>> =
           'The GPU context was interrupted. Wait for recovery or return immediately to 2D Atlas / station floor plan.',
         bad_tile:
           'A corridor spatial chunk failed integrity verification; 3D rendering was stopped safely.',
+        missing_pack:
+          'The streets, stations or trains of this line are not installed here, and nothing is shown in their place. Choose another city or return to the 2D map.',
         runtime_error:
           'The 3D viewport encountered an error and has been isolated without affecting 2D Atlas or Kansai services.',
       },

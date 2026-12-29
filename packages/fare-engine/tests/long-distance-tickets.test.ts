@@ -126,6 +126,47 @@ describe('stopovers and validity: research §4', () => {
   });
 
   it.each([
+    ['Tokyo', legs(['east', 'T', '東京', '塩尻', 222.1], ['east', 'T', '塩尻', '松本', 13.3])],
+    ['Osaka', legs(['west', 'T', '大阪', '米原', 110.5], ['west', 'T', '米原', '長浜', 7.7])],
+    ['Osaka', legs(['west', 'S', '新大阪', '京都', 39], ['west', 'T', '京都', '近江塩津', 93.6])],
+    ['Fukuoka', legs(['kyushu', 'T', '門司港', '鳥栖', 106.8])],
+    ['Niigata', legs(['east', 'T', '直江津', '新潟', 136.3], ['east', 'T', '新潟', '村上', 59.6])],
+    ['Sendai', legs(['east', 'T', '福島', '新庄', 148.6])],
+  ])('判 (V−2): over 100 km inside the %s area are valid for one day', (_, route) => {
+    expect(stopover(route)).toMatchObject({
+      status: 'OK',
+      refusal: 'within_suburban_area',
+      validityDays: 1,
+    });
+  });
+
+  it.each([
+    ['Tokyo', legs(['east', 'T', '東京', '塩尻', 222.1], ['central', 'T', '塩尻', '洗馬', 4.2]), 3],
+    ['Osaka', legs(['west', 'S', '米原', '新神戸', 143.6]), 2],
+    ['Fukuoka', legs(['west', 'S', '小倉', '博多', 67.2], ['kyushu', 'T', '博多', '鳥栖', 35]), 2],
+    ['Niigata', legs(['east', 'S', '長岡', '新潟', 63.3], ['east', 'T', '新潟', '村上', 59.6]), 2],
+    ['Sendai', legs(['east', 'S', '福島', '仙台', 79], ['east', 'T', '仙台', '小牛田', 43.2]), 2],
+  ])(
+    '判 (V+1): leaving the %s area, by line or by Shinkansen, ends the one day',
+    (_, route, days) => {
+      expect(stopover(route)).toMatchObject({ status: 'OK', refusal: null, validityDays: days });
+    },
+  );
+
+  it('判 Article 156 (2) ホ: a limited express Fukushima–Shinjo leaves the Sendai area', () => {
+    const local = legs(['east', 'T', '福島', '山形', 87.1], ['east', 'T', '山形', '新庄', 61.5]);
+    const tsubasa = local.map((leg) => ({ ...leg, isLimitedExpress: true }));
+    expect(stopover(local).validityDays).toBe(1);
+    expect(stopover(tsubasa)).toMatchObject({ refusal: null, validityDays: 2 });
+    // The Hitachi between Iwanuma and Sendai is not excepted.
+    const hitachi = legs(
+      ['east', 'T', '小高', '岩沼', 63.2],
+      ['east', 'T', '岩沼', '一ノ関', 110.9],
+    ).map((leg) => ({ ...leg, isLimitedExpress: true }));
+    expect(stopover(hitachi).validityDays).toBe(1);
+  });
+
+  it.each([
     [200, 2],
     [200.1, 3],
     [400, 3],

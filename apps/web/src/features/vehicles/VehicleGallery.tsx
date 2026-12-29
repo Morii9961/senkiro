@@ -40,6 +40,8 @@ export interface VehicleGalleryProps {
   readonly stageComponent: VehicleStageComponent;
   readonly previewComponent?: VehiclePreviewComponent;
   readonly busy?: boolean;
+  /** Where the resource packs with the detailed cars are served. */
+  readonly packsUrl?: string | undefined;
   readonly initialSelectedSeriesId?: SkId<'vehicle'> | null;
   readonly selectedSeriesId?: SkId<'vehicle'> | null;
   readonly onSelectSeries?: (id: SkId<'vehicle'> | null) => void;
@@ -110,6 +112,7 @@ export function VehicleGallery({
   theme,
   lang,
   stageComponent,
+  packsUrl,
   previewComponent: PreviewOverride,
   busy = false,
   initialSelectedSeriesId = null,
@@ -381,6 +384,7 @@ export function VehicleGallery({
           theme={theme}
           lang={lang}
           stageComponent={stageComponent}
+          packsUrl={packsUrl}
           busy={busy}
           prevSeriesName={prevSeries ? resolveLocalizedName(prevSeries.names, lang).text : null}
           nextSeriesName={nextSeries ? resolveLocalizedName(nextSeries.names, lang).text : null}

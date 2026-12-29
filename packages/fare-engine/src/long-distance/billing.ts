@@ -12,6 +12,7 @@ import {
   cutAtLoopsAndTurnbacks,
   findRouteIssue,
   indexOnRoute,
+  isClosedLoop,
   type LongDistanceLeg,
   type OperatingKmSource,
   operatingKmOf,
@@ -38,6 +39,8 @@ export interface LongDistanceFareInput {
   /** Every leg in travel order from the requested origin to the requested destination. */
   route: readonly LongDistanceLeg[];
   distances?: OperatingKmSource | undefined;
+  /** 学割: the traveller hands in a student discount certificate (Articles 28 and 92). */
+  discount?: 'student' | undefined;
 }
 
 export type Billing =
@@ -219,6 +222,13 @@ function fromOsaka(route: readonly BillingLeg[], source?: OperatingKmSource): St
         : null;
   if (rule === null || destination === undefined) {
     return { route: [...route], steps: [] };
+  }
+  if (isClosedLoop(route)) {
+    return {
+      status: 'UNSUPPORTED',
+      reason: 'A loop from and to this station would be counted from Osaka at both ends.',
+      steps: [cite(rule, 'WARNING')],
+    };
   }
   const osaka = RULE_STATIONS.大阪;
   const index = indexOnRoute(route, osaka);

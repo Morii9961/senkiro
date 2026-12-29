@@ -1,41 +1,41 @@
 # Phase 4 · 三主控并行规则
 
-2026-12-26 起，Claude、Gemini、Codex 三个主控同时推进 Phase 4。本文定分工、写区、分支与汇合办法；[Phase 4 README](../README.md) §3、§4、§7 的共同规则照旧有效，与本文冲突时以本文为准。
+2026-12-28 起，**总控由 Codex 担任**，Claude 与 Gemini 按派单施工（Morii）。本文定分工、写区、分支与汇合办法；[Phase 4 README](../README.md) §3、§4、§7 的共同规则照旧有效，与本文冲突时以本文为准。下文写「Claude 主控」「总汇合」的地方，自交接起都指 Codex 总控；交接的分界点见[交接说明](../COORD-HANDOFF-CODEX.md) §1。
 
 ## 1. 分工
 
 | 主控 | 负责 | 单号 | 集成分支与工作树 |
 |---|---|---|---|
-| **Claude**（P4-Coord，总汇合） | 六城实景接线、225 系与 E259、E233-3000、全景车头、E5/H5、站内寻路、神户与函馆、网页端（含车型图鉴）、修补、总集成线、看板与指令盘、Phase 4 收官 | `P4-FIX1`、`P4-S6-B`、`P4-S5-C3`、`P4-S5-F`、`P4-S5-H`、`P4-S8`、`P4-S5-E1`、`P4-S5-E2`、`P4-S11`、`P4-S6-H`、`P4-EXIT` | `integration/phase-4`<br>`E:\SENKIRO\worktrees\integration-phase-4` |
-| **Gemini**（P4-GM-Coord） | 16 款车批产，其余 21 款席位图 | `P4-S5-D1`、`P4-S5-D2`、`P4-S5-D3`、`P4-S5-G` | `integration/phase-4-gemini`<br>`E:\SENKIRO\worktrees\integration-phase-4-gemini` |
-| **Codex**（P4-CX-Coord，GPT-6.3 Astra）<br>**做完这四单就收线，不再派新单**（Morii，2026-12-27） | N700S 车头、走行装置；全环城市编译、时刻表 | 车模 `P4-S5-C2`、`P4-S5-E3`；计算 `P4-S6-I`、`P4-S9` | `integration/phase-4-codex`<br>`E:\SENKIRO\worktrees\integration-phase-4-codex` |
+| **Codex**（P4-Coord，全权总控）<br>**通常一次一单。12 月 29 日本轮仅大阪站误判与 N700S 返修两单并行，均用 6.3 Astra 高档** | 规划、派单、复核、合并、登记、推送；N700S、大阪与山手线全环、横滨水面、实景接车、E5/H5、神户与函馆 | `P4-S5-C2`、`P4-S6-I`、`P4-S14`、`P4-S15`、`P4-S5-E1`、`P4-S6-H`、`P4-EXIT` | `integration/phase-4`<br>`E:\SENKIRO\worktrees\integration-phase-4` |
+| **Claude**（施工） | 车型图鉴、近铁 80000 与小田急 70000、车票规则、九张样票、实票资料、时刻表网页 | `P4-S8`、`P4-S5-E2`、`P4-S12-A/B/C`、`P4-S13` | `claude/p4-<短名>`，只在本机提交，交总控复核合并 |
+| **Gemini**（P4-GM-Coord） | 16 款车批产；先返修 E353、Y500、阪神 1000 | `P4-S5-D1`、`P4-S5-D2`、`P4-S5-D3`、`P4-S5-G` | `integration/phase-4-gemini`<br>`E:\SENKIRO\worktrees\integration-phase-4-gemini` |
 
 车系归属，一款车只属于一条线：
 
 | 线 | 车系 |
 |---|---|
-| Claude | 225 系 100 番台、E259；近铁 80000、小田急 70000、E5/H5（2026-12-27 从 Codex 转来） |
+| Claude | 225 系 100 番台、E259、E233-0 与 E233-3000（已收工）；近铁 80000、小田急 70000 |
 | Gemini D1 | 323、Y500、315、东京地铁 17000、18000、东急 2020 |
 | Claude S5-H | E233-3000（2026-12-26 18:25 从 D1 转来） |
 | Gemini D2 | 阪急 2300（含 9300 的 PRiVACE 车 2359）、京阪 8000、阪神 1000、281、名铁 2000 |
 | Gemini D3 | E353、大阪地铁 400、丸之内 2000、733-3000、函馆 9600 |
-| Codex | N700S；另做 E235-1000 的转向架与车底设备 |
+| Codex | N700S（2026-12-28 转回）、E5/H5；E235-1000 的转向架与车底设备已收工 |
 
-## 2. 每个主控都全权自托管
+## 2. 施工与复核
 
 1. 自己写或补派单书，自己开施工会话，每单一个独立会话和一棵独立工作树。
 2. 施工会话完工后，由它主动向**自己的**主控汇报，不等人来问，也不经 Morii 转贴。
-3. 主控收到汇报就复核；合格即 `--no-ff` 合入**自己的**集成分支并推送，不合格发回原会话。
+3. 总控收到汇报后复核。合格用 `--no-ff` 合入，不合格发回原会话。
 4. 前置、额度和内存都满足时，立刻放行下一单，不逐单请示。
 5. 主控不写业务代码，只写文档、处理机械冲突、管理工作树、跑验证。
 6. 只有四类事请示 Morii：外观终审、重大契约决定、要花钱或要账号的事、额度将尽。
 
 ## 3. 分支与汇合
 
-- 三条集成分支从 `integration/phase-4` 的同一提交切出。Gemini 与 Codex **不合入、不推送** `integration/phase-4`，任何人不碰 `main` 和 `integration/phase-3.5*`。
+- 只有 Codex 总控能合入和推送 `integration/phase-4`。施工分支只在本机提交。任何人不碰 `main` 和 `integration/phase-3.5*`。
 - 施工分支从本线的集成分支切出：Gemini 用 `gm/p4-<短名>`，Codex 用 `cx/p4-<短名>`；工作树一律建在 `E:\Workteree\SENKIRO\`，建好就 `git worktree lock`。**不要**让应用把工作树自动建到 C 盘，C 盘空间不够。
 - 开新单前，先把 `origin/integration/phase-4` 用 `--no-ff` 合进本线，拿到别人已汇合的成果。
-- 一批做完，主控在本线的 `STATUS.md` 写「待汇合」并推送。Claude 主控复核后合进 `integration/phase-4`，再在同一文件对应的 `INBOX.md` 回话。
+- Claude 的图鉴页交付记录在本机分支的 `lanes/claude/STATUS.md`。实票资料直接交文件，其余各交分支内的报告。总控复核后统一合入、登记和推送。
 - 纯合并提交不带署名。每笔实做提交只带一行实际执行者的署名，见[交接总规程](../../HANDOFF_PROTOCOL.md) §2 第 5 条。
 
 ## 4. 写区
@@ -52,7 +52,7 @@
 | `apps/web/src/assets/fonts/**` | Claude。别的线缺字写进 `STATUS.md`，汇合时统一生成 |
 | `packages/rail-3d-assets/tools/fleet-lod/**`、`src/manifests/p4-fleet-lod.ts` | Claude 的 `P4-S5-F` |
 | `docs/dispatch/phase-4/lanes/<本线>/STATUS.md`、本线各单的报告与派单书 | 本线主控与施工会话 |
-| Phase 4 的 `README.md`、`board.json`、`BOARD.md`、`lanes/README.md`、`lanes/*/INBOX.md`、指令盘 | 只有 Claude |
+| Phase 4 的 `README.md`、`board.json`、`BOARD.md`、`ROADMAP.md`、`lanes/README.md`、`lanes/*/INBOX.md`、指令盘 | 只有总控 |
 | `pnpm-lock.yaml`、根目录配置、`v3-*`、`docs/dispatch/phase-3.5/**` | 谁都不改；确有需要写进 `STATUS.md` 的「请求」。`P4-S5-F` 获准加派单书列出的三个依赖并更新锁文件 |
 
 `p4-fleet/` 下的每个车系目录，提交时必须带完整的 `spec.json`，否则遍历目录的测试会失败。
@@ -80,11 +80,12 @@
 - 设好 `SENKIRO_PACKS_DIR=E:\Workteree\SENKIRO-packs`，在 `packages/rail-3d-assets` 里直接跑 `npx vitest run`。经 `turbo` 或根目录 `pnpm test` 跑时读不到这个变量，GLB 用例会全部**跳过**，不能算通过。
 - 改到 `apps/web`、`station-3d` 或 `world-3d-*` 的，跑 Chromium **全部** e2e，不能只跑相关的几条。
 - 车模：`audit.py`、`gltf-validator` 0 错 0 警；四角度审片图对照实拍逐条写「实拍 / 模型 / 结论」。
+- 车模汇合前必须交一张**实车与模型并排的拼图**：正面、四分之三、侧面、灯组、客室各一对，左实车、右模型，机位尽量一致。轮廓、面罩形状、下裙、灯组、车窗形状有一眼能看出的差别就不算完成。只有模型图的不验收。
 - 没跑的写「未运行」，看不出来的写「未核实」，不写「全绿」。
 
 ## 7. 汇报格式
 
-每条线只维护一份 `lanes/<本线>/STATUS.md`，每次合入、受阻或额度将尽时更新并推送：
+每条线只维护一份 `lanes/<本线>/STATUS.md`，每次合入、受阻或额度将尽时更新。施工分支不推送：
 
 ```md
 # <线名> 状态 · <YYYY-MM-DD HH:mm>
@@ -103,9 +104,9 @@
 
    | 主控 | 用 Blender | 不用 Blender |
    |---|---|---|
-   | Claude | S5-H、E2 → E1 | S6-B、S8、S11 → S6-H → EXIT |
+   | Claude | E2 | S8、S12-A/B/C、S13 |
    | Gemini | D1、D2、D3 | S5-G |
-   | Codex（做完收线） | C2、E3 | S6-I、S9 |
+   | Codex（单线程，两边轮着来） | C2、E1 | S6-I、S14 |
 
 2. **额度窗口用尽不等于收工**。5 小时窗口用到约 90% 时，让各会话提交并写好 `STATUS.md`；窗口一重置就在原会话续工，不等第二天。应用有定时或自动化工具的，给自己排一次续工；没有的，在 `STATUS.md` 第一行写明几点重置，由 Morii 叫一声。
 3. **省额度**：主控用中档推理，施工会话只在自由曲面和难算法上用最高档。同时开的会话数按剩余额度定。

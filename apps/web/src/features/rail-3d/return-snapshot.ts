@@ -3,8 +3,14 @@ import { applySearchPatch, type SearchPatch, type WebSearchParams } from '../../
 import { presetCenter, REGION_PRESETS } from '../../data/regions.ts';
 import { useShellUi } from '../../state/ui-store.ts';
 import { normalizeAtlasSelection, useAtlasUi } from '../atlas/atlas-store.ts';
-import { SHIN_OKUBO_STATION_ID } from './coverage.ts';
+import {
+  buildHubWorldSearchPatch,
+  type HubWorldBridgeTarget,
+  isTokyoSandboxCorridor,
+  SHIN_OKUBO_STATION_ID,
+} from './coverage.ts';
 import { type StoredAtlasSnapshot, useRail3dStore } from './rail-3d-store.ts';
+import { getWorldCorridor } from './world-corridors.ts';
 
 const ATLAS_MAP_GLOBAL = '__SENKIRO_ATLAS_MAP__';
 
@@ -80,14 +86,35 @@ export function captureAtlasReturnSnapshot(
   return snapshot;
 }
 
+/** Leaves a station view for the same platform, or the street at an exit, in the 3D world. */
+export function enterWorldFromHub(
+  target: HubWorldBridgeTarget,
+  search: WebSearchParams,
+  update: (patch: SearchPatch) => void,
+): void {
+  const store = useRail3dStore.getState();
+  // Opened from a link, there is no map to go back to yet: leaving 3D should end at this one.
+  if (store.returnSnapshot === null) {
+    captureAtlasReturnSnapshot(search);
+  }
+  store.setStationFullscreenActive(false);
+  store.setStartAnchorId(target.kind === 'platform' ? target.place.anchorId : null);
+  update(buildHubWorldSearchPatch(target));
+}
+
 /**
  * Unified restoration channel for Esc, Close, Back, HubPanel exit, and Degradation fallback.
  * Restores stored Atlas camera, operator filter, parent complex, URL search state, and focus.
- * When opened from a direct deep link with no snapshot, returns safely to Shin-Okubo station.
+ * When opened from a direct deep link with no snapshot, returns safely to Shin-Okubo station, or
+ * to the map of the region that the linked `corridor` is in.
  */
 export function restoreAtlasSnapshot(
   update: (patch: SearchPatch, options?: { replace?: boolean }) => void,
-  options: { readonly bumpMapRemount?: boolean; readonly replace?: boolean } = {},
+  options: {
+    readonly bumpMapRemount?: boolean;
+    readonly replace?: boolean;
+    readonly corridor?: string | undefined;
+  } = {},
 ): void {
   const railStore = useRail3dStore.getState();
   const snapshot = railStore.returnSnapshot;
@@ -98,11 +125,15 @@ export function restoreAtlasSnapshot(
     // Deep link with no in-memory snapshot: fall back cleanly to the legal departure station.
     railStore.setSavedPlayback(null);
     shellUi.setPanelOpen(true);
+    const linked = isTokyoSandboxCorridor(options.corridor)
+      ? null
+      : getWorldCorridor(options.corridor);
     update(
       {
-        region: 'kanto',
+        ...(linked === null
+          ? { region: 'kanto' as const, station: SHIN_OKUBO_STATION_ID }
+          : { ...(linked.region === null ? {} : { region: linked.region }), station: undefined }),
         module: 'atlas',
-        station: SHIN_OKUBO_STATION_ID,
         complex: undefined,
         line: undefined,
         corridor: undefined,

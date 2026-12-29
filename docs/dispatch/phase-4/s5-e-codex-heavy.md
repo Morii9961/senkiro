@@ -9,10 +9,10 @@
 |---|---|---|---|---|
 | **P4-S5-C2** | N700S（16 辆），接手 `974c6d3` | `n700s/` | `cx/p4-n700s` | `docs/dispatch/reports/p4-fleet-n700s.md` |
 | **P4-S5-E3** | E235-1000 的转向架与车底设备，做成可复用部件 | `common/` 新文件、`underframe.py`、`e235-1000/` | `cx/p4-running-gear` | `docs/dispatch/reports/p4-running-gear.md` |
-| **P4-S5-E1**（转 Claude） | E5 与 H5（10 辆） | `e5-h5/` | `claude/p4-e5-h5-*` | `docs/dispatch/reports/p4-fleet-e5-h5.md` |
+| **P4-S5-E1**（单线程） | E5 与 H5（各 10 辆） | `e5-h5/` | `cx/p4-e5-h5` | `docs/dispatch/reports/p4-fleet-e5-h5.md` |
 | **P4-S5-E2**（转 Claude） | 近铁 80000「ひのとり」、小田急 70000 GSE | `kintetsu-80000/`、`odakyu-70000/` | `claude/p4-panorama-*` | `docs/dispatch/reports/p4-fleet-panorama.md` |
 
-**2026-12-27 起 E1、E2 归 Claude 线**：模型 Opus 5.6 · XHigh，署名行 `Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>`；自己检查后 `--no-ff` 合入 `integration/phase-4`，不推送，用 `SendMessage` 向 Claude 主控汇报。上面的模型、署名、节奏只对 C2、E3 有效。
+**2026-12-27 21:20 起**：E1 由 Codex 的 Astra 单线程做，以[新派单书](astra-e5-h5.md)为准；C2 与 E2 归 Claude 线，模型 Opus 5.6 · XHigh，署名行 `Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>`，自己检查后 `--no-ff` 合入 `integration/phase-4`，不推送，用 `SendMessage` 向 Claude 主控汇报。E3 已收工。上面的模型、署名、节奏只说明旧提交的来历。
 
 **顺序**：先开 C2 与 E3，两单互不相干。C2 的车头曲面工具定型后开 E1、E2。C2 的车头是第一优先。这四单轮不到显卡或内存时，做[计算与数据六单](codex-compute.md)。
 
@@ -32,7 +32,22 @@
 
 ## 2. P4-S5-C2 · N700S
 
-`974c6d3` 是 Gemini 写的首个里程碑，资产用例全过，但没有出包，也没有写清单。用 `git worktree add -b cx/p4-n700s <路径> 974c6d3` 接着做，再合进本线最新提交。原工作树 `p4-fleet-n700s-48fa45` 不要改。
+**12 月 29 日返修开工。** 本次用 6.3 Astra 高档。从本机 `c6bde956` 干净树同步总控派单提交。按下方返修清单改原车，取代旧单仅写分级的限制。写区为 `packages/rail-3d-assets` 下的 `blender-src/p4-fleet/n700s/`、`src/manifests/p4-fleet-cx.ts` 和 `src/manifests/p4-fleet-lod.ts` 的本车段，以及本单报告。共用件和其他车不动。
+
+先用 40 样本交量产车同角度车头对照图和差异判断。明显偏差仍在就继续修，不先全列出包。核查端门、裙板及客室。通过自查后才在仓外新版本重出 16 辆、审计、校验并重建 32 件分级。不能核实的细节列明，外观留待终审。证据只增不改。
+
+**12 月 28 日复核退回。** 本机 `cx/p4-n700s` 的 `c6bde956` 只保留作对照。报告 §14 和并排图目录 `E:\Workteree\SENKIRO-evidence\2026-12-28\P4-S5-C2` 均在本机。以下是返修要求，等单独派工再动原车。
+
+- 先按 25、26 的目标编组对齐视点。恢复前窗上方白边、驾驶室两侧内收和灯座上方的肩棱。24 是试验车正面，只辅助判断灰裙上缘走势。27 对照灯罩内端、反光杯深度，28 同曝光核对尾灯。
+- 11 排查单车与连挂状态下端门透出背景的原因。16 的裙板开口和 30 的驾驶台须先找量产车依据。29 的头枕套与行李架要与实拍复看。不得照抄试验车细节。
+- 先交同角度车头并排图。原车换版后重新生成整列分级，用新目录保留两版证据。旧分级清单不得单独合入。
+
+**2026-12-28 续单。** 原始十六辆已合入。只用已锁定的 `E:\Workteree\SENKIRO\cx-n700s`（`cx/p4-n700s`）。先看[报告 §13](../reports/p4-fleet-n700s.md)，确认工作树干净，用 `git merge --no-ff integration/phase-4` 同步。只在本机提交，不推送、不自行合入集成分支。以下历史意见用于复查。
+
+1. 单独读全量测试锁。计时段不启动重任务。按[共用规则 §5](lanes/README.md)检查内存、轮用渲染锁，每批不超过 15 分钟。证据另建新目录，不改旧证据。
+2. 按 40 样本审片，至少交 12 组左实车、右模型的同机位对照。覆盖正前、斜前、侧面、灯组、客室、驾驶室与车顶过渡。逐组写明实拍来源、差异与结论，无法核对处写「未核实」。外观有明显差异先回报。
+3. 旧隔离副本的 `lod.log` 在读取 Git 提交号时失败。仓外 `2026.12.27-1` 目录有 32 个分级文件，缺索引。保留旧目录。在同步后的 `packages/rail-3d-assets` 下设置 `SENKIRO_PACKS_DIR=E:\Workteree\SENKIRO-packs`，运行 `node tools/fleet-lod/build.ts --series jr-central-n700s --version <未占用的新版本> --jobs 2`。再加 `--check` 复核。确认 16 辆各有中、远两级，索引、清单与原车源版本匹配。
+4. 本次写区仅为 `src/manifests/p4-fleet-lod.ts` 的 N700S 段和本单报告。分级工具已交付，允许登记这一段。其他车、共用件、网页与线路配置不动。按共用规则做带包测试、检查和构建，附退出码、并排图路径和终审图。完成后回报总控，等待复核。
 
 **Claude 主控看图后认定要重做的**（图在 `E:\Workteree\SENKIRO-evidence\2026-12-26\p4-fleet-n700s\`）：
 
@@ -67,7 +82,7 @@ E235-1000 外观清点剩下的两项（对照表 `E:\Workteree\SENKIRO-evidence
 
 ## 4. P4-S5-E1 · E5 与 H5
 
-> 归 Claude 线。等 C2 的车头曲面工具合入总线后开工。清单写进新文件 `packages/rail-3d-assets/src/manifests/p4-fleet-e5-h5.ts`。
+> 本节由[新派单书](astra-e5-h5.md)取代。
 
 - 一套车体与车头，E5 和 H5 用配色与内装参数区分，差别见补充资料 §7.1。侧面的列车图案属于标识，不画。
 - 转向架复用 C2 的高速台车参数，尺寸按 E5 的来源。
