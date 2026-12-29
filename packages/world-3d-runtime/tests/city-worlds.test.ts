@@ -27,9 +27,19 @@ const corridors = readdirSync(new URL('../rail-alignments/', import.meta.url))
   .map((id) => [id, rawAlignment(id) as RailAlignment] as const);
 
 describe('corridors outside Tokyo', () => {
-  it('are seven, in six cities', () => {
-    expect(corridors).toHaveLength(7);
-    expect(new Set(corridors.map(([, a]) => a.cityId)).size).toBe(6);
+  it('cover eight corridors in seven city packs', () => {
+    expect(corridors).toHaveLength(8);
+    expect(corridors.map(([id]) => id).sort()).toEqual([
+      'kyoto-hankyu-karasuma',
+      'kyoto-station-shijo',
+      'nagoya-meieki-sakae',
+      'osaka-loop-line',
+      'osaka-namba',
+      'osaka-umeda-loop',
+      'sapporo-chuo',
+      'yokohama-minatomirai',
+    ]);
+    expect(new Set(corridors.map(([, a]) => a.cityId)).size).toBe(7);
   });
 
   // Needs no packs. With another version the train still runs, but only with its originals.
