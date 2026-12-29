@@ -5,7 +5,7 @@
   "integration_branch": "integration/phase-4",
   "integration_worktree": "E:/SENKIRO/worktrees/integration-phase-4",
   "fork": "38ba910",
-  "updated_at": "2026-12-28T21:58:00+08:00",
+  "updated_at": "2026-12-29T09:42:00+08:00",
   "units": [
     {
       "id": "P4-W0-S1",
@@ -685,8 +685,8 @@
       "id": "P4-S5-C2",
       "wave": "P4-W3",
       "title": "N700S",
-      "executor": "Gemini 4 Neon + Codex GPT-6.3 Astra",
-      "effort": "xhigh",
+      "executor": "Codex GPT-6.3 Astra",
+      "effort": "high",
       "trailer": "Co-authored-by: Codex <267193182+codex@users.noreply.github.com>",
       "branch": "cx/p4-n700s",
       "worktree": "E:/Workteree/SENKIRO/cx-n700s",
@@ -699,10 +699,11 @@
       ],
       "owned_paths": [
         "packages/rail-3d-assets/blender-src/p4-fleet/n700s/**",
-        "packages/rail-3d-assets/src/manifests/p4-fleet-cx.ts"
+        "packages/rail-3d-assets/src/manifests/p4-fleet-cx.ts",
+        "packages/rail-3d-assets/src/manifests/p4-fleet-lod.ts（仅 N700S）"
       ],
-      "status": "returned",
-      "note": "原车已在集成分支。车肩、前窗、灯罩和端门退回返修。16 辆分级仅在本机，换车后重做。",
+      "status": "in_progress",
+      "note": "原车返修。先比对量产车前窗、车肩、灰裙和灯组，再查端门及客室。换版后重建整列分级。",
       "launch": "974c6d3",
       "lane": "codex",
       "head": "c6bde95"
@@ -1155,11 +1156,14 @@
       "owned_paths": [
         "packages/city-3d-compiler/**",
         "packages/city-3d-core/src/**",
-        "packages/world-3d-motion/**"
+        "packages/world-3d-motion/**",
+        "packages/city-3d-core/tests/**",
+        "packages/world-3d-runtime/{src,tests}/**（仅站点判定与全环回归）",
+        "packages/world-3d-runtime/{rail-alignments,scripts/jobs}/osaka-loop-line.json"
       ],
       "status": "in_progress",
       "lane": "codex",
-      "note": "先查大阪站误判为天王寺，再处理登记数量。横滨水面待验，山手线未编。",
+      "note": "复现大阪站误判为天王寺，查明首处偏差后最小修复，补全环和邻线回归。横滨、东京不在本次范围。",
       "launch": "8b2f3a6"
     },
     {
