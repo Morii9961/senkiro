@@ -73,10 +73,6 @@
       }
     }
   ],
-  "attributionIds": [
-    "osm-odbl",
-    "gsi-dem5a",
-    "gsi-dem10b"
-  ],
+  "attributionIds": ["osm-odbl", "gsi-dem5a", "gsi-dem10b"],
   "notes": "Horizontal alignment, stops, mapped bridges and platform outlines from the cited OpenStreetMap snapshot. Rail heights use the compiler terrain profile and grade envelope, not surveyed rail elevations. No line-wide viaduct offset or station-specific sign text."
 }
