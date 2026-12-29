@@ -167,9 +167,10 @@ def sides(m, car, s, side):
             opts = {k: v for k, v in f.items() if k not in ("type", "x", "sides")}
             for x in f["x"]:
                 FITTINGS[f["type"]](m, x, s, **opts)
+    from doors import door_at
     frame = car["doors"].get("frame", "posts")
-    for x in car["doors"]["x"]:
-        {"posts": frame_posts, "rounded": frame_rounded, "painted": frame_painted}[frame](m, car["doors"], x, s)
+    for i, x in enumerate(car["doors"]["x"]):
+        {"posts": frame_posts, "rounded": frame_rounded, "painted": frame_painted}[frame](m, door_at(car["doors"], i), x, s)
 
 
 def frame_posts(m, spec, x, s):

@@ -35,6 +35,8 @@ export interface SeatLayoutMessages {
   /** `{carNo}` */
   planLabel: string;
   keyboardHint: string;
+  /** Shown while part of the plan is out of sight. */
+  scrollHint: string;
   metres: string;
   decks: Record<DeckId, string>;
   forms: Record<SeatForm, string>;
@@ -109,6 +111,7 @@ const zh: SeatLayoutMessages = {
   unknown: '未详',
   planLabel: '{carNo} 号车座席图',
   keyboardHint: '点选座席查看说明。键盘用方向键移动，回车选择。',
+  scrollHint: '这节车没有显示完，左右滑动或拖动图下的滚动条看其余部分。',
   metres: 'm',
   decks: { main: '平层', upper: '上层', lower: '下层' },
   forms: {
@@ -217,6 +220,7 @@ const ja: SeatLayoutMessages = {
   unknown: '未詳',
   planLabel: '{carNo}号車の座席図',
   keyboardHint: '座席を選ぶと説明が出ます。キーボードは矢印キーで移動、Enterで選択。',
+  scrollHint: '車両の一部だけを表示しています。左右にスクロールすると残りが見えます。',
   metres: 'm',
   decks: { main: '平屋部', upper: '2階', lower: '1階' },
   forms: {
@@ -325,6 +329,7 @@ const en: SeatLayoutMessages = {
   unknown: 'Unknown',
   planLabel: 'Seat plan of car {carNo}',
   keyboardHint: 'Select a seat for details. With a keyboard, use the arrow keys, then Enter.',
+  scrollHint: 'Only part of the car is shown. Scroll sideways to see the rest.',
   metres: 'm',
   decks: { main: 'Single level', upper: 'Upper deck', lower: 'Lower deck' },
   forms: {

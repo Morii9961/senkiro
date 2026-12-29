@@ -1,5 +1,4 @@
 import {
-  COMMEMORATIVE_WATERMARK,
   type CommemorativeTicket,
   ContractViolationError,
   type JourneyTicketCandidate,
@@ -20,6 +19,7 @@ import {
   type JrArticle86EndpointEvidence,
   listZoneStationTable,
   MUSEUM_FARE_PRODUCT_KINDS,
+  MUSEUM_MARK,
   type MuseumFareProductKind,
   OPERATOR_COVERAGE,
   renderTicketFaceSvg,
@@ -338,7 +338,7 @@ describe('product faces (S3/S4)', () => {
         expect(art.width).toBe(FACE_CANVAS.width);
         expect(art.height).toBe(FACE_CANVAS.height);
         const safety = inspectRenderedSvgSafety(art.svg);
-        expect(safety, `${kind}/${locale}`).toMatchObject({ ok: true, hasExactWatermark: true });
+        expect(safety, `${kind}/${locale}`).toMatchObject({ ok: true, hasMuseumMark: true });
         expect(art.svg).toContain(`data-face-kind="${kind}"`);
         // No amount was verified, so no yen figure may appear.
         expect(art.svg, `${kind}/${locale}`).not.toMatch(/¥\d|\d円/);
@@ -421,7 +421,7 @@ describe('product faces (S3/S4)', () => {
     });
     const ticket = ticketFor('jr-fare', kyotoTennoji);
     const blob = exportTicketFaceSvg(ticket, face, { locale: 'zh-CN' });
-    expect(await blob.text()).toContain(COMMEMORATIVE_WATERMARK);
+    expect(await blob.text()).toContain(MUSEUM_MARK);
     const art = renderTicketFaceSvg(ticket, face, { locale: 'zh-CN' });
     expect(() => createSvgBlob({ ...art })).toThrow(ContractViolationError);
     expect(() =>

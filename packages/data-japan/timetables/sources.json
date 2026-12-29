@@ -1,0 +1,135 @@
+{
+  "toei": {
+    "publisher": "東京都交通局・公共交通オープンデータ協議会",
+    "title": "鉄道関連情報 GTFS",
+    "url": "https://ckan.odpt.org/dataset/train-toei",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "retrievedAt": "2026-12-26",
+    "attributionText": "出典：東京都交通局・公共交通オープンデータ協議会「鉄道関連情報 GTFS」(https://ckan.odpt.org/dataset/train-toei) CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/) を加工してSENKIROが作成。",
+    "files": [
+      {
+        "name": "toei.zip",
+        "url": "https://api-public.odpt.org/api/v4/files/Toei/data/Toei-Train-GTFS.zip",
+        "sha256": "6f1287ad797be66718ee5f24948bfc473bbb35d7a2ffcd1488ac5fe070a8f4f3"
+      }
+    ],
+    "convertedSha256": "a277eae41d3a2fa2e82f322dd53151d803dd8499b979adb46a1e3f24cd3a7505"
+  },
+  "kobe": {
+    "publisher": "神戸市交通局",
+    "title": "地下鉄 時刻表",
+    "url": "https://kotsu.city.kobe.lg.jp/company/overview/open-data/subway-opendata/",
+    "license": "CC BY 2.1 JP",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.1/jp/",
+    "retrievedAt": "2026-12-26",
+    "attributionText": "出典：神戸市交通局「地下鉄 時刻表」(https://kotsu.city.kobe.lg.jp/company/overview/open-data/subway-opendata/) CC BY 2.1 JP (https://creativecommons.org/licenses/by/2.1/jp/) を加工してSENKIROが作成。",
+    "files": [
+      {
+        "name": "kobe0.csv",
+        "url": "https://catalog.city.kobe.lg.jp/dataset/f2d416e9-7dae-4938-b62e-7c717002d715/resource/5b9ddc3a-0089-4817-bfb1-84dfd5086ff6/download/open_seishin_w_east_r070315.csv",
+        "sha256": "d1731678eca5d0f4eee5c790c2aa0e84217c54a00d74981077608974bf2c8e79"
+      },
+      {
+        "name": "kobe1.csv",
+        "url": "https://catalog.city.kobe.lg.jp/dataset/f2d416e9-7dae-4938-b62e-7c717002d715/resource/cae1c6b6-f784-4cd4-bdf9-8b0b91ef404f/download/open_seishin_w_west_r070315.csv",
+        "sha256": "2055295d7001fa251b4a92f4547fd6ae3e8100b43519f4896c0509f7d3293574"
+      },
+      {
+        "name": "kobe2.csv",
+        "url": "https://catalog.city.kobe.lg.jp/dataset/f2d416e9-7dae-4938-b62e-7c717002d715/resource/d692c87a-fbe9-4fc7-aeeb-b1f0a67d9e8c/download/open_seishin_h_east_r070315.csv",
+        "sha256": "16b85e9f0075f95b6495424ddfdb86aca9a0f3605b918dffd83981bf850dbd74"
+      },
+      {
+        "name": "kobe3.csv",
+        "url": "https://catalog.city.kobe.lg.jp/dataset/f2d416e9-7dae-4938-b62e-7c717002d715/resource/6ec508b2-903d-44c9-b288-210fb759dacf/download/open_seishin_h_west_r070315.csv",
+        "sha256": "1ec26e0167e7387c0152d9ca760b1563c25856959f316078799de1c8a6b948f0"
+      },
+      {
+        "name": "kobe4.csv",
+        "url": "https://catalog.city.kobe.lg.jp/dataset/f2d416e9-7dae-4938-b62e-7c717002d715/resource/628220af-e363-4358-a4be-cf34e2b337f8/download/open_kaigan_w_east.csv",
+        "sha256": "b94b3730211ffca18104729e528865f7f6159625cb51577ab4760d9eb98f884f"
+      },
+      {
+        "name": "kobe5.csv",
+        "url": "https://catalog.city.kobe.lg.jp/dataset/f2d416e9-7dae-4938-b62e-7c717002d715/resource/d678abfa-7bf8-49dc-9fe6-4beb1158053a/download/open_kaigan_w_west.csv",
+        "sha256": "727f404a1f71e2105c1edd627d3a1e9d68f12a1f4cef9cbb7f8891ba8d4c0f80"
+      },
+      {
+        "name": "kobe6.csv",
+        "url": "https://catalog.city.kobe.lg.jp/dataset/f2d416e9-7dae-4938-b62e-7c717002d715/resource/066f715c-8d31-4b9b-b3ce-9decb9ae70b1/download/open_kaigan_h_east.csv",
+        "sha256": "d99642553dde9edcb5ed6b5bb65be99d9ae994cce72aba4db80e27729a17b60e"
+      },
+      {
+        "name": "kobe7.csv",
+        "url": "https://catalog.city.kobe.lg.jp/dataset/f2d416e9-7dae-4938-b62e-7c717002d715/resource/80b7cc7c-1ea3-4f5b-9bfb-badea44b9f41/download/open_kaigan_h_west.csv",
+        "sha256": "01cca80655e785bc9d582d637018e3a6bcbad5c6fdc7d691a7b9afe97aff3beb"
+      }
+    ],
+    "convertedSha256": "4f555a67c750a0aebd5631102d6db3ea040101513ab6204f4714eeedaaf96204"
+  },
+  "nagoya": {
+    "publisher": "名古屋市交通局",
+    "title": "地下鉄駅別ポケット時刻表",
+    "url": "https://data.bodik.jp/dataset/231002_7107070000_subway-timetable",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "retrievedAt": "2026-12-26",
+    "attributionText": "出典：名古屋市交通局「地下鉄駅別ポケット時刻表」(https://data.bodik.jp/dataset/231002_7107070000_subway-timetable) CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/) を加工してSENKIROが作成。",
+    "files": [
+      {
+        "name": "nagoya0.zip",
+        "url": "https://data.bodik.jp/ja/dataset/e4b42f45-e415-4a48-9ff3-20faeb7c3400/resource/46beb3f0-6707-46ee-9d9d-2b3bb2567965/download/20250329_subway-timetable-higashiyamaline_.zip",
+        "sha256": "cf8e3adf3e77cbac3de56bee18e08d9ebf8da29f5509a3c59daedaf79f37d473"
+      },
+      {
+        "name": "nagoya2.zip",
+        "url": "https://data.bodik.jp/ja/dataset/e4b42f45-e415-4a48-9ff3-20faeb7c3400/resource/e6fb0551-8fba-49fd-b0ef-c2dc5e2444e4/download/20250929_subway-timetable-meijoline.zip",
+        "sha256": "1bb4336ebc8a35c3ffa9af344bb44e36f1402f4f5d15fe2235e6f0b1e4f9c2f4"
+      },
+      {
+        "name": "nagoya4.zip",
+        "url": "https://data.bodik.jp/ja/dataset/e4b42f45-e415-4a48-9ff3-20faeb7c3400/resource/5e684b8c-81d4-4df3-b325-795325e0773c/download/20250929_subway-timetable-meikoline.zip",
+        "sha256": "033628eaed23632a58a699350731f95568d725a4102491722327399a07c2c060"
+      },
+      {
+        "name": "nagoya6.zip",
+        "url": "https://data.bodik.jp/ja/dataset/e4b42f45-e415-4a48-9ff3-20faeb7c3400/resource/4b864d8c-4652-4133-b3d2-1445d0c12ca4/download/20240316_subway-timetable-tsurumailine.zip",
+        "sha256": "049e8cf9d41ff730242f634990fce1169a90171f6de3d71bf6cc12cacb4e56fc"
+      },
+      {
+        "name": "nagoya7.zip",
+        "url": "https://data.bodik.jp/ja/dataset/e4b42f45-e415-4a48-9ff3-20faeb7c3400/resource/874b00d8-ec39-4401-8cd2-0d1c535aa4c1/download/20230916_subway-timetable-sakuradoriline.zip",
+        "sha256": "21808c1dcd8e3b761028b3471a358b0bc8a391ca67d98c60b46f3bd3ae2ff57a"
+      },
+      {
+        "name": "nagoya8.zip",
+        "url": "https://data.bodik.jp/ja/dataset/e4b42f45-e415-4a48-9ff3-20faeb7c3400/resource/b0a77882-daae-45ee-b07a-8ed7d51f1bde/download/20240316_subway-timetable-kamiidaline.zip",
+        "sha256": "f69d74f42f8b5276bbad4a5d0e9e8fed6f4d9d000bf931ff79821a73b37e1fb9"
+      }
+    ],
+    "convertedSha256": "4e61fc12a2bf432f2c85a317de5622956e4e721e55bdb6f110a2cea99824c46b"
+  },
+  "fukuoka": {
+    "publisher": "福岡市交通局",
+    "title": "空港線・箱崎線／七隈線時刻表全駅版",
+    "url": "https://subway.city.fukuoka.lg.jp/subway/about/material.php",
+    "license": "CC BY 2.1 JP",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.1/jp/",
+    "retrievedAt": "2026-12-26",
+    "attributionText": "出典：福岡市交通局「空港線・箱崎線／七隈線時刻表全駅版」(https://subway.city.fukuoka.lg.jp/subway/about/material.php) CC BY 2.1 JP (https://creativecommons.org/licenses/by/2.1/jp/) を加工してSENKIROが作成。",
+    "files": [
+      {
+        "name": "kukohakozaki.xls",
+        "url": "https://subway.city.fukuoka.lg.jp/subway/about/data/kukohakozaki_timetable.xls",
+        "sha256": "e1f66ee91fb800bcfdee6372730bdbd01a4effae6dae9970cc4d2e20639150fa"
+      },
+      {
+        "name": "nanakuma.xlsx",
+        "url": "https://subway.city.fukuoka.lg.jp/subway/about/data/nanakuma_timetable.xlsx",
+        "sha256": "174526ea3c6c9174ab41d410735b91bd5ec27c1b1fa6143bbc1128857b70987d"
+      }
+    ],
+    "convertedSha256": "a2a24a9694b14b4459bb738cf3d3f605337e73832056e07f44db2e923f269f99"
+  }
+}

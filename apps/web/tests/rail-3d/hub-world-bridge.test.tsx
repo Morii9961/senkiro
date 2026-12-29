@@ -131,7 +131,7 @@ describe('data-driven hub world bridge registry', () => {
     );
     // Warm dataset cache so the lazy bridge reads synchronously without suspending.
     await loadHubDataset('shinjuku');
-    await loadHubDataset('yokohama');
+    await loadHubDataset('hakata');
 
     // 1. Registered hub (shinjuku): opens fullscreen with all floors and jumps back to 3D.
     useRail3dStore.getState().setOpenStationFullscreen(true);
@@ -163,10 +163,10 @@ describe('data-driven hub world bridge registry', () => {
     expect(shinjukuApp.container.querySelector('[data-mock-world="platform_side"]')).not.toBeNull();
     shinjukuApp.unmount();
 
-    // 2. Unregistered hub (yokohama): stays silent, no fullscreen bridge, no placeholder text.
+    // 2. Unregistered hub (hakata): stays silent, no fullscreen bridge, no placeholder text.
     captured.props = null;
     useRail3dStore.getState().setOpenStationFullscreen(true);
-    const yokohamaApp = await renderApp('/?region=kanto&hub=yokohama', {
+    const hakataApp = await renderApp('/?hub=hakata', {
       stationExplorer: StationExplorerBridgeSlot,
     });
     await act(async () => {
@@ -176,14 +176,16 @@ describe('data-driven hub world bridge registry', () => {
     expect(getCaptured()?.defaultFullscreen).toBe(false);
     expect(getCaptured()?.onEnterPlatform3d).toBeUndefined();
     expect(getCaptured()?.platform3dDefaultPlaceId).toBeUndefined();
-    expect(yokohamaApp.container.querySelector('[data-station-enter-world]')).toBeNull();
-    expect(yokohamaApp.container.querySelector('[data-hub-street-exit]')).toBeNull();
-    expect(yokohamaApp.container.textContent).not.toMatch(/敬请期待|即将推出|coming soon/i);
-    yokohamaApp.unmount();
+    expect(hakataApp.container.querySelector('[data-station-enter-world]')).toBeNull();
+    expect(hakataApp.container.querySelector('[data-hub-street-exit]')).toBeNull();
+    expect(hakataApp.container.textContent).not.toMatch(/敬请期待|即将推出|coming soon/i);
+    hakataApp.unmount();
   });
 
   it('keeps the drawer bridge completely silent for every unregistered hub', async () => {
-    for (const hub of ['yokohama', 'nagoya', 'hakata', 'shibuya'] as const) {
+    const unregistered = APP_HUBS.filter((hub) => HUB_WORLD_BRIDGES[hub] === undefined);
+    expect(unregistered).toContain('hakata');
+    for (const hub of unregistered) {
       const app = await renderApp(`/?hub=${hub}`, {
         stationExplorer: ({ hub: h }) => <div data-mock-hub={h} />,
       });
@@ -194,4 +196,27 @@ describe('data-driven hub world bridge registry', () => {
       app.unmount();
     }
   });
+
+  it.each([
+    ['shibuya', 'sk:place:shibuya:jr-east-platform-1-2', 'tokyo-core-sandbox', 'shibuya'],
+    ['namba', 'sk:place:namba:sennichimae-platform-1-2', 'osaka-namba', 'namba'],
+    ['sapporo', 'sk:place:sapporo:subway-odori-namboku-platform-2', 'sapporo-chuo', 'odori'],
+  ])(
+    'leaves %s for its own line and stands at the platform it came from',
+    async (hub, place, corridor, anchor) => {
+      const user = userEvent.setup();
+      const app = await renderApp(`/?hub=${hub}&selection=${place}`, {
+        stationExplorer: ({ hub: h }) => <div data-mock-hub={h} />,
+        rail3d: (props) => <div data-mock-world={props.corridor} />,
+      });
+      const enter = app.container.querySelector('[data-station-enter-world]');
+      expect(enter).not.toBeNull();
+      await user.click(enter as Element);
+      expect(app.container.querySelector(`[data-mock-world="${corridor}"]`)).not.toBeNull();
+      expect(useRail3dStore.getState().startAnchorId).toBe(anchor);
+      // The search contract keeps a corridor on the Kanto map only, wherever the city is.
+      expect(app.router.state.location.search).toMatchObject({ region: 'kanto', corridor });
+      app.unmount();
+    },
+  );
 });

@@ -15,6 +15,7 @@ import {
   makeLocalizedNames,
   makeSkId,
   type Provenance,
+  type ServiceCalendar,
   type ServiceGraph,
   type ServicePattern,
   type SkId,
@@ -107,17 +108,7 @@ export interface GtfsOptions {
   readonly directionOf?: (route: GtfsRow, trip: GtfsRow) => TripDirection;
 }
 
-export interface GtfsCalendar {
-  /** GTFS `service_id`, as used in `Trip.calendarId`. */
-  readonly calendarId: string;
-  /** Monday first; all false when only single dates are listed. */
-  readonly weekdays: readonly boolean[];
-  /** ISO dates; `null` when the calendar has only single dates. */
-  readonly startDate: string | null;
-  readonly endDate: string | null;
-  readonly addedDates: readonly string[];
-  readonly removedDates: readonly string[];
-}
+export type GtfsCalendar = ServiceCalendar;
 
 export type GtfsIssueCode =
   | 'UNMAPPED_STOP'
@@ -482,15 +473,17 @@ export function convertGtfs(files: GtfsFiles, options: GtfsOptions): GtfsConvers
     throw new Error('Two records of the feed would share an ID');
   }
   const used = new Set(outTrips.map((trip) => trip.calendarId));
+  const usedCalendars = [...calendars.values()].filter((calendar) => used.has(calendar.calendarId));
   return {
     source: options.source,
     serviceGraph: {
+      calendars: usedCalendars,
       servicePatterns: [...patterns.values()],
       trips: outTrips,
       stopTimes: outStopTimes,
       throughServices: [],
     },
-    calendars: [...calendars.values()].filter((calendar) => used.has(calendar.calendarId)),
+    calendars: usedCalendars,
     issues,
   };
 }

@@ -104,8 +104,8 @@ export function planRoute(
     networkVersion: network.networkVersion,
     computeMs: Date.now() - started,
   });
-  if (query.region !== 'kansai' || network.region !== query.region) {
-    return result('UNSUPPORTED_REGION', 'Phase 2 route planning supports Kansai.');
+  if (network.region !== query.region) {
+    return result('UNSUPPORTED_REGION', 'The loaded network does not match the requested region.');
   }
   const minute = query.time.kind === 'any_time' ? 12 * 60 : serviceTimeToMinutes(query.time.time);
   if (

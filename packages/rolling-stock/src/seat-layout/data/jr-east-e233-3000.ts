@@ -28,6 +28,8 @@ const DOORS = [2340, 7280, 12220, 17160] as const;
 
 const WIKI = 'src-e233-3000-wiki';
 const PHOTO = 'src-e233-3000-photo';
+const U630 = 'src-e233-3000-u630';
+const U224 = 'src-e233-3000-u224';
 
 function longBench(
   id: string,
@@ -135,9 +137,9 @@ const middleLong: CarLayout = {
 const car6Toilet: CarLayout = {
   id: 'e233-3000-car6-toilet',
   names: text(
-    '6 号车（モハE232-3000，带一般厕所）',
-    '6号車（モハE232-3000・一般トイレ）',
-    'Car 6 (MoHa E232-3000, standard toilet)',
+    '6 号车（モハE232-3800，带一般厕所）',
+    '6号車（モハE232-3800・一般トイレ）',
+    'Car 6 (MoHa E232-3800, standard toilet)',
   ),
   lengthMm: MIDDLE,
   widthMm: WIDTH,
@@ -315,6 +317,28 @@ export const JR_EAST_E233_3000_BOOK: SeatLayoutBook = {
       }),
       retrievedAt: RETRIEVED,
     },
+    {
+      ...factSource({
+        id: U630,
+        title: 'E233系U630編成 側面',
+        publisher: 'RailFile',
+        url: 'https://railfile.jp/east/formation/2020/12/e233_u630b.html',
+        notes:
+          'Car numbers read on the side view: cars 3, 7 and 8 are MoHa E233-3030, E233-3430 and E232-3030. The number of car 6 is blurred; its type follows Wikipedia. Not redistributed.',
+      }),
+      retrievedAt: RETRIEVED,
+    },
+    {
+      ...factSource({
+        id: U224,
+        title: 'E233系U224編成＋E231系U503編成（山側）',
+        publisher: 'RailFile',
+        url: 'https://railfile.jp/east/formation/2021/01/e233_u224a_e231_u503a.html',
+        notes:
+          'Car numbers read on the side view: car 14 is SaHa E233-3024, a trailer. Not redistributed.',
+      }),
+      retrievedAt: RETRIEVED,
+    },
   ],
   layouts: [
     leadToiletCross,
@@ -349,26 +373,26 @@ export const JR_EAST_E233_3000_BOOK: SeatLayoutBook = {
       cars: [
         car(1, 'e233-3000-lead-toilet-cross', 'クハE232-3000'),
         car(2, 'e233-3000-middle-cross', 'モハE232-3400'),
-        car(3, 'e233-3000-middle-long', 'モハE233-3400'),
+        car(3, 'e233-3000-middle-long', 'モハE233-3000'),
         car(4, 'e233-3000-green-car4', 'サロE232-3000', {
           designations: [{ kind: 'green', condition: null, sourceIds: [WIKI] }],
         }),
         car(5, 'e233-3000-green-car5', 'サロE233-3000', {
           designations: [{ kind: 'green', condition: null, sourceIds: [WIKI] }],
         }),
-        car(6, 'e233-3000-car6-toilet', 'モハE232-3000'),
-        car(7, 'e233-3000-middle-long', 'モハE233-3000'),
-        car(8, 'e233-3000-middle-long', 'モハE232-3200'),
+        car(6, 'e233-3000-car6-toilet', 'モハE232-3800'),
+        car(7, 'e233-3000-middle-long', 'モハE233-3400'),
+        car(8, 'e233-3000-middle-long', 'モハE232-3000'),
         car(9, 'e233-3000-middle-cross', 'モハE233-3200'),
         car(10, 'e233-3000-lead-toilet-cross-r', 'クハE233-3000'),
       ],
       published: { seats: null, total: null },
       note: text(
-        '含 2011 年度后加装 6 号车一般厕所之编成。',
-        '2011年度以降の6号車一般トイレ付編成を基準に作成。',
-        'Represents the post-2011 standard with a toilet in car 6.',
+        '按 2011 年度以后制造、6 号车带一般厕所的编组。国府津初期编组的 3、6、7、8 号车车种不同（モハE233-3400、モハE232-3000、モハE233-3000、モハE232-3200），且 6 号车无厕所。',
+        '2011年度以降製造の6号車一般トイレ付編成を基準に作成。国府津車初期編成は3・6・7・8号車の形式が異なり（モハE233-3400・モハE232-3000・モハE233-3000・モハE232-3200）、6号車にトイレはない。',
+        'Represents sets built from fiscal 2011, with a toilet in car 6. The first Kōzu sets have other types as cars 3, 6, 7 and 8 (MoHa E233-3400, E232-3000, E233-3000, E232-3200) and no toilet in car 6.',
       ),
-      sourceIds: [WIKI],
+      sourceIds: [WIKI, U630],
     },
     {
       id: 'e233-3000-5car',
@@ -385,7 +409,7 @@ export const JR_EAST_E233_3000_BOOK: SeatLayoutBook = {
         car(11, 'e233-3000-lead-toilet-cross', 'クハE232-3500'),
         car(12, 'e233-3000-middle-long', 'モハE232-3600'),
         car(13, 'e233-3000-middle-long', 'モハE233-3600'),
-        car(14, 'e233-3000-middle-cross', 'モハE232-3800'),
+        car(14, 'e233-3000-middle-cross', 'サハE233-3000'),
         car(15, 'e233-3000-lead-cross', 'クハE233-3500'),
       ],
       published: { seats: null, total: null },
@@ -394,7 +418,7 @@ export const JR_EAST_E233_3000_BOOK: SeatLayoutBook = {
         '14・15号車はセミクロスシート、11号車に車いす対応トイレ。',
         'Cars 14 and 15 have semi-cross bays; car 11 has an accessible toilet.',
       ),
-      sourceIds: [WIKI],
+      sourceIds: [WIKI, U224],
     },
   ],
   gaps: [
