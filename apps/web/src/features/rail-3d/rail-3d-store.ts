@@ -42,12 +42,15 @@ export interface Rail3dStoreState {
   readonly openStationFullscreen: boolean;
   /** True while `<StationExplorer />` is currently showing its top-layer fullscreen modal. */
   readonly stationFullscreenActive: boolean;
+  /** One-shot: station of the 3D world to arrive at, coming from its platform in a station view. */
+  readonly startAnchorId: string | null;
   setReturnSnapshot: (snapshot: StoredAtlasSnapshot | null) => void;
   setSavedPlayback: (playback: SavedCorridorPlayback | null) => void;
   bumpMapRestoreVersion: () => void;
   setInjectedFault: (fault: Rail3dFaultInjection | null) => void;
   setOpenStationFullscreen: (open: boolean) => void;
   setStationFullscreenActive: (active: boolean) => void;
+  setStartAnchorId: (anchorId: string | null) => void;
   reset: () => void;
 }
 
@@ -58,6 +61,7 @@ const INITIAL = {
   injectedFault: null,
   openStationFullscreen: false,
   stationFullscreenActive: false,
+  startAnchorId: null,
 } as const;
 
 export const useRail3dStore = create<Rail3dStoreState>()((set) => ({
@@ -68,5 +72,6 @@ export const useRail3dStore = create<Rail3dStoreState>()((set) => ({
   setInjectedFault: (injectedFault) => set({ injectedFault }),
   setOpenStationFullscreen: (openStationFullscreen) => set({ openStationFullscreen }),
   setStationFullscreenActive: (stationFullscreenActive) => set({ stationFullscreenActive }),
+  setStartAnchorId: (startAnchorId) => set({ startAnchorId }),
   reset: () => set({ ...INITIAL }),
 }));

@@ -51,6 +51,26 @@ const sourceTitles: Readonly<Record<string, Partial<Record<Locale, string>>>> = 
     'zh-CN': 'JR 东日本车辆图鉴：E235 系',
     en: 'JR East vehicle guide: E235 Series',
   },
+  'sk:source:jp:jr-east-e235-1000-press': {
+    'zh-CN': '关于横须贺、总武快速线 E235 系投入运营',
+    en: 'E235 Series enters service on the Yokosuka and Sobu Rapid lines',
+  },
+  'sk:source:jp:jr-east-e233-0-media': {
+    'zh-CN': '中央线 E233 系 0 番台 10 辆编成摄影会（E233 系 0 番台简介）',
+    en: 'Chuo Line E233-0 10-car photo event (about the E233-0)',
+  },
+  'sk:source:jp:jr-east-kozu-center': {
+    'zh-CN': '东海道线的车辆基地「JR 东日本国府津车辆中心」',
+    en: 'Kozu Vehicle Center, the depot of the Tokaido Line',
+  },
+  'sk:source:jp:jr-east-e259-nex': {
+    'zh-CN': '列车目录：E259 系成田特快、潮骚号',
+    en: 'Train catalog: E259 Series Narita Express and Shiosai',
+  },
+  'sk:source:jp:jr-east-e259-press': {
+    'zh-CN': '新成田特快 E259 系自 2009 年 10 月 1 日投入运营',
+    ja: '新型成田エクスプレス E259系、2009年10月1日運転開始',
+  },
   'sk:source:jp:tokyo-metro-1000': {
     'zh-CN': '东京地铁银座线 1000 系车辆简介',
     en: 'Tokyo Metro Ginza Line 1000 Series vehicle guide',

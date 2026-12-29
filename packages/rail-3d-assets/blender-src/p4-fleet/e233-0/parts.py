@@ -7,7 +7,8 @@ from math import atan2
 
 import body
 import cab
-from kit import BOTH, SIDES, Batch, V, cos, pi, rounded, sin, spline, taper_at
+import saloon_moulded as sm
+from kit import BOTH, SIDES, Batch, V, cos, outline, pi, rounded, sin, spline, taper_at
 
 
 def smooth(points):
@@ -140,7 +141,7 @@ def front(car):
             if cells[0] <= i < cells[1] and cells[2] <= j < cells[3]:
                 return None
             if j < 4:
-                return "cap" if i < inner + frame else "stripe"
+                return "cap" if i < inner + frame else "stripe_orange"
             if i >= inner + frame:
                 return "cap"
             if i >= inner or j < 8 or j >= 18:
@@ -193,51 +194,66 @@ def hood(car, mask, m, edge):
 
 
 def bumper(car, mask, m, column):
-    """Satin bumper with a raised lip; below it the recessed apron with step boxes and coupler notch."""
+    """Satin bumper with a raised lip; below it one apron with a rounded coupler notch and, at each corner, a lamp box."""
     n = car["nose"]
-    low = n["band"][0]
-    lip = n["lip"]
-    rows = [column(y, dx) for y, dx in ((n["foot"], -.004), (lip - .016, -.004), (lip - .012, .012), (lip, .014), (lip + .012, .001),
-                                        (lip + .09, 0), (lip + .17, 0), (low, 0))]
-    b0, b1 = n["stepBox"]
-    notch = n["notch"]
+    low, lip, foot = n["band"][0], n["lip"], n["foot"]
+    rows = [column(y, dx) for y, dx in ((lip - .012, .012), (lip, .014), (lip + .012, .001), (lip + .09, 0), (lip + .17, 0), (low, 0))]
+    box, notch = n["cornerBox"], n["notch"]
+    b0, top_y = box["z"], lip - .013
 
-    def floor_line(z):
-        a, b, top = notch["foot"], notch["head"], notch["top"]
-        if z >= a:
-            return n["foot"]
-        return top if z <= b else n["foot"] + (top - n["foot"]) * (a - z) / (a - b)
+    def side_z(y):
+        """z at which the plan curve has run back to the rear edge of the lamp box."""
+        a, b = b0, mask.plan(y)[-2][1]
+        for _ in range(24):
+            c = (a + b) / 2
+            a, b = (c, b) if mask.x_at(y, c) > box["x"] else (a, c)
+        return a
+    cut = rounded([(0, notch["top"], 0), (notch["head"], notch["top"], 0), (notch["foot"], foot, 0)], .035, 6)
+    line = [(p[0], p[1]) for p in cut] + [(z, foot) for z in (.5, .62, .74, .86, .98, 1.08, b0)]
+    ts = (0, .06, .5, .94, 1)
+    hs = [foot + (top_y - foot) * i / 6 for i in range(7)]
     for s in BOTH:
-        sheet(m, rows[2:], s, lambda i, j: "bumper")
-        # Apron: columns follow the notch in the middle and leave the step box open at the corner.
-        zs = [i * .04 for i in range(int(b0 / .04) + 1)]
-        zs = sorted({*zs, notch["foot"], notch["head"], b0})
-        top_y = lip - .013
-        lower = [(mask.x_at(floor_line(z), z) - .022, floor_line(z), z) for z in zs]
-        upper = [(mask.x_at(top_y, z) - .016, top_y, z) for z in zs]
-        ledge = [(mask.x_at(top_y, z) + .012, top_y, z) for z in zs]
-        middle = [tuple((u + v) / 2 for u, v in zip(a, b)) for a, b in zip(lower, upper)]
-        sheet(m, [lower, middle, upper], s, lambda i, j: "bumper")
-        sheet(m, [upper, ledge], s, lambda i, j: "bumper")
-        back = [(x - .05, y + .004, z) for x, y, z in lower]
-        sheet(m, [back, lower], s, lambda i, j: "graphite")
-        # Corner beyond the step box, down to the sill.
-        corner = [[(x + dx, y, z) for x, z in mask.split(y, [b1], [14])] for y, dx in ((n["foot"], -.004), ((n["foot"] + top_y) / 2, -.004), (top_y, -.004), (top_y, .012))]
-        sheet(m, corner, s, lambda i, j: "bumper")
-        shelf = [[(x + dx, y, z) for x, z in mask.split(y, [b0, b1], [4, 1])[:5]] for y, dx in ((top_y, -.12), (top_y, .012))]
-        sheet(m, shelf, s, lambda i, j: "bumper")
-        # Step box: light frame, dark cavity, two treads.
-        xm = mask.x_at(1.02, (b0 + b1) / 2)
-        c, w = (b0 + b1) / 2, b1 - b0
-        y0, y1 = n["foot"], top_y
-        m.box("graphite", xm - .17, (y0 + y1) / 2, -s * c, .02, y1 - y0, w, .002)
-        for z in (b0, b1):
-            x = mask.x_at(1.02, z)
-            m.box("bumper", x - .09, (y0 + y1) / 2, -s * z, .17, y1 - y0, .012, .003)
-        for y in (y0 + .008, (y0 + y1) / 2):
-            m.box("inox", xm - .09, y, -s * c, .15, .014, w - .012, .003)
-        m.box("ivory", xm - .12, (y0 + y1) / 2 + .05, -s * (c + .03), .02, .07, .03, .003)
-    m.box("frit", mask.x(lip - .06) - .010, lip - .058, 0, .012, .020, .17, .003)
+        sheet(m, rows, s, lambda i, j: "bumper")
+        grid = [[(mask.x_at(y0 + (top_y - y0) * t, z) - .016 + .006 * (0 < t < 1), y0 + (top_y - y0) * t, z) for z, y0 in line] for t in ts]
+        sheet(m, grid, s, lambda i, j: "bumper")
+        sheet(m, [grid[-1], [(mask.x_at(top_y, z) + .012, top_y, z) for z, _ in line]], s, lambda i, j: "bumper")
+        back = [(x - .04, y + .003, z) for x, y, z in grid[0]]
+        sheet(m, [back, grid[0]], s, lambda i, j: "bumper")
+        sheet(m, [[(x - .010, y + .12, z) for x, y, z in back], back], s, lambda i, j: "graphite")
+        # Lamp box: recessed grey walls round the corner, the light strip upright where they meet.
+        outer = [[(x - .004, y, z) for x, z in mask.split(y, [b0, side_z(y)], [10])[:11]] for y in hs]
+        inner = []
+        for r in outer:
+            row = []
+            for i, (x, y, z) in enumerate(r):
+                a, b = r[max(0, i - 1)], r[min(10, i + 1)]
+                u, v = b[2] - a[2], a[0] - b[0]
+                d = box["depth"] / (u * u + v * v) ** .5
+                row.append((x - u * d, y, z - v * d))
+            inner.append(row)
+        at = box["strip"]
+        sheet(m, [r[:at + 1] for r in inner], s, lambda i, j: "step_panel")
+        sheet(m, [r[at:] for r in inner], s, lambda i, j: "step_panel")
+        sheet(m, [inner[-1], outer[-1]], s, lambda i, j: "bumper")
+        for i in (0, 10):
+            quad = [[outer[j][i], inner[j][i]] for j in range(7)]
+            sheet(m, quad if i else [r[::-1] for r in quad], s, lambda a, b: "bumper")
+        lx, _, lz = inner[3][at]
+        ly = (foot + top_y) / 2
+        m.box("frit", lx + .004, ly, -s * lz, .030, top_y - foot - .012, .038, .004)
+        m.box("light_strip", lx + .016, ly, -s * (lz + .004), .026, top_y - foot - .030, .026, .008, 3)
+        for y in (foot + .012, top_y - .012):
+            m.box("rusty", lx + .016, y, -s * (lz + .004), .028, .014, .028, .003)
+        # Corner behind the box, then the rim on the top edge.
+        rest = [[(x - .004 + dx, y, z) for x, z in mask.split(y, [side_z(y)], [14])] for y, dx in ((foot, 0), ((foot + top_y) / 2, 0), (top_y, 0), (top_y, .016))]
+        sheet(m, rest, s, lambda i, j: "bumper")
+        lid = [[(x + dx, top_y, z) for x, z in mask.split(top_y, [b0, side_z(top_y)], [10])[:11]] for dx in (-.004, .012)]
+        sheet(m, lid, s, lambda i, j: "bumper")
+        # Joint of the corner piece, and the dark gaps at both ends of the box.
+        m.tube("seam", [(mask.x_at(y, b0 - .028) - .0135, y, -s * (b0 - .028)) for y in (foot + .002, (foot + top_y) / 2, top_y)], .0035, 6)
+        for i in (0, 10):
+            m.tube("frit", [(r[i][0] + .003, r[i][1], -s * r[i][2]) for r in inner], .0065, 6)
+    m.box("frit", mask.x(lip - .06) - .008, lip - .058, 0, .012, .020, .17, .003)
 
 
 def opening(mask, rows, first, y, z, r):
@@ -373,111 +389,263 @@ def wipers(mask, m):
 
 
 def skirt(car, m):
-    """Two light plates with cut corners, joined by a dark centre plate."""
+    """Plough-shaped skirt: light plates with a slanting inner edge and a chamfer below, a tall dark centre plate with a crease.
+
+    The air hose reaches down through a notch in the front and one in the side, on the side k["hose"].
+    """
     k = car["nose"]["skirt"]
-    x = smooth(k["profile"])
-    t = .018
+    nose, t = smooth(k["profile"]), k["t"]
+    foot, top, bend, dark = k["foot"], k["top"], k["bend"], k["dark"]
+    (j0, jy), (j1, _) = k["joint"]          # inner edge: upright up to jy, then slanting outwards to the top
+    half, low, r = k["half"], k["lowHalf"], k["corner"]
+    rear = k["rear"]
+
+    def joint(y):
+        return j0 + (j1 - j0) * max(0, y - jy) / (top - jy)
+
+    def outer(y):
+        return half if y >= bend else low + (half - low) * (y - foot) / (bend - foot)
+
+    def front_x(y, z):
+        return nose(y) - k["sweep"] * z
+
+    def plan(y, xs):
+        """Points from the joint round the corner to the rear edge."""
+        zc, z0 = outer(y) - r, joint(y)
+        full = half - r
+        us = [z0 + (.74 - z0) * i / 3 for i in range(3)] + [.74 + (u - .74) * (zc - .74) / (full - .74) for u in (.74, .85, *k["notch"]["z"], 1.13, full)]
+        out = [(front_x(y, z), y, z) for z in us]
+        x0 = out[-1][0]
+        a0 = atan2(1, k["sweep"])
+        for i in range(1, 8):
+            a = a0 * (1 - i / 7)
+            out.append((x0 + r * (sin(a) - sin(a0)), y, zc + r * (cos(a) - cos(a0))))
+        z1, x1, x2 = out[-1][2], out[-1][0], taper_at(rear, y)
+        return out + [(x if x < x1 else x1 - .002, y, z1) for x in xs] + [(x2, y, z1)]
+    side = k["sideNotch"]
+    xs = [side["x"][1], side["x"][0], 9.23]
+    ys = sorted({foot, foot + (bend - foot) / 3, foot + 2 * (bend - foot) / 3, bend - .012, bend, .42, side["y"], k["notch"]["y"], top})
+
+    def shell(kind, grid, keep, s):
+        """Sheet of thickness t from a grid of points, with rims along every free edge."""
+        rows, cols = len(grid), len(grid[0])
+        pts = [[(x, y, -s * z) for x, y, z in r] for r in grid]
+        back = []
+        for j in range(rows):
+            line = []
+            for i in range(cols):
+                a, b = V(grid[j][max(0, i - 1)]), V(grid[j][min(cols - 1, i + 1)])
+                u, v = b.z - a.z, a.x - b.x
+                d = t / max(1e-9, (u * u + v * v) ** .5)
+                x, y, z = grid[j][i]
+                line.append((x - u * d, y, -s * (z - v * d)))
+            back.append(line)
+
+        def face(name, *quad):
+            m.face(name, quad if s > 0 else quad[::-1])
+        for j in range(rows - 1):
+            for i in range(cols - 1):
+                if not keep(i, j):
+                    continue
+                face(kind, pts[j][i], pts[j][i + 1], pts[j + 1][i + 1], pts[j + 1][i])
+                face("graphite", back[j + 1][i], back[j + 1][i + 1], back[j][i + 1], back[j][i])
+                for di, dj, a, b in ((-1, 0, (j + 1, i), (j, i)), (1, 0, (j, i + 1), (j + 1, i + 1)), (0, -1, (j, i), (j, i + 1)), (0, 1, (j + 1, i + 1), (j + 1, i))):
+                    if 0 <= i + di < cols - 1 and 0 <= j + dj < rows - 1 and keep(i + di, j + dj):
+                        continue
+                    face(kind, pts[b[0]][b[1]], pts[a[0]][a[1]], back[a[0]][a[1]], back[b[0]][b[1]])
     for s in BOTH:
-        def at(y, z, dx=0.0, dz=0.0):
-            return x(y) + dx - k["sweep"] * max(0, z - .7) ** 2, y, s * (z + dz)
-        # Horizontal bend: extra rows keep the folded section.
-        ys = sorted({p[1] for p in k["plate"]} | {k["bend"]})
-        for y0, y1 in zip(ys, ys[1:]):
-            for i in range(4):
-                a, b = y0 + (y1 - y0) * i / 4, y0 + (y1 - y0) * (i + 1) / 4
-                (l0, r0), (l1, r1) = span(k["plate"], a + 1e-6), span(k["plate"], b - 1e-6)
-                quad = [at(a, l0), at(a, r0), at(b, r1), at(b, l1)]
-                m.face("skirt_plate", quad if s < 0 else quad[::-1])
-                m.face("graphite", [(p[0] - t, p[1], p[2]) for p in (quad[::-1] if s < 0 else quad)])
-        edge = [at(p[1], p[0]) for p in k["plate"]]
-        m.join("skirt_plate", [(a - t, b, c) for a, b, c in edge], edge)
-        # Return along the side and the cut lower corner.
-        z1 = max(p[0] for p in k["plate"])
-        top, cut = max(p[1] for p in k["plate"] if p[0] == z1), min(p[1] for p in k["plate"] if p[0] == z1)
-        zb = max(p[0] for p in k["plate"] if p[1] < cut)
-        yb = min(p[1] for p in k["plate"])
-        (rx, ry), (sx, sy), (ux, uy) = k["return"]
-        side = [at(top, z1), (rx, ry, s * z1), (sx, sy, s * z1), at(cut, z1)]
-        low = [at(cut, z1), (sx, sy, s * z1), (ux, uy, s * zb), at(yb, zb)]
-        for loop in (side, low):
-            m.face("skirt_plate", loop if s > 0 else loop[::-1])
-            m.face("graphite", [(a, b + .004, c - s * t) for a, b, c in (loop[::-1] if s > 0 else loop)])
-        for z, y in ((.80, .55), (1.22, .55), (.45, .17), (1.0, .17)):
-            p = at(y, z)
-            m.rod("cast", p, (p[0] + .005, p[1], p[2]), .010, 6)
-        # Hangers behind the plate.
-        for z in (.86, 1.20):
-            m.box("bracket", 9.52, .80, s * z, .10, .42, .055, .008)
-        m.box("bracket", 9.40, .62, s * .95, .40, .06, .60, .01)
+        hose = (s > 0) == (k["hose"] == "L")
+        grid = [plan(y, xs) for y in ys]
+
+        def keep(i, j):
+            y = (ys[j] + ys[j + 1]) / 2
+            if not hose:
+                return True
+            if y > k["notch"]["y"] and i == 5:
+                return False
+            return not (y > side["y"] and i == 16)
+        shell("skirt_plate", grid, keep, s)
+        rows = sorted({foot, jy, bend, dark})
+        shell("apron", [[(front_x(y, z) - .004, y, z) for z in (joint(y) * i / 4 for i in range(5))] for y in rows], lambda i, j: True, s)
+        m.box("bracket", 9.62, .80, s * .86, .10, .42, .055, .008)
+        m.box("bracket", 9.46, .80, s * 1.20, .10, .42, .055, .008)
+        m.box("bracket", 9.50, .62, s * 1.0, .30, .06, .50, .01)
     for y in k["slots"]["y"]:
         z0, z1 = k["slots"]["z"]
-        c = (z0 + z1) / 2
-        m.box("rubber", x(y) - k["sweep"] * max(0, abs(c) - .7) ** 2 + .0005, y, c, .012, .026, abs(z1 - z0), .012, 4)
-    y0, y1 = k["centre"]["y"]
-    half = k["centre"]["half"]
-    for a, b in ((y0, k["bend"]), (k["bend"], y1)):
-        rows = [[(x(y) - .012, y, z) for z in (-half, 0, half)] for y in (a, b)]
-        m.strip("apron", rows[0], rows[1])
-    m.box("apron", x(y1) - .07, y1 - .006, 0, .12, .012, 2 * half, .003)
-    m.box("apron", x(y0) - .07, y0 + .006, 0, .12, .012, 2 * half, .003)
-
-
-def span(poly, y):
-    """Smallest and largest z of the plate outline at height y."""
-    hit = []
-    for (z0, y0), (z1, y1) in zip(poly, poly[1:] + poly[:1]):
-        if min(y0, y1) <= y <= max(y0, y1) and y0 != y1:
-            hit.append(z0 + (z1 - z0) * (y - y0) / (y1 - y0))
-    return min(hit), max(hit)
+        h = k["slots"]["h"] / 2
+        c = [((z0 + h) if cos(a) < 0 else (z1 - h), a) for a in (2 * pi * (i + .5) / 28 for i in range(28))]
+        loop = [(front_x(y + h * sin(a), z + h * cos(a)) + .0015, y + h * sin(a), -(z + h * cos(a))) for z, a in c]
+        m.face("rubber", loop)
 
 
 def under(car, m):
-    """What shows between bumper and skirt: draw-gear pocket, brackets, hose couplings."""
-    m.box("graphite", 9.42, .97, 0, .30, .10, 2.36, .01)
-    m.box("rubber", 9.34, .74, 0, .02, .42, 2.30, .01)
+    """Behind the skirt: cranked beam below the coupler, cable boxes with ribbed mouths, air hose at the notch."""
+    h = 1 if car["nose"]["skirt"]["hose"] == "R" else -1
+    m.box("graphite", 9.36, .965, 0, .36, .10, 2.30, .01)
+    m.box("rubber", 9.16, .72, 0, .02, .44, 2.20, .01)
+    m.box("bracket", 9.62, .645, 0, .16, .070, .74, .010, 3)
     for s in BOTH:
-        m.solid("bracket", *[[(x, y, s * z) for z, y in ((.46, .60), (.62, .60), (.62, .70), (.55, .74), (.55, .88), (.40, .88), (.40, .78), (.46, .74))] for x in (9.50, 9.62)])
-        m.box("bracket", 9.60, .83, s * .60, .05, .16, .11, .012, 3)
-        for i in range(4):
-            m.box("rubber", 9.628, .79 + i * .026, s * .60, .006, .012, .055, .003)
-    # Air hose couplings on the right-hand side of the track.
-    for z, r in ((-.72, .030), (-1.04, .026)):
-        m.box("bracket", 9.58, .86, z, .09, .08, .09, .01)
-        m.rod("rubber", (9.60, .84, z), (9.70, .80, z), r, 18)
-        m.rod("rusty", (9.70, .80, z), (9.74, .785, z), r * 1.25, 18)
-    m.tube("cast", rounded([(9.62, .80, -1.10), (9.62, .66, -1.10), (9.62, .66, -.98), (9.62, .80, -.98)], .03, 5), .010, 10)
-    m.tube("rubber", spline([(9.55, .90, -.60), (9.66, .78, -.56), (9.66, .66, -.62), (9.52, .60, -.70)], 7), .018, 12)
-    for s in BOTH:
-        m.rod("cast", (9.30, .72, s * 1.02), (9.30, .72, s * 1.24), .075, 24)
+        leg = ((.34, .68), (.34, .56), (.40, .50), (.58, .50), (.58, .57), (.43, .57), (.41, .68))
+        m.solid("bracket", *[[(x, y, s * z) for z, y in (leg if s > 0 else leg[::-1])] for x in (9.58, 9.70)])
+        m.box("bracket", 9.60, .70, s * .505, .15, .24, .125, .010, 3)
+        m.box("rubber", 9.676, .735, s * .505, .004, .115, .048, .020, 5)
+        for i in range(5):
+            m.rod("graphite", (9.679, .695 + i * .020, s * .505 - .020), (9.679, .701 + i * .020, s * .505 + .020), .0055, 8)
+        m.box("bracket", 9.50, .76, s * .78, .07, .30, .055, .008)
+    m.rod("cast", (9.60, .82, h * .68), (9.70, .845, h * .665), .021, 16)
+    m.rod("inox", (9.70, .845, h * .665), (9.735, .853, h * .660), .026, 6)
+    m.box("bracket", 9.56, .82, h * 1.01, .14, .10, .12, .016, 3)
+    m.box("cast", 9.60, .745, h * 1.01, .12, .085, .140, .018, 3)
+    m.rod("cast", (9.59, .735, h * 1.085), (9.59, .735, h * 1.115), .018, 12)
+    m.tube("cast", rounded([(9.63, .72, h * 1.07), (9.65, .625, h * 1.07), (9.65, .625, h * .95), (9.63, .72, h * .95)], .035, 6), .0065, 10)
+    m.tube("rubber", spline([(9.53, .84, h * 1.01), (9.47, .74, h * 1.04), (9.43, .62, h * 1.10), (9.38, .545, h * 1.18)], 7), .022, 12)
+    m.tube("rusty", rounded([(9.44, .86, h * 1.14), (9.44, .58, h * 1.14), (9.33, .56, h * 1.14), (9.10, .60, h * 1.14)], .05, 5), .016, 12)
 
 
 def coupler(m, c):
-    """Tight-lock coupler: flanged face with cone and pocket, shank and draft gear."""
+    """Tight-lock coupler: rust-brown cheek plates, a hollow cone with triangular eyes on one half, the square pocket on the other."""
     x, y = c["face"], c["y"]
-    m.box("bracket", x - .60, y, 0, .40, .24, .34, .03, 4)
-    m.rod("cast", (x - .56, y, 0), (x - .16, y, 0), .085, 28)
-    m.box("bracket", x - .34, y - .16, 0, .30, .05, .62, .012)
-    for s in BOTH:
-        m.box("bracket", x - .34, y - .21, s * .28, .10, .12, .05, .01)
-    m.box("rusty", x - .12, y, 0, .20, .30, .25, .035, 5)
-    face = [(-.145, .165), (-.115, .195), (.115, .195), (.145, .165), (.145, .115), (.120, .085), (.120, -.085), (.145, -.115), (.145, -.175),
-            (-.145, -.175), (-.145, -.115), (-.120, -.085), (-.120, .085), (-.145, .115)]
-    m.solid("rusty", *[[(u, y + b, a) for a, b in face] for u in (x - .036, x - .008)])
-    # Open cone on one half, pocket on the other.
-    m.lathe("cast", (x - .015, y, .055), (1, 0, 0), [(0, .078), (.012, .074), (.028, .058), (.036, .040), (.030, .030), (.004, .026)], 40)
-    m.lathe("rubber", (x - .0072, y, -.070), (1, 0, 0), [(0, .052), (.001, .052)], 32)
-    for a in range(3):
-        t = a * 2 * pi / 3 + .4
-        m.rod("rubber", (x + .004, y + .044 * sin(t), .055 + .044 * cos(t)), (x + .010, y + .044 * sin(t), .055 + .044 * cos(t)), .011, 12)
+    m.box("bracket", x - .62, y, 0, .40, .22, .30, .03, 4)
+    m.rod("cast", (x - .60, y, 0), (x - .20, y, 0), .090, 28)
+    m.solid("draw_gear", *[[(u, y + a, b) for a, b in outline(h, w, .020, 4)] for u, h, w in ((x - .34, .21, .22), (x - .16, .29, .30))])
     for d in BOTH:
-        m.lathe("cast", (x - .008, y + d * .145, 0), (1, 0, 0), [(0, .034), (.006, .034), (.010, .029), (.010, .020), (.004, .018)], 32)
-        m.lathe("rubber", (x - .007, y + d * .145, 0), (1, 0, 0), [(0, .018), (.002, .018)], 24)
-        for z in (-.115, .115):
-            m.rod("cast", (x - .008, y + d * .15, z), (x, y + d * .15, z), .012, 6)
-    m.rod("cast", (x - .10, y + .15, -.16), (x - .10, y - .02, -.20), .014, 12)
+        # Cheek plate with cut corners: one bolt with its ring and two bores above, the bolt alone below.
+        rim = [(-.165, .068), (-.165, .118), (-.105, .128), (-.085, .160), (.085, .160), (.105, .128), (.165, .118), (.165, .068)]
+        pts = [(y + d * a, b) for b, a in rim]
+        pts = pts if d < 0 else pts[::-1]
+        m.solid("draw_plate", *[[(u, a, b) for a, b in pts] for u in (x - .165, x)])
+        m.lathe("draw_plate", (x, y + d * .112, 0), (1, 0, 0), [(0, .030), (.005, .028), (.005, .018), (-.004, .016)], 24)
+        m.rod("draw_gear", (x - .006, y + d * .112, 0), (x + .003, y + d * .112, 0), .012, 6)
+        for z in BOTH if d > 0 else ():
+            m.lathe("rubber", (x + .0006, y + d * .108, z * .084), (1, 0, 0), [(0, .024), (.0006, .024)], 24)
+        m.box("draw_plate", x - .075, y, d * .150, .150, .150, .030, .004, 3)
+    m.box("rubber", x - .150, y, 0, .010, .140, .280, .001)
+    # Cone on the right-hand side of the track.
+    side = [(x - .15, y + .064), (x + .055, y + .064), (x + .215, y - .014), (x + .215, y - .046), (x + .060, y - .066), (x - .15, y - .066)]
+    m.solid("draw_gear", [(u, v, .020) for u, v in side], [(u, v, .118) for u, v in side])
+    thin = side[:2] + [(x + .085, y - .058), (x - .15, y - .066)]
+    m.solid("draw_gear", [(u, v, .002) for u, v in thin], [(u, v, .020) for u, v in thin])
+    a, b = V((x + .055, y + .064, .069)), V((x + .215, y - .014, .069))
+    along = (b - a).normalized()
+    up = V((-along.y, along.x, 0))
+    across = V((0, 0, 1))
+    for mid, size, turn in ((a + along * .056, .040, 1), (a + along * .128, .029, -1)):
+        tri = [mid + along * (turn * size * cos(t)) + across * (1.05 * size * sin(t)) for t in (0, 2 * pi / 3, 4 * pi / 3)]
+        loop = rounded([(*p,) for p in tri + tri[:1]], size * .35, 4)[:-1]
+        loop = loop if turn < 0 else loop[::-1]
+        for lift, scale, k in ((.0012, 1.18, "cast"), (.0022, 1, "rubber")):
+            pts = [mid + (V(p) - mid) * scale + up * lift for p in loop]
+            flat = (pts[1] - pts[0]).cross(pts[2] - pts[1]).dot(up) > 0
+            m.face(k, pts if flat else pts[::-1])
+    m.box("draw_gear", x - .075, y, -.002, .150, .134, .012, .003)
+    m.rod("cast", (x - .30, y + .150, -.02), (x - .16, y + .150, -.02), .020, 14)
+    m.tube("cast", rounded([(x - .22, y + .04, -.150), (x - .22, y + .04, -.195), (x - .22, y - .14, -.195)], .03, 5), .012, 12)
+
+
+def aerials(car):
+    """Grey tapered aerials with a bolted flange on dark ground plates, and the flare tube."""
+    m, a, c = Batch(), car["aerials"], car["body"]["crown"]
+
+    def roof(z):
+        return c["y"] - c["drop"] * (z / c["half"]) ** 2
+    for x, z, h in a["drums"]:
+        y = roof(z)
+        m.rod("graphite", (x, y - .02, z), (x, y + .062, z), .074, 28)
+        m.box("graphite", x, y + .064, z, .40, .018, .40, .006, 2)
+        m.lathe("aerial", (x, y + .073, z), (0, 1, 0), [(0, .098), (.020, .098), (.022, .074)], 32)
+        for i in range(8):
+            u, v = x + .085 * cos(i * pi / 4 + .39), z + .085 * sin(i * pi / 4 + .39)
+            m.rod("aerial", (u, y + .092, v), (u, y + .106, v), .010, 6)
+        m.lathe("aerial", (x, y + .073, z), (0, 1, 0), [(.018, .071), (h - .030, .058), (h - .012, .052), (h - .003, .036), (h, 0)], 32)
+    x, z = a["flare"]
+    y = roof(z)
+    m.rod("aerial_dark", (x, y - .03, z), (x, y + .19, z), .037, 24)
+    m.lathe("aerial", (x, y + .185, z), (0, 1, 0), [(0, .037), (0, .066), (.006, .070), (.040, .070), (.046, .064), (.046, 0)], 28)
+    for i in range(6):
+        u, v = x + .054 * cos(i * pi / 3), z + .054 * sin(i * pi / 3)
+        m.rod("aerial_dark", (u, y + .225, v), (u, y + .262, v), .010, 8)
+    m.lathe("aerial_dark", (x, y + .230, z), (0, 1, 0), [(0, .034), (.050, .034), (.052, .040), (.072, .040), (.076, .030), (.080, .008), (.092, .006), (.092, 0)], 24)
+    m.emit("roof_aerials")
+
+
+class LeafBatch(Batch):
+    """The gangway leaf is painted right to its edges; only the kick plate and the handle are steel."""
+
+    def box(self, k, x, y, z, dx, dy, dz, *rest):
+        if k == "inox" and dy in (1.85, .06) and dx == .028:
+            k = "gangway_leaf"
+        return super().box(k, x, y, z, dx, dy, dz, *rest)
+
+    def panel(self, k, at, normal, up, w, h, *rest, **more):
+        if k == "glass_door" and h > 1.2:
+            # Broad dark sill at the foot of the leaf window.
+            super().box("frit", at[0], at[1] - h / 2 + .045, at[2], .036, .11, w + .02, .002)
+        return super().panel(k, at, normal, up, w, h, *rest, **more)
+
+
+sm.Batch = LeafBatch
+
+
+def ring(m, at, along, item):
+    """Hanging strap below the rail point at: cords, sleeve, triangular grip. along is the direction of its flat side."""
+    k, grip = item.get("belt", "rubber"), item.get("grip", "strap")
+    x, y, z = at
+    drop, wide, tall = item["drop"], item["w"] / 2, item["h"]
+    u = V((1, 0, 0)) if along == "x" else V((0, 0, 1))
+    p, down = V(at), V((0, -1, 0))
+    if item.get("cord"):
+        for d in BOTH:
+            m.tube(k, [p + u * (d * .020) - down * .012, p + u * (d * .021), p + u * (d * .008) + down * (drop - .060)], .0032, 6)
+    else:
+        m.box(k, x, y - (drop - .060) / 2 + .008, z, *((.030, drop - .040, .006) if along == "x" else (.006, drop - .040, .030)), .002)
+    m.rod(k, (x, y - drop + .062, z), (x, y - drop, z), .0185, 14)
+    q = p + down * (drop - .006)
+    tri = rounded([q, q + u * wide + down * tall, q - u * wide + down * tall, q], .024, 4)
+    m.tube(grip, tri, .0095, 8)
+
+
+def straps(m, car):
+    """Rails for the straps: raised at the doors, lower along the benches, a bar across at every change of height."""
+    s = car["saloon"].get("rails")
+    if not s:
+        common_straps(m, car)
+        return
+    z = s["z"]
+    for item in s["rows"]:
+        y = item["y"]
+        for d in {"L": (-1,), "R": (1,)}.get(item.get("side"), BOTH):
+            m.rod("inox", (item["from"], y, d * z), (item["to"], y, d * z), .0155, 16)
+            for x in item["at"]:
+                ring(m, (x, y, d * z), "z", {**s[item["ring"]], **item})
+            for x in item.get("posts", []):
+                m.box("hanger", x, (y + 3.29) / 2 - .01, d * (z + .008), .055, 3.31 - y, .024, .008, 3)
+                m.rod("hanger", (x - .034, y, d * z), (x + .034, y, d * z), .022, 16)
+    for bar in s["bars"]:
+        x, y, half = bar["x"], bar["y"], z + .012
+        m.rod("inox", (x, y, -half), (x, y, half), .0135, 14)
+        for d in BOTH:
+            m.rod("hanger", (x, y, d * half), (x, y, d * (half - .062)), .020, 16)
+            if bar.get("posts", True):
+                m.box("hanger", x, (bar["foot"] + 3.29) / 2 - .01, d * (z + .008), .055, 3.31 - bar["foot"], .024, .008, 3)
+        for i in range(3):
+            ring(m, (x, y, s["spread"] * (i - 1)), "x", {**s["high"], **bar})
+
+
+common_straps, sm.straps = sm.straps, straps
+
+
+def body_extra(car, m, windows):
+    """Outline of the window sheeted over beside the toilet."""
+    b = car.get("blank")
+    if b:
+        s = -1 if b["side"] == "L" else 1
+        loop = [(b["x"] + u, b["y"] + v, s * 1.4702) for u, v in outline(b["w"], b["h"], b["r"], 10)]
+        m.tube("seam", loop + loop[:1], .0028, 6)
 
 
 def build(car):
+    if car.get("aerials"):
+        aerials(car)
     if car.get("nose"):
         front(car)
         cab.build(car)

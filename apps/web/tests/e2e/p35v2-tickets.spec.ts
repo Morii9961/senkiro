@@ -156,7 +156,7 @@ test('auto-matches the JR West style from the ride operator, persists it, and ex
     () => page.getByRole('button', { name: museum.exportPng, exact: true }).click(),
     info.outputPath('jr-west-fare.png'),
   );
-  expect(pngSize(png)).toEqual({ width: 1720, height: 1006 });
+  expect(pngSize(png)).toEqual({ width: 1720, height: 898 });
   const svg = (
     await downloadFile(
       page,
@@ -580,7 +580,7 @@ test('confirmed JR and Kintetsu rides auto-match one connection ticket @cross @r
     () => page.getByRole('button', { name: museum.exportPng, exact: true }).click(),
     info.outputPath('confirmed-connection.png'),
   );
-  expect(pngSize(png)).toEqual({ width: 1720, height: 1006 });
+  expect(pngSize(png)).toEqual({ width: 1720, height: 898 });
 
   if (captures && info.project.name === 'chromium') {
     for (const lang of ['zh-CN', 'ja', 'en'] as const) {
@@ -749,7 +749,7 @@ test.describe('screenshots (SENKIRO_TICKET_SHOTS)', () => {
         },
         resolve(dir, 'export-jr-west-reserved.png'),
       );
-      expect(pngSize(png)).toEqual({ width: 1720, height: 1272 });
+      expect(pngSize(png)).toEqual({ width: 1720, height: 1164 });
       expect((await readFile(resolve(dir, 'export-jr-west-reserved.png'))).length).toBeGreaterThan(
         0,
       );

@@ -1,0 +1,4740 @@
+{
+  "series": "jr-central-n700s",
+  "title": "JR Central N700S 0-series Shinkansen, Set J27 (16 cars, 2021+ expanded wheelchair Car 11, post-2024 no smoking rooms)",
+  "axes": "Metres. +Y up, +Z right, rail top Y=0, L is -Z. +X points towards car 1 (Hakata end). lead-16 (Car 16, 744-27) also has its nose at +X for 180-degree placement in a consist.",
+  "sources": [
+    {
+      "title": "Nippon Sharyo, N700S Shinkansen: body lengths 27,350 / 25,000 mm, width 3,360 mm, height 3,600 mm, wheelbase 2,500 mm, wheel 860 mm",
+      "url": "https://www.n-sharyo.co.jp/business/tetsudo/pages/jrcn700s.htm",
+      "license": "facts only",
+      "accessed": "2026-12-25"
+    },
+    {
+      "title": "JR Central, N700S overview: body dimensions, ordinary & green seat widths, formation facilities",
+      "url": "https://railway.jr-central.co.jp/train/shinkansen/n700s/",
+      "license": "facts only",
+      "accessed": "2026-12-25"
+    },
+    {
+      "title": "Wikipedia (ja), Shinkansen N700S series: 16-car formation table, capacities, bogies TDT207X/TTR7005X, lamp LED ring layout",
+      "url": "https://ja.wikipedia.org/wiki/%E6%96%B0%E5%B9%B9%E7%B7%9AN700S%E7%B3%BB%E9%9B%BB%E8%BB%8A",
+      "license": "CC BY-SA 4.0",
+      "accessed": "2026-12-25"
+    },
+    {
+      "title": "N509FZ, N700S J35 leaving Shinagawa: lead car side elevation for nose length, windows, doors, and bogie overhang",
+      "url": "https://commons.wikimedia.org/wiki/File:N700S_J35_leaving_Shinagawa_(20230801164218).jpg",
+      "license": "CC BY-SA 4.0, observation only",
+      "accessed": "2026-12-25"
+    },
+    {
+      "title": "Mitsuki-2368, JRC N700S series J1: 3/4 view of Dual Supreme Wing nose, blue swoosh, and lit headlights",
+      "url": "https://commons.wikimedia.org/wiki/File:JRC_N700S_series_J1.jpg",
+      "license": "CC BY-SA 4.0, observation only",
+      "accessed": "2026-12-25"
+    },
+    {
+      "title": "Syced, Shinkansen platform at Tokyo Station 22 & 30: lit headlights and lit red taillights closeup",
+      "url": "https://commons.wikimedia.org/wiki/File:Shinkansen_platform_at_Tokyo_Station_30.jpg",
+      "license": "CC0, observation only",
+      "accessed": "2026-12-25"
+    },
+    {
+      "title": "HQA02330, SN-Nagoya-station-platform-008: square-on Car 9 door, blue stripes, and side LED bezel",
+      "url": "https://commons.wikimedia.org/wiki/File:SN-Nagoya-station-platform-008.jpg",
+      "license": "CC BY-SA 4.0, observation only",
+      "accessed": "2026-12-25"
+    },
+    {
+      "title": "MaedaAkihiko, Series-N700S 743-27 Inside & Deck; Zeraneko, N700S Green Car Inside",
+      "url": "https://commons.wikimedia.org/wiki/File:Series-N700S_743-27_Inside.jpg",
+      "license": "CC BY-SA 4.0, observation only",
+      "accessed": "2026-12-25"
+    },
+    {
+      "title": "2nd-train, J27 formation and head-on photographs after inspection (N7XKRS, 2026-05-25)",
+      "url": "https://2nd-train.net/formations/data/id/8813/",
+      "license": "facts and visual reference only",
+      "accessed": "2026-12-26"
+    },
+    {
+      "title": "JR Central 16-car layout, 6 wheelchair spaces variant",
+      "url": "https://railway.jr-central.co.jp/train/shinkansen/n700s/seat.html",
+      "license": "facts only",
+      "accessed": "2026-12-26"
+    },
+    {
+      "title": "JR Rolling Stock, production 0 series: shell lengths, bogie centres, doors, windows and pitches",
+      "url": "https://jrrollingstock.travel.coocan.jp/Shinkansen/N700S-0~jp.html",
+      "license": "facts only, secondary source",
+      "accessed": "2026-12-26"
+    },
+    {
+      "title": "JR West, Nozomi 11 timetable and reservation exception",
+      "url": "https://timetable.jr-odekake.net/train-timetable/3431?date=20261226",
+      "license": "facts only",
+      "accessed": "2026-12-26"
+    }
+  ],
+  "estimated": [
+    "Bogie spacing 17.50 m per production 0 series technical account. Lead rear bogie centre estimated 3.75 m from the coupling plane. Absolute offsets unverified.",
+    "Nominal floor 1.30 m, stripe heights estimated from Nagoya 008. Door widths from production account, both Car 11 leaves 1.01 m due to shared leaf width limit (only rear confirmed wide). LED case approx. 0.81 x 0.24 m.",
+    "Cubic section loft X=5.40..13.675 m. J35 at 1280px: 1149px from nose to bellows / 27.35 m, cab glazing starts about 4 m behind the nose, lamps about 1.6 m. Shoulder shape and colour matched by eye to J27. No factory surface data.",
+    "Pantograph contact height 5.00 m and acoustic noise barrier dimensions (5.80 m x 0.56 m): scaled from Wikimedia N700S pantograph photo and J2/J48 overhead views.",
+    "Driving cab console layout: modelled from Mynavi 2018-03-10 photos (014-018) of the 9000-series confirmation test train; production J-formation differences unverified.",
+    "27.35/25.00 m nominal lengths used as coupling pitches, including 0.25 m per coupled end outside 27.10/24.50 m shells. Exterior fittings and compartment positions estimated from photographs and seat maps."
+  ],
+  "attributions": [
+    {
+      "text": "Original 3D geometry and procedural textures created for SENKIRO. Reference photographs were used for visual observation and measurement only; none are included. No operator logos, JR marks, or N700S emblems are reproduced.",
+      "url": null,
+      "license": "AGPL-3.0-only"
+    }
+  ],
+  "mesh": {
+    "smoothAngleDeg": 42
+  },
+  "materials": {
+    "paint_white": {
+      "paint": true,
+      "color": "eceee9",
+      "metallic": 0.03,
+      "roughness": 0.22,
+      "clearcoat": 0.94,
+      "clearcoatRoughness": 0.055
+    },
+    "paint_blue": {
+      "paint": true,
+      "color": "15377a",
+      "metallic": 0.05,
+      "roughness": 0.24,
+      "clearcoat": 0.94,
+      "clearcoatRoughness": 0.055
+    },
+    "skirt_grey": {
+      "color": "858a8e",
+      "metallic": 0.14,
+      "roughness": 0.44
+    },
+    "roof": {
+      "color": "dfe2de",
+      "metallic": 0.04,
+      "roughness": 0.36
+    },
+    "roof_grey": {
+      "color": "c5c1b8",
+      "metallic": 0.06,
+      "roughness": 0.62
+    },
+    "gangway_wrap": {
+      "color": "b3ada1",
+      "metallic": 0.05,
+      "roughness": 0.72
+    },
+    "bogie": {
+      "color": "889098",
+      "metallic": 0.28,
+      "roughness": 0.56
+    },
+    "bogie_light": {
+      "color": "a2aab2",
+      "metallic": 0.25,
+      "roughness": 0.52
+    },
+    "wheel": {
+      "color": "565b62",
+      "metallic": 0.42,
+      "roughness": 0.54
+    },
+    "insulator": {
+      "color": "dadcd8",
+      "metallic": 0.0,
+      "roughness": 0.28
+    },
+    "lamp_dish": {
+      "color": "1a1e24",
+      "metallic": 0.35,
+      "roughness": 0.25
+    },
+    "lamp_glass": {
+      "color": "d8e2e8",
+      "metallic": 0.0,
+      "roughness": 0.04,
+      "alpha": 0.14
+    },
+    "lens_dark": {
+      "color": "14181e",
+      "metallic": 0.25,
+      "roughness": 0.12
+    },
+    "head": {
+      "color": "fff8ec",
+      "unlit": "7c858b",
+      "metallic": 0.0,
+      "roughness": 0.12,
+      "emission": 7.5,
+      "texture": true
+    },
+    "tail": {
+      "color": "6b2026",
+      "metallic": 0.12,
+      "roughness": 0.16
+    },
+    "mask": {
+      "color": "0b0e12",
+      "metallic": 0.08,
+      "roughness": 0.1
+    },
+    "decals": {
+      "color": "ffffff",
+      "metallic": 0.0,
+      "roughness": 0.36,
+      "texture": true,
+      "alphaClip": true,
+      "flatSpecular": true
+    },
+    "cab_wall": {
+      "color": "cfd3d6",
+      "metallic": 0.04,
+      "roughness": 0.52
+    },
+    "cab_desk": {
+      "color": "6f757c",
+      "metallic": 0.1,
+      "roughness": 0.46
+    },
+    "cab_floor": {
+      "color": "4a4e54",
+      "metallic": 0.02,
+      "roughness": 0.72
+    },
+    "cab_seat_cloth": {
+      "color": "ffffff",
+      "metallic": 0.0,
+      "roughness": 0.9,
+      "texture": true,
+      "uvScale": 4.0
+    },
+    "cab_aux": {
+      "color": "ffffff",
+      "metallic": 0.0,
+      "roughness": 0.24,
+      "emission": 0,
+      "texture": true
+    },
+    "end_led": {
+      "color": "ffffff",
+      "metallic": 0.0,
+      "roughness": 0.35,
+      "emission": 1.6,
+      "texture": true,
+      "flatSpecular": true
+    },
+    "ivory": {
+      "color": "ecebe6",
+      "metallic": 0.02,
+      "roughness": 0.44
+    },
+    "ceiling": {
+      "color": "f3f3ef",
+      "metallic": 0.02,
+      "roughness": 0.42
+    },
+    "ceiling_green": {
+      "color": "efe3cd",
+      "metallic": 0.02,
+      "roughness": 0.44
+    },
+    "wall_green": {
+      "color": "dfd3bf",
+      "metallic": 0.02,
+      "roughness": 0.46
+    },
+    "rack_green": {
+      "color": "d5c5ab",
+      "metallic": 0.04,
+      "roughness": 0.42
+    },
+    "champagne": {
+      "color": "b8a484",
+      "metallic": 0.55,
+      "roughness": 0.32
+    },
+    "lamp": {
+      "color": "fffaf0",
+      "metallic": 0.0,
+      "roughness": 0.25,
+      "emission": 5.5
+    },
+    "lamp_green": {
+      "color": "ffe0a8",
+      "metallic": 0.0,
+      "roughness": 0.25,
+      "emission": 4.8
+    },
+    "seat_ord": {
+      "color": "ffffff",
+      "metallic": 0.0,
+      "roughness": 0.92,
+      "texture": true,
+      "uvScale": 3.5
+    },
+    "seat_shell": {
+      "color": "d4d6d8",
+      "metallic": 0.06,
+      "roughness": 0.42
+    },
+    "headrest": {
+      "color": "f7f7f5",
+      "metallic": 0.0,
+      "roughness": 0.88
+    },
+    "seat_green": {
+      "color": "ffffff",
+      "metallic": 0.0,
+      "roughness": 0.94,
+      "texture": true,
+      "uvScale": 4.0
+    },
+    "seat_green_trim": {
+      "color": "4a3a30",
+      "metallic": 0.08,
+      "roughness": 0.45
+    },
+    "wood_green": {
+      "color": "6b482e",
+      "metallic": 0.04,
+      "roughness": 0.3
+    },
+    "headrest_green": {
+      "color": "f3ead9",
+      "metallic": 0.0,
+      "roughness": 0.88
+    },
+    "floor_ord": {
+      "color": "ffffff",
+      "metallic": 0.0,
+      "roughness": 0.5,
+      "texture": true,
+      "uvScale": 1.2
+    },
+    "floor_ord_side": {
+      "color": "6d7682",
+      "metallic": 0.0,
+      "roughness": 0.72
+    },
+    "floor_green": {
+      "color": "ffffff",
+      "metallic": 0.0,
+      "roughness": 0.82,
+      "texture": true,
+      "uvScale": 1.5
+    },
+    "floor_green_side": {
+      "color": "3a322c",
+      "metallic": 0.0,
+      "roughness": 0.86
+    },
+    "deck_floor": {
+      "color": "5c6266",
+      "metallic": 0.02,
+      "roughness": 0.65
+    },
+    "deck_wall": {
+      "color": "cdd4d0",
+      "metallic": 0.04,
+      "roughness": 0.44
+    },
+    "deck_door": {
+      "color": "b2bab6",
+      "metallic": 0.14,
+      "roughness": 0.4
+    },
+    "side_glass": {
+      "color": "132433",
+      "metallic": 0.18,
+      "roughness": 0.09,
+      "alpha": 0.88
+    },
+    "cab_glass": {
+      "color": "163746",
+      "metallic": 0.22,
+      "roughness": 0.07,
+      "alpha": 0.7
+    },
+    "end_led_2": {
+      "color": "ffffff",
+      "metallic": 0.0,
+      "roughness": 0.35,
+      "emission": 1.6,
+      "texture": true,
+      "flatSpecular": true
+    },
+    "end_led_3": {
+      "color": "ffffff",
+      "metallic": 0.0,
+      "roughness": 0.35,
+      "emission": 1.6,
+      "texture": true,
+      "flatSpecular": true
+    },
+    "end_led_4": {
+      "color": "ffffff",
+      "metallic": 0.0,
+      "roughness": 0.35,
+      "emission": 1.6,
+      "texture": true,
+      "flatSpecular": true
+    },
+    "end_led_5": {
+      "color": "ffffff",
+      "metallic": 0.0,
+      "roughness": 0.35,
+      "emission": 1.6,
+      "texture": true,
+      "flatSpecular": true
+    },
+    "end_led_6": {
+      "color": "ffffff",
+      "metallic": 0.0,
+      "roughness": 0.35,
+      "emission": 1.6,
+      "texture": true,
+      "flatSpecular": true
+    },
+    "end_led_7": {
+      "color": "ffffff",
+      "metallic": 0.0,
+      "roughness": 0.35,
+      "emission": 1.6,
+      "texture": true,
+      "flatSpecular": true
+    },
+    "end_led_8": {
+      "color": "ffffff",
+      "metallic": 0.0,
+      "roughness": 0.35,
+      "emission": 1.6,
+      "texture": true,
+      "flatSpecular": true
+    },
+    "end_led_9": {
+      "color": "ffffff",
+      "metallic": 0.0,
+      "roughness": 0.35,
+      "emission": 1.6,
+      "texture": true,
+      "flatSpecular": true
+    },
+    "end_led_10": {
+      "color": "ffffff",
+      "metallic": 0.0,
+      "roughness": 0.35,
+      "emission": 1.6,
+      "texture": true,
+      "flatSpecular": true
+    },
+    "end_led_11": {
+      "color": "ffffff",
+      "metallic": 0.0,
+      "roughness": 0.35,
+      "emission": 1.6,
+      "texture": true,
+      "flatSpecular": true
+    },
+    "end_led_12": {
+      "color": "ffffff",
+      "metallic": 0.0,
+      "roughness": 0.35,
+      "emission": 1.6,
+      "texture": true,
+      "flatSpecular": true
+    },
+    "end_led_13": {
+      "color": "ffffff",
+      "metallic": 0.0,
+      "roughness": 0.35,
+      "emission": 1.6,
+      "texture": true,
+      "flatSpecular": true
+    },
+    "end_led_14": {
+      "color": "ffffff",
+      "metallic": 0.0,
+      "roughness": 0.35,
+      "emission": 1.6,
+      "texture": true,
+      "flatSpecular": true
+    },
+    "end_led_15": {
+      "color": "ffffff",
+      "metallic": 0.0,
+      "roughness": 0.35,
+      "emission": 1.6,
+      "texture": true,
+      "flatSpecular": true
+    },
+    "end_led_16": {
+      "color": "ffffff",
+      "metallic": 0.0,
+      "roughness": 0.35,
+      "emission": 1.6,
+      "texture": true,
+      "flatSpecular": true
+    }
+  },
+  "defaults": {
+    "couplingLength": 25.0,
+    "body": {
+      "rear": -13.425,
+      "front": 12.25,
+      "width": 3.36,
+      "inset": -0.205,
+      "wall": [1.24, 3.16],
+      "skin": {
+        "z": 1.469,
+        "t": 0.012
+      },
+      "lining": {
+        "material": "ivory",
+        "z": 1.385,
+        "t": 0.04,
+        "low": 1.28
+      },
+      "glazing": {
+        "z": 1.471,
+        "frame": {
+          "material": "frit",
+          "w": 0.011,
+          "t": 0.004,
+          "seal": 0.006,
+          "inner": "ivory"
+        }
+      },
+      "finishes": {
+        "main": [
+          ["paint_white", 1.24, 1.64],
+          ["paint_blue", 1.64, 1.74],
+          ["paint_white", 1.74, 1.8],
+          ["paint_blue", 1.8, 2.04],
+          ["paint_white", 2.04, 3.16]
+        ],
+        "plain": [["paint_white", 1.24, 3.16]]
+      },
+      "beads": {
+        "main": []
+      },
+      "slabs": [["skirt_grey", 1.24, 0.08, 2.9, 0.01]],
+      "sills": [],
+      "rails": [],
+      "eave": [[3.16, 1.46], [3.26, 1.435], [3.36, 1.363], [3.424, 1.244], [3.49, 1.1]],
+      "crown": {
+        "y": 3.59,
+        "drop": 0.1,
+        "half": 1.1
+      },
+      "roofInner": [[3.16, 1.355], [3.4, 0.94], [3.46, 0.0]]
+    },
+    "doors": {
+      "kind": "single",
+      "portal": "plain",
+      "frame": "painted",
+      "trim": false,
+      "floor": 1.3,
+      "leaf": 0.71,
+      "height": 1.83,
+      "centerY": 2.225,
+      "opening": [0.355, 3.15, 1.3, 0.008],
+      "openingR": 0.09,
+      "recess": 0.0,
+      "skin": {
+        "material": "paint_white",
+        "uv": "world"
+      },
+      "core": "alloy",
+      "inner": "deck_door",
+      "jambMaterial": "paint_white",
+      "sill": {
+        "material": "inox",
+        "y": 1.29,
+        "w": 0.8,
+        "h": 0.025,
+        "t": 0.006
+      },
+      "threshold": [1.34, 1.45],
+      "warning": {
+        "material": "amber",
+        "z": 1.31,
+        "w": 0.06
+      },
+      "post": {
+        "material": "deck_wall",
+        "w": 0.06,
+        "d": 0.08,
+        "z": 1.36,
+        "r": 0.01
+      },
+      "header": {
+        "material": "deck_wall",
+        "w": 0.88,
+        "bottom": 3.15,
+        "section": [[3.15, 1.38], [3.32, 1.38], [3.32, 1.45], [3.15, 1.45]],
+        "strips": [],
+        "housings": []
+      },
+      "glass": {
+        "w": 0.345,
+        "h": 0.71,
+        "y": 2.48,
+        "r": 0.127,
+        "frame": {
+          "material": "frit",
+          "w": 0.016,
+          "t": 0.004,
+          "seal": 0.006,
+          "inner": "deck_door"
+        }
+      },
+      "leafLabels": [],
+      "x": [-11.55, 11.55],
+      "slide": [1, -1],
+      "bands": [["paint_blue", 1.64, 1.74], ["paint_blue", 1.8, 2.04]]
+    },
+    "gangway": {
+      "bulkhead": [2.25, 1.96, 0.96, 1.02],
+      "lining": "deck_wall",
+      "outer": "gangway_wrap",
+      "frame": true,
+      "post": 0.1,
+      "endPlate": "gangway_wrap",
+      "lintel": [3.2, 1.15, 3.44]
+    },
+    "bogies": {
+      "type": "shinkansen",
+      "centers": [-8.75, 8.75],
+      "wheelbase": 2.5,
+      "wheel": 0.86,
+      "gauge": 1.435,
+      "frameZ": 1.04,
+      "wheelMaterial": "wheel",
+      "motors": true
+    },
+    "roof": {
+      "fittings": []
+    },
+    "hvac": [],
+    "sideSign": {
+      "x": {
+        "L": [10.45],
+        "R": [10.45]
+      },
+      "y": 2.982,
+      "z": 1.48,
+      "w": 0.735,
+      "h": 0.21,
+      "case": [0.81, 0.24, 1.4755],
+      "material": "side_led",
+      "caseR": 0.028
+    },
+    "saloon": {
+      "kit": "shinkansen",
+      "class": "ordinary",
+      "floorY": 1.3,
+      "facing": 1
+    },
+    "audit": {
+      "length": 24.5,
+      "steel": false,
+      "flange": 0.027,
+      "widthTolerance": 0.002,
+      "clear": [[[-12.23, 1.34, -0.1], [12.23, 3.1, 0.32]]],
+      "glazing": [[0.0, 2.4]]
+    }
+  },
+  "cars": {
+    "lead-1": {
+      "file": "lead-1.glb",
+      "number": "743-27",
+      "position": 1,
+      "couplingLength": 27.35,
+      "body": {
+        "rear": -13.425,
+        "front": 5.4
+      },
+      "nose": {
+        "tipX": 13.675,
+        "roofEnd": 5.4
+      },
+      "crewDoor": {
+        "type": "painted",
+        "x": 4.92,
+        "w": 0.56,
+        "y0": 1.34,
+        "y1": 2.94,
+        "rails": [1.55, 2.35],
+        "railX": 0.045,
+        "railOut": 0.032,
+        "handle": [-0.18, 1.98],
+        "sill": "inox"
+      },
+      "bogies": {
+        "centers": [-9.925, 7.575],
+        "motors": false
+      },
+      "doors": {
+        "x": [4.02, -10.65],
+        "slide": [-1, -1]
+      },
+      "sideSign": [
+        {
+          "x": {
+            "L": [2.46],
+            "R": [2.46]
+          },
+          "node": "sign_dest_side_",
+          "material": "side_led",
+          "y": 2.982,
+          "z": 1.48,
+          "w": 0.735,
+          "h": 0.21,
+          "case": [0.81, 0.24, 1.476],
+          "caseR": 0.028
+        },
+        {
+          "x": {
+            "L": [-9.09],
+            "R": [-9.09]
+          },
+          "node": "sign_dest_side_rear_",
+          "material": "side_led",
+          "y": 2.982,
+          "z": 1.48,
+          "w": 0.735,
+          "h": 0.21,
+          "case": [0.81, 0.24, 1.476],
+          "caseR": 0.028
+        }
+      ],
+      "decals": [
+        {
+          "x": 3.37,
+          "y": 2.995,
+          "z": 1.479,
+          "w": 0.228,
+          "h": 0.25,
+          "rect": [24, 24, 210, 220],
+          "material": "decals"
+        },
+        {
+          "x": 3.37,
+          "y": 2.71,
+          "z": 1.479,
+          "w": 0.138,
+          "h": 0.138,
+          "rect": [24, 560, 220, 220],
+          "material": "decals"
+        },
+        {
+          "x": -10.0,
+          "y": 2.995,
+          "z": 1.479,
+          "w": 0.228,
+          "h": 0.25,
+          "rect": [24, 24, 210, 220],
+          "material": "decals"
+        },
+        {
+          "x": -10.0,
+          "y": 2.71,
+          "z": 1.479,
+          "w": 0.138,
+          "h": 0.138,
+          "rect": [24, 560, 220, 220],
+          "material": "decals"
+        },
+        {
+          "x": 2.89,
+          "y": 1.44,
+          "z": 1.479,
+          "w": 0.4,
+          "h": 0.088,
+          "rect": [40, 860, 560, 140],
+          "material": "decals"
+        }
+      ],
+      "sides": {
+        "L": [
+          {
+            "from": -13.425,
+            "to": -11.005,
+            "panes": []
+          },
+          {
+            "from": -10.295,
+            "to": 3.665,
+            "panes": [
+              {
+                "x": -9.776,
+                "w": 0.5,
+                "y": 2.4,
+                "h": 0.59,
+                "r": 0.165
+              },
+              {
+                "x": -8.753,
+                "w": 0.5,
+                "y": 2.4,
+                "h": 0.59,
+                "r": 0.165
+              },
+              {
+                "x": -7.73,
+                "w": 0.5,
+                "y": 2.4,
+                "h": 0.59,
+                "r": 0.165
+              },
+              {
+                "x": -6.707,
+                "w": 0.5,
+                "y": 2.4,
+                "h": 0.59,
+                "r": 0.165
+              },
+              {
+                "x": -5.684,
+                "w": 0.5,
+                "y": 2.4,
+                "h": 0.59,
+                "r": 0.165
+              },
+              {
+                "x": -4.661,
+                "w": 0.5,
+                "y": 2.4,
+                "h": 0.59,
+                "r": 0.165
+              },
+              {
+                "x": -3.638,
+                "w": 0.5,
+                "y": 2.4,
+                "h": 0.59,
+                "r": 0.165
+              },
+              {
+                "x": -2.615,
+                "w": 0.5,
+                "y": 2.4,
+                "h": 0.59,
+                "r": 0.165
+              },
+              {
+                "x": -1.592,
+                "w": 0.5,
+                "y": 2.4,
+                "h": 0.59,
+                "r": 0.165
+              },
+              {
+                "x": -0.569,
+                "w": 0.5,
+                "y": 2.4,
+                "h": 0.59,
+                "r": 0.165
+              },
+              {
+                "x": 0.454,
+                "w": 0.5,
+                "y": 2.4,
+                "h": 0.59,
+                "r": 0.165
+              },
+              {
+                "x": 1.477,
+                "w": 0.5,
+                "y": 2.4,
+                "h": 0.59,
+                "r": 0.165
+              },
+              {
+                "x": 2.5,
+                "w": 0.5,
+                "y": 2.4,
+                "h": 0.59,
+                "r": 0.165
+              }
+            ]
+          },
+          {
+            "from": 4.375,
+            "to": 5.4,
+            "panes": [
+              {
+                "x": 4.92,
+                "w": 0.274,
+                "y": 2.65,
+                "h": 0.63,
+                "r": 0.11,
+                "tint": "side_glass"
+              }
+            ]
+          }
+        ],
+        "R": "L"
+      },
+      "saloon": {
+        "cabin": [-10.22, 3.3],
+        "rowXs": [
+          -9.776, -8.753, -7.73, -6.707, -5.684, -4.661, -3.638, -2.615, -1.592, -0.569, 0.454,
+          1.477, 2.5
+        ],
+        "deckModule": {
+          "from": -13.31,
+          "to": -11.15,
+          "accessible": false
+        },
+        "screen": "end_led"
+      },
+      "audit": {
+        "length": 27.1,
+        "steel": false,
+        "flange": 0.027,
+        "widthTolerance": 0.002,
+        "clear": [[[-13.25, 1.34, -0.1], [3.1, 3.1, 0.32]]],
+        "glazing": [[-9.776, 2.4], [-3.638, 2.4], [2.5, 2.4]],
+        "screens": [
+          {
+            "node": "cab_mfd_left",
+            "eye": [6.72, 2.95, -0.12],
+            "center": [7.47, 2.797, -0.34],
+            "right": [0, 0, 1],
+            "up": [0.581, 0.814, 0],
+            "w": 0.22,
+            "h": 0.14
+          },
+          {
+            "node": "cab_mfd_center",
+            "eye": [6.72, 2.95, -0.12],
+            "center": [7.47, 2.797, 0.02],
+            "right": [0, 0, 1],
+            "up": [0.581, 0.814, 0],
+            "w": 0.2,
+            "h": 0.15
+          }
+        ]
+      }
+    },
+    "ordinary-2": {
+      "body": {
+        "rear": -12.25,
+        "front": 12.25
+      },
+      "file": "ordinary-2.glb",
+      "position": 2,
+      "number": "747-27",
+      "doors": {
+        "x": [11.62, -11.62],
+        "slide": [-1, 1]
+      },
+      "sides": {
+        "L": [
+          {
+            "from": -12.25,
+            "to": -11.975,
+            "panes": []
+          },
+          {
+            "from": -11.265,
+            "to": 11.265,
+            "panes": [
+              {
+                "x": -9.88,
+                "w": 0.5,
+                "y": 2.4,
+                "h": 0.59,
+                "r": 0.165
+              },
+              {
+                "x": -8.84,
+                "w": 0.5,
+                "y": 2.4,
+                "h": 0.59,
+                "r": 0.165
+              },
+              {
+                "x": -7.8,
+                "w": 0.5,
+                "y": 2.4,
+                "h": 0.59,
+                "r": 0.165
+              },
+              {
+                "x": -6.76,
+                "w": 0.5,
+                "y": 2.4,
+                "h": 0.59,
+                "r": 0.165
+              },
+              {
+                "x": -5.72,
+                "w": 0.5,
+                "y": 2.4,
+                "h": 0.59,
+                "r": 0.165
+              },
+              {
+                "x": -4.68,
+                "w": 0.5,
+                "y": 2.4,
+                "h": 0.59,
+                "r": 0.165
+              },
+              {
+                "x": -3.64,
+                "w": 0.5,
+                "y": 2.4,
+                "h": 0.59,
+                "r": 0.165
+              },
+              {
+                "x": -2.6,
+                "w": 0.5,
+                "y": 2.4,
+                "h": 0.59,
+                "r": 0.165
+              },
+              {
+                "x": -1.56,
+                "w": 0.5,
+                "y": 2.4,
+                "h": 0.59,
+                "r": 0.165
+              },
+              {
+                "x": -0.52,
+                "w": 0.5,
+                "y": 2.4,
+                "h": 0.59,
+                "r": 0.165
+              },
+              {
+                "x": 0.52,
+                "w": 0.5,
+                "y": 2.4,
+                "h": 0.59,
+                "r": 0.165
+              },
+              {
+                "x": 1.56,
+                "w": 0.5,
+                "y": 2.4,
+                "h": 0.59,
+                "r": 0.165
+              },
+              {
+                "x": 2.6,
+                "w": 0.5,
+                "y": 2.4,
+                "h": 0.59,
+                "r": 0.165
+              },
+              {
+                "x": 3.64,
+                "w": 0.5,
+                "y": 2.4,
+                "h": 0.59,
+                "r": 0.165
+              },
+              {
+                "x": 4.68,
+                "w": 0.5,
+                "y": 2.4,
+                "h": 0.59,
+                "r": 0.165
+              },
+              {
+                "x": 5.72,
+                "w": 0.5,
+                "y": 2.4,
+                "h": 0.59,
+                "r": 0.165
+              },
+              {
+                "x": 6.76,
+                "w": 0.5,
+                "y": 2.4,
+                "h": 0.59,
+                "r": 0.165
+              },
+              {
+                "x": 7.8,
+                "w": 0.5,
+                "y": 2.4,
+                "h": 0.59,
+                "r": 0.165
+              },
+              {
+                "x": 8.84,
+                "w": 0.5,
+                "y": 2.4,
+                "h": 0.59,
+                "r": 0.165
+              },
+              {
+                "x": 9.88,
+                "w": 0.5,
+                "y": 2.4,
+                "h": 0.59,
+                "r": 0.165
+              }
+            ]
+          },
+          {
+            "from": 11.975,
+            "to": 12.25,
+            "panes": []
+          }
+        ],
+        "R": "L"
+      },
+      "saloon": {
+        "class": "ordinary",
+        "rowXs": [
+          -9.88, -8.84, -7.8, -6.76, -5.72, -4.68, -3.64, -2.6, -1.56, -0.52, 0.52, 1.56, 2.6, 3.64,
+          4.68, 5.72, 6.76, 7.8, 8.84, 9.88
+        ],
+        "cabin": [-10.4, 10.43],
+        "facing": 1,
+        "screen": "end_led_2"
+      },
+      "audit": {
+        "length": 24.5,
+        "steel": false,
+        "flange": 0.027,
+        "widthTolerance": 0.002,
+        "clear": [[[-12.08, 1.34, -0.1], [12.08, 3.1, 0.32]]],
+        "glazing": [[-9.88, 2.4], [0.52, 2.4], [9.88, 2.4]]
+      },
+      "decals": [
+        {
+          "x": 10.97,
+          "y": 2.995,
+          "z": 1.479,
+          "w": 0.228,
+          "h": 0.25,
+          "rect": [274, 24, 210, 220],
+          "material": "decals"
+        },
+        {
+          "x": 10.97,
+          "y": 2.71,
+          "z": 1.479,
+          "w": 0.138,
+          "h": 0.138,
+          "rect": [24, 560, 220, 220],
+          "material": "decals"
+        },
+        {
+          "x": -10.97,
+          "y": 2.995,
+          "z": 1.479,
+          "w": 0.228,
+          "h": 0.25,
+          "rect": [274, 24, 210, 220],
+          "material": "decals"
+        },
+        {
+          "x": -10.97,
+          "y": 2.71,
+          "z": 1.479,
+          "w": 0.138,
+          "h": 0.138,
+          "rect": [24, 560, 220, 220],
+          "material": "decals"
+        },
+        {
+          "x": 10.49,
+          "y": 1.44,
+          "z": 1.479,
+          "w": 0.4,
+          "h": 0.088,
+          "rect": [700, 860, 560, 140],
+          "material": "decals"
+        }
+      ],
+      "sideSign": [
+        {
+          "x": {
+            "L": [10.06],
+            "R": [10.06]
+          },
+          "node": "sign_dest_side_",
+          "material": "side_led",
+          "y": 2.982,
+          "z": 1.48,
+          "w": 0.735,
+          "h": 0.21,
+          "case": [0.81, 0.24, 1.476],
+          "caseR": 0.028
+        },
+        {
+          "x": {
+            "L": [-10.06],
+            "R": [-10.06]
+          },
+          "node": "sign_dest_side_rear_",
+          "material": "side_led",
+          "y": 2.982,
+          "z": 1.48,
+          "w": 0.735,
+          "h": 0.21,
+          "case": [0.81, 0.24, 1.476],
+          "caseR": 0.028
+        }
+      ]
+    },
+    "ordinary-3": {
+      "body": {
+        "rear": -12.25,
+        "front": 12.25
+      },
+      "file": "ordinary-3.glb",
+      "position": 3,
+      "number": "746-527",
+      "doors": {
+        "x": [10.9, -9.0],
+        "slide": [1, -1]
+      },
+      "sides": {
+        "L": [
+          {
+            "from": -12.25,
+            "to": -9.355,
+            "panes": []
+          },
+          {
+            "from": -8.645,
+            "to": 10.545,
+            "panes": [
+              {
+                "x": -7.91,
+                "w": 0.5,
+                "y": 2.4,
+                "h": 0.59,
+                "r": 0.165
+              },
+              {
+                "x": -6.87,
+                "w": 0.5,
+                "y": 2.4,
+                "h": 0.59,
+                "r": 0.165
+              },
+              {
+                "x": -5.83,
+                "w": 0.5,
+                "y": 2.4,
+                "h": 0.59,
+                "r": 0.165
+              },
+              {
+                "x": -4.79,
+                "w": 0.5,
+                "y": 2.4,
+                "h": 0.59,
+                "r": 0.165
+              },
+              {
+                "x": -3.75,
+                "w": 0.5,
+                "y": 2.4,
+                "h": 0.59,
+                "r": 0.165
+              },
+              {
+                "x": -2.71,
+                "w": 0.5,
+                "y": 2.4,
+                "h": 0.59,
+                "r": 0.165
+              },
+              {
+                "x": -1.67,
+                "w": 0.5,
+                "y": 2.4,
+                "h": 0.59,
+                "r": 0.165
+              },
+              {
+                "x": -0.63,
+                "w": 0.5,
+                "y": 2.4,
+                "h": 0.59,
+                "r": 0.165
+              },
+              {
+                "x": 0.41,
+                "w": 0.5,
+                "y": 2.4,
+                "h": 0.59,
+                "r": 0.165
+              },
+              {
+                "x": 1.45,
+                "w": 0.5,
+                "y": 2.4,
+                "h": 0.59,
+                "r": 0.165
+              },
+              {
+                "x": 2.49,
+                "w": 0.5,
+                "y": 2.4,
+                "h": 0.59,
+                "r": 0.165
+              },
+              {
+                "x": 3.53,
+                "w": 0.5,
+                "y": 2.4,
+                "h": 0.59,
+                "r": 0.165
+              },
+              {
+                "x": 4.57,
+                "w": 0.5,
+                "y": 2.4,
+                "h": 0.59,
+                "r": 0.165
+              },
+              {
+                "x": 5.61,
+                "w": 0.5,
+                "y": 2.4,
+                "h": 0.59,
+                "r": 0.165
+              },
+              {
+                "x": 6.65,
+                "w": 0.5,
+                "y": 2.4,
+                "h": 0.59,
+                "r": 0.165
+              },
+              {
+                "x": 7.69,
+                "w": 0.5,
+                "y": 2.4,
+                "h": 0.59,
+                "r": 0.165
+              },
+              {
+                "x": 8.73,
+                "w": 0.5,
+                "y": 2.4,
+                "h": 0.59,
+                "r": 0.165
+              }
+            ]
+          },
+          {
+            "from": 11.255,
+            "to": 12.25,
+            "panes": []
+          }
+        ],
+        "R": "L"
+      },
+      "saloon": {
+        "class": "ordinary",
+        "rowXs": [
+          -7.91, -6.87, -5.83, -4.79, -3.75, -2.71, -1.67, -0.63, 0.41, 1.45, 2.49, 3.53, 4.57,
+          5.61, 6.65, 7.69, 8.73
+        ],
+        "cabin": [-8.43, 9.28],
+        "facing": 1,
+        "deckModule": {
+          "from": -12.135,
+          "to": -9.5,
+          "accessible": false,
+          "equipOnly": false
+        },
+        "service": [[11.44, 12.135]],
+        "screen": "end_led_3"
+      },
+      "audit": {
+        "length": 24.5,
+        "steel": false,
+        "flange": 0.027,
+        "widthTolerance": 0.002,
+        "clear": [[[-12.08, 1.34, -0.1], [12.08, 3.1, 0.32]]],
+        "glazing": [[-7.91, 2.4], [0.41, 2.4], [8.73, 2.4]]
+      },
+      "decals": [
+        {
+          "x": 10.25,
+          "y": 2.995,
+          "z": 1.479,
+          "w": 0.228,
+          "h": 0.25,
+          "rect": [524, 24, 210, 220],
+          "material": "decals"
+        },
+        {
+          "x": 10.25,
+          "y": 2.71,
+          "z": 1.479,
+          "w": 0.138,
+          "h": 0.138,
+          "rect": [24, 560, 220, 220],
+          "material": "decals"
+        },
+        {
+          "x": -8.35,
+          "y": 2.995,
+          "z": 1.479,
+          "w": 0.228,
+          "h": 0.25,
+          "rect": [524, 24, 210, 220],
+          "material": "decals"
+        },
+        {
+          "x": -8.35,
+          "y": 2.71,
+          "z": 1.479,
+          "w": 0.138,
+          "h": 0.138,
+          "rect": [24, 560, 220, 220],
+          "material": "decals"
+        },
+        {
+          "x": 9.77,
+          "y": 1.44,
+          "z": 1.479,
+          "w": 0.4,
+          "h": 0.088,
+          "rect": [1360, 860, 560, 140],
+          "material": "decals"
+        }
+      ],
+      "sideSign": [
+        {
+          "x": {
+            "L": [9.34],
+            "R": [9.34]
+          },
+          "node": "sign_dest_side_",
+          "material": "side_led",
+          "y": 2.982,
+          "z": 1.48,
+          "w": 0.735,
+          "h": 0.21,
+          "case": [0.81, 0.24, 1.476],
+          "caseR": 0.028
+        },
+        {
+          "x": {
+            "L": [-7.44],
+            "R": [-7.44]
+          },
+          "node": "sign_dest_side_rear_",
+          "material": "side_led",
+          "y": 2.982,
+          "z": 1.48,
+          "w": 0.735,
+          "h": 0.21,
+          "case": [0.81, 0.24, 1.476],
+          "caseR": 0.028
+        }
+      ]
+    },
+    "ordinary-4": {
+      "body": {
+        "rear": -12.25,
+        "front": 12.25
+      },
+      "file": "ordinary-4.glb",
+      "position": 4,
+      "number": "745-27",
+      "doors": {
+        "x": [11.62, -11.62],
+        "slide": [-1, 1]
+      },
+      "sides": {
+        "L": [
+          {
+            "from": -12.25,
+            "to": -11.975,
+            "panes": []
+          },
+          {
+            "from": -11.265,
+            "to": 11.265,
+            "panes": [
+              {
+                "x": -9.88,
+                "w": 0.5,
+                "y": 2.4,
+                "h": 0.59,
+                "r": 0.165
+              },
+              {
+                "x": -8.84,
+                "w": 0.5,
+                "y": 2.4,
+                "h": 0.59,
+                "r": 0.165
+              },
+              {
+                "x": -7.8,
+                "w": 0.5,
+                "y": 2.4,
+                "h": 0.59,
+                "r": 0.165
+              },
+              {
+                "x": -6.76,
+                "w": 0.5,
+                "y": 2.4,
+                "h": 0.59,
+                "r": 0.165
+              },
+              {
+                "x": -5.72,
+                "w": 0.5,
+                "y": 2.4,
+                "h": 0.59,
+                "r": 0.165
+              },
+              {
+                "x": -4.68,
+                "w": 0.5,
+                "y": 2.4,
+                "h": 0.59,
+                "r": 0.165
+              },
+              {
+                "x": -3.64,
+                "w": 0.5,
+                "y": 2.4,
+                "h": 0.59,
+                "r": 0.165
+              },
+              {
+                "x": -2.6,
+                "w": 0.5,
+                "y": 2.4,
+                "h": 0.59,
+                "r": 0.165
+              },
+              {
+                "x": -1.56,
+                "w": 0.5,
+                "y": 2.4,
+                "h": 0.59,
+                "r": 0.165
+              },
+              {
+                "x": -0.52,
+                "w": 0.5,
+                "y": 2.4,
+                "h": 0.59,
+                "r": 0.165
+              },
+              {
+                "x": 0.52,
+                "w": 0.5,
+                "y": 2.4,
+                "h": 0.59,
+                "r": 0.165
+              },
+              {
+                "x": 1.56,
+                "w": 0.5,
+                "y": 2.4,
+                "h": 0.59,
+                "r": 0.165
+              },
+              {
+                "x": 2.6,
+                "w": 0.5,
+                "y": 2.4,
+                "h": 0.59,
+                "r": 0.165
+              },
+              {
+                "x": 3.64,
+                "w": 0.5,
+                "y": 2.4,
+                "h": 0.59,
+                "r": 0.165
+              },
+              {
+                "x": 4.68,
+                "w": 0.5,
+                "y": 2.4,
+                "h": 0.59,
+                "r": 0.165
+              },
+              {
+                "x": 5.72,
+                "w": 0.5,
+                "y": 2.4,
+                "h": 0.59,
+                "r": 0.165
+              },
+              {
+                "x": 6.76,
+                "w": 0.5,
+                "y": 2.4,
+                "h": 0.59,
+                "r": 0.165
+              },
+              {
+                "x": 7.8,
+                "w": 0.5,
+                "y": 2.4,
+                "h": 0.59,
+                "r": 0.165
+              },
+              {
+                "x": 8.84,
+                "w": 0.5,
+                "y": 2.4,
+                "h": 0.59,
+                "r": 0.165
+              },
+              {
+                "x": 9.88,
+                "w": 0.5,
+                "y": 2.4,
+                "h": 0.59,
+                "r": 0.165
+              }
+            ]
+          },
+          {
+            "from": 11.975,
+            "to": 12.25,
+            "panes": []
+          }
+        ],
+        "R": "L"
+      },
+      "saloon": {
+        "class": "ordinary",
+        "rowXs": [
+          -9.88, -8.84, -7.8, -6.76, -5.72, -4.68, -3.64, -2.6, -1.56, -0.52, 0.52, 1.56, 2.6, 3.64,
+          4.68, 5.72, 6.76, 7.8, 8.84, 9.88
+        ],
+        "cabin": [-10.4, 10.43],
+        "facing": 1,
+        "screen": "end_led_4"
+      },
+      "audit": {
+        "length": 24.5,
+        "steel": false,
+        "flange": 0.027,
+        "widthTolerance": 0.002,
+        "clear": [[[-12.08, 1.34, -0.1], [12.08, 3.1, 0.32]]],
+        "glazing": [[-9.88, 2.4], [0.52, 2.4], [9.88, 2.4]]
+      },
+      "decals": [
+        {
+          "x": 10.97,
+          "y": 2.995,
+          "z": 1.479,
+          "w": 0.228,
+          "h": 0.25,
+          "rect": [774, 24, 210, 220],
+          "material": "decals"
+        },
+        {
+          "x": 10.97,
+          "y": 2.71,
+          "z": 1.479,
+          "w": 0.138,
+          "h": 0.138,
+          "rect": [24, 560, 220, 220],
+          "material": "decals"
+        },
+        {
+          "x": -10.97,
+          "y": 2.995,
+          "z": 1.479,
+          "w": 0.228,
+          "h": 0.25,
+          "rect": [774, 24, 210, 220],
+          "material": "decals"
+        },
+        {
+          "x": -10.97,
+          "y": 2.71,
+          "z": 1.479,
+          "w": 0.138,
+          "h": 0.138,
+          "rect": [24, 560, 220, 220],
+          "material": "decals"
+        },
+        {
+          "x": 10.49,
+          "y": 1.44,
+          "z": 1.479,
+          "w": 0.4,
+          "h": 0.088,
+          "rect": [40, 1040, 560, 140],
+          "material": "decals"
+        }
+      ],
+      "sideSign": [
+        {
+          "x": {
+            "L": [10.06],
+            "R": [10.06]
+          },
+          "node": "sign_dest_side_",
+          "material": "side_led",
+          "y": 2.982,
+          "z": 1.48,
+          "w": 0.735,
+          "h": 0.21,
+          "case": [0.81, 0.24, 1.476],
+          "caseR": 0.028
+        },
+        {
+          "x": {
+            "L": [-10.06],
+            "R": [-10.06]
+          },
+          "node": "sign_dest_side_rear_",
+          "material": "side_led",
+          "y": 2.982,
+          "z": 1.48,
+          "w": 0.735,
+          "h": 0.21,
+          "case": [0.81, 0.24, 1.476],
+          "caseR": 0.028
+        }
+      ]
+    },
+    "pantograph-5": {
+      "body": {
+        "rear": -12.25,
+        "front": 12.25
+      },
+      "file": "pantograph-5.glb",
+      "position": 5,
+      "number": "745-327",
+      "doors": {
+        "x": [11.65, -9.0],
+        "slide": [-1, -1]
+      },
+      "sides": {
+        "L": [
+          {
+            "from": -12.25,
+            "to": -9.355,
+            "panes": []
+          },
+          {
+            "from": -8.645,
+            "to": 11.295,
+            "panes": [
+              {
+                "x": -7.94,
+                "w": 0.5,
+                "y": 2.4,
+                "h": 0.59,
+                "r": 0.165
+              },
+              {
+                "x": -6.9,
+                "w": 0.5,
+                "y": 2.4,
+                "h": 0.59,
+                "r": 0.165
+              },
+              {
+                "x": -5.86,
+                "w": 0.5,
+                "y": 2.4,
+                "h": 0.59,
+                "r": 0.165
+              },
+              {
+                "x": -4.82,
+                "w": 0.5,
+                "y": 2.4,
+                "h": 0.59,
+                "r": 0.165
+              },
+              {
+                "x": -3.78,
+                "w": 0.5,
+                "y": 2.4,
+                "h": 0.59,
+                "r": 0.165
+              },
+              {
+                "x": -2.74,
+                "w": 0.5,
+                "y": 2.4,
+                "h": 0.59,
+                "r": 0.165
+              },
+              {
+                "x": -1.7,
+                "w": 0.5,
+                "y": 2.4,
+                "h": 0.59,
+                "r": 0.165
+              },
+              {
+                "x": -0.66,
+                "w": 0.5,
+                "y": 2.4,
+                "h": 0.59,
+                "r": 0.165
+              },
+              {
+                "x": 0.38,
+                "w": 0.5,
+                "y": 2.4,
+                "h": 0.59,
+                "r": 0.165
+              },
+              {
+                "x": 1.42,
+                "w": 0.5,
+                "y": 2.4,
+                "h": 0.59,
+                "r": 0.165
+              },
+              {
+                "x": 2.46,
+                "w": 0.5,
+                "y": 2.4,
+                "h": 0.59,
+                "r": 0.165
+              },
+              {
+                "x": 3.5,
+                "w": 0.5,
+                "y": 2.4,
+                "h": 0.59,
+                "r": 0.165
+              },
+              {
+                "x": 4.54,
+                "w": 0.5,
+                "y": 2.4,
+                "h": 0.59,
+                "r": 0.165
+              },
+              {
+                "x": 5.58,
+                "w": 0.5,
+                "y": 2.4,
+                "h": 0.59,
+                "r": 0.165
+              },
+              {
+                "x": 6.62,
+                "w": 0.5,
+                "y": 2.4,
+                "h": 0.59,
+                "r": 0.165
+              },
+              {
+                "x": 7.66,
+                "w": 0.5,
+                "y": 2.4,
+                "h": 0.59,
+                "r": 0.165
+              },
+              {
+                "x": 8.7,
+                "w": 0.5,
+                "y": 2.4,
+                "h": 0.59,
+                "r": 0.165
+              },
+              {
+                "x": 9.74,
+                "w": 0.5,
+                "y": 2.4,
+                "h": 0.59,
+                "r": 0.165
+              }
+            ]
+          },
+          {
+            "from": 12.005,
+            "to": 12.25,
+            "panes": []
+          }
+        ],
+        "R": "L"
+      },
+      "saloon": {
+        "class": "ordinary",
+        "rowXs": [
+          -7.94, -6.9, -5.86, -4.82, -3.78, -2.74, -1.7, -0.66, 0.38, 1.42, 2.46, 3.5, 4.54, 5.58,
+          6.62, 7.66, 8.7, 9.74
+        ],
+        "cabin": [-8.46, 10.29],
+        "facing": 1,
+        "deckModule": {
+          "from": -12.135,
+          "to": -9.5,
+          "accessible": false,
+          "equipOnly": false
+        },
+        "screen": "end_led_5"
+      },
+      "audit": {
+        "length": 24.5,
+        "steel": false,
+        "flange": 0.027,
+        "widthTolerance": 0.002,
+        "clear": [[[-12.08, 1.34, -0.1], [12.08, 3.1, 0.32]]],
+        "glazing": [[-7.94, 2.4], [1.42, 2.4], [9.74, 2.4]],
+        "contactHeight": 5.0
+      },
+      "pantograph": {
+        "type": "shinkansen",
+        "head": -7.4,
+        "contact": 5.0,
+        "turn": false,
+        "barrierLength": 5.8,
+        "barrierHeight": 0.56
+      },
+      "decals": [
+        {
+          "x": 11.0,
+          "y": 2.995,
+          "z": 1.479,
+          "w": 0.228,
+          "h": 0.25,
+          "rect": [1024, 24, 210, 220],
+          "material": "decals"
+        },
+        {
+          "x": 11.0,
+          "y": 2.71,
+          "z": 1.479,
+          "w": 0.138,
+          "h": 0.138,
+          "rect": [24, 560, 220, 220],
+          "material": "decals"
+        },
+        {
+          "x": -8.35,
+          "y": 2.995,
+          "z": 1.479,
+          "w": 0.228,
+          "h": 0.25,
+          "rect": [1024, 24, 210, 220],
+          "material": "decals"
+        },
+        {
+          "x": -8.35,
+          "y": 2.71,
+          "z": 1.479,
+          "w": 0.138,
+          "h": 0.138,
+          "rect": [24, 560, 220, 220],
+          "material": "decals"
+        },
+        {
+          "x": 10.52,
+          "y": 1.44,
+          "z": 1.479,
+          "w": 0.4,
+          "h": 0.088,
+          "rect": [700, 1040, 560, 140],
+          "material": "decals"
+        }
+      ],
+      "sideSign": [
+        {
+          "x": {
+            "L": [10.09],
+            "R": [10.09]
+          },
+          "node": "sign_dest_side_",
+          "material": "side_led",
+          "y": 2.982,
+          "z": 1.48,
+          "w": 0.735,
+          "h": 0.21,
+          "case": [0.81, 0.24, 1.476],
+          "caseR": 0.028
+        },
+        {
+          "x": {
+            "L": [-7.44],
+            "R": [-7.44]
+          },
+          "node": "sign_dest_side_rear_",
+          "material": "side_led",
+          "y": 2.982,
+          "z": 1.48,
+          "w": 0.735,
+          "h": 0.21,
+          "case": [0.81, 0.24, 1.476],
+          "caseR": 0.028
+        }
+      ]
+    },
+    "ordinary-6": {
+      "body": {
+        "rear": -12.25,
+        "front": 12.25
+      },
+      "file": "ordinary-6.glb",
+      "position": 6,
+      "number": "746-27",
+      "doors": {
+        "x": [11.62, -11.62],
+        "slide": [-1, 1]
+      },
+      "sides": {
+        "L": [
+          {
+            "from": -12.25,
+            "to": -11.975,
+            "panes": []
+          },
+          {
+            "from": -11.265,
+            "to": 11.265,
+            "panes": [
+              {
+                "x": -9.88,
+                "w": 0.5,
+                "y": 2.4,
+                "h": 0.59,
+                "r": 0.165
+              },
+              {
+                "x": -8.84,
+                "w": 0.5,
+                "y": 2.4,
+                "h": 0.59,
+                "r": 0.165
+              },
+              {
+                "x": -7.8,
+                "w": 0.5,
+                "y": 2.4,
+                "h": 0.59,
+                "r": 0.165
+              },
+              {
+                "x": -6.76,
+                "w": 0.5,
+                "y": 2.4,
+                "h": 0.59,
+                "r": 0.165
+              },
+              {
+                "x": -5.72,
+                "w": 0.5,
+                "y": 2.4,
+                "h": 0.59,
+                "r": 0.165
+              },
+              {
+                "x": -4.68,
+                "w": 0.5,
+                "y": 2.4,
+                "h": 0.59,
+                "r": 0.165
+              },
+              {
+                "x": -3.64,
+                "w": 0.5,
+                "y": 2.4,
+                "h": 0.59,
+                "r": 0.165
+              },
+              {
+                "x": -2.6,
+                "w": 0.5,
+                "y": 2.4,
+                "h": 0.59,
+                "r": 0.165
+              },
+              {
+                "x": -1.56,
+                "w": 0.5,
+                "y": 2.4,
+                "h": 0.59,
+                "r": 0.165
+              },
+              {
+                "x": -0.52,
+                "w": 0.5,
+                "y": 2.4,
+                "h": 0.59,
+                "r": 0.165
+              },
+              {
+                "x": 0.52,
+                "w": 0.5,
+                "y": 2.4,
+                "h": 0.59,
+                "r": 0.165
+              },
+              {
+                "x": 1.56,
+                "w": 0.5,
+                "y": 2.4,
+                "h": 0.59,
+                "r": 0.165
+              },
+              {
+                "x": 2.6,
+                "w": 0.5,
+                "y": 2.4,
+                "h": 0.59,
+                "r": 0.165
+              },
+              {
+                "x": 3.64,
+                "w": 0.5,
+                "y": 2.4,
+                "h": 0.59,
+                "r": 0.165
+              },
+              {
+                "x": 4.68,
+                "w": 0.5,
+                "y": 2.4,
+                "h": 0.59,
+                "r": 0.165
+              },
+              {
+                "x": 5.72,
+                "w": 0.5,
+                "y": 2.4,
+                "h": 0.59,
+                "r": 0.165
+              },
+              {
+                "x": 6.76,
+                "w": 0.5,
+                "y": 2.4,
+                "h": 0.59,
+                "r": 0.165
+              },
+              {
+                "x": 7.8,
+                "w": 0.5,
+                "y": 2.4,
+                "h": 0.59,
+                "r": 0.165
+              },
+              {
+                "x": 8.84,
+                "w": 0.5,
+                "y": 2.4,
+                "h": 0.59,
+                "r": 0.165
+              },
+              {
+                "x": 9.88,
+                "w": 0.5,
+                "y": 2.4,
+                "h": 0.59,
+                "r": 0.165
+              }
+            ]
+          },
+          {
+            "from": 11.975,
+            "to": 12.25,
+            "panes": []
+          }
+        ],
+        "R": "L"
+      },
+      "saloon": {
+        "class": "ordinary",
+        "rowXs": [
+          -9.88, -8.84, -7.8, -6.76, -5.72, -4.68, -3.64, -2.6, -1.56, -0.52, 0.52, 1.56, 2.6, 3.64,
+          4.68, 5.72, 6.76, 7.8, 8.84, 9.88
+        ],
+        "cabin": [-10.4, 10.43],
+        "facing": 1,
+        "screen": "end_led_6"
+      },
+      "audit": {
+        "length": 24.5,
+        "steel": false,
+        "flange": 0.027,
+        "widthTolerance": 0.002,
+        "clear": [[[-12.08, 1.34, -0.1], [12.08, 3.1, 0.32]]],
+        "glazing": [[-9.88, 2.4], [0.52, 2.4], [9.88, 2.4]]
+      },
+      "decals": [
+        {
+          "x": 10.97,
+          "y": 2.995,
+          "z": 1.479,
+          "w": 0.228,
+          "h": 0.25,
+          "rect": [1274, 24, 210, 220],
+          "material": "decals"
+        },
+        {
+          "x": 10.97,
+          "y": 2.71,
+          "z": 1.479,
+          "w": 0.138,
+          "h": 0.138,
+          "rect": [24, 560, 220, 220],
+          "material": "decals"
+        },
+        {
+          "x": -10.97,
+          "y": 2.995,
+          "z": 1.479,
+          "w": 0.228,
+          "h": 0.25,
+          "rect": [1274, 24, 210, 220],
+          "material": "decals"
+        },
+        {
+          "x": -10.97,
+          "y": 2.71,
+          "z": 1.479,
+          "w": 0.138,
+          "h": 0.138,
+          "rect": [24, 560, 220, 220],
+          "material": "decals"
+        },
+        {
+          "x": 10.49,
+          "y": 1.44,
+          "z": 1.479,
+          "w": 0.4,
+          "h": 0.088,
+          "rect": [1360, 1040, 560, 140],
+          "material": "decals"
+        }
+      ],
+      "sideSign": [
+        {
+          "x": {
+            "L": [10.06],
+            "R": [10.06]
+          },
+          "node": "sign_dest_side_",
+          "material": "side_led",
+          "y": 2.982,
+          "z": 1.48,
+          "w": 0.735,
+          "h": 0.21,
+          "case": [0.81, 0.24, 1.476],
+          "caseR": 0.028
+        },
+        {
+          "x": {
+            "L": [-10.06],
+            "R": [-10.06]
+          },
+          "node": "sign_dest_side_rear_",
+          "material": "side_led",
+          "y": 2.982,
+          "z": 1.48,
+          "w": 0.735,
+          "h": 0.21,
+          "case": [0.81, 0.24, 1.476],
+          "caseR": 0.028
+        }
+      ]
+    },
+    "ordinary-7": {
+      "body": {
+        "rear": -12.25,
+        "front": 12.25
+      },
+      "file": "ordinary-7.glb",
+      "position": 7,
+      "number": "747-427",
+      "doors": {
+        "x": [11.6, -5.9],
+        "slide": [-1, -1]
+      },
+      "sides": {
+        "L": [
+          {
+            "from": -12.25,
+            "to": -6.255,
+            "panes": []
+          },
+          {
+            "from": -5.545,
+            "to": 11.245,
+            "panes": [
+              {
+                "x": -4.82,
+                "w": 0.5,
+                "y": 2.4,
+                "h": 0.59,
+                "r": 0.165
+              },
+              {
+                "x": -3.78,
+                "w": 0.5,
+                "y": 2.4,
+                "h": 0.59,
+                "r": 0.165
+              },
+              {
+                "x": -2.74,
+                "w": 0.5,
+                "y": 2.4,
+                "h": 0.59,
+                "r": 0.165
+              },
+              {
+                "x": -1.7,
+                "w": 0.5,
+                "y": 2.4,
+                "h": 0.59,
+                "r": 0.165
+              },
+              {
+                "x": -0.66,
+                "w": 0.5,
+                "y": 2.4,
+                "h": 0.59,
+                "r": 0.165
+              },
+              {
+                "x": 0.38,
+                "w": 0.5,
+                "y": 2.4,
+                "h": 0.59,
+                "r": 0.165
+              },
+              {
+                "x": 1.42,
+                "w": 0.5,
+                "y": 2.4,
+                "h": 0.59,
+                "r": 0.165
+              },
+              {
+                "x": 2.46,
+                "w": 0.5,
+                "y": 2.4,
+                "h": 0.59,
+                "r": 0.165
+              },
+              {
+                "x": 3.5,
+                "w": 0.5,
+                "y": 2.4,
+                "h": 0.59,
+                "r": 0.165
+              },
+              {
+                "x": 4.54,
+                "w": 0.5,
+                "y": 2.4,
+                "h": 0.59,
+                "r": 0.165
+              },
+              {
+                "x": 5.58,
+                "w": 0.5,
+                "y": 2.4,
+                "h": 0.59,
+                "r": 0.165
+              },
+              {
+                "x": 6.62,
+                "w": 0.5,
+                "y": 2.4,
+                "h": 0.59,
+                "r": 0.165
+              },
+              {
+                "x": 7.66,
+                "w": 0.5,
+                "y": 2.4,
+                "h": 0.59,
+                "r": 0.165
+              },
+              {
+                "x": 8.7,
+                "w": 0.5,
+                "y": 2.4,
+                "h": 0.59,
+                "r": 0.165
+              },
+              {
+                "x": 9.74,
+                "w": 0.5,
+                "y": 2.4,
+                "h": 0.59,
+                "r": 0.165
+              }
+            ]
+          },
+          {
+            "from": 11.955,
+            "to": 12.25,
+            "panes": []
+          }
+        ],
+        "R": "L"
+      },
+      "saloon": {
+        "class": "ordinary",
+        "rowXs": [
+          -4.82, -3.78, -2.74, -1.7, -0.66, 0.38, 1.42, 2.46, 3.5, 4.54, 5.58, 6.62, 7.66, 8.7, 9.74
+        ],
+        "cabin": [-5.34, 10.29],
+        "facing": 1,
+        "deckModule": {
+          "from": -12.135,
+          "to": -9.5,
+          "accessible": false,
+          "equipOnly": false
+        },
+        "workRows": [5, 6, 7, 8, 9],
+        "service": [[-9.43, -6.5]],
+        "screen": "end_led_7"
+      },
+      "audit": {
+        "length": 24.5,
+        "steel": false,
+        "flange": 0.027,
+        "widthTolerance": 0.002,
+        "clear": [[[-12.08, 1.34, -0.1], [12.08, 3.1, 0.32]]],
+        "glazing": [[-4.82, 2.4], [2.46, 2.4], [9.74, 2.4]]
+      },
+      "decals": [
+        {
+          "x": 10.95,
+          "y": 2.995,
+          "z": 1.479,
+          "w": 0.228,
+          "h": 0.25,
+          "rect": [1524, 24, 210, 220],
+          "material": "decals"
+        },
+        {
+          "x": 10.95,
+          "y": 2.71,
+          "z": 1.479,
+          "w": 0.138,
+          "h": 0.138,
+          "rect": [24, 560, 220, 220],
+          "material": "decals"
+        },
+        {
+          "x": -5.25,
+          "y": 2.995,
+          "z": 1.479,
+          "w": 0.228,
+          "h": 0.25,
+          "rect": [1524, 24, 210, 220],
+          "material": "decals"
+        },
+        {
+          "x": -5.25,
+          "y": 2.71,
+          "z": 1.479,
+          "w": 0.138,
+          "h": 0.138,
+          "rect": [24, 560, 220, 220],
+          "material": "decals"
+        },
+        {
+          "x": 10.47,
+          "y": 1.44,
+          "z": 1.479,
+          "w": 0.4,
+          "h": 0.088,
+          "rect": [40, 1220, 560, 140],
+          "material": "decals"
+        }
+      ],
+      "sideSign": [
+        {
+          "x": {
+            "L": [10.04],
+            "R": [10.04]
+          },
+          "node": "sign_dest_side_",
+          "material": "side_led",
+          "y": 2.982,
+          "z": 1.48,
+          "w": 0.735,
+          "h": 0.21,
+          "case": [0.81, 0.24, 1.476],
+          "caseR": 0.028
+        },
+        {
+          "x": {
+            "L": [-4.34],
+            "R": [-4.34]
+          },
+          "node": "sign_dest_side_rear_",
+          "material": "side_led",
+          "y": 2.982,
+          "z": 1.48,
+          "w": 0.735,
+          "h": 0.21,
+          "case": [0.81, 0.24, 1.476],
+          "caseR": 0.028
+        }
+      ]
+    },
+    "green-8": {
+      "body": {
+        "rear": -12.25,
+        "front": 12.25
+      },
+      "file": "green-8.glb",
+      "position": 8,
+      "number": "735-27",
+      "doors": {
+        "x": [-11.6],
+        "slide": [1]
+      },
+      "sides": {
+        "L": [
+          {
+            "from": -12.25,
+            "to": -11.955,
+            "panes": []
+          },
+          {
+            "from": -11.245,
+            "to": 12.25,
+            "panes": [
+              {
+                "x": -9.25,
+                "w": 0.64,
+                "y": 2.4,
+                "h": 0.59,
+                "r": 0.165
+              },
+              {
+                "x": -8.09,
+                "w": 0.64,
+                "y": 2.4,
+                "h": 0.59,
+                "r": 0.165
+              },
+              {
+                "x": -6.93,
+                "w": 0.64,
+                "y": 2.4,
+                "h": 0.59,
+                "r": 0.165
+              },
+              {
+                "x": -5.77,
+                "w": 0.64,
+                "y": 2.4,
+                "h": 0.59,
+                "r": 0.165
+              },
+              {
+                "x": -4.61,
+                "w": 0.64,
+                "y": 2.4,
+                "h": 0.59,
+                "r": 0.165
+              },
+              {
+                "x": -3.45,
+                "w": 0.64,
+                "y": 2.4,
+                "h": 0.59,
+                "r": 0.165
+              },
+              {
+                "x": -2.29,
+                "w": 0.64,
+                "y": 2.4,
+                "h": 0.59,
+                "r": 0.165
+              },
+              {
+                "x": -1.13,
+                "w": 0.64,
+                "y": 2.4,
+                "h": 0.59,
+                "r": 0.165
+              },
+              {
+                "x": 0.03,
+                "w": 0.64,
+                "y": 2.4,
+                "h": 0.59,
+                "r": 0.165
+              },
+              {
+                "x": 1.19,
+                "w": 0.64,
+                "y": 2.4,
+                "h": 0.59,
+                "r": 0.165
+              },
+              {
+                "x": 2.35,
+                "w": 0.64,
+                "y": 2.4,
+                "h": 0.59,
+                "r": 0.165
+              },
+              {
+                "x": 3.51,
+                "w": 0.64,
+                "y": 2.4,
+                "h": 0.59,
+                "r": 0.165
+              },
+              {
+                "x": 4.67,
+                "w": 0.64,
+                "y": 2.4,
+                "h": 0.59,
+                "r": 0.165
+              },
+              {
+                "x": 5.83,
+                "w": 0.64,
+                "y": 2.4,
+                "h": 0.59,
+                "r": 0.165
+              },
+              {
+                "x": 6.99,
+                "w": 0.64,
+                "y": 2.4,
+                "h": 0.59,
+                "r": 0.165
+              },
+              {
+                "x": 8.15,
+                "w": 0.64,
+                "y": 2.4,
+                "h": 0.59,
+                "r": 0.165
+              },
+              {
+                "x": 9.31,
+                "w": 0.64,
+                "y": 2.4,
+                "h": 0.59,
+                "r": 0.165
+              }
+            ]
+          }
+        ],
+        "R": "L"
+      },
+      "saloon": {
+        "class": "green",
+        "rowXs": [
+          -9.25, -8.09, -6.93, -5.77, -4.61, -3.45, -2.29, -1.13, 0.03, 1.19, 2.35, 3.51, 4.67,
+          5.83, 6.99, 8.15, 9.31
+        ],
+        "cabin": [-9.77, 9.86],
+        "facing": 1,
+        "deckModule": {
+          "from": 10.22,
+          "to": 12.135,
+          "accessible": false,
+          "equipOnly": true
+        },
+        "screen": "end_led_8"
+      },
+      "audit": {
+        "length": 24.5,
+        "steel": false,
+        "flange": 0.027,
+        "widthTolerance": 0.002,
+        "clear": [[[-12.08, 1.34, -0.26], [12.08, 3.1, 0.26]]],
+        "glazing": [[-9.25, 2.4], [0.03, 2.4], [9.31, 2.4]]
+      },
+      "decals": [
+        {
+          "x": -10.95,
+          "y": 2.995,
+          "z": 1.479,
+          "w": 0.228,
+          "h": 0.25,
+          "rect": [1774, 24, 210, 220],
+          "material": "decals"
+        },
+        {
+          "x": -10.95,
+          "y": 2.71,
+          "z": 1.479,
+          "w": 0.138,
+          "h": 0.138,
+          "rect": [24, 560, 220, 220],
+          "material": "decals"
+        },
+        {
+          "x": -10.47,
+          "y": 1.44,
+          "z": 1.479,
+          "w": 0.4,
+          "h": 0.088,
+          "rect": [700, 1220, 560, 140],
+          "material": "decals"
+        }
+      ],
+      "sideSign": [
+        {
+          "x": {
+            "L": [-10.04],
+            "R": [-10.04]
+          },
+          "node": "sign_dest_side_",
+          "material": "side_led",
+          "y": 2.982,
+          "z": 1.48,
+          "w": 0.735,
+          "h": 0.21,
+          "case": [0.81, 0.24, 1.476],
+          "caseR": 0.028
+        }
+      ]
+    },
+    "green-9": {
+      "body": {
+        "rear": -12.25,
+        "front": 12.25
+      },
+      "file": "green-9.glb",
+      "position": 9,
+      "number": "736-27",
+      "doors": {
+        "x": [-9.0],
+        "slide": [-1]
+      },
+      "sides": {
+        "L": [
+          {
+            "from": -12.25,
+            "to": -9.355,
+            "panes": []
+          },
+          {
+            "from": -8.645,
+            "to": 12.25,
+            "panes": [
+              {
+                "x": -7.86,
+                "w": 0.64,
+                "y": 2.4,
+                "h": 0.59,
+                "r": 0.165
+              },
+              {
+                "x": -6.7,
+                "w": 0.64,
+                "y": 2.4,
+                "h": 0.59,
+                "r": 0.165
+              },
+              {
+                "x": -5.54,
+                "w": 0.64,
+                "y": 2.4,
+                "h": 0.59,
+                "r": 0.165
+              },
+              {
+                "x": -4.38,
+                "w": 0.64,
+                "y": 2.4,
+                "h": 0.59,
+                "r": 0.165
+              },
+              {
+                "x": -3.22,
+                "w": 0.64,
+                "y": 2.4,
+                "h": 0.59,
+                "r": 0.165
+              },
+              {
+                "x": -2.06,
+                "w": 0.64,
+                "y": 2.4,
+                "h": 0.59,
+                "r": 0.165
+              },
+              {
+                "x": -0.9,
+                "w": 0.64,
+                "y": 2.4,
+                "h": 0.59,
+                "r": 0.165
+              },
+              {
+                "x": 0.26,
+                "w": 0.64,
+                "y": 2.4,
+                "h": 0.59,
+                "r": 0.165
+              },
+              {
+                "x": 1.42,
+                "w": 0.64,
+                "y": 2.4,
+                "h": 0.59,
+                "r": 0.165
+              },
+              {
+                "x": 2.58,
+                "w": 0.64,
+                "y": 2.4,
+                "h": 0.59,
+                "r": 0.165
+              },
+              {
+                "x": 3.74,
+                "w": 0.64,
+                "y": 2.4,
+                "h": 0.59,
+                "r": 0.165
+              },
+              {
+                "x": 4.9,
+                "w": 0.64,
+                "y": 2.4,
+                "h": 0.59,
+                "r": 0.165
+              },
+              {
+                "x": 6.06,
+                "w": 0.64,
+                "y": 2.4,
+                "h": 0.59,
+                "r": 0.165
+              },
+              {
+                "x": 7.22,
+                "w": 0.64,
+                "y": 2.4,
+                "h": 0.59,
+                "r": 0.165
+              },
+              {
+                "x": 8.38,
+                "w": 0.64,
+                "y": 2.4,
+                "h": 0.59,
+                "r": 0.165
+              },
+              {
+                "x": 9.54,
+                "w": 0.64,
+                "y": 2.4,
+                "h": 0.59,
+                "r": 0.165
+              }
+            ]
+          }
+        ],
+        "R": "L"
+      },
+      "saloon": {
+        "class": "green",
+        "rowXs": [
+          -7.86, -6.7, -5.54, -4.38, -3.22, -2.06, -0.9, 0.26, 1.42, 2.58, 3.74, 4.9, 6.06, 7.22,
+          8.38, 9.54
+        ],
+        "cabin": [-8.38, 10.09],
+        "facing": 1,
+        "deckModule": {
+          "from": -12.135,
+          "to": -9.5,
+          "accessible": false,
+          "equipOnly": false
+        },
+        "service": [[10.32, 12.135]],
+        "screen": "end_led_9"
+      },
+      "audit": {
+        "length": 24.5,
+        "steel": false,
+        "flange": 0.027,
+        "widthTolerance": 0.002,
+        "clear": [[[-12.08, 1.34, -0.26], [12.08, 3.1, 0.26]]],
+        "glazing": [[-7.86, 2.4], [1.42, 2.4], [9.54, 2.4]]
+      },
+      "decals": [
+        {
+          "x": -8.35,
+          "y": 2.995,
+          "z": 1.479,
+          "w": 0.228,
+          "h": 0.25,
+          "rect": [24, 284, 210, 220],
+          "material": "decals"
+        },
+        {
+          "x": -8.35,
+          "y": 2.71,
+          "z": 1.479,
+          "w": 0.138,
+          "h": 0.138,
+          "rect": [24, 560, 220, 220],
+          "material": "decals"
+        },
+        {
+          "x": -7.87,
+          "y": 1.44,
+          "z": 1.479,
+          "w": 0.4,
+          "h": 0.088,
+          "rect": [1360, 1220, 560, 140],
+          "material": "decals"
+        }
+      ],
+      "sideSign": [
+        {
+          "x": {
+            "L": [-7.44],
+            "R": [-7.44]
+          },
+          "node": "sign_dest_side_",
+          "material": "side_led",
+          "y": 2.982,
+          "z": 1.48,
+          "w": 0.735,
+          "h": 0.21,
+          "case": [0.81, 0.24, 1.476],
+          "caseR": 0.028
+        }
+      ]
+    },
+    "green-10": {
+      "body": {
+        "rear": -12.25,
+        "front": 12.25
+      },
+      "file": "green-10.glb",
+      "position": 10,
+      "number": "737-27",
+      "doors": {
+        "x": [11.6],
+        "slide": [-1]
+      },
+      "sides": {
+        "L": [
+          {
+            "from": -12.25,
+            "to": 11.245,
+            "panes": [
+              {
+                "x": -9.15,
+                "w": 0.64,
+                "y": 2.4,
+                "h": 0.59,
+                "r": 0.165
+              },
+              {
+                "x": -7.99,
+                "w": 0.64,
+                "y": 2.4,
+                "h": 0.59,
+                "r": 0.165
+              },
+              {
+                "x": -6.83,
+                "w": 0.64,
+                "y": 2.4,
+                "h": 0.59,
+                "r": 0.165
+              },
+              {
+                "x": -5.67,
+                "w": 0.64,
+                "y": 2.4,
+                "h": 0.59,
+                "r": 0.165
+              },
+              {
+                "x": -4.51,
+                "w": 0.64,
+                "y": 2.4,
+                "h": 0.59,
+                "r": 0.165
+              },
+              {
+                "x": -3.35,
+                "w": 0.64,
+                "y": 2.4,
+                "h": 0.59,
+                "r": 0.165
+              },
+              {
+                "x": -2.19,
+                "w": 0.64,
+                "y": 2.4,
+                "h": 0.59,
+                "r": 0.165
+              },
+              {
+                "x": -1.03,
+                "w": 0.64,
+                "y": 2.4,
+                "h": 0.59,
+                "r": 0.165
+              },
+              {
+                "x": 0.13,
+                "w": 0.64,
+                "y": 2.4,
+                "h": 0.59,
+                "r": 0.165
+              },
+              {
+                "x": 1.29,
+                "w": 0.64,
+                "y": 2.4,
+                "h": 0.59,
+                "r": 0.165
+              },
+              {
+                "x": 2.45,
+                "w": 0.64,
+                "y": 2.4,
+                "h": 0.59,
+                "r": 0.165
+              },
+              {
+                "x": 3.61,
+                "w": 0.64,
+                "y": 2.4,
+                "h": 0.59,
+                "r": 0.165
+              },
+              {
+                "x": 4.77,
+                "w": 0.64,
+                "y": 2.4,
+                "h": 0.59,
+                "r": 0.165
+              },
+              {
+                "x": 5.93,
+                "w": 0.64,
+                "y": 2.4,
+                "h": 0.59,
+                "r": 0.165
+              },
+              {
+                "x": 7.09,
+                "w": 0.64,
+                "y": 2.4,
+                "h": 0.59,
+                "r": 0.165
+              },
+              {
+                "x": 8.25,
+                "w": 0.64,
+                "y": 2.4,
+                "h": 0.59,
+                "r": 0.165
+              },
+              {
+                "x": 9.41,
+                "w": 0.64,
+                "y": 2.4,
+                "h": 0.59,
+                "r": 0.165
+              }
+            ]
+          },
+          {
+            "from": 11.955,
+            "to": 12.25,
+            "panes": []
+          }
+        ],
+        "R": "L"
+      },
+      "saloon": {
+        "class": "green",
+        "rowXs": [
+          -9.15, -7.99, -6.83, -5.67, -4.51, -3.35, -2.19, -1.03, 0.13, 1.29, 2.45, 3.61, 4.77,
+          5.93, 7.09, 8.25, 9.41
+        ],
+        "cabin": [-9.67, 9.96],
+        "facing": 1,
+        "deckModule": {
+          "from": -12.135,
+          "to": -10.12,
+          "accessible": false,
+          "equipOnly": true
+        },
+        "screen": "end_led_10"
+      },
+      "audit": {
+        "length": 24.5,
+        "steel": false,
+        "flange": 0.027,
+        "widthTolerance": 0.002,
+        "clear": [[[-12.08, 1.34, -0.26], [12.08, 3.1, 0.26]]],
+        "glazing": [[-9.15, 2.4], [0.13, 2.4], [9.41, 2.4]]
+      },
+      "decals": [
+        {
+          "x": 10.95,
+          "y": 2.995,
+          "z": 1.479,
+          "w": 0.228,
+          "h": 0.25,
+          "rect": [274, 284, 210, 220],
+          "material": "decals"
+        },
+        {
+          "x": 10.95,
+          "y": 2.71,
+          "z": 1.479,
+          "w": 0.138,
+          "h": 0.138,
+          "rect": [24, 560, 220, 220],
+          "material": "decals"
+        },
+        {
+          "x": 10.47,
+          "y": 1.44,
+          "z": 1.479,
+          "w": 0.4,
+          "h": 0.088,
+          "rect": [40, 1400, 560, 140],
+          "material": "decals"
+        }
+      ],
+      "sideSign": [
+        {
+          "x": {
+            "L": [10.04],
+            "R": [10.04]
+          },
+          "node": "sign_dest_side_",
+          "material": "side_led",
+          "y": 2.982,
+          "z": 1.48,
+          "w": 0.735,
+          "h": 0.21,
+          "case": [0.81, 0.24, 1.476],
+          "caseR": 0.028
+        }
+      ]
+    },
+    "accessible-11": {
+      "body": {
+        "rear": -12.25,
+        "front": 12.25
+      },
+      "file": "accessible-11.glb",
+      "position": 11,
+      "number": "746-727",
+      "doors": {
+        "x": [8.95, -9.25],
+        "slide": [1, -1],
+        "perDoor": [
+          {},
+          {
+            "leaf": 1.01,
+            "opening": [0.505, 3.15, 1.3, 0.008]
+          }
+        ]
+      },
+      "sides": {
+        "L": [
+          {
+            "from": -12.25,
+            "to": -9.755,
+            "panes": []
+          },
+          {
+            "from": -8.745,
+            "to": 8.595,
+            "panes": [
+              {
+                "x": -5.55,
+                "w": 0.5,
+                "y": 2.4,
+                "h": 0.59,
+                "r": 0.165
+              },
+              {
+                "x": -4.51,
+                "w": 0.5,
+                "y": 2.4,
+                "h": 0.59,
+                "r": 0.165
+              },
+              {
+                "x": -3.47,
+                "w": 0.5,
+                "y": 2.4,
+                "h": 0.59,
+                "r": 0.165
+              },
+              {
+                "x": -2.43,
+                "w": 0.5,
+                "y": 2.4,
+                "h": 0.59,
+                "r": 0.165
+              },
+              {
+                "x": -1.39,
+                "w": 0.5,
+                "y": 2.4,
+                "h": 0.59,
+                "r": 0.165
+              },
+              {
+                "x": -0.35,
+                "w": 0.5,
+                "y": 2.4,
+                "h": 0.59,
+                "r": 0.165
+              },
+              {
+                "x": 0.69,
+                "w": 0.5,
+                "y": 2.4,
+                "h": 0.59,
+                "r": 0.165
+              },
+              {
+                "x": 1.73,
+                "w": 0.5,
+                "y": 2.4,
+                "h": 0.59,
+                "r": 0.165
+              },
+              {
+                "x": 2.77,
+                "w": 0.5,
+                "y": 2.4,
+                "h": 0.59,
+                "r": 0.165
+              },
+              {
+                "x": 3.81,
+                "w": 0.5,
+                "y": 2.4,
+                "h": 0.59,
+                "r": 0.165
+              },
+              {
+                "x": 4.85,
+                "w": 0.5,
+                "y": 2.4,
+                "h": 0.59,
+                "r": 0.165
+              },
+              {
+                "x": 5.89,
+                "w": 0.5,
+                "y": 2.4,
+                "h": 0.59,
+                "r": 0.165
+              },
+              {
+                "x": 6.93,
+                "w": 0.5,
+                "y": 2.4,
+                "h": 0.59,
+                "r": 0.165
+              }
+            ]
+          },
+          {
+            "from": 9.305,
+            "to": 12.25,
+            "panes": []
+          }
+        ],
+        "R": "L"
+      },
+      "saloon": {
+        "class": "ordinary",
+        "rowXs": [
+          -5.55, -4.51, -3.47, -2.43, -1.39, -0.35, 0.69, 1.73, 2.77, 3.81, 4.85, 5.89, 6.93
+        ],
+        "cabin": [-6.07, 7.48],
+        "facing": 1,
+        "deckModule": {
+          "from": -12.135,
+          "to": -9.91,
+          "accessible": true,
+          "equipOnly": false
+        },
+        "wheelchairRows": [0, 1, 2],
+        "accessible": true,
+        "service": [[-8.58, -6.43], [9.6, 12.135]],
+        "screen": "end_led_11"
+      },
+      "audit": {
+        "length": 24.5,
+        "steel": false,
+        "flange": 0.027,
+        "widthTolerance": 0.002,
+        "clear": [[[-12.08, 1.34, -0.1], [12.08, 3.1, 0.32]]],
+        "glazing": [[-5.55, 2.4], [0.69, 2.4], [6.93, 2.4]]
+      },
+      "decals": [
+        {
+          "x": 8.14,
+          "y": 2.995,
+          "z": 1.479,
+          "w": 0.228,
+          "h": 0.25,
+          "rect": [524, 284, 210, 220],
+          "material": "decals"
+        },
+        {
+          "x": 8.14,
+          "y": 2.71,
+          "z": 1.479,
+          "w": 0.138,
+          "h": 0.138,
+          "rect": [24, 560, 220, 220],
+          "material": "decals"
+        },
+        {
+          "x": 8.14,
+          "y": 2.48,
+          "z": 1.479,
+          "w": 0.15,
+          "h": 0.15,
+          "rect": [280, 560, 220, 220],
+          "material": "decals"
+        },
+        {
+          "x": -8.44,
+          "y": 2.995,
+          "z": 1.479,
+          "w": 0.228,
+          "h": 0.25,
+          "rect": [524, 284, 210, 220],
+          "material": "decals"
+        },
+        {
+          "x": -8.44,
+          "y": 2.71,
+          "z": 1.479,
+          "w": 0.138,
+          "h": 0.138,
+          "rect": [24, 560, 220, 220],
+          "material": "decals"
+        },
+        {
+          "x": -8.44,
+          "y": 2.48,
+          "z": 1.479,
+          "w": 0.15,
+          "h": 0.15,
+          "rect": [280, 560, 220, 220],
+          "material": "decals"
+        },
+        {
+          "x": 7.82,
+          "y": 1.44,
+          "z": 1.479,
+          "w": 0.4,
+          "h": 0.088,
+          "rect": [700, 1400, 560, 140],
+          "material": "decals"
+        }
+      ],
+      "sideSign": [
+        {
+          "x": {
+            "L": [7.39],
+            "R": [7.39]
+          },
+          "node": "sign_dest_side_",
+          "material": "side_led",
+          "y": 2.982,
+          "z": 1.48,
+          "w": 0.735,
+          "h": 0.21,
+          "case": [0.81, 0.24, 1.476],
+          "caseR": 0.028
+        },
+        {
+          "x": {
+            "L": [-7.69],
+            "R": [-7.69]
+          },
+          "node": "sign_dest_side_rear_",
+          "material": "side_led",
+          "y": 2.982,
+          "z": 1.48,
+          "w": 0.735,
+          "h": 0.21,
+          "case": [0.81, 0.24, 1.476],
+          "caseR": 0.028
+        }
+      ]
+    },
+    "pantograph-12": {
+      "body": {
+        "rear": -12.25,
+        "front": 12.25
+      },
+      "file": "pantograph-12.glb",
+      "position": 12,
+      "number": "745-627",
+      "doors": {
+        "x": [11.62, -11.62],
+        "slide": [-1, 1]
+      },
+      "sides": {
+        "L": [
+          {
+            "from": -12.25,
+            "to": -11.975,
+            "panes": []
+          },
+          {
+            "from": -11.265,
+            "to": 11.265,
+            "panes": [
+              {
+                "x": -9.88,
+                "w": 0.5,
+                "y": 2.4,
+                "h": 0.59,
+                "r": 0.165
+              },
+              {
+                "x": -8.84,
+                "w": 0.5,
+                "y": 2.4,
+                "h": 0.59,
+                "r": 0.165
+              },
+              {
+                "x": -7.8,
+                "w": 0.5,
+                "y": 2.4,
+                "h": 0.59,
+                "r": 0.165
+              },
+              {
+                "x": -6.76,
+                "w": 0.5,
+                "y": 2.4,
+                "h": 0.59,
+                "r": 0.165
+              },
+              {
+                "x": -5.72,
+                "w": 0.5,
+                "y": 2.4,
+                "h": 0.59,
+                "r": 0.165
+              },
+              {
+                "x": -4.68,
+                "w": 0.5,
+                "y": 2.4,
+                "h": 0.59,
+                "r": 0.165
+              },
+              {
+                "x": -3.64,
+                "w": 0.5,
+                "y": 2.4,
+                "h": 0.59,
+                "r": 0.165
+              },
+              {
+                "x": -2.6,
+                "w": 0.5,
+                "y": 2.4,
+                "h": 0.59,
+                "r": 0.165
+              },
+              {
+                "x": -1.56,
+                "w": 0.5,
+                "y": 2.4,
+                "h": 0.59,
+                "r": 0.165
+              },
+              {
+                "x": -0.52,
+                "w": 0.5,
+                "y": 2.4,
+                "h": 0.59,
+                "r": 0.165
+              },
+              {
+                "x": 0.52,
+                "w": 0.5,
+                "y": 2.4,
+                "h": 0.59,
+                "r": 0.165
+              },
+              {
+                "x": 1.56,
+                "w": 0.5,
+                "y": 2.4,
+                "h": 0.59,
+                "r": 0.165
+              },
+              {
+                "x": 2.6,
+                "w": 0.5,
+                "y": 2.4,
+                "h": 0.59,
+                "r": 0.165
+              },
+              {
+                "x": 3.64,
+                "w": 0.5,
+                "y": 2.4,
+                "h": 0.59,
+                "r": 0.165
+              },
+              {
+                "x": 4.68,
+                "w": 0.5,
+                "y": 2.4,
+                "h": 0.59,
+                "r": 0.165
+              },
+              {
+                "x": 5.72,
+                "w": 0.5,
+                "y": 2.4,
+                "h": 0.59,
+                "r": 0.165
+              },
+              {
+                "x": 6.76,
+                "w": 0.5,
+                "y": 2.4,
+                "h": 0.59,
+                "r": 0.165
+              },
+              {
+                "x": 7.8,
+                "w": 0.5,
+                "y": 2.4,
+                "h": 0.59,
+                "r": 0.165
+              },
+              {
+                "x": 8.84,
+                "w": 0.5,
+                "y": 2.4,
+                "h": 0.59,
+                "r": 0.165
+              },
+              {
+                "x": 9.88,
+                "w": 0.5,
+                "y": 2.4,
+                "h": 0.59,
+                "r": 0.165
+              }
+            ]
+          },
+          {
+            "from": 11.975,
+            "to": 12.25,
+            "panes": []
+          }
+        ],
+        "R": "L"
+      },
+      "saloon": {
+        "class": "ordinary",
+        "rowXs": [
+          -9.88, -8.84, -7.8, -6.76, -5.72, -4.68, -3.64, -2.6, -1.56, -0.52, 0.52, 1.56, 2.6, 3.64,
+          4.68, 5.72, 6.76, 7.8, 8.84, 9.88
+        ],
+        "cabin": [-10.4, 10.43],
+        "facing": 1,
+        "screen": "end_led_12"
+      },
+      "audit": {
+        "length": 24.5,
+        "steel": false,
+        "flange": 0.027,
+        "widthTolerance": 0.002,
+        "clear": [[[-12.08, 1.34, -0.1], [12.08, 3.1, 0.32]]],
+        "glazing": [[-9.88, 2.4], [0.52, 2.4], [9.88, 2.4]],
+        "contactHeight": 5.0
+      },
+      "pantograph": {
+        "type": "shinkansen",
+        "head": 7.4,
+        "contact": 5.0,
+        "turn": true,
+        "barrierLength": 5.8,
+        "barrierHeight": 0.56
+      },
+      "decals": [
+        {
+          "x": 10.97,
+          "y": 2.995,
+          "z": 1.479,
+          "w": 0.228,
+          "h": 0.25,
+          "rect": [774, 284, 210, 220],
+          "material": "decals"
+        },
+        {
+          "x": 10.97,
+          "y": 2.71,
+          "z": 1.479,
+          "w": 0.138,
+          "h": 0.138,
+          "rect": [24, 560, 220, 220],
+          "material": "decals"
+        },
+        {
+          "x": -10.97,
+          "y": 2.995,
+          "z": 1.479,
+          "w": 0.228,
+          "h": 0.25,
+          "rect": [774, 284, 210, 220],
+          "material": "decals"
+        },
+        {
+          "x": -10.97,
+          "y": 2.71,
+          "z": 1.479,
+          "w": 0.138,
+          "h": 0.138,
+          "rect": [24, 560, 220, 220],
+          "material": "decals"
+        },
+        {
+          "x": 10.49,
+          "y": 1.44,
+          "z": 1.479,
+          "w": 0.4,
+          "h": 0.088,
+          "rect": [1360, 1400, 560, 140],
+          "material": "decals"
+        }
+      ],
+      "sideSign": [
+        {
+          "x": {
+            "L": [10.06],
+            "R": [10.06]
+          },
+          "node": "sign_dest_side_",
+          "material": "side_led",
+          "y": 2.982,
+          "z": 1.48,
+          "w": 0.735,
+          "h": 0.21,
+          "case": [0.81, 0.24, 1.476],
+          "caseR": 0.028
+        },
+        {
+          "x": {
+            "L": [-10.06],
+            "R": [-10.06]
+          },
+          "node": "sign_dest_side_rear_",
+          "material": "side_led",
+          "y": 2.982,
+          "z": 1.48,
+          "w": 0.735,
+          "h": 0.21,
+          "case": [0.81, 0.24, 1.476],
+          "caseR": 0.028
+        }
+      ]
+    },
+    "ordinary-13": {
+      "body": {
+        "rear": -12.25,
+        "front": 12.25
+      },
+      "file": "ordinary-13.glb",
+      "position": 13,
+      "number": "745-527",
+      "doors": {
+        "x": [11.65, -9.0],
+        "slide": [-1, -1]
+      },
+      "sides": {
+        "L": [
+          {
+            "from": -12.25,
+            "to": -9.355,
+            "panes": []
+          },
+          {
+            "from": -8.645,
+            "to": 11.295,
+            "panes": [
+              {
+                "x": -7.94,
+                "w": 0.5,
+                "y": 2.4,
+                "h": 0.59,
+                "r": 0.165
+              },
+              {
+                "x": -6.9,
+                "w": 0.5,
+                "y": 2.4,
+                "h": 0.59,
+                "r": 0.165
+              },
+              {
+                "x": -5.86,
+                "w": 0.5,
+                "y": 2.4,
+                "h": 0.59,
+                "r": 0.165
+              },
+              {
+                "x": -4.82,
+                "w": 0.5,
+                "y": 2.4,
+                "h": 0.59,
+                "r": 0.165
+              },
+              {
+                "x": -3.78,
+                "w": 0.5,
+                "y": 2.4,
+                "h": 0.59,
+                "r": 0.165
+              },
+              {
+                "x": -2.74,
+                "w": 0.5,
+                "y": 2.4,
+                "h": 0.59,
+                "r": 0.165
+              },
+              {
+                "x": -1.7,
+                "w": 0.5,
+                "y": 2.4,
+                "h": 0.59,
+                "r": 0.165
+              },
+              {
+                "x": -0.66,
+                "w": 0.5,
+                "y": 2.4,
+                "h": 0.59,
+                "r": 0.165
+              },
+              {
+                "x": 0.38,
+                "w": 0.5,
+                "y": 2.4,
+                "h": 0.59,
+                "r": 0.165
+              },
+              {
+                "x": 1.42,
+                "w": 0.5,
+                "y": 2.4,
+                "h": 0.59,
+                "r": 0.165
+              },
+              {
+                "x": 2.46,
+                "w": 0.5,
+                "y": 2.4,
+                "h": 0.59,
+                "r": 0.165
+              },
+              {
+                "x": 3.5,
+                "w": 0.5,
+                "y": 2.4,
+                "h": 0.59,
+                "r": 0.165
+              },
+              {
+                "x": 4.54,
+                "w": 0.5,
+                "y": 2.4,
+                "h": 0.59,
+                "r": 0.165
+              },
+              {
+                "x": 5.58,
+                "w": 0.5,
+                "y": 2.4,
+                "h": 0.59,
+                "r": 0.165
+              },
+              {
+                "x": 6.62,
+                "w": 0.5,
+                "y": 2.4,
+                "h": 0.59,
+                "r": 0.165
+              },
+              {
+                "x": 7.66,
+                "w": 0.5,
+                "y": 2.4,
+                "h": 0.59,
+                "r": 0.165
+              },
+              {
+                "x": 8.7,
+                "w": 0.5,
+                "y": 2.4,
+                "h": 0.59,
+                "r": 0.165
+              },
+              {
+                "x": 9.74,
+                "w": 0.5,
+                "y": 2.4,
+                "h": 0.59,
+                "r": 0.165
+              }
+            ]
+          },
+          {
+            "from": 12.005,
+            "to": 12.25,
+            "panes": []
+          }
+        ],
+        "R": "L"
+      },
+      "saloon": {
+        "class": "ordinary",
+        "rowXs": [
+          -7.94, -6.9, -5.86, -4.82, -3.78, -2.74, -1.7, -0.66, 0.38, 1.42, 2.46, 3.5, 4.54, 5.58,
+          6.62, 7.66, 8.7, 9.74
+        ],
+        "cabin": [-8.46, 10.29],
+        "facing": 1,
+        "deckModule": {
+          "from": -12.135,
+          "to": -9.5,
+          "accessible": false,
+          "equipOnly": false
+        },
+        "screen": "end_led_13"
+      },
+      "audit": {
+        "length": 24.5,
+        "steel": false,
+        "flange": 0.027,
+        "widthTolerance": 0.002,
+        "clear": [[[-12.08, 1.34, -0.1], [12.08, 3.1, 0.32]]],
+        "glazing": [[-7.94, 2.4], [1.42, 2.4], [9.74, 2.4]]
+      },
+      "decals": [
+        {
+          "x": 11.0,
+          "y": 2.995,
+          "z": 1.479,
+          "w": 0.228,
+          "h": 0.25,
+          "rect": [1024, 284, 210, 220],
+          "material": "decals"
+        },
+        {
+          "x": 11.0,
+          "y": 2.71,
+          "z": 1.479,
+          "w": 0.138,
+          "h": 0.138,
+          "rect": [24, 560, 220, 220],
+          "material": "decals"
+        },
+        {
+          "x": -8.35,
+          "y": 2.995,
+          "z": 1.479,
+          "w": 0.228,
+          "h": 0.25,
+          "rect": [1024, 284, 210, 220],
+          "material": "decals"
+        },
+        {
+          "x": -8.35,
+          "y": 2.71,
+          "z": 1.479,
+          "w": 0.138,
+          "h": 0.138,
+          "rect": [24, 560, 220, 220],
+          "material": "decals"
+        },
+        {
+          "x": 10.52,
+          "y": 1.44,
+          "z": 1.479,
+          "w": 0.4,
+          "h": 0.088,
+          "rect": [40, 1580, 560, 140],
+          "material": "decals"
+        }
+      ],
+      "sideSign": [
+        {
+          "x": {
+            "L": [10.09],
+            "R": [10.09]
+          },
+          "node": "sign_dest_side_",
+          "material": "side_led",
+          "y": 2.982,
+          "z": 1.48,
+          "w": 0.735,
+          "h": 0.21,
+          "case": [0.81, 0.24, 1.476],
+          "caseR": 0.028
+        },
+        {
+          "x": {
+            "L": [-7.44],
+            "R": [-7.44]
+          },
+          "node": "sign_dest_side_rear_",
+          "material": "side_led",
+          "y": 2.982,
+          "z": 1.48,
+          "w": 0.735,
+          "h": 0.21,
+          "case": [0.81, 0.24, 1.476],
+          "caseR": 0.028
+        }
+      ]
+    },
+    "ordinary-14": {
+      "body": {
+        "rear": -12.25,
+        "front": 12.25
+      },
+      "file": "ordinary-14.glb",
+      "position": 14,
+      "number": "746-227",
+      "doors": {
+        "x": [11.62, -11.62],
+        "slide": [-1, 1]
+      },
+      "sides": {
+        "L": [
+          {
+            "from": -12.25,
+            "to": -11.975,
+            "panes": []
+          },
+          {
+            "from": -11.265,
+            "to": 11.265,
+            "panes": [
+              {
+                "x": -9.88,
+                "w": 0.5,
+                "y": 2.4,
+                "h": 0.59,
+                "r": 0.165
+              },
+              {
+                "x": -8.84,
+                "w": 0.5,
+                "y": 2.4,
+                "h": 0.59,
+                "r": 0.165
+              },
+              {
+                "x": -7.8,
+                "w": 0.5,
+                "y": 2.4,
+                "h": 0.59,
+                "r": 0.165
+              },
+              {
+                "x": -6.76,
+                "w": 0.5,
+                "y": 2.4,
+                "h": 0.59,
+                "r": 0.165
+              },
+              {
+                "x": -5.72,
+                "w": 0.5,
+                "y": 2.4,
+                "h": 0.59,
+                "r": 0.165
+              },
+              {
+                "x": -4.68,
+                "w": 0.5,
+                "y": 2.4,
+                "h": 0.59,
+                "r": 0.165
+              },
+              {
+                "x": -3.64,
+                "w": 0.5,
+                "y": 2.4,
+                "h": 0.59,
+                "r": 0.165
+              },
+              {
+                "x": -2.6,
+                "w": 0.5,
+                "y": 2.4,
+                "h": 0.59,
+                "r": 0.165
+              },
+              {
+                "x": -1.56,
+                "w": 0.5,
+                "y": 2.4,
+                "h": 0.59,
+                "r": 0.165
+              },
+              {
+                "x": -0.52,
+                "w": 0.5,
+                "y": 2.4,
+                "h": 0.59,
+                "r": 0.165
+              },
+              {
+                "x": 0.52,
+                "w": 0.5,
+                "y": 2.4,
+                "h": 0.59,
+                "r": 0.165
+              },
+              {
+                "x": 1.56,
+                "w": 0.5,
+                "y": 2.4,
+                "h": 0.59,
+                "r": 0.165
+              },
+              {
+                "x": 2.6,
+                "w": 0.5,
+                "y": 2.4,
+                "h": 0.59,
+                "r": 0.165
+              },
+              {
+                "x": 3.64,
+                "w": 0.5,
+                "y": 2.4,
+                "h": 0.59,
+                "r": 0.165
+              },
+              {
+                "x": 4.68,
+                "w": 0.5,
+                "y": 2.4,
+                "h": 0.59,
+                "r": 0.165
+              },
+              {
+                "x": 5.72,
+                "w": 0.5,
+                "y": 2.4,
+                "h": 0.59,
+                "r": 0.165
+              },
+              {
+                "x": 6.76,
+                "w": 0.5,
+                "y": 2.4,
+                "h": 0.59,
+                "r": 0.165
+              },
+              {
+                "x": 7.8,
+                "w": 0.5,
+                "y": 2.4,
+                "h": 0.59,
+                "r": 0.165
+              },
+              {
+                "x": 8.84,
+                "w": 0.5,
+                "y": 2.4,
+                "h": 0.59,
+                "r": 0.165
+              },
+              {
+                "x": 9.88,
+                "w": 0.5,
+                "y": 2.4,
+                "h": 0.59,
+                "r": 0.165
+              }
+            ]
+          },
+          {
+            "from": 11.975,
+            "to": 12.25,
+            "panes": []
+          }
+        ],
+        "R": "L"
+      },
+      "saloon": {
+        "class": "ordinary",
+        "rowXs": [
+          -9.88, -8.84, -7.8, -6.76, -5.72, -4.68, -3.64, -2.6, -1.56, -0.52, 0.52, 1.56, 2.6, 3.64,
+          4.68, 5.72, 6.76, 7.8, 8.84, 9.88
+        ],
+        "cabin": [-10.4, 10.43],
+        "facing": 1,
+        "screen": "end_led_14"
+      },
+      "audit": {
+        "length": 24.5,
+        "steel": false,
+        "flange": 0.027,
+        "widthTolerance": 0.002,
+        "clear": [[[-12.08, 1.34, -0.1], [12.08, 3.1, 0.32]]],
+        "glazing": [[-9.88, 2.4], [0.52, 2.4], [9.88, 2.4]]
+      },
+      "decals": [
+        {
+          "x": 10.97,
+          "y": 2.995,
+          "z": 1.479,
+          "w": 0.228,
+          "h": 0.25,
+          "rect": [1274, 284, 210, 220],
+          "material": "decals"
+        },
+        {
+          "x": 10.97,
+          "y": 2.71,
+          "z": 1.479,
+          "w": 0.138,
+          "h": 0.138,
+          "rect": [24, 560, 220, 220],
+          "material": "decals"
+        },
+        {
+          "x": -10.97,
+          "y": 2.995,
+          "z": 1.479,
+          "w": 0.228,
+          "h": 0.25,
+          "rect": [1274, 284, 210, 220],
+          "material": "decals"
+        },
+        {
+          "x": -10.97,
+          "y": 2.71,
+          "z": 1.479,
+          "w": 0.138,
+          "h": 0.138,
+          "rect": [24, 560, 220, 220],
+          "material": "decals"
+        },
+        {
+          "x": 10.49,
+          "y": 1.44,
+          "z": 1.479,
+          "w": 0.4,
+          "h": 0.088,
+          "rect": [700, 1580, 560, 140],
+          "material": "decals"
+        }
+      ],
+      "sideSign": [
+        {
+          "x": {
+            "L": [10.06],
+            "R": [10.06]
+          },
+          "node": "sign_dest_side_",
+          "material": "side_led",
+          "y": 2.982,
+          "z": 1.48,
+          "w": 0.735,
+          "h": 0.21,
+          "case": [0.81, 0.24, 1.476],
+          "caseR": 0.028
+        },
+        {
+          "x": {
+            "L": [-10.06],
+            "R": [-10.06]
+          },
+          "node": "sign_dest_side_rear_",
+          "material": "side_led",
+          "y": 2.982,
+          "z": 1.48,
+          "w": 0.735,
+          "h": 0.21,
+          "case": [0.81, 0.24, 1.476],
+          "caseR": 0.028
+        }
+      ]
+    },
+    "ordinary-15": {
+      "body": {
+        "rear": -12.25,
+        "front": 12.25
+      },
+      "file": "ordinary-15.glb",
+      "position": 15,
+      "number": "747-527",
+      "doors": {
+        "x": [9.86, -9.0],
+        "slide": [1, -1]
+      },
+      "sides": {
+        "L": [
+          {
+            "from": -12.25,
+            "to": -9.355,
+            "panes": []
+          },
+          {
+            "from": -8.645,
+            "to": 9.505,
+            "panes": [
+              {
+                "x": -7.9,
+                "w": 0.5,
+                "y": 2.4,
+                "h": 0.59,
+                "r": 0.165
+              },
+              {
+                "x": -6.86,
+                "w": 0.5,
+                "y": 2.4,
+                "h": 0.59,
+                "r": 0.165
+              },
+              {
+                "x": -5.82,
+                "w": 0.5,
+                "y": 2.4,
+                "h": 0.59,
+                "r": 0.165
+              },
+              {
+                "x": -4.78,
+                "w": 0.5,
+                "y": 2.4,
+                "h": 0.59,
+                "r": 0.165
+              },
+              {
+                "x": -3.74,
+                "w": 0.5,
+                "y": 2.4,
+                "h": 0.59,
+                "r": 0.165
+              },
+              {
+                "x": -2.7,
+                "w": 0.5,
+                "y": 2.4,
+                "h": 0.59,
+                "r": 0.165
+              },
+              {
+                "x": -1.66,
+                "w": 0.5,
+                "y": 2.4,
+                "h": 0.59,
+                "r": 0.165
+              },
+              {
+                "x": -0.62,
+                "w": 0.5,
+                "y": 2.4,
+                "h": 0.59,
+                "r": 0.165
+              },
+              {
+                "x": 0.42,
+                "w": 0.5,
+                "y": 2.4,
+                "h": 0.59,
+                "r": 0.165
+              },
+              {
+                "x": 1.46,
+                "w": 0.5,
+                "y": 2.4,
+                "h": 0.59,
+                "r": 0.165
+              },
+              {
+                "x": 2.5,
+                "w": 0.5,
+                "y": 2.4,
+                "h": 0.59,
+                "r": 0.165
+              },
+              {
+                "x": 3.54,
+                "w": 0.5,
+                "y": 2.4,
+                "h": 0.59,
+                "r": 0.165
+              },
+              {
+                "x": 4.58,
+                "w": 0.5,
+                "y": 2.4,
+                "h": 0.59,
+                "r": 0.165
+              },
+              {
+                "x": 5.62,
+                "w": 0.5,
+                "y": 2.4,
+                "h": 0.59,
+                "r": 0.165
+              },
+              {
+                "x": 6.66,
+                "w": 0.5,
+                "y": 2.4,
+                "h": 0.59,
+                "r": 0.165
+              },
+              {
+                "x": 7.7,
+                "w": 0.5,
+                "y": 2.4,
+                "h": 0.59,
+                "r": 0.165
+              }
+            ]
+          },
+          {
+            "from": 10.215,
+            "to": 12.25,
+            "panes": []
+          }
+        ],
+        "R": "L"
+      },
+      "saloon": {
+        "class": "ordinary",
+        "rowXs": [
+          -7.9, -6.86, -5.82, -4.78, -3.74, -2.7, -1.66, -0.62, 0.42, 1.46, 2.5, 3.54, 4.58, 5.62,
+          6.66, 7.7
+        ],
+        "cabin": [-8.42, 8.25],
+        "facing": 1,
+        "deckModule": {
+          "from": -12.135,
+          "to": -9.5,
+          "accessible": false,
+          "equipOnly": false
+        },
+        "service": [[10.45, 12.135]],
+        "screen": "end_led_15"
+      },
+      "audit": {
+        "length": 24.5,
+        "steel": false,
+        "flange": 0.027,
+        "widthTolerance": 0.002,
+        "clear": [[[-12.08, 1.34, -0.1], [12.08, 3.1, 0.32]]],
+        "glazing": [[-7.9, 2.4], [0.42, 2.4], [7.7, 2.4]]
+      },
+      "decals": [
+        {
+          "x": 9.21,
+          "y": 2.995,
+          "z": 1.479,
+          "w": 0.228,
+          "h": 0.25,
+          "rect": [1524, 284, 210, 220],
+          "material": "decals"
+        },
+        {
+          "x": 9.21,
+          "y": 2.71,
+          "z": 1.479,
+          "w": 0.138,
+          "h": 0.138,
+          "rect": [24, 560, 220, 220],
+          "material": "decals"
+        },
+        {
+          "x": -8.35,
+          "y": 2.995,
+          "z": 1.479,
+          "w": 0.228,
+          "h": 0.25,
+          "rect": [1524, 284, 210, 220],
+          "material": "decals"
+        },
+        {
+          "x": -8.35,
+          "y": 2.71,
+          "z": 1.479,
+          "w": 0.138,
+          "h": 0.138,
+          "rect": [24, 560, 220, 220],
+          "material": "decals"
+        },
+        {
+          "x": 8.73,
+          "y": 1.44,
+          "z": 1.479,
+          "w": 0.4,
+          "h": 0.088,
+          "rect": [1360, 1580, 560, 140],
+          "material": "decals"
+        }
+      ],
+      "sideSign": [
+        {
+          "x": {
+            "L": [8.3],
+            "R": [8.3]
+          },
+          "node": "sign_dest_side_",
+          "material": "side_led",
+          "y": 2.982,
+          "z": 1.48,
+          "w": 0.735,
+          "h": 0.21,
+          "case": [0.81, 0.24, 1.476],
+          "caseR": 0.028
+        },
+        {
+          "x": {
+            "L": [-7.44],
+            "R": [-7.44]
+          },
+          "node": "sign_dest_side_rear_",
+          "material": "side_led",
+          "y": 2.982,
+          "z": 1.48,
+          "w": 0.735,
+          "h": 0.21,
+          "case": [0.81, 0.24, 1.476],
+          "caseR": 0.028
+        }
+      ]
+    },
+    "lead-16": {
+      "file": "lead-16.glb",
+      "number": "744-27",
+      "position": 16,
+      "couplingLength": 27.35,
+      "body": {
+        "rear": -13.425,
+        "front": 5.4
+      },
+      "nose": {
+        "tipX": 13.675,
+        "roofEnd": 5.4
+      },
+      "crewDoor": {
+        "type": "painted",
+        "x": 4.92,
+        "w": 0.56,
+        "y0": 1.34,
+        "y1": 2.94,
+        "rails": [1.55, 2.35],
+        "railX": 0.045,
+        "railOut": 0.032,
+        "handle": [-0.18, 1.98],
+        "sill": "inox"
+      },
+      "bogies": {
+        "centers": [-9.925, 7.575],
+        "motors": false
+      },
+      "doors": {
+        "x": [4.165, -12.955],
+        "slide": [-1, 1]
+      },
+      "sideSign": [
+        {
+          "x": {
+            "L": [2.605],
+            "R": [2.605]
+          },
+          "node": "sign_dest_side_",
+          "material": "side_led",
+          "y": 2.982,
+          "z": 1.48,
+          "w": 0.735,
+          "h": 0.21,
+          "case": [0.81, 0.24, 1.476],
+          "caseR": 0.028
+        },
+        {
+          "x": {
+            "L": [-11.395],
+            "R": [-11.395]
+          },
+          "node": "sign_dest_side_rear_",
+          "material": "side_led",
+          "y": 2.982,
+          "z": 1.48,
+          "w": 0.735,
+          "h": 0.21,
+          "case": [0.81, 0.24, 1.476],
+          "caseR": 0.028
+        }
+      ],
+      "decals": [
+        {
+          "x": 3.515,
+          "y": 2.995,
+          "z": 1.479,
+          "w": 0.228,
+          "h": 0.25,
+          "rect": [1774, 284, 210, 220],
+          "material": "decals"
+        },
+        {
+          "x": 3.515,
+          "y": 2.71,
+          "z": 1.479,
+          "w": 0.138,
+          "h": 0.138,
+          "rect": [24, 560, 220, 220],
+          "material": "decals"
+        },
+        {
+          "x": -12.305,
+          "y": 2.995,
+          "z": 1.479,
+          "w": 0.228,
+          "h": 0.25,
+          "rect": [1774, 284, 210, 220],
+          "material": "decals"
+        },
+        {
+          "x": -12.305,
+          "y": 2.71,
+          "z": 1.479,
+          "w": 0.138,
+          "h": 0.138,
+          "rect": [24, 560, 220, 220],
+          "material": "decals"
+        },
+        {
+          "x": 3.035,
+          "y": 1.44,
+          "z": 1.479,
+          "w": 0.4,
+          "h": 0.088,
+          "rect": [40, 1760, 560, 140],
+          "material": "decals"
+        }
+      ],
+      "sides": {
+        "L": [
+          {
+            "from": -13.425,
+            "to": -13.31,
+            "panes": []
+          },
+          {
+            "from": -12.6,
+            "to": 3.81,
+            "panes": [
+              {
+                "x": -11.58,
+                "w": 0.5,
+                "y": 2.4,
+                "h": 0.59,
+                "r": 0.165
+              },
+              {
+                "x": -10.557,
+                "w": 0.5,
+                "y": 2.4,
+                "h": 0.59,
+                "r": 0.165
+              },
+              {
+                "x": -9.534,
+                "w": 0.5,
+                "y": 2.4,
+                "h": 0.59,
+                "r": 0.165
+              },
+              {
+                "x": -8.511,
+                "w": 0.5,
+                "y": 2.4,
+                "h": 0.59,
+                "r": 0.165
+              },
+              {
+                "x": -7.488,
+                "w": 0.5,
+                "y": 2.4,
+                "h": 0.59,
+                "r": 0.165
+              },
+              {
+                "x": -6.465,
+                "w": 0.5,
+                "y": 2.4,
+                "h": 0.59,
+                "r": 0.165
+              },
+              {
+                "x": -5.442,
+                "w": 0.5,
+                "y": 2.4,
+                "h": 0.59,
+                "r": 0.165
+              },
+              {
+                "x": -4.419,
+                "w": 0.5,
+                "y": 2.4,
+                "h": 0.59,
+                "r": 0.165
+              },
+              {
+                "x": -3.396,
+                "w": 0.5,
+                "y": 2.4,
+                "h": 0.59,
+                "r": 0.165
+              },
+              {
+                "x": -2.373,
+                "w": 0.5,
+                "y": 2.4,
+                "h": 0.59,
+                "r": 0.165
+              },
+              {
+                "x": -1.35,
+                "w": 0.5,
+                "y": 2.4,
+                "h": 0.59,
+                "r": 0.165
+              },
+              {
+                "x": -0.327,
+                "w": 0.5,
+                "y": 2.4,
+                "h": 0.59,
+                "r": 0.165
+              },
+              {
+                "x": 0.696,
+                "w": 0.5,
+                "y": 2.4,
+                "h": 0.59,
+                "r": 0.165
+              },
+              {
+                "x": 1.719,
+                "w": 0.5,
+                "y": 2.4,
+                "h": 0.59,
+                "r": 0.165
+              },
+              {
+                "x": 2.742,
+                "w": 0.5,
+                "y": 2.4,
+                "h": 0.59,
+                "r": 0.165
+              }
+            ]
+          },
+          {
+            "from": 4.52,
+            "to": 5.4,
+            "panes": [
+              {
+                "x": 4.92,
+                "w": 0.274,
+                "y": 2.65,
+                "h": 0.63,
+                "r": 0.11,
+                "tint": "side_glass"
+              }
+            ]
+          }
+        ],
+        "R": "L"
+      },
+      "saloon": {
+        "class": "ordinary",
+        "rowXs": [
+          -11.58, -10.557, -9.534, -8.511, -7.488, -6.465, -5.442, -4.419, -3.396, -2.373, -1.35,
+          -0.327, 0.696, 1.719, 2.742
+        ],
+        "cabin": [-12.1, 3.292],
+        "facing": -1,
+        "screen": "end_led_16"
+      },
+      "audit": {
+        "length": 27.1,
+        "steel": false,
+        "flange": 0.027,
+        "widthTolerance": 0.002,
+        "clear": [[[-13.25, 1.34, -0.32], [3.1, 3.1, 0.1]]],
+        "glazing": [[-11.58, 2.4], [-4.419, 2.4], [2.742, 2.4]],
+        "screens": [
+          {
+            "node": "cab_mfd_left",
+            "eye": [6.72, 2.95, -0.12],
+            "center": [7.47, 2.797, -0.34],
+            "right": [0, 0, 1],
+            "up": [0.581, 0.814, 0],
+            "w": 0.22,
+            "h": 0.14
+          },
+          {
+            "node": "cab_mfd_center",
+            "eye": [6.72, 2.95, -0.12],
+            "center": [7.47, 2.797, 0.02],
+            "right": [0, 0, 1],
+            "up": [0.581, 0.814, 0],
+            "w": 0.2,
+            "h": 0.15
+          }
+        ]
+      }
+    }
+  }
+}

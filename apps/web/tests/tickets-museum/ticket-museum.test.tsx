@@ -1,9 +1,4 @@
-import {
-  COMMEMORATIVE_WATERMARK,
-  type CommemorativeTicket,
-  makeLocalizedNames,
-  type SkId,
-} from '@senkiro/contracts';
+import { type CommemorativeTicket, makeLocalizedNames, type SkId } from '@senkiro/contracts';
 import type { JourneyConnectionTicketAccess } from '@senkiro/journey-store';
 import type { ConnectionTicketCoverage } from '@senkiro/local-db';
 import { fireEvent, render, screen, waitFor, within } from '@testing-library/react';
@@ -15,6 +10,7 @@ import {
   FACE_MESSAGES,
   FARE_PRODUCT_SPECS,
   inspectRenderedSvgSafety,
+  MUSEUM_MARK,
   MUSEUM_MESSAGES,
   type TicketExportRecord,
   TicketMuseum,
@@ -81,7 +77,7 @@ describe('TicketMuseum component & W0 callback integration', () => {
     fireEvent.click(screen.getByRole('button', { name: 'ベクター SVG を保存' }));
     await waitFor(() => expect(exports).toHaveLength(1));
     const svgText = await exports[0]?.blob.text();
-    expect(svgText).toContain(COMMEMORATIVE_WATERMARK);
+    expect(svgText).toContain(MUSEUM_MARK);
     const safety = inspectRenderedSvgSafety(svgText ?? '');
     expect(safety.ok).toBe(true);
     expect(safety.forbiddenMatches).toEqual([]);
@@ -167,7 +163,7 @@ describe('TicketMuseum component & W0 callback integration', () => {
     fireEvent.click(screen.getByRole('button', { name: '生成一键高清旅程海报' }));
     const posterFigure = await screen.findByTestId('poster-specimen');
     expect(posterFigure.innerHTML).toContain('未披露营业里程的 44 个区段不计入公里分母');
-    expect(posterFigure.innerHTML).toContain(COMMEMORATIVE_WATERMARK);
+    expect(posterFigure.innerHTML).toContain(MUSEUM_MARK);
 
     fireEvent.click(screen.getByRole('button', { name: '下载海报 SVG' }));
     await waitFor(() => expect(exports).toHaveLength(1));
@@ -347,7 +343,7 @@ describe('TicketMuseum component & W0 callback integration', () => {
     fireEvent.click(reopened.getByRole('button', { name: '下载矢量 SVG' }));
     await waitFor(() => expect(exports).toHaveLength(1));
     const svgText = await exports[0]?.blob.text();
-    expect(svgText).toContain(COMMEMORATIVE_WATERMARK);
+    expect(svgText).toContain(MUSEUM_MARK);
     expect(inspectRenderedSvgSafety(svgText ?? '').ok).toBe(true);
     expect(
       reopened.container.querySelector('[data-actual-station="origin"]')?.textContent,
@@ -553,7 +549,7 @@ describe('TicketMuseum component & W0 callback integration', () => {
     fireEvent.click(screen.getByRole('button', { name: '下载矢量 SVG' }));
     await waitFor(() => expect(exports).toHaveLength(1));
     const svgText = await exports[0]?.blob.text();
-    expect(svgText).toContain(COMMEMORATIVE_WATERMARK);
+    expect(svgText).toContain(MUSEUM_MARK);
     expect(svgText).toContain('大阪市内');
     expect(inspectRenderedSvgSafety(svgText ?? '').ok).toBe(true);
 
@@ -662,7 +658,7 @@ describe('TicketMuseum component & W0 callback integration', () => {
     ).not.toContain('sk:station:');
     fireEvent.click(detachedRender.getByRole('button', { name: '下载矢量 SVG' }));
     await waitFor(() => expect(detachedExports).toHaveLength(1));
-    expect(await detachedExports[0]?.blob.text()).toContain(COMMEMORATIVE_WATERMARK);
+    expect(await detachedExports[0]?.blob.text()).toContain(MUSEUM_MARK);
     detachedRender.unmount();
 
     const legacyAccess = createFixtureTicketAccess();
@@ -840,7 +836,7 @@ describe('TicketMuseum component & W0 callback integration', () => {
     fireEvent.click(screen.getByRole('button', { name: '下载矢量 SVG' }));
     await waitFor(() => expect(exports).toHaveLength(1));
     const svgText = await exports[0]?.blob.text();
-    expect(svgText).toContain(COMMEMORATIVE_WATERMARK);
+    expect(svgText).toContain(MUSEUM_MARK);
     expect(svgText).toContain('連絡会社線');
     expect(inspectRenderedSvgSafety(svgText ?? '').ok).toBe(true);
   });

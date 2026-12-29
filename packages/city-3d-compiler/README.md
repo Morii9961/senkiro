@@ -109,3 +109,13 @@ source order. The temporary directory is unique to the run and removed on succes
 exception. After a hard kill, only remove a `buildings-*` directory known to belong to
 that stopped process. Checkpoints remain separate. Library callers can set
 `scratchDir` independently (defaults to the OS temporary directory).
+
+### Coastal DEM voids
+
+For a scope independently checked to have coastal water in its DEM gaps, pass
+`--coastal-water tp-zero` (library option `coastalWater: true`). Leave it off for unknown
+or inland gaps. The compiler writes separate WATR faces at the T.P. zero display datum,
+keeps the original no-data mask and probe validity, and uses that datum only for missing
+corners in the street surface. Mapped highway bridges crossing a gap get a road ribbon.
+These surfaces do not encode measured tide levels, deck elevations or navigation clearance.
+The switch participates in the checkpoint fingerprint. Use a new pack version and output root.

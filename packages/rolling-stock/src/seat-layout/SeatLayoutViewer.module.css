@@ -265,6 +265,28 @@
   scrollbar-color: var(--sk-color-hairline-strong, #9f9b8d) transparent;
 }
 
+/* Something is still out of sight on that side. */
+.train[data-more-start],
+.scroller[data-more-start] {
+  --more-start: 2.5rem;
+}
+
+.train[data-more-end],
+.scroller[data-more-end] {
+  --more-end: 2.5rem;
+}
+
+.train,
+.scroller {
+  mask-image: linear-gradient(
+    to right,
+    transparent,
+    #000 var(--more-start, 0px),
+    #000 calc(100% - var(--more-end, 0px)),
+    transparent
+  );
+}
+
 .definitions {
   position: absolute;
   width: 0;

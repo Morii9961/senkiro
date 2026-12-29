@@ -455,11 +455,11 @@ const r3Units = roundThreeUnits();
 const p4Board = JSON.parse(document(phaseFourBoard));
 function phaseFourUnits() {
   const range = r3EndHash + '..' + snapshot;
-  const coord = phaseUnit('4', ['Coord', 'Phase 4 自托管调度与验收', ['Claude'], 'coord', [], {
+  const coord = phaseUnit('4', ['Coord', 'Phase 4 自托管调度与验收', ['Claude', 'Codex'], 'coord', [], {
     state: 'coord-running', branch: p4Board.integration_branch, worktree: p4Board.integration_worktree,
     extras: [
       [phaseFourDir + 'BOARD.md', 'Phase 4 看板'],
-      [phaseFourDir + 'COORD-HANDOFF.md', '主控交接总纲'],
+      [phaseFourDir + 'COORD-HANDOFF-CODEX.md', '主控交接说明'],
     ],
   }]);
   coord.base = sha(phaseFourFork);

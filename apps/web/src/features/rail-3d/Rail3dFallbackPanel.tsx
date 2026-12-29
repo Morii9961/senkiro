@@ -1,4 +1,5 @@
 import type { Locale } from '@senkiro/contracts';
+import type { ReactNode } from 'react';
 import styles from './Rail3dViewport.module.css';
 import { RAIL_3D_HUD_MESSAGES, type Rail3dFallbackKind } from './runtime/hud-messages.ts';
 
@@ -9,6 +10,10 @@ export interface Rail3dFallbackPanelProps {
   readonly onReturnAtlas: () => void;
   readonly onOpenShinjuku: () => void;
   readonly onRetry?: () => void;
+  /** Station view offered instead of Shinjuku's; `null` for a line without one. */
+  readonly station?: { readonly label: string; readonly open: () => void } | null;
+  /** More ways out, below the buttons. */
+  readonly children?: ReactNode;
 }
 
 /**
@@ -22,6 +27,8 @@ export function Rail3dFallbackPanel({
   onReturnAtlas,
   onOpenShinjuku,
   onRetry,
+  station,
+  children,
 }: Rail3dFallbackPanelProps) {
   const copy = RAIL_3D_HUD_MESSAGES[lang].fallback;
 
@@ -43,15 +50,18 @@ export function Rail3dFallbackPanel({
           >
             {copy.returnAtlas}
           </button>
-          <button
-            type="button"
-            className={styles.hudButton}
-            data-rail-3d-fallback-station="shinjuku"
-            onClick={onOpenShinjuku}
-          >
-            {copy.openShinjuku2d}
-          </button>
-          {onRetry && (kind === 'context_lost' || kind === 'runtime_error') ? (
+          {station === null ? null : (
+            <button
+              type="button"
+              className={styles.hudButton}
+              data-rail-3d-fallback-station={station ? '' : 'shinjuku'}
+              onClick={station?.open ?? onOpenShinjuku}
+            >
+              {station?.label ?? copy.openShinjuku2d}
+            </button>
+          )}
+          {onRetry &&
+          (kind === 'context_lost' || kind === 'runtime_error' || kind === 'missing_pack') ? (
             <button
               type="button"
               className={styles.hudButton}
@@ -62,6 +72,7 @@ export function Rail3dFallbackPanel({
             </button>
           ) : null}
         </div>
+        {children}
       </div>
     </div>
   );

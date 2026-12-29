@@ -1,5 +1,4 @@
 import {
-  COMMEMORATIVE_WATERMARK,
   type CommemorativeTicket,
   type Locale,
   type LocalizedNames,
@@ -14,6 +13,7 @@ import {
 } from './fare-products.ts';
 import {
   escapeXml,
+  MUSEUM_MARK,
   type TicketRenderOptions,
   validateCommemorativeTicketStrict,
   validateRenderOptions,
@@ -26,9 +26,7 @@ import { sealRenderedArtifact } from './sealed-artifact.ts';
 /** Fixed face canvas shared by every product (keeps poster and export sizes stable). */
 export const FACE_CANVAS = {
   width: 860,
-  height: 500,
-  watermarkBandY: 446,
-  watermarkBandHeight: 54,
+  height: 452,
 } as const;
 
 const FONT_PRINT =
@@ -46,9 +44,6 @@ interface FacePalette {
   readonly muted: string;
   readonly rule: string;
   readonly stripe: string;
-  readonly ghost: string;
-  readonly bandBg: string;
-  readonly bandText: string;
 }
 
 const PALETTES: Readonly<Record<'jr-orange' | 'jr-blue' | 'private', FacePalette>> = {
@@ -59,9 +54,6 @@ const PALETTES: Readonly<Record<'jr-orange' | 'jr-blue' | 'private', FacePalette
     muted: '#6b5542',
     rule: '#7a4f2a',
     stripe: '#e8c595',
-    ghost: 'rgba(43, 33, 24, 0.09)',
-    bandBg: '#241c15',
-    bandText: '#fbf6ee',
   },
   'jr-blue': {
     ground: '#dcedf0',
@@ -70,9 +62,6 @@ const PALETTES: Readonly<Record<'jr-orange' | 'jr-blue' | 'private', FacePalette
     muted: '#4a6066',
     rule: '#2f4f57',
     stripe: '#bde1e8',
-    ghost: 'rgba(28, 42, 46, 0.09)',
-    bandBg: '#1a2629',
-    bandText: '#f4fafb',
   },
   private: {
     ground: '#efede6',
@@ -81,9 +70,6 @@ const PALETTES: Readonly<Record<'jr-orange' | 'jr-blue' | 'private', FacePalette
     muted: '#615a4e',
     rule: '#4a443a',
     stripe: '#e2ddd0',
-    ghost: 'rgba(37, 34, 29, 0.09)',
-    bandBg: '#24211c',
-    bandText: '#fbfaf6',
   },
 };
 
@@ -287,16 +273,12 @@ function patternDefs(uid: string, p: FacePalette): string {
 
 function commonOverlay(ticket: CommemorativeTicket, locale: Locale, p: FacePalette): string {
   const copy = FACE_COPY[locale];
-  const { width: w, height: h, watermarkBandY, watermarkBandHeight } = FACE_CANVAS;
+  const { width: w, height: h } = FACE_CANVAS;
   const serial = ticket.id.replace('sk:ticket:', '').toUpperCase();
   return `
-      <g transform="translate(${w / 2}, ${(h * 0.6).toFixed(1)}) rotate(-9)">
-        ${t(0, 0, COMMEMORATIVE_WATERMARK, { size: 30, fill: p.ghost, family: FONT_LATIN_MONO, weight: 700, anchor: 'middle', spacing: '0.16em', baseline: 'central' })}
-      </g>
       ${t(w - 40, 412, `${copy.record} ${serial}`, { size: 10.5, fill: p.muted, family: FONT_LATIN_MONO, anchor: 'end' })}
       ${ticket.rideId === null ? t(w - 40, 394, copy.detached, { size: 11, fill: p.muted, family: FONT_SANS, weight: 700, anchor: 'end' }) : ''}
-      <rect x="0" y="${watermarkBandY}" width="${w}" height="${watermarkBandHeight}" fill="${p.bandBg}" />
-      ${t(w / 2, watermarkBandY + watermarkBandHeight / 2, COMMEMORATIVE_WATERMARK, { size: 16, fill: p.bandText, family: FONT_LATIN_MONO, weight: 700, anchor: 'middle', spacing: '0.16em', baseline: 'central' })}`;
+      ${t(w - 40, h - 17, MUSEUM_MARK, { size: 13, fill: p.ink, anchor: 'end', baseline: 'central' })}`;
 }
 
 function issuerBox(face: MuseumTicketFace, x: number, y: number, p: FacePalette): string {
@@ -423,8 +405,8 @@ function privateFareBody(
         ? copy.amount(face.amountYen.value)
         : `${groupYen(face.amountYen.value)}円`;
   return `
-      <rect x="0" y="0" width="72" height="${FACE_CANVAS.watermarkBandY}" fill="${p.stripe}" />
-      <rect x="${FACE_CANVAS.width - 26}" y="0" width="26" height="${FACE_CANVAS.watermarkBandY}" fill="${p.stripe}" />
+      <rect x="0" y="0" width="72" height="${FACE_CANVAS.height}" fill="${p.stripe}" />
+      <rect x="${FACE_CANVAS.width - 26}" y="0" width="26" height="${FACE_CANVAS.height}" fill="${p.stripe}" />
       <g transform="translate(40, 223) rotate(-90)">
         ${t(0, 0, copy.formatDate(ticket.travelDate), { size: 17, fill: p.ink, weight: 700, anchor: 'middle', baseline: 'central' })}
       </g>
@@ -479,7 +461,7 @@ export function buildFaceSvgInner(
   const body = `
     <g clip-path="url(#face-clip-${uid})" data-face-kind="${face.kind}">
       <rect width="${w}" height="${h}" fill="${p.ground}" />
-      <rect width="${w}" height="${FACE_CANVAS.watermarkBandY}" fill="url(#face-lattice-${uid})" />
+      <rect width="${w}" height="${FACE_CANVAS.height}" fill="url(#face-lattice-${uid})" />
       ${content}
       ${commonOverlay(ticket, locale, p)}
     </g>
@@ -506,7 +488,7 @@ export function renderTicketFaceSvg(
       ? FARE_PRODUCT_SPECS[face.kind].uiName[locale]
       : `${FARE_PRODUCT_SPECS[face.kind].uiName[locale]} · ${FACE_STYLE_SPECS[face.styleId].uiName[locale]}`;
   const svg = [
-    `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${inner.spec.width} ${inner.spec.height}" width="${inner.spec.width}" height="${inner.spec.height}" role="img" aria-label="${escapeXml(`${title} — ${COMMEMORATIVE_WATERMARK}`)}">`,
+    `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${inner.spec.width} ${inner.spec.height}" width="${inner.spec.width}" height="${inner.spec.height}" role="img" aria-label="${escapeXml(`${title} — ${MUSEUM_MARK}`)}">`,
     `  <defs>${inner.defs}</defs>`,
     `  ${inner.body}`,
     `</svg>`,

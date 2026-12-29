@@ -1,4 +1,4 @@
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { readFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -26,16 +26,21 @@ const here = (p: string) => fileURLToPath(new URL(p, import.meta.url));
 export const PACKS = here('../../city-3d-compiler/packs/');
 export const GLB = here('../../rail-3d-assets/assets/glb/');
 export const CITY = getBuiltinCityPack('tokyo-yamanote-west');
+/** Cities, stations and trains kept outside Git. Tests that need them are skipped without them. */
+export const PACKS_DIR = process.env.SENKIRO_PACKS_DIR ?? 'E:/Workteree/SENKIRO-packs';
+export const packsInstalled = (...paths: readonly string[]): boolean =>
+  paths.every((p) => existsSync(resolve(PACKS_DIR, p)));
 
-export const rawAlignment = (): unknown =>
-  JSON.parse(readFileSync(here('../rail-alignments/tokyo-yamanote-west.json'), 'utf8'));
+export const rawAlignment = (id = 'tokyo-yamanote-west'): unknown =>
+  JSON.parse(readFileSync(here(`../rail-alignments/${id}.json`), 'utf8'));
 export const alignment = (): RailAlignment => parseRailAlignment(rawAlignment(), CITY);
 
 /** `fetch` over the repository's own files; anything else is a real 404. */
 export const diskFetch: typeof fetch = async (input) => {
   const path = decodeURIComponent(new URL(String(input)).pathname).replace(/^\/packs\//, '');
   try {
-    return new Response(await readFile(resolve(PACKS, path)));
+    const root = path.startsWith(`${CITY.cityId}/`) ? PACKS : PACKS_DIR;
+    return new Response(await readFile(resolve(root, path)));
   } catch {
     return new Response('missing', { status: 404 });
   }
@@ -83,7 +88,7 @@ export class GlbSkeletonSource implements ModelSource {
 
   async load(path: string): Promise<THREE.Object3D> {
     this.loaded.push(path);
-    const bytes = await readFile(resolve(GLB, path));
+    const bytes = await readFile(resolve(path.startsWith('p4-') ? PACKS_DIR : GLB, path));
     const length = bytes.readUInt32LE(12);
     const json = JSON.parse(bytes.subarray(20, 20 + length).toString('utf8')) as GltfJson;
     const materials = json.materials.map((m) => new THREE.MeshStandardMaterial({ name: m.name }));
@@ -145,6 +150,8 @@ export async function buildWorld(
   registry: GpuResourceRegistry,
   models: ModelSource = new GlbSkeletonSource(),
   nearM = 700,
+  /** Name of the alignment; the city is the one it was made for. */
+  corridor: string = CITY.cityId,
 ): Promise<{ world: WorldScene; free: () => void }> {
   const lib = await pbrLibrary();
   const rig = new PhysicalAtmosphereAndHdriRig({ library: lib, registry });
@@ -160,10 +167,12 @@ export async function buildWorld(
     stationCentre: { value: new THREE.Vector3() },
     trainLine: { value: Array.from({ length: TRAIN_LINE_POINTS }, () => new THREE.Vector3()) },
   };
+  const raw = rawAlignment(corridor);
+  const config = getBuiltinCityPack((raw as { cityId: string }).cityId);
   const world = await WorldScene.load({
-    config: CITY,
-    packUrl: PACK_URL,
-    alignment: alignment(),
+    config,
+    packUrl: `http://disk.test/packs/${config.cityId}`,
+    alignment: parseRailAlignment(raw, config),
     library: lib,
     registry,
     models,

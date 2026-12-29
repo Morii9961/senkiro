@@ -498,15 +498,36 @@
       "metallic": 0,
       "roughness": 0.34
     },
-    "privace_velour": {
-      "color": "224b2c",
+    "privace_wood": {
+      "color": "b39e88",
       "metallic": 0,
-      "roughness": 0.96
+      "roughness": 0.52
+    },
+    "privace_shell": {
+      "color": "49372a",
+      "metallic": 0,
+      "roughness": 0.5
+    },
+    "privace_white": {
+      "color": "ebe7dd",
+      "metallic": 0,
+      "roughness": 0.48
+    },
+    "privace_rack": {
+      "color": "9ab8c0",
+      "metallic": 0.08,
+      "roughness": 0.22,
+      "alpha": 0.42
+    },
+    "privace_velour": {
+      "color": "3f4f22",
+      "metallic": 0,
+      "roughness": 0.92
     },
     "floor_privace": {
-      "color": "554b44",
+      "color": "584c3d",
       "metallic": 0,
-      "roughness": 0.55
+      "roughness": 0.72
     },
     "carpet": {
       "color": "ffffff",
@@ -6089,6 +6110,9 @@
       },
       "body": {
         "front": 9.1485,
+        "lining": {
+          "material": "privace_wood"
+        },
         "beads": {
           "main": []
         }

@@ -51,6 +51,8 @@ export interface WorldAssetUrls {
   readonly pbr: string;
   /** Directory holding `v3-fleet/`, `v3-station/` and `v2-shared/`. */
   readonly models: string;
+  /** Directory holding `p4-fleet/` and `p4-station-kit/`; the one of the models when absent. */
+  readonly packs?: string;
   /** Draco decoder directory, with trailing slash. */
   readonly draco: string;
 }
@@ -109,6 +111,8 @@ export interface WorldSnapshot {
   readonly telemetry: CabTelemetry;
   /** False where the trains of the line are not modelled: only the station can be visited. */
   readonly trainModelled: boolean;
+  /** Detail each car is drawn with, the leading one first; null for a train without levels. */
+  readonly trainLevels: readonly ('near' | 'mid' | 'far')[] | null;
   readonly rollingStock: SignText | null;
   readonly board: {
     readonly trackRef: string | null;
@@ -172,6 +176,9 @@ const TUNNEL_LAMP_GAIN = 1;
 const TUNNEL_SKY = { zenith: 0.3, horizon: 0.1 } as const;
 /** A lit platform is no dusk: the eye does not open further than this. */
 const TUNNEL_BRIGHTEST = 1.45;
+/** Under a station hall the lamps burn all day and the eye opens wider than on the street. */
+const HALL_BRIGHTEST = 2.4;
+const HALL_LAMPS = 0.55;
 /** Underground stations are white and evenly lit: metered as grey they would come out grey. */
 const TUNNEL_KEY = 0.62;
 const VIEWS_WITHOUT_TRAIN: ReadonlySet<SixViewMode> = new Set(['platform_walk', 'free_fly']);
@@ -249,6 +256,9 @@ type PlatformPoint = readonly [alongM: number, upM: number, rightM: number];
 
 export type InspectionSubject = 'board' | 'name_sign' | 'front_sign' | 'rear_sign' | 'side_sign';
 
+/** Longest wait for cars at full detail before the world is shown with what is there. */
+const TRAIN_WAIT_S = 8;
+
 /** The running world: owns the renderer, the frame loop and every GPU object. */
 export class WorldRuntime {
   readonly hubs: readonly HubPlace[];
@@ -299,6 +309,8 @@ export class WorldRuntime {
   #hubId: string;
   /** The eye is under the street, where neither sky nor city is seen or lights anything. */
   #below = false;
+  /** The eye is under the hall of a station above ground. */
+  #hall = false;
   #tunnelEnvironment: THREE.Texture | null = null;
   #raf = 0;
   #last = 0;
@@ -308,6 +320,8 @@ export class WorldRuntime {
   #lastDoorProgress = 0;
   #ready = false;
   #tilesReady = false;
+  /** How long the curtain has waited for the cars nearby to get their full detail. */
+  #trainWaitS = 0;
   /** Remaining duration (s) of the gentle first-load camera settle (0 when reducedMotion). */
   #introSettleS = 0;
   #running = false;
@@ -346,6 +360,7 @@ export class WorldRuntime {
       progress('world', 0.35);
       const models = createGlbSource({
         baseUrl: options.assets.models,
+        packBaseUrl: options.assets.packs,
         dracoDecoderUrl: options.assets.draco,
         fetchFn: ledger.fetcher(() => 'glb', plainFetch),
         ledger,
@@ -505,10 +520,17 @@ export class WorldRuntime {
     for (const c of this.#probe.cubeCamera.children) {
       c.layers.enable(SKY_LAYER);
     }
+    const eyes = this.#world.train?.eyes;
     this.#six = new SixViewCamera({
       camera,
       carCount: this.#world.service.carCount,
       ...(this.#world.train ? { doorCentersX: this.#world.train.doorPaneCentersX } : {}),
+      ...(eyes
+        ? {
+            cabEyeLocal: eyes.cabEyeM,
+            seatEyeLocal: { x: eyes.seatEyeM[0], y: eyes.seatEyeM[1], zAbs: eyes.seatEyeM[2] },
+          }
+        : {}),
       doorWindowInsetZ: DOOR_EYE_Z_M,
       ...(options.reducedMotion ? { transitionOmega: 60 } : {}),
       onEnterStationExplorer: (id) => options.events?.onStationExplorer?.(id),
@@ -525,7 +547,7 @@ export class WorldRuntime {
         width: 1,
         height: 1,
         fallbackEnvTexture: this.#library.hdris.day_puresky.texture,
-        autoExposure: { minExposure: 0.3, maxExposure: 1.5 },
+        autoExposure: { minExposure: 0.3, maxExposure: HALL_BRIGHTEST },
         resolutionScaler: RESOLUTION,
         composerFactory: (ctx) => {
           const handle = createDefaultWorldComposerBackend(ctx);
@@ -546,6 +568,10 @@ export class WorldRuntime {
     this.#applyQuality();
     this.#listen();
 
+    if (this.#world.train) {
+      this.#world.train.compile = (object) =>
+        this.#toFrameTarget(() => renderer.compileAsync(object, camera, scene));
+    }
     this.#hubId = options.startHubId ?? this.hubs[0]?.hubId ?? '';
     this.#sky = this.#updateSky();
     this.#world.run.jumpTo(this.#hubId);
@@ -902,8 +928,10 @@ export class WorldRuntime {
     camera.updateProjectionMatrix();
 
     const below = world.space?.isBelow(eye) ?? false;
-    if (below !== this.#below) {
+    const hall = !below && world.inStationHall(eye);
+    if (below !== this.#below || hall !== this.#hall) {
       this.#below = below;
+      this.#hall = hall;
       this.#lampFocus.set(1e9, 0);
       this.#sky = this.#updateSky();
     }
@@ -932,6 +960,11 @@ export class WorldRuntime {
       stations: world.displayStations,
       service: world.service,
       month: this.#month,
+    });
+    train?.screens?.update(dt, {
+      telemetry: run.telemetry(),
+      stations: world.displayStations,
+      service: world.service,
     });
     const approaches: TrackApproach[] = [];
     if (train) {
@@ -978,11 +1011,18 @@ export class WorldRuntime {
       return;
     }
     this.#compiledTiles = tiles;
+    this.#toFrameTarget(() => this.#renderer.compile(this.#world.scene, this.#six.camera));
+  }
+
+  /** Programs differ between the screen and a linear target; frames are drawn to the latter. */
+  #toFrameTarget<T>(compile: () => T): T {
     const previous = this.#renderer.getRenderTarget();
-    // Programs differ between the screen and a linear target; frames are drawn to the latter.
     this.#renderer.setRenderTarget(this.#frameTarget ?? null);
-    this.#renderer.compile(this.#world.scene, this.#six.camera);
-    this.#renderer.setRenderTarget(previous);
+    try {
+      return compile();
+    } finally {
+      this.#renderer.setRenderTarget(previous);
+    }
   }
 
   /**
@@ -995,7 +1035,9 @@ export class WorldRuntime {
       return Math.max(measured, 0.18 / TUNNEL_BRIGHTEST);
     }
     const measured = (this.#meter.value ?? 0.18) * (1 + 0.6 * night) * (inside ? 1.35 : 1);
-    const brightest = 0.95 + 0.55 * smooth(12, 3, this.#sky.solar.apparentAltitudeDeg);
+    const brightest = this.#hall
+      ? HALL_BRIGHTEST
+      : 0.95 + 0.55 * smooth(12, 3, this.#sky.solar.apparentAltitudeDeg);
     return Math.max(measured, 0.18 / brightest);
   }
 
@@ -1005,6 +1047,7 @@ export class WorldRuntime {
     if (this.#sinceCity < 0.4 && eye.distanceTo(this.#cullEye) < 12) {
       return;
     }
+    const waitedS = this.#sinceCity;
     this.#sinceCity = 0;
     this.#cullEye.copy(eye);
     city.update(eye);
@@ -1032,6 +1075,12 @@ export class WorldRuntime {
       if (!this.#tilesReady) {
         this.#tilesReady = true;
       } else if (!this.#ready) {
+        const { train } = this.#world;
+        this.#trainWaitS += waitedS;
+        if (train?.settled === false && this.#trainWaitS < TRAIN_WAIT_S) {
+          return;
+        }
+        train?.goLive();
         this.#ready = true;
         if (!this.#o.reducedMotion) {
           this.#introSettleS = 0.85;
@@ -1060,7 +1109,8 @@ export class WorldRuntime {
     const night = nightFactor(altitude);
     this.#world.footprints.setNight(night);
     // Station and street lamps come on before sunset; by day they add nothing one could see.
-    this.#lamplight.setGain(LAMP_GAIN * Math.max(night, 0.3 * smooth(10, 5, altitude)));
+    const lamps = Math.max(night, 0.3 * smooth(10, 5, altitude), this.#hall ? HALL_LAMPS : 0);
+    this.#lamplight.setGain(LAMP_GAIN * lamps);
     this.#lighting.night.value = night;
     this.#postfx.setFallbackEnvironment(
       this.#library.hdris[sky.activePrimaryHdri].texture,
@@ -1127,6 +1177,23 @@ export class WorldRuntime {
     return this.#held !== null;
   }
 
+  /**
+   * The same in a car of the train that stands: metres in the axes of its model, whose cars look
+   * towards car 1. False without a train.
+   */
+  holdInCar(carNumber: number, eye: PlatformPoint, target: PlatformPoint, fovDeg?: number) {
+    const car = this.#world.train?.cars.find((c) => c.number === carNumber);
+    this.#inspecting = null;
+    this.#held = car
+      ? {
+          eye: new THREE.Vector3(...eye).applyMatrix4(car.group.matrix),
+          target: new THREE.Vector3(...target).applyMatrix4(car.group.matrix),
+          fovDeg,
+        }
+      : null;
+    return this.#held !== null;
+  }
+
   #held: {
     readonly eye: THREE.Vector3;
     readonly target: THREE.Vector3;
@@ -1161,7 +1228,7 @@ export class WorldRuntime {
       boards: this.#world.stations
         .boardContents()
         .map(({ track, content }) => ({ hubId: track.anchorId, trackId: track.trackId, content })),
-      train: this.#world.train?.signs?.shown ?? null,
+      train: (this.#world.train?.signs ?? this.#world.train?.screens)?.shown ?? null,
     };
   }
 
@@ -1176,19 +1243,28 @@ export class WorldRuntime {
     if (!train && subject !== 'board' && subject !== 'name_sign') {
       return;
     }
-    const turn = train?.cars[index]?.flipped ? -1 : 1;
+    const car = train?.cars[index];
+    const turn = car?.flipped ? -1 : 1;
     type Point = readonly [number, number, number];
+    const [front, side]: readonly [Point, Point] = [
+      car?.signPlaces.front?.toArray() ?? [9.77, 3.1, 0.15],
+      car?.signPlaces.side?.toArray() ?? [0, 3.05, 1.475],
+    ];
     const [frame, eye, target]: readonly [THREE.Matrix4 | null | undefined, Point, Point] =
       subject === 'board'
         ? [stations.boardPlace(hubId ?? '', trainTrackId), [0.5, -1, 2.5], [0, -0.82, 0]]
         : subject === 'name_sign'
           ? [stations.nameSignPlace(hubId ?? '', trainTrackId), [-2.1, -0.55, 2.85], [0.1, -0.2, 0]]
           : subject === 'side_sign'
-            ? [cars[index]?.matrix, [0.12 * turn, 3, 2.3 * turn], [0, 3.05, 1.475 * turn]]
+            ? [
+                cars[index]?.matrix,
+                [(side[0] + 0.12) * turn, side[1] - 0.05, (side[2] + 0.825) * turn],
+                [side[0] * turn, side[1], side[2] * turn],
+              ]
             : [
                 cars[index]?.matrix,
-                [12.2 * turn, 3.2, 0.5 * turn],
-                [9.77 * turn, 3.1, 0.15 * turn],
+                [(front[0] + 2.43) * turn, front[1] + 0.1, (front[2] + 0.35) * turn],
+                [front[0] * turn, front[1], front[2] * turn],
               ];
     if (frame) {
       camera.position.set(...eye).applyMatrix4(frame);
@@ -1264,7 +1340,8 @@ export class WorldRuntime {
       sun.shadow.normalBias = Math.min(0.9, texel * 0.9);
     }
 
-    if (this.#below || this.#sky.solar.apparentAltitudeDeg < 10) {
+    const dark = this.#sky.solar.apparentAltitudeDeg < 10;
+    if (this.#below || this.#hall || dark) {
       const { lampRevision } = world.city;
       const fx = eye.x + this.#v.x * 120;
       const fz = eye.z + this.#v.z * 120;
@@ -1276,7 +1353,7 @@ export class WorldRuntime {
         this.#lampRevision = lampRevision;
         this.#lampFocus.set(fx, fz);
         const lamps = [
-          ...(this.#below ? [] : world.city.lamps()),
+          ...(dark && !this.#below ? world.city.lamps() : []),
           ...(world.space && !this.#below ? [] : world.stations.lamps()),
         ].filter((l) => Math.hypot(l.positionScene[0] - fx, l.positionScene[2] - fz) < 580);
         this.#lamplight.update(fx, fz, lamps, true);
@@ -1317,6 +1394,8 @@ export class WorldRuntime {
       this.#probeKey = key;
       const anchor = world.stations.probeAnchors.find((a) => a.id === blend.activeAnchorId);
       if (anchor) {
+        // A later capture must not read the cube it is drawing.
+        this.#lighting.stationCube.value = this.#dummyCube;
         train.without(() => this.#probe.captureAt(this.#renderer, world.scene, anchor.centerScene));
         this.#lighting.stationCube.value = this.#probe.cubeRenderTarget.texture;
         this.#lighting.stationCentre.value.copy(this.#probe.cubeCamera.position);
@@ -1368,6 +1447,7 @@ export class WorldRuntime {
       footprintSpans: footprints.spans.length,
       telemetry: run.telemetry(),
       trainModelled: train !== null,
+      trainLevels: train?.levels ?? null,
       rollingStock: this.#world.service.rollingStock ?? null,
       board: {
         trackRef: run.stops.find((s) => s.anchorId === approach.anchorId)?.trackRef ?? null,
