@@ -11,15 +11,17 @@ $ink='18202c'; $paper='ffffff'; $navy='1f3d8f'; $royal='1646b8'; $yellow='ebd248
 # Default LED & LCD frames from displays.json
 Save-DefaultFrames
 
-# Headlamp LED pod texture (compact 3x2 cool-white LED cluster on dark smoked glass, per Y507/Y502 photos)
-New-Canvas 256 256 '10141a'
+# Headlamp LED pod texture (4x2 cool-white LED array inside compact rounded-capsule smoked lens, per Y507/fleet-east.md §4.7)
+New-Canvas 256 256 '0f1319'
+Add-Round 14 26 228 204 86 '181f2a'
+Add-Round 22 34 212 188 78 '0e1218'
 foreach($row in 0..1){
-    foreach($col in 0..2){
-        $cx = 52 + $col * 76
-        $cy = 82 + $row * 92
-        Add-Disc $cx $cy 62 'ccd9ee'
-        Add-Disc $cx $cy 48 'f4f9ff'
-        Add-Disc $cx $cy 30 'ffffff'
+    foreach($col in 0..3){
+        $cx = 62 + $col * 44
+        $cy = 94 + $row * 68
+        Add-Disc $cx $cy 38 'c8daf4'
+        Add-Disc $cx $cy 28 'f2f8ff'
+        Add-Disc $cx $cy 17 'ffffff'
     }
 }
 Save-Art 'head'
@@ -274,102 +276,211 @@ $brF.InterpolationColors = $cbF
 $g.FillRectangle($brF,1504,0,512,128)
 $brF.Dispose()
 
-# ---- Diagonal blue-to-yellow wave livery panels (NO M corporate emblem!) ----
-# Y coordinates map 1024 -> body y=3.33 m (below unbroken indigo shoulder!), 2048 -> y=1.04 m (sill).
+# ---- Flowing Minatomirai blue->light-blue->warm-yellow wave livery panels (NO M emblem, NO ads!) ----
+# Measured pixel-to-metre on Y504-side-tsunashima.jpg (1970x630, hx=86.85 px/m, vy=87.0 px/m).
+# Texture Y maps 1024 -> body Y=3.33 m (bottom of unbroken dark indigo shoulder), 2048 -> Y=1.04 m (sill).
 function Add-WaveGradientRect($rx,$ry,$rw,$rh){
-    $cb = [Drawing.Drawing2D.ColorBlend]::new(5)
+    # Cobalt-royal blue holds down to window sill (~Y=1.91 m, pos 0.62), narrow cool mist at waist (~Y=1.78 m),
+    # rich luminous warm lemon-yellow below (~Y=1.60..1.04 m) matching side_y504.jpg & quarter_y502.jpg.
+    $cb = [Drawing.Drawing2D.ColorBlend]::new(6)
     $cb.Colors = @(
-        [Drawing.ColorTranslator]::FromHtml('#1d3d9e'),
-        [Drawing.ColorTranslator]::FromHtml('#2e58c2'),
-        [Drawing.ColorTranslator]::FromHtml('#6f96db'),
-        [Drawing.ColorTranslator]::FromHtml('#e4e8ec'),
-        [Drawing.ColorTranslator]::FromHtml('#efd444')
+        [Drawing.ColorTranslator]::FromHtml('#213f9b'),
+        [Drawing.ColorTranslator]::FromHtml('#2d52ba'),
+        [Drawing.ColorTranslator]::FromHtml('#5274c6'),
+        [Drawing.ColorTranslator]::FromHtml('#c6cedc'),
+        [Drawing.ColorTranslator]::FromHtml('#efe374'),
+        [Drawing.ColorTranslator]::FromHtml('#f2da42')
     )
-    $cb.Positions = [float[]]@(0.0, 0.36, 0.56, 0.74, 1.0)
+    $cb.Positions = [float[]]@(0.0, 0.44, 0.62, 0.72, 0.83, 1.0)
     $br = [Drawing.Drawing2D.LinearGradientBrush]::new([Drawing.RectangleF]::new($rx-4,$ry-4,$rw+8,$rh+8),[Drawing.Color]::Blue,[Drawing.Color]::Yellow,90)
     $br.InterpolationColors = $cb
     $g.FillRectangle($br,[float]($rx-4),[float]($ry-4),[float]($rw+8),[float]($rh+8))
     $br.Dispose()
 }
 
-# Helper for a gracefully curved sweeping wave ribbon (leaning '/' in texture: top_x > bottom_x, clean rounded tip)
-function Add-WaveRibbon($path,$tx0,$tx1,$ty,$bx0,$bx1,$by){
-    $bw = ($bx1 - $bx0)
-    $lobe = $by - $bw * 0.45
-    $sub = [Drawing.Drawing2D.GraphicsPath]::new()
-    $sub.AddLine([Drawing.PointF]::new($tx0,$ty), [Drawing.PointF]::new($tx1,$ty))
-    $sub.AddBezier(
-        [Drawing.PointF]::new($tx1,$ty),
-        [Drawing.PointF]::new($tx1 - ($tx1-$bx1)*0.22 + 24, $ty + ($lobe-$ty)*0.40),
-        [Drawing.PointF]::new($bx1 + 14, $ty + ($lobe-$ty)*0.75),
-        [Drawing.PointF]::new($bx1,$lobe)
-    )
-    $sub.AddBezier(
-        [Drawing.PointF]::new($bx1,$lobe),
-        [Drawing.PointF]::new($bx1 - $bw*0.04, $by + 8),
-        [Drawing.PointF]::new($bx0 + $bw*0.18, $by + 12),
-        [Drawing.PointF]::new($bx0,$lobe - 6)
-    )
-    $sub.AddBezier(
-        [Drawing.PointF]::new($bx0,$lobe - 6),
-        [Drawing.PointF]::new($bx0 + ($tx0-$bx0)*0.24 + 12, $ty + ($lobe-$ty)*0.68),
-        [Drawing.PointF]::new($tx0 - ($tx0-$bx0)*0.16 + 18, $ty + ($lobe-$ty)*0.30),
-        [Drawing.PointF]::new($tx0,$ty)
-    )
-    $sub.CloseFigure()
-    $path.AddPath($sub,$false)
-    $sub.Dispose()
+function Add-RippleHighlight($clipPath,$pts,$width,$alphaHex){
+    $g.SetClip($clipPath)
+    $pf = [Drawing.PointF[]]::new($pts.Count)
+    for($i=0; $i -lt $pts.Count; $i++){
+        $pf[$i] = [Drawing.PointF]::new([float]$pts[$i][0], [float]$pts[$i][1])
+    }
+    $a = [Convert]::ToInt32($alphaHex.Substring(0,2),16)
+    $r = [Convert]::ToInt32($alphaHex.Substring(2,2),16)
+    $gg = [Convert]::ToInt32($alphaHex.Substring(4,2),16)
+    $b = [Convert]::ToInt32($alphaHex.Substring(6,2),16)
+    $pen = [Drawing.Pen]::new([Drawing.Color]::FromArgb($a,$r,$gg,$b), [float]$width)
+    $pen.LineJoin = [Drawing.Drawing2D.LineJoin]::Round
+    $pen.StartCap = [Drawing.Drawing2D.LineCap]::Round
+    $pen.EndCap = [Drawing.Drawing2D.LineCap]::Round
+    $g.DrawCurve($pen, $pf, 0.35)
+    $pen.Dispose()
+    $g.ResetClip()
 }
 
-# Panel A [0, 1024, 1024, 1024]: Cab-end sweeping multi-stroke wave (0 = cab front, 1024 = mid-body)
+# Helper: Panel A [0, 1024, 1024, 1024] maps X in [3.35, 9.48] (0 = cab seam 9.48, 1024 = 3.35), Y in [1.04, 3.33]
+function PtA($X,$Y){
+    $px = (9.48 - $X) / (9.48 - 3.35) * 1024.0
+    $py = 1024.0 + (3.33 - $Y) / (3.33 - 1.04) * 1024.0
+    return @($px, $py)
+}
+
+# Panel A: sleek italicized sweeping wave ribbons (matching Y504-side-tsunashima.jpg crisp V-notches,
+# swept diagonal flanks, rounded crests over Door 1 & Window 1, yellow lobes beneath Window 1, slender tail to X=3.52).
 $clipA = [Drawing.Drawing2D.GraphicsPath]::new()
-$clipA.AddLine([Drawing.PointF]::new(0,1024), [Drawing.PointF]::new(380,1024))
-$clipA.AddBezier(
-    [Drawing.PointF]::new(380,1024),
-    [Drawing.PointF]::new(340,1360),
-    [Drawing.PointF]::new(260,1700),
-    [Drawing.PointF]::new(235,2048)
+$wavePtsA = @(
+    # Solid cab block top ends at X=8.10, sharp diagonal silver V-notch drops forward to (8.44, 2.26)
+    (PtA 8.10 3.35),
+    (PtA 8.27 2.80),
+    (PtA 8.44 2.24),
+    (PtA 8.41 2.24),
+    # Upstroke 1 sweeps sleekly across Door 1 front edge (8.075 at Y=2.84) to Crest 1 (7.48..6.80)
+    (PtA 8.08 2.84),
+    (PtA 7.75 3.18),
+    (PtA 7.46 3.34),
+    (PtA 6.84 3.34),
+    (PtA 6.72 3.22),
+    # Crisp V-notch 2 between Door 1 and Window 1
+    (PtA 6.82 2.74),
+    (PtA 6.96 2.30),
+    (PtA 6.92 2.30),
+    # Upstroke 2 sweeps diagonally up-and-back across pillar to bold Crest 2 (5.92..5.66) over Window 1 front
+    (PtA 6.54 2.74),
+    (PtA 6.18 3.16),
+    (PtA 5.92 3.33),
+    (PtA 5.70 3.32),
+    (PtA 5.56 3.16),
+    # Drops straight-diagonally into V-notch 3 inside Window 1
+    (PtA 5.60 2.74),
+    (PtA 5.70 2.34),
+    (PtA 5.65 2.34),
+    # Upstroke 3 rises to smaller rounded Crest 3 (peaking Y=3.23 below 3.33 so light ice-blue cantrail shows above)
+    (PtA 5.26 2.78),
+    (PtA 4.96 3.14),
+    (PtA 4.76 3.23),
+    (PtA 4.56 3.14),
+    (PtA 4.46 2.90),
+    (PtA 4.62 2.36),
+    (PtA 4.56 2.36),
+    # Slender diagonal wave tail flick behind Window 1 rear edge (4.035) to rounded fingertip (3.54, 2.86)
+    (PtA 4.14 2.58),
+    (PtA 3.76 2.78),
+    (PtA 3.55 2.87),
+    (PtA 3.51 2.78),
+    (PtA 3.84 2.36),
+    (PtA 4.12 2.04),
+    # Lower return beneath Window 1: sleek yellow Lobe 3 (4.86, 1.50) + crisp silver notch (5.20, 1.92) + big yellow Lobe 2 (5.84, 1.34)
+    (PtA 4.46 1.88),
+    (PtA 4.66 1.58),
+    (PtA 4.86 1.50),
+    (PtA 5.02 1.60),
+    (PtA 5.18 1.90),
+    (PtA 5.24 1.92),
+    (PtA 5.44 1.64),
+    (PtA 5.64 1.38),
+    (PtA 5.84 1.34),
+    (PtA 6.08 1.48),
+    (PtA 6.26 1.82),
+    (PtA 6.32 1.82),
+    # Sleek lower sweep into Door 1: rear leaf (6.775..7.425) catches rounded yellow trough, front leaf stays silver in middle
+    (PtA 6.62 1.44),
+    (PtA 6.82 1.24),
+    (PtA 7.12 1.18),
+    (PtA 7.36 1.28),
+    (PtA 7.56 1.10),
+    (PtA 7.82 1.14),
+    (PtA 8.06 1.22),
+    (PtA 8.20 1.02)
 )
-$clipA.AddLine([Drawing.PointF]::new(235,2048), [Drawing.PointF]::new(0,2048))
+$pfA = [Drawing.PointF[]]::new($wavePtsA.Count)
+for($i=0; $i -lt $wavePtsA.Count; $i++){ $pfA[$i] = [Drawing.PointF]::new([float]$wavePtsA[$i][0], [float]$wavePtsA[$i][1]) }
+$clipA.AddLine([Drawing.PointF]::new(0,1020), [Drawing.PointF]::new($pfA[0].X,1020))
+$clipA.AddCurve($pfA, 0.22)
+$clipA.AddLine($pfA[$pfA.Count-1], [Drawing.PointF]::new(0,2052))
 $clipA.CloseFigure()
-Add-WaveRibbon $clipA 425 600 1024 285 445 2010
-Add-WaveRibbon $clipA 645 785 1024 495 625 1920
-Add-WaveRibbon $clipA 830 935 1110 675 775 1785
 $g.SetClip($clipA)
 Add-WaveGradientRect 0 1024 1024 1024
-$g.ResetClip(); $clipA.Dispose()
+$g.ResetClip()
+# Subtle translucent light-blue wave-crest shimmer inside upper blue band
+Add-RippleHighlight $clipA @((PtA 9.48 2.98),(PtA 8.95 3.05),(PtA 8.50 2.92),(PtA 8.18 3.12)) 15 '3aa8c8f6'
+Add-RippleHighlight $clipA @((PtA 7.75 3.04),(PtA 7.22 3.16),(PtA 6.80 2.98)) 14 '34a8c8f6'
+Add-RippleHighlight $clipA @((PtA 6.40 2.74),(PtA 5.92 3.12),(PtA 5.64 2.92)) 14 '34a8c8f6'
+$clipA.Dispose()
 
-# Panel B_R [1024, 1024, 512, 1024]: Right-hand gangway end (1024 = Door 4 side, 1536 = gangway edge), sweeping curved '/' wave
+# Helper: Panel B_R [1024, 1024, 512, 1024] — Rear gangway end (end=-1): d in [0.00 (end) .. 1.975 m (inboard)]
+function PtBR($d,$Y){
+    $px = 1536.0 - ($d / 1.975) * 512.0
+    $py = 1024.0 + (3.33 - $Y) / (3.33 - 1.04) * 1024.0
+    return @($px, $py)
+}
 $clipBR = [Drawing.Drawing2D.GraphicsPath]::new()
-$clipBR.AddLine([Drawing.PointF]::new(1260,1024), [Drawing.PointF]::new(1536,1024))
-$clipBR.AddLine([Drawing.PointF]::new(1536,1024), [Drawing.PointF]::new(1536,2048))
-$clipBR.AddLine([Drawing.PointF]::new(1536,2048), [Drawing.PointF]::new(1110,2048))
-$clipBR.AddBezier(
-    [Drawing.PointF]::new(1110,2048),
-    [Drawing.PointF]::new(1135,1710),
-    [Drawing.PointF]::new(1200,1330),
-    [Drawing.PointF]::new(1260,1024)
+$brLead = @(
+    (PtBR 1.50 1.02),
+    (PtBR 1.38 1.46),
+    (PtBR 1.25 1.93),
+    (PtBR 1.13 2.48),
+    (PtBR 1.04 2.92),
+    (PtBR 0.92 3.35)
 )
+$pfBR1 = [Drawing.PointF[]]::new($brLead.Count)
+for($i=0; $i -lt $brLead.Count; $i++){ $pfBR1[$i] = [Drawing.PointF]::new([float]$brLead[$i][0], [float]$brLead[$i][1]) }
+$brNotch = @(
+    (PtBR 0.28 3.35),
+    (PtBR 0.37 3.06),
+    (PtBR 0.48 2.80),
+    (PtBR 0.24 2.76),
+    (PtBR 0.00 2.94)
+)
+$pfBR2 = [Drawing.PointF[]]::new($brNotch.Count)
+for($i=0; $i -lt $brNotch.Count; $i++){ $pfBR2[$i] = [Drawing.PointF]::new([float]$brNotch[$i][0], [float]$brNotch[$i][1]) }
+$clipBR.AddCurve($pfBR1, 0.20)
+$clipBR.AddLine($pfBR1[$pfBR1.Count-1], $pfBR2[0])
+$clipBR.AddCurve($pfBR2, 0.22)
+$clipBR.AddLine($pfBR2[$pfBR2.Count-1], [Drawing.PointF]::new(1540,2052))
+$clipBR.AddLine([Drawing.PointF]::new(1540,2052), $pfBR1[0])
 $clipBR.CloseFigure()
-Add-WaveRibbon $clipBR 1120 1215 1024 1028 1075 1800
 $g.SetClip($clipBR)
 Add-WaveGradientRect 1024 1024 512 1024
-$g.ResetClip(); $clipBR.Dispose()
+$g.ResetClip()
+Add-RippleHighlight $clipBR @((PtBR 1.04 2.95),(PtBR 0.65 3.12),(PtBR 0.36 2.98)) 12 '34a8c8f6'
+$clipBR.Dispose()
 
-# Panel B_L [1536, 1024, 512, 1024]: Left-hand gangway end (1536 = gangway edge, 2048 = Door 1 side), SAME curved '/' wave
+# Helper: Panel B_L [1536, 1024, 512, 1024] — Front gangway end (end=+1): d in [0.00 (end +9.75) .. 1.825 m (inboard Door 1)]
+function PtBL($d,$Y){
+    $px = 1536.0 + ($d / 1.825) * 512.0
+    $py = 1024.0 + (3.33 - $Y) / (3.33 - 1.04) * 1024.0
+    return @($px, $py)
+}
 $clipBL = [Drawing.Drawing2D.GraphicsPath]::new()
-$clipBL.AddLine([Drawing.PointF]::new(1536,1024), [Drawing.PointF]::new(1905,1024))
-$clipBL.AddBezier(
-    [Drawing.PointF]::new(1905,1024),
-    [Drawing.PointF]::new(1855,1340),
-    [Drawing.PointF]::new(1765,1710),
-    [Drawing.PointF]::new(1715,2048)
+$blWave = @(
+    (PtBL 0.66 3.35),
+    (PtBL 0.56 2.84),
+    (PtBL 0.44 2.32),
+    (PtBL 0.47 2.32),
+    (PtBL 0.76 2.78),
+    (PtBL 1.04 3.18),
+    (PtBL 1.24 3.34),
+    (PtBL 1.46 3.24),
+    (PtBL 1.54 2.90),
+    (PtBL 1.44 2.34),
+    (PtBL 1.34 1.84),
+    (PtBL 1.22 1.48),
+    (PtBL 1.04 1.40),
+    (PtBL 0.86 1.56),
+    (PtBL 0.66 1.26),
+    (PtBL 0.38 1.18),
+    (PtBL 0.00 1.30)
 )
-$clipBL.AddLine([Drawing.PointF]::new(1715,2048), [Drawing.PointF]::new(1536,2048))
+$pfBL = [Drawing.PointF[]]::new($blWave.Count)
+for($i=0; $i -lt $blWave.Count; $i++){ $pfBL[$i] = [Drawing.PointF]::new([float]$blWave[$i][0], [float]$blWave[$i][1]) }
+$clipBL.AddLine([Drawing.PointF]::new(1532,1020), [Drawing.PointF]::new($pfBL[0].X,1020))
+$clipBL.AddCurve($pfBL, 0.22)
+$clipBL.AddLine($pfBL[$pfBL.Count-1], [Drawing.PointF]::new(1532,1020))
 $clipBL.CloseFigure()
-Add-WaveRibbon $clipBL 1948 2030 1024 1790 1860 1810
 $g.SetClip($clipBL)
 Add-WaveGradientRect 1536 1024 512 1024
-$g.ResetClip(); $clipBL.Dispose()
+$g.ResetClip()
+Add-RippleHighlight $clipBL @((PtBL 0.00 2.95),(PtBL 0.32 3.12),(PtBL 0.56 2.96)) 12 '34a8c8f6'
+Add-RippleHighlight $clipBL @((PtBL 0.90 2.90),(PtBL 1.24 3.16),(PtBL 1.44 2.94)) 12 '34a8c8f6'
+$clipBL.Dispose()
 
 Save-Art 'decals'
