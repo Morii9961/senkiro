@@ -2,9 +2,9 @@
 
 > 由 `render-board.mjs` 从 `board.json` 生成，不要手改本文件。
 
-更新时间：2026-12-28 13:30 · 集成线：`integration/phase-4` · 主控：P4-Coord (Codex, 2026-12-28 起；此前 Claude Opus 5.6)
+更新时间：2026-12-29 09:42 · 集成线：`integration/phase-4` · 主控：P4-Coord (Codex, 2026-12-28 起；此前 Claude Opus 5.6)
 
-共 56 单：等前置 5 · 进行中 6 · 待验收 1 · 已合入 44
+共 56 单：等前置 5 · 进行中 5 · 退回返修 1 · 已合入 45
 
 ## W0 · 契约与调研
 
@@ -50,7 +50,7 @@
 | [P4-S6-B](s6-b-city-tiles.md) | 重点城市实景接入：六城瓦片、地下站台、列车与案内板 | Claude | Gemini 4 Neon + Opus 5.6 · XHigh | `claude/p4-city-tiles-wiring-1f5652` | P4-S6-B1、P4-S6-E、P4-S7、P3.5-3D-V3 | 已合入 `deb254e` | 六城八线可切换，3D 组 40 条全过，首包 188.9 KiB；五城线路待车模 |
 | [P4-S6-F](s6-f-hubs-wiring.md) | 十处枢纽接入网页，站内 3D 与实景站台互跳 | Claude | Opus 5.6 + Gemini 4 Neon · High | `claude/p4-hubs-wiring-4e5756` | P4-S6-A、P4-S6-D1、P4-S6-D2、P4-S6-D3、P4-S6-G1、P4-S6-G2、P4-S6-G3、P4-S6-G4、P3.5-3D-V3 | 已合入 `a755b0f` | 十三座枢纽通用互跳；入口首包 187 KiB；关闭按钮被遮挡由 P4-FIX1 修 |
 | [P4-S6-E](s6-e-underground-platform.md) | 日本地下站台通用高精套件 | Claude | Opus 5.6 + Gemini 4 Neon · High | `claude/p4-underground-platform-f5eb1d` | P4-S5-A、P3.5-3D-V3 | 已合入 `d317dd5` | 21 件地下站台模组与 99 条扫掠截面已出包 |
-| [P4-S5-C2](s5-e-codex-heavy.md) | N700S | Codex | Gemini 4 Neon + Codex GPT-6.3 Astra · XHigh | `cx/p4-n700s` | P4-S5-C、P4-S5-A-R1、P4-W0-R4 | 进行中 | 十六辆已并入总线并过带包测试；差正式审片、分级和终审 |
+| [P4-S5-C2](s5-e-codex-heavy.md) | N700S | Codex | Codex GPT-6.3 Astra · High | `cx/p4-n700s` | P4-S5-C、P4-S5-A-R1、P4-W0-R4 | 进行中 | 原车返修。先比对量产车前窗、车肩、灰裙和灯组，再查端门及客室。换版后重建整列分级。 |
 | [P4-S5-C3](s5-c2-c3-fleet-batch-2.md) | 225 系 100 番台与 E259 | Claude | Gemini 4 Neon + Opus 5.6 · High | `claude/p4-fleet-batch-2-aefb12` | P4-S5-C、P4-S5-A-R1、P4-W0-R4 | 已合入 `dd7cad5` | 225 系 100 番台与 E259 都已合入 |
 | [P4-S7](s7-station-systems.md) | 各社风格的三段式站台案内板与动态设施 | Claude | Opus 5.6 + Gemini 4 Neon · High | `claude/p4-station-systems-d71d48` | P3.5-3D-V3 | 已合入 `8ca81b7` | 12 种发车标、17 种站名标、16 种导视牌、动态设施接口 |
 
@@ -74,7 +74,7 @@
 | [P4-S5-D2](s5-d-fleet-batch-3.md) | 阪急 2300、京阪 8000、阪神 1000、281、名铁 2000 | Gemini | Gemini 4 Neon · High | `gm/p4-d2-hankyu-2300` | P4-W0-R7 | 进行中 | 京阪 8000、阪急 2300 可送终审；阪神 1000 车头再改一轮 |
 | [P4-S5-D3](s5-d-fleet-batch-3.md) | E353、大阪地铁 400、丸之内 2000、733、函馆 9600 | Gemini | Gemini 4 Neon · High | `gm/p4-d3-e353` | P4-W0-R7 | 进行中 | 大阪地铁 400 可送终审；E353 车头再改一轮 |
 | [P4-S5-E1](astra-e5-h5.md) | E5 与 H5 | Codex | Codex GPT-6.3 Astra · XHigh | `cx/p4-e5-h5` | P4-S5-C2 | 等前置 | 派单书已写好，没有开工 |
-| [P4-S5-E2](s5-e-codex-heavy.md) | 近铁 80000 与小田急 70000 | Claude | Opus 5.6 · XHigh | `claude/p4-panorama-20856b` | P4-W0-R7 | 进行中 | Claude 已续工。先完成近铁 80000，再做小田急 GSE。 |
+| [P4-S5-E2](s5-e-codex-heavy.md) | 近铁 80000 与小田急 70000 | Claude | Opus 5.6 · XHigh | `claude/p4-panorama-20856b` | P4-W0-R7 | 退回返修 | 近铁 80000 已看四组对照图，退回清理两份脚本及提交历史中的用户目录。小田急 70000 仅预检。 |
 | [P4-S5-E3](s5-e-codex-heavy.md) | 通勤车转向架与车底设备部件 | Codex | Codex GPT-6.3 Astra · High | `cx/p4-running-gear` | P4-S5-A-R1 | 已合入 `67352ac` | E235-1000 换新包 2026.12.27-1，分级包已重出 |
 | [P4-S5-G](s5-g-seat-layouts.md) | 其余 21 款车的席位图 | Gemini | Gemini 4 Neon · High | `gm/p4-seat-layouts` | P4-S5-B | 已合入 `2d4ec46` | 席位图共 28 款，目录 32 条 |
 
@@ -82,7 +82,7 @@
 
 | 单号 | 内容 | 主控 | 模型 | 分支 | 前置 | 状态 | 备注 |
 |---|---|---|---|---|---|---|---|
-| [P4-S6-I](codex-compute.md) | 编译器分块流式化，两条全环 | Codex | Codex GPT-6.3 Astra · High | `cx/p4-city-loops` | P4-S6-B1 | 进行中 | 横滨水面功能已并入，瓦片待验收；大阪全环登记后有用例不过，留在原分支；山手线未编 |
+| [P4-S6-I](codex-compute.md) | 编译器分块流式化，两条全环 | Codex | Codex GPT-6.3 Astra · High | `cx/p4-city-loops` | P4-S6-B1 | 进行中 | 复现大阪站误判为天王寺，查明首处偏差后最小修复，补全环和邻线回归。横滨、东京不在本次范围。 |
 | [P4-S9](codex-compute.md) | 真实时刻表进路线搜索 | Claude | Codex GPT-6.3 Astra · High | `cx/p4-timetables` | P4-S1 | 已合入 `50186e4` | 都营、神户、福冈、名古屋市营四家；网页接线归 P4-S13 |
 | [P4-S10](codex-compute.md) | 全国 JR 营业公里 | Claude | Sonnet 5.6 · High | `claude/p4-operating-km-6cd3f6` | P4-S1、P4-S3 | 已合入 `3bc399f` | 没有现行且可再分发的站间营业公里，不录数据 |
 | [P4-S5-F](codex-compute.md) | 车模细节分级与显存控制 | Claude | Opus 5.6 · High | `claude/p4-fleet-lod-0db41d` | P4-S5-C、P4-S5-A-R1 | 已合入 `48c9c42` | 十款都有分级包；整列帧时与显存待机器恢复后测 |
@@ -95,7 +95,7 @@
 | 单号 | 内容 | 主控 | 模型 | 分支 | 前置 | 状态 | 备注 |
 |---|---|---|---|---|---|---|---|
 | [P4-S12-A](s12-tickets-remake.md) | 学割、环线票、料金表和近郊区间 | Claude | Opus 5.6 · High | `claude/p4-s12-rules-a17f6f` | 无 | 已合入 `9856e1e` | 只算票价和票面字段。接入票面另派。 |
-| [P4-S12-B](s12-tickets-remake.md) | 车票契约与四张版式样票 | Claude | Opus 5.6 · High | `claude/p4-s12-faces-d170b3` | 无 | 待验收 | 四张样票停在外观终审。标题下划线规则待修。 |
+| [P4-S12-B](s12-tickets-remake.md) | 车票契约与九张版式样票 | Claude | Opus 5.6 · High | `claude/p4-s12-faces-d170b3` | 无 | 已合入 `fc4042f` | 九张样票可查看、导出、打印，外观待终审。手写补充券留原分支，收藏与规则接线另派。 |
 | [P4-S12-C](s12-tickets-remake.md) | 车票实物版式与资料来源 | Claude | Sonnet 5.6 · High | `claude/p4-s12-photos-25d6a1` | 无 | 已合入 `2294d05` | 只登记资料和来源。照片留在仓外。 |
 | [P4-S13](ROADMAP.md) | 真实时刻表接进网页 | Claude | Opus 5.6 · High | `claude/p4-s13-timetables-cc8d49` | P4-S9 | 已合入 `ac6b6ed` | 都营与神户查直达车，福冈与名古屋查站点发车。关东换乘另排。 |
 | [P4-S14](ROADMAP.md) | 实景线路接上新车模 | Codex | Codex GPT-6.3 Astra · High | `cx/p4-s14` | P4-S5-D1、P4-S6-B | 等前置 | 横滨用 Y500，大阪用 323 与 400 系 |
