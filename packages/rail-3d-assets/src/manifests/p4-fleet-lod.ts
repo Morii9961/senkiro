@@ -3101,8 +3101,8 @@ export const p4FleetLod: Readonly<Record<string, FleetLodSeries>> = {
   // hanshin-1000
   'hanshin-1000': {
     packId: 'p4-fleet-lod/hanshin-1000',
-    version: '2026.12.27-3',
-    sourceVersion: '2026.12.27-3',
+    version: '2026.12.29-1',
+    sourceVersion: '2026.12.29-1',
     droppedNodes: {
       mid: [
         'luggage_racks',
@@ -3171,37 +3171,37 @@ export const p4FleetLod: Readonly<Record<string, FleetLodSeries>> = {
     },
     cars: {
       lead: {
-        sourceSha256: 'ecf3cfc6c2508386298e49ffe1f6c914741d5d0a54acae5a90ea83b7576f9373',
+        sourceSha256: '4e23ddeaff11be2e0b42e4f08128352b31bf36adb2de6adf1f9410b56411c7de',
         near: {
-          triangles: 319153,
-          draws: 286,
+          triangles: 327124,
+          draws: 285,
           mergedDraws: 44,
-          vertices: 387576,
+          vertices: 402259,
           textureBytes: 184217188,
         },
         mid: {
           file: 'lead.mid.glb',
-          bytes: 1551412,
-          sha256: '6cd1ffbd997869483665b2c469a08ee3c3fb231eb2a1ec48bec0b272a9582131',
-          triangles: 37373,
-          draws: 261,
+          bytes: 1554360,
+          sha256: 'ec1a8d7a6368474eb06b4e0c43f5885fcd14c9c772b22b03283ed7f8bbae03cf',
+          triangles: 37835,
+          draws: 260,
           mergedDraws: 42,
-          vertices: 45879,
+          vertices: 46222,
           textureBytes: 18217792,
         },
         far: {
           file: 'lead.far.glb',
-          bytes: 269568,
-          sha256: '66ab1e72a39f8a7cec2a47c06eb52e6949f23011aab9ae6817656ee6b39c2ed6',
-          triangles: 15912,
+          bytes: 272540,
+          sha256: '6d37cb3f219d650350ed6e80b4d1151b9a8da6ca67f2bf9ce76ec3609c96ac56',
+          triangles: 16332,
           draws: 69,
           mergedDraws: 24,
-          vertices: 28959,
+          vertices: 29676,
           textureBytes: 2147048,
         },
       },
       'mid-panto-m1': {
-        sourceSha256: '6339c9417deac94dc188fb04a244aae17dbac7b0559fad052eace155280a7da2',
+        sourceSha256: '74fbc28871b53bb104ad30127f72399a386d86d115bb7e9ae9b8a9340ed9380f',
         near: {
           triangles: 326754,
           draws: 234,
@@ -3212,7 +3212,7 @@ export const p4FleetLod: Readonly<Record<string, FleetLodSeries>> = {
         mid: {
           file: 'mid-panto-m1.mid.glb',
           bytes: 1108008,
-          sha256: 'd716cb444e2f8af82d237d731ec5f9a48b9c47064ded5886383d6ed783412703',
+          sha256: '1c3096f7fc022d7f9c66ab4326aa1f35dd30fec4723bb3ebadd57c67a68509b1',
           triangles: 35485,
           draws: 208,
           mergedDraws: 28,
@@ -3231,7 +3231,7 @@ export const p4FleetLod: Readonly<Record<string, FleetLodSeries>> = {
         },
       },
       'mid-panto-m2': {
-        sourceSha256: 'bf6e76c190070901198aa49305809d59579548fba37a80259d123a4012d2f302',
+        sourceSha256: '35d4cdc497ed727de0860bf742b4ba94244ce508980341c5abb45440d0685787',
         near: {
           triangles: 326754,
           draws: 234,
@@ -3242,7 +3242,7 @@ export const p4FleetLod: Readonly<Record<string, FleetLodSeries>> = {
         mid: {
           file: 'mid-panto-m2.mid.glb',
           bytes: 1108008,
-          sha256: 'a4f232b47afc04dece46e69454fb1a8b716468a8da27156b018287b41f6bb152',
+          sha256: 'da64920cbd1a694b54490ac5275142cefcdb93e5c7df092c14d1b556ca40b5ea',
           triangles: 35485,
           draws: 208,
           mergedDraws: 28,
@@ -3261,7 +3261,7 @@ export const p4FleetLod: Readonly<Record<string, FleetLodSeries>> = {
         },
       },
       mid: {
-        sourceSha256: '593a759069188af03db7276270e82c7df6d3c89642a3b46c884ff74cbd88ae6d',
+        sourceSha256: '08cf76ec93e5f5859fce5fb458ef01a76de26dd677abf6b2cab917127d665050',
         near: {
           triangles: 307970,
           draws: 223,
@@ -3272,7 +3272,7 @@ export const p4FleetLod: Readonly<Record<string, FleetLodSeries>> = {
         mid: {
           file: 'mid.mid.glb',
           bytes: 1077920,
-          sha256: 'c5b71176d7357f8dad6a19d63046b43074a12f78206cf28a18f3f8b8b984d3de',
+          sha256: '812102237e1299877f92c9e942ad2ee8497a458c41aa504a00372f4ea2d5405b',
           triangles: 31042,
           draws: 197,
           mergedDraws: 27,
@@ -3291,7 +3291,7 @@ export const p4FleetLod: Readonly<Record<string, FleetLodSeries>> = {
         },
       },
       'mid-panto-m3': {
-        sourceSha256: '37f9e64450c76a85106bdfc2f6fea4aef81feaed44eba09cca03ab6813493b05',
+        sourceSha256: 'fa4615c3df09892343187f23c51e7a1b544cb456db7ead9087161e673d13c807',
         near: {
           triangles: 326754,
           draws: 234,
@@ -3302,7 +3302,7 @@ export const p4FleetLod: Readonly<Record<string, FleetLodSeries>> = {
         mid: {
           file: 'mid-panto-m3.mid.glb',
           bytes: 1107964,
-          sha256: '4e017e40e71bb1e2c29dc6eccce719d42112eae88741a8a9b58c891d1e62c4d0',
+          sha256: '65c42ea9c405dec5d3bc7e967f86041361d76a2a88765dcf85707c67a94a4f48',
           triangles: 35424,
           draws: 208,
           mergedDraws: 28,
@@ -3321,32 +3321,32 @@ export const p4FleetLod: Readonly<Record<string, FleetLodSeries>> = {
         },
       },
       'lead-rear': {
-        sourceSha256: 'ccc081feaf65964f8b9ab447a68645c2a329278135e54c2e9568ec184a34be0c',
+        sourceSha256: '1716523001696b464bb907359a45df08560fd445f4ea0b662ce566978643bbc9',
         near: {
-          triangles: 319153,
-          draws: 286,
+          triangles: 327124,
+          draws: 285,
           mergedDraws: 44,
-          vertices: 387576,
+          vertices: 402259,
           textureBytes: 184217188,
         },
         mid: {
           file: 'lead-rear.mid.glb',
-          bytes: 1551412,
-          sha256: '8e76f46ed1860841c312a1e6f6b2d367e99edd296164a834d5e8aa9e5308ae4b',
-          triangles: 37373,
-          draws: 261,
+          bytes: 1554360,
+          sha256: '5ee98538e95ba0a11da309188941786ec57027d5c5691229d10b1c7ca34c9d83',
+          triangles: 37835,
+          draws: 260,
           mergedDraws: 42,
-          vertices: 45879,
+          vertices: 46222,
           textureBytes: 18217792,
         },
         far: {
           file: 'lead-rear.far.glb',
-          bytes: 269572,
-          sha256: 'c6bcecc74b90c67cb6e558d3029cae69d133f67d8ebab3638ff4e1423f672d92',
-          triangles: 15912,
+          bytes: 272540,
+          sha256: 'b504b1c43e601bf27182e1aa6326c1dc46970c7be5ebf79a097e4b0e559ee9f0',
+          triangles: 16332,
           draws: 69,
           mergedDraws: 24,
-          vertices: 28959,
+          vertices: 29676,
           textureBytes: 2147048,
         },
       },

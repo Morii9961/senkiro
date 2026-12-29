@@ -84,7 +84,7 @@
     "Door centres (-5.57, 0.00, +5.57 m) and heights (door 1.13..2.98 m, windows 1.93..2.92 m, header 3.04..3.485 m, roof 3.67 m, HVAC top 4.06 m): calibrated on RailFile 1211F/1261F line-scan elevations at 59.9841 px/m, yRail=333.0 px (+/- 4 mm door pitch, +/- 15 mm heights).",
     "Centre bay 2-pane windows (+/-2.785 m, w=2.70 m), non-cab end 2-pane windows (+/-7.835 m, w=1.67 m), cab-end narrow window (+7.25 m, w=0.44 m), crew door (+8.30 m, w=0.56 m), and cab collar seam (+7.68 m): measured from RailFile 1211F/1261F elevations.",
     "Re Vermilion #c8332c sampled from re_1202f_orig.jpg (#d5453e) and re_1205.jpg (#be242d); Vivace Orange #de6e24 sampled from or_1608_front.jpg (#d68a3a), or_1212_front.jpg (#b4702a), or_1256_red_re.jpg (#b36626) and RailFile 1211F (#e38546). Switchable via art.ps1 -Livery orange and env HANSHIN_LIVERY=orange.",
-    "Front profile, curved brow (3.73 m), black mask (|z|<=1.18 m), forehead twin LED pill headlight, lower 7-cell dual-function amber/red pill bars, bare-metallic gangway surround, 3 wipers, split skirt and stacked electrical coupler boxes: scaled from front/quarter photos (~20 mm uncertainty).",
+    "Front profile, curved brow (3.67 m), wrap-around rounded-corner black mask (|z|<=1.305 m, narrow 70 mm outer pillars, ~60 mm top margin, trapezoid forehead), forehead twin LED pill headlight, angled lower 7-cell marker/tail bars, wide bare-stainless gangway surround, 3 wipers, light silver-grey forward-raked V-split skirt and stacked electrical coupler boxes: measured on calibrated 0-100 grid crops of or_1212_front.jpg and re_1205.jpg (~15 mm uncertainty).",
     "Side LED panel (0.81 x 0.18 m at y=3.16 m, 144x32 square dots, 0.00% aspect error) placed rear bay (-2.785 m) on lead cars 1202/1252 and front bay (+2.785 m) on cars 1002/1102/1302/1052 per RailFile. Exact dot counts unconfirmed.",
     "Raised pantograph contact height 5.10 m (single-arm on cars 2/3/5: 1002 & 1102 knees toward +X/1202, 1052 knee toward -X/1252); roof-top details have no overhead photo and follow oblique/side references.",
     "Underfloor boxes and SS171M/SS171T bogie details: representative layout; no close-up underside or bogie photograph obtained.",
@@ -147,9 +147,9 @@
       "roughness": 0.384
     },
     "skirt": {
-      "color": "686d74",
-      "metallic": 0.58,
-      "roughness": 0.4
+      "color": "9ea4aa",
+      "metallic": 0.52,
+      "roughness": 0.34
     },
     "hvac": {
       "color": "d5d8dc",
@@ -756,8 +756,8 @@
     "leadCar": {
       "couplingLength": 18.98,
       "body": {
-        "front": 9.09,
-        "sills": [[-9.09, 9.09, 1.394, 0.012]]
+        "front": 8.94,
+        "sills": [[-9.09, 8.94, 1.394, 0.012]]
       },
       "bogies": {
         "centers": [-6.44, 6.54]
@@ -839,7 +839,7 @@
           },
           {
             "from": 7.68,
-            "to": 9.09,
+            "to": 8.94,
             "finish": "cab_collar",
             "beads": "none",
             "panes": [{ "x": 8.3, "w": 0.4, "y": 2.425, "h": 0.8, "r": 0.04, "tint": "cab_glass" }]
@@ -864,82 +864,93 @@
         "roofEnd": 8.7,
         "foot": 0.99,
         "browTop": 3.67,
-        "browSplitY": 3.22,
-        "apronTop": 1.12,
-        "maskHalf": 1.18,
+        "browTopHalf": 0.67,
+        "maskHalf": 1.305,
+        "maskTopMargin": 0.065,
+        "maskBotIn": 1.155,
+        "maskBotOut": 1.255,
         "plan": [
-          [0.0, 9.2835],
-          [0.55, 9.2755],
-          [0.98, 9.2455],
-          [1.2, 9.1935],
-          [1.32, 9.1435],
-          [1.375, 9.09]
+          [0.0, 9.285],
+          [0.4, 9.277],
+          [0.75, 9.255],
+          [1.02, 9.223],
+          [1.16, 9.197],
+          [1.25, 9.163],
+          [1.32, 9.106],
+          [1.36, 9.032],
+          [1.375, 8.94]
         ],
         "door": {
-          "half": 0.31,
-          "y0": 1.14,
-          "y1": 2.94,
-          "winW": 0.48,
-          "winY0": 1.88,
-          "winY1": 2.74
+          "half": 0.325,
+          "outerHalf": 0.415,
+          "y0": 1.13,
+          "y1": 3.0,
+          "outerY1": 3.09,
+          "winW": 0.5,
+          "winY0": 1.92,
+          "winY1": 2.91
         },
         "window": {
-          "zIn": 0.41,
-          "zOut": 1.12,
-          "y0": 1.88,
-          "y1": 3.16
+          "y0": 1.92,
+          "margin": 0.032
         },
         "headlight": {
-          "w": 0.68,
-          "h": 0.25,
-          "r": 0.12,
+          "w": 0.58,
+          "h": 0.235,
+          "r": 0.115,
           "y": 3.38,
-          "podZ": 0.175,
-          "podR": 0.068
+          "podZ": 0.155,
+          "podR": 0.064
         },
         "lamps": {
-          "zIn": 0.44,
-          "zOut": 1.12,
-          "y": 1.38,
-          "h": 0.088,
-          "r": 0.036
+          "zIn": 0.76,
+          "zOut": 1.21,
+          "yIn": 1.295,
+          "yOut": 1.35,
+          "h": 0.072,
+          "r": 0.032
         },
-        "typeSign": { "z": 0.755, "y": 2.99, "w": 0.5, "h": 0.185, "lift": -0.016 },
-        "destSign": { "z": -0.755, "y": 2.99, "w": 0.5, "h": 0.185, "lift": -0.016 },
+        "typeSign": { "z": 0.77, "y": 3.22, "w": 0.5, "h": 0.2, "lift": -0.014 },
+        "destSign": { "z": -0.77, "y": 3.22, "w": 0.5, "h": 0.2, "lift": -0.014 },
         "wipers": [
           {
             "name": "left",
-            "pivot": [0.88, 1.86],
-            "tip": [0.6, 2.48],
+            "pivot": [0.92, 1.9],
+            "tip": [0.64, 2.52],
             "twin": -0.04,
             "blade": [0.02, 0.52]
           },
           {
             "name": "center",
-            "pivot": [0.22, 1.82],
-            "tip": [0.06, 2.34],
-            "blade": [0.02, 0.42]
+            "pivot": [0.22, 1.88],
+            "tip": [0.06, 2.42],
+            "blade": [0.02, 0.44]
           },
           {
             "name": "right",
-            "pivot": [-0.88, 1.86],
-            "tip": [-0.62, 2.46],
+            "pivot": [-0.92, 1.9],
+            "tip": [-0.66, 2.5],
             "blade": [0.02, 0.5]
           }
         ],
         "skirt": {
-          "x": 9.26,
-          "y0": 0.24,
-          "y1": 0.9,
-          "halfW": 1.28,
-          "notchHalfW": 0.44,
-          "sweep": 0.09
+          "xTop": 9.04,
+          "xBotOut": 9.17,
+          "xBotIn": 9.23,
+          "xBack": 8.66,
+          "y0": 0.25,
+          "yKnee": 0.35,
+          "yBend": 0.78,
+          "y1": 0.94,
+          "halfW": 1.22,
+          "topNotchHalfW": 1.02,
+          "botNotchHalfW": 0.5
         },
         "coupler": { "face": 9.54, "y": 0.78 },
-        "number": { "z": 0.77, "y": 1.66, "w": 0.34, "h": 0.072, "rect": [0, 0, 768, 160] }
+        "number": { "z": 0.85, "y": 1.74, "w": 0.34, "h": 0.076, "rect": [0, 0, 768, 160] }
       },
       "cab": {
-        "front": 9.1,
+        "front": 9.05,
         "header": 8.95,
         "seat": [7.92, -0.58],
         "desk": { "top": 1.9, "fascia": 8.7 },
@@ -1422,7 +1433,7 @@
       "position": 6,
       "group": "leadCar",
       "nose": {
-        "number": { "z": 0.77, "y": 1.66, "w": 0.34, "h": 0.072, "rect": [0, 800, 768, 160] }
+        "number": { "z": 0.85, "y": 1.74, "w": 0.34, "h": 0.076, "rect": [0, 800, 768, 160] }
       },
       "saloon": {
         "plates": [
