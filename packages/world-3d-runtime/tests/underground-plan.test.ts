@@ -33,8 +33,8 @@ const underground = lines
   }));
 
 describe('rail alignments of every city', () => {
-  it('covers seven lines beside the first one, six of them below ground', () => {
-    expect(lines).toHaveLength(8);
+  it('covers nine lines, six of them below ground', () => {
+    expect(lines).toHaveLength(9);
     expect(underground).toHaveLength(6);
   });
 
