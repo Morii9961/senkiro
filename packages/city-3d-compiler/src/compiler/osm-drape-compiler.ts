@@ -23,7 +23,13 @@ import {
   type TileIndex,
 } from '@senkiro/city-3d-core';
 import earcut from 'earcut';
-import { DRAPE_OFFSETS_M, type DrapeStats, drapeTriangles, planarUv } from './geometry/drape.ts';
+import {
+  addCoastalWater,
+  DRAPE_OFFSETS_M,
+  type DrapeStats,
+  drapeTriangles,
+  planarUv,
+} from './geometry/drape.ts';
 import { SurfaceBuilder } from './geometry/mesh-builder.ts';
 import { signedArea2 } from './geometry/polygon.ts';
 import { discTriangles, offsetPolyline, ribbonTriangles } from './geometry/stroke.ts';
@@ -317,7 +323,7 @@ export class StreetSceneCompiler {
     return pieces;
   }
 
-  compileTile(tile: TileIndex, field: TerrainField): StreetSceneTile {
+  compileTile(tile: TileIndex, terrain: TerrainField, field = terrain): StreetSceneTile {
     const road = new SurfaceBuilder();
     const xwalk = new SurfaceBuilder();
     const curb = new SurfaceBuilder();
@@ -331,7 +337,19 @@ export class StreetSceneCompiler {
       offsetM: number,
       uv = planarUv,
     ): void => {
-      drapeTriangles(field, tile, tris, builder, { offsetM, uv }, stats);
+      const isWater = builder === water;
+      drapeTriangles(
+        isWater ? terrain : field,
+        tile,
+        tris,
+        builder,
+        {
+          offsetM,
+          uv,
+          skipCoveredWater: isWater && terrain !== field,
+        },
+        stats,
+      );
     };
     const tileE = tile.tx * CITY_TILE_SIZE_M;
     const tileN = tile.ty * CITY_TILE_SIZE_M;
@@ -560,7 +578,10 @@ export class StreetSceneCompiler {
       );
     }
 
-    const instances = this.#instances(tile, field, roads);
+    if (field !== terrain) {
+      addCoastalWater(terrain, tile, water);
+    }
+    const instances = this.#instances(tile, terrain, roads);
     const attribution = new Set<string>();
     const built = {
       roads: road.build(),

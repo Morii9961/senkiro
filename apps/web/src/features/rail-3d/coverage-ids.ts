@@ -22,6 +22,13 @@ const CORRIDOR_ENTRY_STATIONS: Readonly<Partial<Record<AppRegion, readonly strin
  */
 export const HUB_WORLD_BRIDGE_TRACK_PLACES: Readonly<Partial<Record<AppHub, readonly string[]>>> = {
   shinjuku: [SHINJUKU_PLATFORM_13_14_ID],
+  shibuya: [],
+  yokohama: [],
+  umeda: [],
+  namba: [],
+  kyoto: [],
+  nagoya: [],
+  sapporo: [],
 };
 
 /** Whether the Atlas entry for this station shows a 3D corridor entry card. */

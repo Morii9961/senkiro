@@ -546,20 +546,16 @@ export function describeFaceFields(
           sourceRef: face.amountYen.sourceRef,
         };
       case 'conditions':
-        if (face.kind === 'jr-ltd-exp-unreserved' || styled === null) {
-          return {
-            field,
-            status: 'product-rule',
-            value: '発売当日限り有効 · 同一列車の自由席に1回限り有効',
-            sourceRef: 'TKT-LOCAL-13B',
-          };
-        }
-        return {
-          field,
-          status: 'product-rule',
-          value: '発売当日限り有効 · 下車前途無効',
-          sourceRef: styled.evidence[0]?.ref ?? null,
-        };
+        // Only the unstyled 自由席 face of v1.1 prints its conditions (13B). An operator face
+        // records neither validity nor stopover, so its row stays empty.
+        return styled === null
+          ? {
+              field,
+              status: 'product-rule',
+              value: '発売当日限り有効 · 同一列車の自由席に1回限り有効',
+              sourceRef: 'TKT-LOCAL-13B',
+            }
+          : { field, status: 'missing', value: null, sourceRef: null };
     }
     return { field, status: 'missing', value: null, sourceRef: null };
   });

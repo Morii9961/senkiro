@@ -8,9 +8,6 @@ export interface TicketPalette {
   readonly inkMuted: string;
   readonly accent: string;
   readonly stampInk: string;
-  readonly watermarkGhost: string;
-  readonly watermarkBandBg: string;
-  readonly watermarkBandText: string;
   readonly ruleStroke: string;
 }
 
@@ -25,8 +22,6 @@ export interface TicketTemplateSpec {
   readonly endpointColumnWidth: number;
   readonly arrowX: number;
   readonly metaBandY: number;
-  readonly watermarkBandY: number;
-  readonly watermarkBandHeight: number;
   readonly punchNotch: {
     readonly enabled: boolean;
     readonly centerY: number;
@@ -44,7 +39,6 @@ export const POSTER_SPEC = {
   height: 1380,
   exportScale: 2 as const,
   marginX: 56,
-  watermarkBandHeight: 54,
 } as const;
 
 export const TICKET_TEMPLATE_SPECS: Readonly<Record<CommemorativeTemplateId, TicketTemplateSpec>> =
@@ -52,7 +46,7 @@ export const TICKET_TEMPLATE_SPECS: Readonly<Record<CommemorativeTemplateId, Tic
     'jnr-seiji': {
       id: 'jnr-seiji',
       width: 860,
-      height: 460,
+      height: 430,
       exportScale: 2,
       marginX: 46,
       headerY: 42,
@@ -60,8 +54,6 @@ export const TICKET_TEMPLATE_SPECS: Readonly<Record<CommemorativeTemplateId, Tic
       endpointColumnWidth: 326,
       arrowX: 430,
       metaBandY: 312,
-      watermarkBandY: 406,
-      watermarkBandHeight: 54,
       punchNotch: { enabled: false, centerY: 0, radius: 0, depth: 0 },
       palette: {
         ground: '#e2eee7',
@@ -71,9 +63,6 @@ export const TICKET_TEMPLATE_SPECS: Readonly<Record<CommemorativeTemplateId, Tic
         inkMuted: '#3b5c55',
         accent: '#1f6458',
         stampInk: '#9c3a27',
-        watermarkGhost: 'rgba(19, 42, 37, 0.085)',
-        watermarkBandBg: '#162b26',
-        watermarkBandText: '#f4f1ea',
         ruleStroke: 'rgba(38, 83, 75, 0.34)',
       },
       title: {
@@ -95,7 +84,7 @@ export const TICKET_TEMPLATE_SPECS: Readonly<Record<CommemorativeTemplateId, Tic
     'showa-b-ticket': {
       id: 'showa-b-ticket',
       width: 860,
-      height: 440,
+      height: 410,
       exportScale: 2,
       marginX: 48,
       headerY: 34,
@@ -103,8 +92,6 @@ export const TICKET_TEMPLATE_SPECS: Readonly<Record<CommemorativeTemplateId, Tic
       endpointColumnWidth: 310,
       arrowX: 414,
       metaBandY: 298,
-      watermarkBandY: 386,
-      watermarkBandHeight: 54,
       punchNotch: {
         enabled: true,
         centerY: 204,
@@ -119,9 +106,6 @@ export const TICKET_TEMPLATE_SPECS: Readonly<Record<CommemorativeTemplateId, Tic
         inkMuted: '#584b3e',
         accent: '#8f3422',
         stampInk: '#9e3322',
-        watermarkGhost: 'rgba(32, 27, 22, 0.085)',
-        watermarkBandBg: '#231e19',
-        watermarkBandText: '#fbfaf6',
         ruleStroke: 'rgba(52, 44, 36, 0.34)',
       },
       title: {
@@ -143,7 +127,7 @@ export const TICKET_TEMPLATE_SPECS: Readonly<Record<CommemorativeTemplateId, Tic
     'kansai-maroon': {
       id: 'kansai-maroon',
       width: 860,
-      height: 500,
+      height: 470,
       exportScale: 2,
       marginX: 52,
       headerY: 48,
@@ -151,8 +135,6 @@ export const TICKET_TEMPLATE_SPECS: Readonly<Record<CommemorativeTemplateId, Tic
       endpointColumnWidth: 322,
       arrowX: 430,
       metaBandY: 344,
-      watermarkBandY: 446,
-      watermarkBandHeight: 54,
       punchNotch: { enabled: false, centerY: 0, radius: 0, depth: 0 },
       palette: {
         ground: '#f7f1e5',
@@ -162,9 +144,6 @@ export const TICKET_TEMPLATE_SPECS: Readonly<Record<CommemorativeTemplateId, Tic
         inkMuted: '#5f3b43',
         accent: '#6f2232',
         stampInk: '#6f2232',
-        watermarkGhost: 'rgba(93, 29, 43, 0.08)',
-        watermarkBandBg: '#41131d',
-        watermarkBandText: '#faf5eb',
         ruleStroke: 'rgba(179, 140, 71, 0.45)',
       },
       title: {

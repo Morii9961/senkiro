@@ -9,6 +9,7 @@
   "platformFaceMaxM": 2.9,
   "platformMinLengthM": 120,
   "platformEnvironment": "elevated",
+  "stationHalls": ["osaka"],
   "vertical": {
     "mode": "viaduct",
     "railAboveGroundM": 7

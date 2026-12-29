@@ -39,6 +39,7 @@ import {
   watchErrors,
   watermark,
 } from './exit-gate-3-cases.ts';
+import { withoutDetailedCars } from './pack-models.ts';
 import { testForSpecFile } from './windows-spec-isolation.ts';
 
 const test = testForSpecFile(import.meta.url);
@@ -392,6 +393,7 @@ test('formal rolling stock renders three detail levels and assigns one confirmed
   page,
 }, info) => {
   const errors = watchErrors(page);
+  await withoutDetailedCars(page);
   await page.goto(`/journey?view=record&line=${trackLine}&date=${date}`);
   await enterRide(page);
   await confirmRide(page);

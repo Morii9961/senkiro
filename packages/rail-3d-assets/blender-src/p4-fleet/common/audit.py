@@ -12,6 +12,7 @@ import bpy  # noqa: E402
 import numpy as np  # noqa: E402
 from mathutils import Vector  # noqa: E402
 from build import load_spec  # noqa: E402
+from doors import door_at  # noqa: E402
 
 
 def vertices(obj):
@@ -107,9 +108,12 @@ def audit(car, folder):
         p = meshes[k]
         lo, hi = p.min(0), p.max(0)
         stroke = bpy.data.objects[k]["strokeX"]
-        x = d["x"][int(k[6]) - 1]
+        i = int(k.split("_")[1][1:]) - 1
+        x = d["x"][i]
+        width = door_at(d, i)["leaf"]
+        assert abs(abs(stroke) - width) < .0004, (k, stroke, width)
         centre = x + stroke / 2 if d["kind"] == "double" else x
-        assert abs((lo[0] + hi[0]) / 2 - centre) < .0004 and abs(hi[0] - lo[0] - d["leaf"]) < .0004, (k, lo, hi)
+        assert abs((lo[0] + hi[0]) / 2 - centre) < .0004 and abs(hi[0] - lo[0] - width) < .0004, (k, lo, hi)
         lo[0] += min(0, stroke)
         hi[0] += max(0, stroke)
         clear(k, lo, hi)

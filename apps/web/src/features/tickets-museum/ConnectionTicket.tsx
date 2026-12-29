@@ -1,6 +1,5 @@
 import {
   type AppTheme,
-  COMMEMORATIVE_WATERMARK,
   type CommemorativeTicket,
   type JourneyQuery,
   type JourneySnapshot,
@@ -21,6 +20,7 @@ import {
   buildCommemorativeTicketFromCandidate,
   buildMuseumTicketFace,
   FARE_PRODUCT_SPECS,
+  MUSEUM_MARK,
   matchFaceStyle,
   renderTicketFaceSvg,
 } from './ticket-museum-api.ts';
@@ -289,7 +289,7 @@ export function ConnectionTicket({
               theme,
               confirmedConnection: true,
             })}
-            label={`${copy.preview} — ${COMMEMORATIVE_WATERMARK}`}
+            label={`${copy.preview} — ${MUSEUM_MARK}`}
             testId="connection-ticket-specimen"
           />
           <button

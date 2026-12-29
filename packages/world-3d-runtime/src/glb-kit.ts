@@ -1,20 +1,32 @@
 import type { GpuResourceRegistry } from '@senkiro/world-3d-renderer';
 import * as THREE from 'three';
 import { DRACOLoader } from 'three/examples/jsm/loaders/DRACOLoader.js';
-import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
+import {
+  GLTFLoader,
+  type GLTFLoaderPlugin,
+  type GLTFParser,
+} from 'three/examples/jsm/loaders/GLTFLoader.js';
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 import { type AssetLedger, fetchBinary } from './asset-ledger.ts';
 import { WorldRuntimeError } from './errors.ts';
 
+/** Pictures that several files carry a copy of, by name and size. */
+export type ImagePool = Map<string, Promise<THREE.Texture | null>>;
+
 export interface ModelSource {
-  /** Loads `path` (below the model base URL) and returns its scene root. */
-  load(path: string): Promise<THREE.Object3D>;
+  /**
+   * Loads `path` (below the model base URL) and returns its scene root. Files loaded with the same
+   * pool decode and upload each picture once.
+   */
+  load(path: string, pool?: ImagePool): Promise<THREE.Object3D>;
   dispose(): void;
 }
 
 /** Draco-compressed GLB loader with an explicit decoder path and no silent fallback. */
 export function createGlbSource(options: {
   readonly baseUrl: string;
+  /** Where the resource packs (`p4-*`) are read from when they are not below `baseUrl`. */
+  readonly packBaseUrl?: string | undefined;
   readonly dracoDecoderUrl: string;
   readonly fetchFn: typeof fetch;
   readonly ledger: AssetLedger;
@@ -30,10 +42,14 @@ export function createGlbSource(options: {
   const gltf = new GLTFLoader().setDRACOLoader(draco);
   let decoded = false;
   return {
-    async load(path) {
-      const url = `${options.baseUrl.replace(/\/+$/, '')}/${path}`;
+    async load(path, pool) {
+      const base = path.startsWith('p4-') ? options.packBaseUrl : undefined;
+      const url = `${(base ?? options.baseUrl).replace(/\/+$/, '')}/${path}`;
       const bytes = await fetchBinary(url, options.fetchFn);
-      const { scene } = await gltf.parseAsync(bytes, '');
+      const loader = pool
+        ? new GLTFLoader().setDRACOLoader(draco).register((parser) => pooledTextures(parser, pool))
+        : gltf;
+      const { scene } = await loader.parseAsync(bytes, '');
       if (!decoded) {
         decoded = true;
         options.ledger.succeeded('draco');
@@ -43,6 +59,35 @@ export function createGlbSource(options: {
     },
     dispose() {
       draco.dispose();
+    },
+  };
+}
+
+interface GltfImages {
+  readonly textures?: readonly { readonly source?: number; readonly extensions?: unknown }[];
+  readonly images?: readonly { readonly name?: string; readonly bufferView?: number }[];
+  readonly bufferViews?: readonly { readonly byteLength: number }[];
+}
+
+function pooledTextures(parser: GLTFParser, pool: ImagePool): GLTFLoaderPlugin {
+  const { textures, images, bufferViews } = parser.json as GltfImages;
+  return {
+    name: 'senk-pooled-textures',
+    loadTexture(index) {
+      const { source, extensions } = textures?.[index] ?? {};
+      const image = source === undefined ? undefined : images?.[source];
+      const view = bufferViews?.[image?.bufferView ?? -1];
+      if (source === undefined || extensions || !image?.name || !view) {
+        return null;
+      }
+      const key = `${image.name}|${view.byteLength}`;
+      const known = pool.get(key);
+      if (known) {
+        return known.then((t) => t?.clone() ?? null) as Promise<THREE.Texture>;
+      }
+      const first = parser.loadTextureImage(index, source, parser.textureLoader);
+      pool.set(key, first);
+      return first as Promise<THREE.Texture>;
     },
   };
 }
@@ -84,8 +129,40 @@ export interface MergeOptions {
   readonly partIndex?: (node: THREE.Object3D) => number;
 }
 
+/** Work that can pause: every `yield` is a moment to let a frame through. */
+export type Steps<T> = Generator<void, T>;
+
+/** Vertices or indices between two pauses, about a millisecond of work. */
+const STEP = 1 << 14;
+
+export function finish<T>(steps: Steps<T>): T {
+  for (;;) {
+    const { done, value } = steps.next();
+    if (done) {
+      return value;
+    }
+  }
+}
+
+/** Works in slices of `sliceMs()` and leaves the thread to the picture in between. */
+export async function inSlices<T>(steps: Steps<T>, sliceMs: () => number): Promise<T> {
+  for (;;) {
+    const until = performance.now() + sliceMs();
+    do {
+      const { done, value } = steps.next();
+      if (done) {
+        return value;
+      }
+    } while (performance.now() < until);
+    await new Promise((resolve) => setTimeout(resolve));
+  }
+}
+
 /** Bakes a subtree into one geometry per material, in the coordinates of `root`. */
-export function mergeByMaterial(root: THREE.Object3D, options: MergeOptions = {}): MergedPart[] {
+export const mergeByMaterial = (root: THREE.Object3D, options: MergeOptions = {}): MergedPart[] =>
+  finish(mergeSteps(root, options));
+
+export function* mergeSteps(root: THREE.Object3D, options: MergeOptions = {}): Steps<MergedPart[]> {
   root.updateWorldMatrix(true, true);
   const toRoot = root.matrixWorld.clone().invert();
   const buckets = new Map<THREE.Material, { mesh: THREE.Mesh; part: number }[]>();
@@ -112,7 +189,8 @@ export function mergeByMaterial(root: THREE.Object3D, options: MergeOptions = {}
   const m = new THREE.Matrix4();
   const n = new THREE.Matrix3();
   const v = new THREE.Vector3();
-  return [...buckets].map(([material, items]) => {
+  const merged: MergedPart[] = [];
+  for (const [material, items] of buckets) {
     let vertices = 0;
     let indices = 0;
     for (const { mesh } of items) {
@@ -134,6 +212,9 @@ export function mergeByMaterial(root: THREE.Object3D, options: MergeOptions = {}
       m.multiplyMatrices(toRoot, mesh.matrixWorld);
       n.getNormalMatrix(m);
       for (let i = 0; i < gp.count; i += 1) {
+        if ((vo + i) % STEP === STEP - 1) {
+          yield;
+        }
         v.fromBufferAttribute(gp, i)
           .applyMatrix4(m)
           .toArray(position, (vo + i) * 3);
@@ -150,6 +231,9 @@ export function mergeByMaterial(root: THREE.Object3D, options: MergeOptions = {}
       const flip = m.determinant() < 0;
       const count = g.index?.count ?? gp.count;
       for (let i = 0; i < count; i += 1) {
+        if ((io + i) % (4 * STEP) === 4 * STEP - 1) {
+          yield;
+        }
         const k = flip ? i - (i % 3) + (2 - (i % 3)) : i;
         index[io + i] = vo + (g.index ? g.index.getX(k) : k);
       }
@@ -162,9 +246,11 @@ export function mergeByMaterial(root: THREE.Object3D, options: MergeOptions = {}
     geometry.setAttribute('uv', new THREE.BufferAttribute(uv, 2));
     geometry.setAttribute('aPart', new THREE.BufferAttribute(part, 1));
     geometry.setIndex(new THREE.BufferAttribute(index, 1));
+    yield;
     geometry.computeBoundingSphere();
-    return { materialName: material.name, material, geometry };
-  });
+    merged.push({ materialName: material.name, material, geometry });
+  }
+  return merged;
 }
 
 /**
@@ -172,11 +258,11 @@ export function mergeByMaterial(root: THREE.Object3D, options: MergeOptions = {}
  * those three go into vertex attributes (`color`, `aSurface`). A detailed model with thirty paints
  * then costs one draw. The material reads `aSurface` through `readSurfaceAttribute`.
  */
-export function mergePlainPaints(
+export function* mergePlainPaints(
   parts: readonly MergedPart[],
   name: string,
   keep: (materialName: string) => boolean,
-): MergedPart[] {
+): Steps<MergedPart[]> {
   const plain = parts.filter(({ material, materialName }) => {
     const m = material as THREE.MeshStandardMaterial & { isMeshPhysicalMaterial?: boolean };
     return (
@@ -194,28 +280,31 @@ export function mergePlainPaints(
   if (plain.length < 2) {
     return [...parts];
   }
-  const geometry = mergeGeometries(
-    plain.map(({ geometry: g, material }) => {
-      const m = material as THREE.MeshStandardMaterial;
-      const n = g.getAttribute('position').count;
-      const color = new Uint8Array(n * 3);
-      const surface = new Uint8Array(n * 2);
-      const byte = (v: number) => Math.round(Math.min(1, Math.max(0, v)) * 255);
-      // The square root keeps dark paints apart in eight bits; the shader squares it again.
-      const rgb = [m.color.r, m.color.g, m.color.b].map((v) => byte(Math.sqrt(v)));
-      const ms = [byte(m.metalness), byte(m.roughness)];
-      for (let i = 0; i < n; i += 1) {
-        color.set(rgb, i * 3);
-        surface.set(ms, i * 2);
+  for (const { geometry: g, material } of plain) {
+    const m = material as THREE.MeshStandardMaterial;
+    const n = g.getAttribute('position').count;
+    const color = new Uint8Array(n * 3);
+    const surface = new Uint8Array(n * 2);
+    const byte = (v: number) => Math.round(Math.min(1, Math.max(0, v)) * 255);
+    // The square root keeps dark paints apart in eight bits; the shader squares it again.
+    const rgb = [m.color.r, m.color.g, m.color.b].map((v) => byte(Math.sqrt(v)));
+    const ms = [byte(m.metalness), byte(m.roughness)];
+    for (let i = 0; i < n; i += 1) {
+      if (i % STEP === STEP - 1) {
+        yield;
       }
-      g.setAttribute('aPaint', new THREE.BufferAttribute(color, 3, true));
-      g.setAttribute('aSurface', new THREE.BufferAttribute(surface, 2, true));
-      return g;
-    }),
-  );
+      color.set(rgb, i * 3);
+      surface.set(ms, i * 2);
+    }
+    g.setAttribute('aPaint', new THREE.BufferAttribute(color, 3, true));
+    g.setAttribute('aSurface', new THREE.BufferAttribute(surface, 2, true));
+  }
+  yield;
+  const geometry = mergeGeometries(plain.map((p) => p.geometry));
   if (!geometry) {
     return [...parts];
   }
+  yield;
   geometry.computeBoundingSphere();
   for (const p of plain) {
     p.geometry.dispose();
@@ -268,5 +357,18 @@ export function disposeTemplateGeometry(root: THREE.Object3D): void {
 export function trackParts(parts: readonly MergedPart[], registry: GpuResourceRegistry): void {
   for (const part of parts) {
     registry.trackObject3D(new THREE.Mesh(part.geometry, part.material));
+  }
+}
+
+/** Gives back what `trackParts` tracked, once nothing draws the parts any more. */
+export function freeParts(parts: readonly MergedPart[], registry: GpuResourceRegistry): void {
+  for (const { geometry, material } of parts) {
+    registry.untrackAndDisposeGeometry(geometry);
+    for (const value of Object.values(material)) {
+      if (value instanceof THREE.Texture) {
+        registry.untrackAndDisposeTexture(value);
+      }
+    }
+    registry.untrackAndDisposeMaterial(material);
   }
 }

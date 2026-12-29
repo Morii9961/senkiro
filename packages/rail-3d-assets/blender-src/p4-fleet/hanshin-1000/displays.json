@@ -1,0 +1,375 @@
+{
+  "format": "senkiro-train-displays/1",
+  "series": "hanshin-1000",
+  "about": "Every exterior LED and cab monitor screen of the Hanshin 1000 series (6-car basic formation, set 1202F). Boxes are [x, y, width, height] from top-left; LED boxes count dots, LCD boxes count canvas pixels.",
+  "train": {
+    "type": "快速急行",
+    "typeEn": "RAPID EXP.",
+    "destination": "奈良",
+    "destinationEn": "NARA",
+    "line": "阪神なんば線・近鉄奈良線直通",
+    "day": "平日",
+    "station": "尼崎",
+    "stationEn": "Amagasaki",
+    "stationNumber": "HS 09",
+    "time": "10:19",
+    "departs": "10:19",
+    "next": "西九条",
+    "nextEn": "Nishikujō",
+    "source": ["timetable"],
+    "note": "Hanshin Main / Namba Line weekday Rapid Express departing Amagasaki at 10:19 bound for Kintetsu-Nara (2025-02-22 timetable revision; Hanshin timetables do not publish train numbers). Blue type box is used on Hanshin-side tracks west of Osaka-Namba; switches to red on Kintetsu-side tracks."
+  },
+  "sources": {
+    "timetable": {
+      "url": "https://www.hanshin.co.jp/search/amagasaki_n1.pdf",
+      "author": "Hanshin Electric Railway",
+      "licence": "all rights reserved; facts only",
+      "date": "2025-02-22 revision (read 2026-12-27)",
+      "shows": "Amagasaki weekday timetable toward Osaka-Namba / Kintetsu-Nara: blue 19 at 10h = Rapid Express bound for Kintetsu-Nara."
+    },
+    "front-1202f-nara": {
+      "url": "https://commons.wikimedia.org/wiki/File:Hanshin_1202F_at_Kobe-Sannomiya_Station.JPG",
+      "author": "KishujiRapid",
+      "licence": "CC BY-SA 4.0",
+      "date": "2015-08-06",
+      "shows": "Front LEDs of set 1202F at Kobe-Sannomiya: blue box 快速急行 / RAPID EXP. + black 奈良 / NARA, and 7 amber LED passing/marker cells."
+    },
+    "front-1256-red": {
+      "url": "https://commons.wikimedia.org/wiki/File:Hanshin_Series1000-1256.jpg",
+      "author": "MaedaAkihiko",
+      "licence": "CC0",
+      "date": "2026-05-30",
+      "shows": "Front LEDs: red box 快速急行 / RAPID EXP. + black 神戸三宮 / KOBE-SANNOMIYA (Kintetsu-side red color scheme)."
+    },
+    "front-1212": {
+      "url": "https://commons.wikimedia.org/wiki/File:Hanshin_Series1000-1212.jpg",
+      "author": "MaedaAkihiko",
+      "licence": "CC0",
+      "date": "2026-11-03",
+      "shows": "Front LEDs: blue box 快速急行 / RAPID EXP. + black 尼崎 / AMAGASAKI."
+    },
+    "front-1254-local": {
+      "url": "https://commons.wikimedia.org/wiki/File:Hanshin1254_LocalAmagasaki_Nukata_20200628.jpg",
+      "author": "Olegushka",
+      "licence": "CC BY-SA 4.0",
+      "date": "2020-06-28",
+      "shows": "Front LEDs: blue box 普通 / LOCAL + black 尼崎 / AMAGASAKI."
+    },
+    "front-1201-express": {
+      "url": "https://commons.wikimedia.org/wiki/File:%E9%98%AA%E7%A5%9E1000%E7%B3%BB%E7%9B%B4%E9%80%9A%E7%89%B9%E6%80%A5.JPG",
+      "author": "Jr223",
+      "licence": "CC BY-SA 3.0",
+      "date": "2008",
+      "shows": "Front LED layout: red box type on left, black destination on right."
+    },
+    "re-1205-local": {
+      "url": "https://commons.wikimedia.org/wiki/File:Hanshin_Series1000R-1205.jpg",
+      "author": "MaedaAkihiko",
+      "licence": "CC0",
+      "date": "2026-11-23",
+      "shows": "Re Vermilion 1205F front LEDs: blue box 普通 / LOCAL + 東花園 / HIGASHI-HANAZONO."
+    },
+    "side-led-kobe": {
+      "url": "https://commons.wikimedia.org/wiki/File:Hanshin_1000_series_at_Kintetsu-Nara_2023-07-07.jpg",
+      "author": "LMP 2001",
+      "licence": "CC BY-SA 4.0",
+      "date": "2023-07-07",
+      "shows": "Unified wide side full-color LED: left ~35% red box 快速急行 / RAPID EXP., right ~65% black 神戸三宮 / KOBE-SANNOMIYA."
+    },
+    "tail-tsuruhashi": {
+      "url": "https://commons.wikimedia.org/wiki/File:Hanshin_1000_series_at_Tsuruhashi_Station_2019-11-17_(49925899682).jpg",
+      "author": "Cheng-en Cheng",
+      "licence": "CC BY-SA 2.0",
+      "date": "2019-11-17",
+      "shows": "Tail-lamp bar with all 7 red LED cells lit, plus front LED 東花園 / HIGASHI-HANAZONO."
+    },
+    "cab-photo": {
+      "url": "https://commons.wikimedia.org/wiki/File:Hanshin_1000_Series_cab.jpg",
+      "author": "ガラスパゴス",
+      "licence": "CC BY-SA 4.0",
+      "date": "2024-10-14",
+      "shows": "Driving cab console with twin analog gauges (0-140 km/h speed, 0-1200 kPa brake pressure) and right-side color TIMS monitor."
+    }
+  },
+  "fonts": {
+    "jp": ["BIZ UDPGothic", "bold"],
+    "jpm": ["BIZ UDPGothic", "regular"],
+    "en": ["Arial", "bold"],
+    "enc": ["Arial Narrow", "bold"]
+  },
+  "inks": {
+    "W": "f4f7fb",
+    "k": "off"
+  },
+  "notPhotographed": [
+    "Exact dot counts of front and side LED panels (modelled at 96x32 front and 144x32 side matching observed aspect ratios and square pitch).",
+    "Side LED frame for blue Rapid Express bound for Nara (layout copied directly from photographed red Kobe-Sannomiya side LED frame, color swapped to blue per Hanshin-side Rapid Express rule).",
+    "Interior above-door 1-line 3-color LED display lit text (unlit in File:阪神1608系ドア.jpg; kept authentically dark/unlit in the 3D model).",
+    "Cab TIMS LCD screen adapted from photographed Ikoma->Gakuenmae state to Amagasaki 10:19 Rapid Express for Nara.",
+    "Re Vermilion 1202F crisp lit front LED (shutter-clipped in File:Hanshin_1000_1202F_Re_Vermilion.jpg; default front LED layout follows 1202F orange-era photo).",
+    "Official LED rotation dwell times (seconds kept null)."
+  ],
+  "screens": {
+    "frontType": {
+      "nodes": ["sign_type_front"],
+      "material": "front_type",
+      "kind": "led",
+      "dots": [96, 32],
+      "dotPx": 12,
+      "margin": [2, 2],
+      "counted": "Modelled at 96x32 dots (2.78:1 with 2-dot bezel margin vs 0.58x0.21 m panel = 2.76:1) matching front_1202f_nara.jpg proportions.",
+      "default": "rapid-exp-blue",
+      "rotation": ["rapid-exp-blue"],
+      "frames": {
+        "rapid-exp-blue": {
+          "content": { "type": "快速急行", "typeEn": "RAPID EXP." },
+          "seconds": null,
+          "source": ["front-1202f-nara", "front-1212"],
+          "zones": [{ "rect": [0, 0, 96, 32], "color": "1858d6" }],
+          "text": [
+            { "s": "快速急行", "font": "jp", "box": [4, 2, 88, 17], "ink": "W" },
+            { "s": "RAPID EXP.", "font": "enc", "box": [10, 21, 76, 9], "ink": "W" }
+          ]
+        },
+        "rapid-exp-red": {
+          "content": { "type": "快速急行", "typeEn": "RAPID EXP." },
+          "seconds": null,
+          "source": ["front-1256-red"],
+          "zones": [{ "rect": [0, 0, 96, 32], "color": "cf2420" }],
+          "text": [
+            { "s": "快速急行", "font": "jp", "box": [4, 2, 88, 17], "ink": "W" },
+            { "s": "RAPID EXP.", "font": "enc", "box": [10, 21, 76, 9], "ink": "W" }
+          ]
+        },
+        "local-blue": {
+          "content": { "type": "普通", "typeEn": "LOCAL" },
+          "seconds": null,
+          "source": ["front-1254-local", "re-1205-local"],
+          "zones": [{ "rect": [0, 0, 96, 32], "color": "1858d6" }],
+          "text": [
+            { "s": "普通", "font": "jp", "box": [22, 2, 52, 17], "ink": "W" },
+            { "s": "LOCAL", "font": "en", "box": [24, 21, 48, 9], "ink": "W" }
+          ]
+        }
+      }
+    },
+    "frontDest": {
+      "nodes": ["sign_dest_front"],
+      "material": "front_dest",
+      "kind": "led",
+      "dots": [96, 32],
+      "dotPx": 12,
+      "margin": [2, 2],
+      "counted": "Modelled at 96x32 dots (2.78:1 with 2-dot bezel margin vs 0.58x0.21 m panel = 2.76:1) matching front_1202f_nara.jpg.",
+      "default": "nara",
+      "rotation": ["nara"],
+      "frames": {
+        "nara": {
+          "content": { "destination": "奈良", "destinationEn": "NARA" },
+          "seconds": null,
+          "source": ["front-1202f-nara"],
+          "text": [
+            { "s": "奈良", "font": "jp", "box": [24, 2, 48, 17], "ink": "W" },
+            { "s": "NARA", "font": "en", "box": [26, 21, 44, 9], "ink": "W" }
+          ]
+        },
+        "kobe-sannomiya": {
+          "content": { "destination": "神戸三宮", "destinationEn": "KOBE-SANNOMIYA" },
+          "seconds": null,
+          "source": ["front-1256-red"],
+          "text": [
+            { "s": "神戸三宮", "font": "jp", "box": [4, 2, 88, 17], "ink": "W" },
+            { "s": "KOBE-SANNOMIYA", "font": "enc", "box": [4, 21, 88, 9], "ink": "W" }
+          ]
+        },
+        "amagasaki": {
+          "content": { "destination": "尼崎", "destinationEn": "AMAGASAKI" },
+          "seconds": null,
+          "source": ["front-1212", "front-1254-local"],
+          "text": [
+            { "s": "尼崎", "font": "jp", "box": [22, 2, 52, 17], "ink": "W" },
+            { "s": "AMAGASAKI", "font": "enc", "box": [12, 21, 72, 9], "ink": "W" }
+          ]
+        },
+        "higashi-hanazono": {
+          "content": { "destination": "東花園", "destinationEn": "HIGASHI-HANAZONO" },
+          "seconds": null,
+          "source": ["re-1205-local", "tail-tsuruhashi"],
+          "text": [
+            { "s": "東花園", "font": "jp", "box": [12, 3, 72, 16], "ink": "W" },
+            { "s": "HIGASHI-HANAZONO", "font": "enc", "box": [6, 21, 84, 8], "ink": "W" }
+          ]
+        }
+      }
+    },
+    "sideLed": {
+      "nodes": ["sign_dest_side_L", "sign_dest_side_R"],
+      "material": "side_led",
+      "kind": "led",
+      "dots": [144, 32],
+      "dotPx": 8,
+      "counted": "Modelled at 144x32 square dots (4.500:1) matching 0.81x0.18 m model panel (0.00% square-dot error) and side_led_nara.jpg proportions.",
+      "default": "rapid-exp-nara",
+      "rotation": ["rapid-exp-nara"],
+      "frames": {
+        "rapid-exp-nara": {
+          "content": {
+            "type": "快速急行",
+            "typeEn": "RAPID EXP.",
+            "destination": "奈良",
+            "destinationEn": "NARA"
+          },
+          "seconds": null,
+          "source": ["side-led-kobe", "front-1202f-nara", "timetable"],
+          "composed": "Layout from side-led-kobe adapted to westbound->eastbound Hanshin-side Rapid Express (blue box) bound for Nara.",
+          "zones": [{ "rect": [0, 0, 52, 32], "color": "1858d6" }],
+          "text": [
+            { "s": "快速急行", "font": "jp", "box": [4, 3, 44, 15], "ink": "W" },
+            { "s": "RAPID EXP.", "font": "enc", "box": [5, 21, 42, 8], "ink": "W" },
+            { "s": "奈良", "font": "jp", "box": [76, 3, 44, 15], "ink": "W" },
+            { "s": "NARA", "font": "en", "box": [78, 21, 40, 8], "ink": "W" }
+          ]
+        },
+        "rapid-exp-kobe": {
+          "content": {
+            "type": "快速急行",
+            "typeEn": "RAPID EXP.",
+            "destination": "神戸三宮",
+            "destinationEn": "KOBE-SANNOMIYA"
+          },
+          "seconds": null,
+          "source": ["side-led-kobe"],
+          "zones": [{ "rect": [0, 0, 52, 32], "color": "cf2420" }],
+          "text": [
+            { "s": "快速急行", "font": "jp", "box": [4, 3, 44, 15], "ink": "W" },
+            { "s": "RAPID EXP.", "font": "enc", "box": [5, 21, 42, 8], "ink": "W" },
+            { "s": "神戸三宮", "font": "jp", "box": [58, 3, 80, 15], "ink": "W" },
+            { "s": "KOBE-SANNOMIYA", "font": "enc", "box": [60, 21, 76, 8], "ink": "W" }
+          ]
+        }
+      }
+    },
+    "cabMonitor": {
+      "nodes": ["cab_mfd_right"],
+      "material": "monitor",
+      "kind": "lcd",
+      "canvas": [1024, 768],
+      "default": "status",
+      "rotation": ["status"],
+      "frames": {
+        "status": {
+          "content": {
+            "type": "快速急行",
+            "destination": "奈良",
+            "station": "尼崎",
+            "stationNumber": "HS 09",
+            "next": "西九条",
+            "time": "10:19"
+          },
+          "seconds": null,
+          "source": ["cab-photo", "timetable"],
+          "composed": "Right-side color TIMS monitor layout from cab-photo adapted to Amagasaki 10:19 Rapid Express for Nara.",
+          "elements": [
+            { "t": "rect", "box": [0, 0, 1024, 768], "color": "152236" },
+            { "t": "rect", "box": [0, 0, 1024, 84], "color": "1f4170" },
+            { "t": "round", "box": [24, 16, 190, 52], "radius": 8, "color": "1858d6" },
+            {
+              "t": "text",
+              "s": "快速急行",
+              "font": "jp",
+              "box": [42, 24, 154, 36],
+              "color": "ffffff"
+            },
+            {
+              "t": "text",
+              "s": "奈良 ゆき",
+              "font": "jp",
+              "box": [240, 22, 240, 42],
+              "color": "f2f6fb"
+            },
+            {
+              "t": "text",
+              "s": "10:19",
+              "font": "en",
+              "box": [850, 24, 146, 38],
+              "color": "dce8f8"
+            },
+            { "t": "rect", "box": [24, 108, 976, 118], "color": "1e324d", "radius": 10 },
+            {
+              "t": "text",
+              "s": "区間 : 尼崎 (HS 09) → 西九条",
+              "font": "jp",
+              "box": [54, 140, 740, 52],
+              "color": "ffffff"
+            },
+            { "t": "round", "box": [64, 276, 128, 72], "radius": 8, "color": "2f9e59" },
+            { "t": "text", "s": "1202", "font": "en", "box": [80, 294, 96, 36], "color": "ffffff" },
+            { "t": "round", "box": [216, 276, 128, 72], "radius": 8, "color": "2f9e59" },
+            {
+              "t": "text",
+              "s": "1002",
+              "font": "en",
+              "box": [232, 294, 96, 36],
+              "color": "ffffff"
+            },
+            { "t": "round", "box": [368, 276, 128, 72], "radius": 8, "color": "2f9e59" },
+            {
+              "t": "text",
+              "s": "1102",
+              "font": "en",
+              "box": [384, 294, 96, 36],
+              "color": "ffffff"
+            },
+            { "t": "round", "box": [520, 276, 128, 72], "radius": 8, "color": "2f9e59" },
+            {
+              "t": "text",
+              "s": "1302",
+              "font": "en",
+              "box": [536, 294, 96, 36],
+              "color": "ffffff"
+            },
+            { "t": "round", "box": [672, 276, 128, 72], "radius": 8, "color": "2f9e59" },
+            {
+              "t": "text",
+              "s": "1052",
+              "font": "en",
+              "box": [688, 294, 96, 36],
+              "color": "ffffff"
+            },
+            { "t": "round", "box": [824, 276, 128, 72], "radius": 8, "color": "2f9e59" },
+            {
+              "t": "text",
+              "s": "1252",
+              "font": "en",
+              "box": [840, 294, 96, 36],
+              "color": "ffffff"
+            },
+            { "t": "rect", "box": [64, 388, 888, 70], "color": "1c2e46", "radius": 8 },
+            {
+              "t": "text",
+              "s": "VVVF / SIV / CP  正常   ・   戸閉確認   ・   ATS-S / 近鉄ATS",
+              "font": "jpm",
+              "box": [92, 408, 830, 32],
+              "color": "cbd8ea"
+            },
+            { "t": "rect", "box": [64, 488, 888, 210], "color": "1c2e46", "radius": 8 },
+            {
+              "t": "text",
+              "s": "停車駅: 西九条 ・ 九条 ・ ドーム前 ・ 桜川 ・ 大阪難波 ・ 近鉄日本橋 ・",
+              "font": "jpm",
+              "box": [84, 524, 846, 32],
+              "color": "dce6f2"
+            },
+            {
+              "t": "text",
+              "s": "大阪上本町 ・ 鶴橋 ・ 生駒 ・ 学園前 ・ 大和西大寺 ・ 新大宮 ・ 近鉄奈良",
+              "font": "jpm",
+              "box": [84, 582, 846, 32],
+              "color": "dce6f2"
+            }
+          ]
+        }
+      }
+    }
+  }
+}
