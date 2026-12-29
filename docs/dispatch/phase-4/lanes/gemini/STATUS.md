@@ -1,50 +1,70 @@
-已接任 · 2026-12-29 10:15 +08:00
+已接任 · 2026-12-29 15:02 +08:00
 
-# Gemini 线状态 · 2026-12-29 10:15（跨线审片已合入待总控复核 · 8 路车模并行中）
+# Gemini 线状态 · 2026-12-29 15:02（Y500 R2 / E353 R2 / 跨线审片已合入待总控复核 · 8 路推进中）
 
-本线 HEAD：`d00f3e0b`（本状态与链接修正提交前；已于 `7dae6261` `--no-ff` 同步 `origin/integration/phase-4` 至 `0420effd`）；上轮 7 项交付（含至 `18e3d271`）已全部并入 `integration/phase-4`（`799e8b5`），本轮不重复交付。
+本线 HEAD：`51468e93`（本状态提交前；已于 `50b51781` `--no-ff` 同步 `origin/integration/phase-4` 至 `added613`）；上轮 7 项交付（含至 `18e3d271`）已全部并入 `integration/phase-4`（`799e8b5`），本轮不重复交付。
 
 | 单号 | 状态 | 会话 | 分支 HEAD | 合入本线 | 写区与目标 | 检查结果 | 未核实 |
 |---|---|---|---|---|---|---|---|
-| `P4-Gemini-Visual`（**重活 #3：跨线实车对照复核**） | **待总控复核** | `7eed6c26`（`flash` / Helium 档） | `gm/p4-visual-audit` · `86dfb8f5` | `d00f3e0b` | 仅增 `docs/dispatch/reports/p4-gemini-visual.md` 与仓外 `2026-12-29/p4-gemini-visual/`；只读复核 6 款跨线已合入未终审车 | 6 份并排长图齐备、0 P0；施工树 `pnpm check` 退出 0、本线修正 4 处相对链接并过检 | 详见报告各车「未核实」表；不代 Morii 终审 |
-| `P4-S5-D3`（**第 2 轮返修 1/3：JR 东日本 E353**） | **进行中（M1 过审 · M2 终包中）** | `c640252d`（`gemini-4-neon-high`） | `gm/p4-d3-e353` · `66856230`（M1） | — | `e353/**`、`p4-fleet-d3.ts`、`p4-fleet-lod.ts`、`p4-fleet-batch-3-d3.md`；新包 `2026.12.29-1` | M1 四联并排图目视过审（`lead` 审计/校验 0/0），已放行 5 车终包与 LOD | M2 全列 40 样本、LOD 与回归跑完后核实 |
-| `P4-S5-D1`（**第 2 轮返修 2/3：横滨高速 Y500**） | **进行中（M1 过审 · M2 终包中）** | `f7515688`（`gemini-4-neon-high`） | `gm/p4-d1-y500` · `8427237e`（M1） | — | `y500/**`、`p4-fleet-d1.ts`、`p4-fleet-lod.ts`、`p4-fleet-batch-3-d1.md`；新包 `2026.12.29-1` | M1 五联并排图目视过审（`lead` 审计/校验 0/0），已放行 7 车终包与 LOD | M2 全列 40 样本、LOD 与回归跑完后核实 |
-| `P4-S5-D2`（**第 2 轮返修 3/3：阪神 1000**） | **进行中（M1 过审 · M2 终包中）** | `1fc38e60`（`gemini-4-neon-high`） | `gm/p4-d2-hanshin-1000` · `a9061c56`（M1） | — | `hanshin-1000/**`、`p4-fleet-d2.ts`、`p4-fleet-lod.ts`、`p4-fleet-batch-3-d2.md`；新包 `2026.12.29-1` | M1 朱红+橙色五联并排图目视过审（`lead` 双涂装审计 0），已放行 6 车终包与 LOD | M2 全列 40 样本、LOD 与回归跑完后核实 |
-| `P4-S5-D1`（**新车 1/9：JR 东海 315 系**） | **进行中（M1 车头+侧面）** | `d578aea5`（`gemini-4-neon-high`） | `gm/p4-d1-315` · `b67a34a8` | — | M1 仅写 `blender-src/p4-fleet/315/**`（零清单冲突） | 运行中；待 M1 并排图复核 | 实拍解算与首轮并排图 |
+| `P4-Gemini-Visual`（**重活 #3：跨线实车对照复核**） | **待总控复核** | `7eed6c26`（`flash` / Helium 档） | `gm/p4-visual-audit` · `86dfb8f5` | `d00f3e0b`（链修 `fe473232`） | 仅增 `docs/dispatch/reports/p4-gemini-visual.md` 与仓外 6 份并排长图 | 6 款跨线车 0 P0、施工树 `pnpm check` 退出 0、本线过检 | 详见报告各车「未核实」；不代 Morii 终审 |
+| `P4-S5-D1`（**第 2 轮返修：横滨高速 Y500**） | **待总控复核** | `f7515688`（`gemini-4-neon-high`） | `gm/p4-d1-y500` · `6f173768`（源 `8427237e`） | `ac62335a` | `y500/**`、`p4-fleet-d1.ts`、`p4-fleet-lod.ts`、`p4-fleet-batch-3-d1.md`；原包/LOD **`2026.12.29-1`** | 7/7 `audit` 0、7/7 原包与 7/7 far `gltf-validator` 0/0（mid 7 件 0 错含既有冻结工具 tangent 警）、LOD `--check` 7/7 `SAME`；本线带包 `vitest` `--maxWorkers=2` **519/519（0 跳过）**、`pnpm check` 0、`pnpm build` 28/28 | 浏览器加载/帧率/显存；`60-consist` 5 号车未转 180°；外观待 Morii 终审 |
+| `P4-S5-D3`（**第 2 轮返修：JR 东日本 E353**） | **待总控复核** | `c640252d`（`gemini-4-neon-high`） | `gm/p4-d3-e353` · `11493640`（源 `66856230`） | `51468e93` | `e353/**`、`p4-fleet-d3.ts`、`p4-fleet-lod.ts`、`p4-fleet-batch-3-d3.md`；原包/LOD **`2026.12.29-1`** | 5/5 `audit` 0、15/15 `gltf-validator` 0/0、LOD `--check` 5/5 `SAME`；本线带包 `vitest` `--maxWorkers=2` **519/519（0 跳过）**、`pnpm check` 0、`pnpm build` 28/28 | 浏览器加载/帧率/显存；外观待 Morii 终审 |
+| `P4-S5-D2`（**第 2 轮返修 3/3：阪神 1000**） | **进行中（M1 过审 · M2 终包中）** | `1fc38e60`（`gemini-4-neon-high`） | `gm/p4-d2-hanshin-1000` · `a9061c56`（M1） | — | `hanshin-1000/**`、`p4-fleet-d2.ts`、`p4-fleet-lod.ts`、`p4-fleet-batch-3-d2.md`；新包 `2026.12.29-1` | M1 朱红+橙色五联并排图目视过审，已唤醒冲刺 M2 终包 | M2 终包与全套回归待回传 |
+| `P4-S5-D1`（**新车 1/9：JR 东海 315 系**） | **进行中（M1 车头+侧面）** | `d578aea5`（`gemini-4-neon-high`） | `gm/p4-d1-315` · `b67a34a8` | — | M1 仅写 `blender-src/p4-fleet/315/**` | 运行中；待 M1 并排图复核 | 实拍解算与首轮并排图 |
 | `P4-S5-D2`（**新车 2/9：JR 西日本 281 系 Haruka**） | **进行中（M1 车头+侧面，无驾驶室）** | `d415341d`（`gemini-4-neon-high`） | `gm/p4-d2-281` · `b67a34a8` | — | M1 仅写 `blender-src/p4-fleet/jr-west-281/**`（原色无联名/无驾驶室） | 运行中；待 M1 并排图复核 | 实拍解算与首轮并排图 |
 | `P4-S5-D3`（**新车 3/9：东京地铁丸之内线 2000 系**） | **进行中（M1 车头+圆窗）** | `52a1a942`（`gemini-4-neon-high`） | `gm/p4-d3-metro-2000` · `b67a34a8` | — | M1 仅写 `blender-src/p4-fleet/metro-2000/**`（标准轨第三轨鲜红整车涂装） | 运行中；待 M1 并排图复核 | 实拍解算与首轮并排图 |
-| `P4-S5-D1`（**新车 4/9：东京地铁 17000 系**） | **进行中（M1 车头+侧面）** | `ed57efc9`（`gemini-4-neon-high`） | `gm/p4-d1-metro-17000` · `d00f3e0b` | — | M1 仅写 `blender-src/p4-fleet/metro-17000/**`（裸金属体+涂装前脸） | 刚启动；待 M1 并排图复核 | 实拍解算与首轮并排图 |
-| `P4-S5-D2`（**新车 5/9：名铁 2000 系 μSKY**） | **进行中（M1 车头+侧面）** | `e022d1c1`（`gemini-4-neon-high`） | `gm/p4-d2-meitetsu-2000` · `d00f3e0b` | — | M1 仅写 `blender-src/p4-fleet/meitetsu-2000/**`（蓝白原色整车涂装，零徽标） | 刚启动；待 M1 并排图复核 | 实拍解算与首轮并排图 |
+| `P4-S5-D1`（**新车 4/9：东京地铁 17000 系**） | **进行中（M1 车头+侧面）** | `ed57efc9`（`gemini-4-neon-high`） | `gm/p4-d1-metro-17000` · `d00f3e0b` | — | M1 仅写 `blender-src/p4-fleet/metro-17000/**` | 运行中；待 M1 并排图复核 | 实拍解算与首轮并排图 |
+| `P4-S5-D2`（**新车 5/9：名铁 2000 系 μSKY**） | **进行中（M1 车头+侧面）** | `e022d1c1`（`gemini-4-neon-high`） | `gm/p4-d2-meitetsu-2000` · `d00f3e0b` | — | M1 仅写 `blender-src/p4-fleet/meitetsu-2000/**`（蓝白原色零徽标） | 运行中；待 M1 并排图复核 | 实拍解算与首轮并排图 |
+| `P4-S5-D1`（**新车 6/9：东京地铁 18000 系**） | **进行中（M1 车头+侧面）** | `ee539b35`（`gemini-4-neon-high`） | `gm/p4-d1-metro-18000` · `51468e93` | — | M1 仅写 `blender-src/p4-fleet/metro-18000/**`（半藏门线紫带+斜角矩阵灯） | 刚启动；待 M1 并排图复核 | 实拍解算与首轮并排图 |
+| `P4-S5-D3`（**新车 7/9：JR 北海道 733-3000**） | **进行中（M1 车头+侧面，无驾驶室）** | `c34169a9`（`gemini-4-neon-high`） | `gm/p4-d3-733-3000` · `51468e93` | — | M1 仅写 `blender-src/p4-fleet/733-3000/**`（含 4 号车 u-seat，无驾驶室） | 刚启动；待 M1 并排图复核 | 实拍解算与首轮并排图 |
 
 ## 接任核对与共享资源
 
-- 接任前校验与基线同上：`integration/phase-4-gemini` 同步自 `origin/integration/phase-4` `0420effd`（合并 `7dae6261`）。新增两棵锁定工作树 `gm-d1-metro-17000`、`gm-d2-meitetsu-2000`（切自 `d00f3e0b`）。
-- 资源锁与内存（10:13 实测）：`E:\Workteree\.full-test.lock` 空闲；`E:\Workteree\.blender-render.lock` 由 E353（`Gemini P4-S5-D3`）持有渲染 40 样本终审图；可用内存 **18.2 GB 提交 / 9.5 GB 物理**。
+- 同步基线：`50b51781` 已 `--no-ff` 拉入 `origin/integration/phase-4` `added613`。新增两棵锁定工作树 `gm-d1-metro-18000`、`gm-d3-733-3000`（切自 `51468e93`）。
+- 集成树回归说明（在 `51468e93` 上实跑）：首轮默认并发 `npx vitest run`（带 `SENKIRO_PACKS_DIR=E:\Workteree\SENKIRO-packs`）车模全部通过（`spec` 73 / `glb` 132 / `lod` 190），仅 2 条无关旧测试（`procedural-city.test.ts` 与 `v2-w1-s2-pbr.test.ts`）在多路并行下 5 秒超时（517/519）；随后按并行规范以 `npx vitest run --maxWorkers=2` 整包重跑，**14/14 文件、519/519 全部通过、0 跳过**（13.08s）；`pnpm check`（1,795 文件 Biome 0/0 + 28/28 typecheck）与 `pnpm build`（28/28 包）均退出 `0`。
 
 ## 待总控复核
 
-1. **`P4-Gemini-Visual` · 跨线实车对照复核（本线合并 `d00f3e0b`，施工提交 `86dfb8f5`，随后微修 4 处相对链接）**
+1. **`P4-S5-D1` · 横滨高速 Y500 系 R2 返修（本线合并 `ac62335a`，施工提交 `6f173768` / 源 `8427237e`）** — *可供总控横滨接线与验收*
+   - **修复要点**：以 `common/section_loft.py` 重做复合曲面金属天蓝 FRP 前脸（大圆角穹顶与平面两侧平滑后收肩部、同心大圆角亮黑三窗、齐平钴蓝→白金腰带、4×2 圆角胶囊头灯与 6 格红尾灯）；对照 `Y504` 米网格重绘车端及连结端连续 S 波浪涂装并补做 1 号门随门移动黄色波谷（4–5 节间无波浪、零「M」社徽/广告）。
+   - **原车与分级版本**：`p4-fleet/yokohama-y500/2026.12.29-1`（7 车）+ `p4-fleet-lod/yokohama-y500/2026.12.29-1`（14 件，`--check` 7/7 `SAME`）
+   - **40 样本终审 6 组并排拼图（主控已亲眼复核通过）**：`E:\Workteree\SENKIRO-evidence\2026-12-29\p4-fleet-y500-rework-r2\y500-r2-side-by-side.jpg`
+   - **代表审片图（4 张）**：`E:\Workteree\SENKIRO-evidence\2026-12-29\p4-fleet-y500-rework-r2\plates-40\{01-front,02-quarter,03-side,60-consist}.png`
+   - **报告**：`docs/dispatch/reports/p4-fleet-batch-3-d1.md` §6
+   - **检查结果**：7/7 `audit.py` 退出 0；`gltf-validator` 7/7 原包与 7/7 far 0 错 0 警（7/7 mid 0 错含冻结分级工具既有 tangent 警告）；本线集成验证 `rail-3d-assets` 519/519（0 跳过）、`pnpm check` 0、`pnpm build` 28/28。
+   - **未决项与跨线接线**：`apps/web/tests/journey-vehicles/vehicle-views.test.tsx:70` 仍锁旧版 `'yokohama-y500': '2026.12.27-1'`（`fleet-estimates.ts` 英文键值已保留未断键），请总控合入总线时同步更新；真实浏览器加载/帧率/显存未测；外观终审留给 Morii。
+   - **总控下一条命令**：`git fetch origin; git show origin/integration/phase-4-gemini:docs/dispatch/reports/p4-fleet-batch-3-d1.md`
+
+2. **`P4-S5-D3` · JR 东日本 E353 系 R2 返修（本线合并 `51468e93`，施工提交 `11493640` / 源 `66856230`）**
+   - **修复要点**：按 `rf_car12_tc_e352-2.jpg` 重做车头侧面斜楔 `X(Y)`（水滴白下裙前伸至 `10.750 m @ y=0.20 m`、面罩平滑后倾、50° 后倾曲面风挡无缝入 `4.045 m` 穹顶、斜扫梓紫飘带）；中央面板拓宽至实测 `41.6%–56.6%` 倒梯形盾面并校准深炭黑金属清漆 `#262b33`（消除旧版偏窄偏亮）；保留深凹黑灯槽、5 段头灯+3 块红尾灯眉、连续白裙与黑分隔线，零 `E353`/JR 标。
+   - **原车与分级版本**：`p4-fleet/jr-east-e353/2026.12.29-1`（5 车）+ `p4-fleet-lod/jr-east-e353/2026.12.29-1`（10 件，`--check` 5/5 `SAME`）
+   - **40 样本终审 6 组并排拼图（主控已亲眼复核通过）**：`E:\Workteree\SENKIRO-evidence\2026-12-29\p4-fleet-e353-rework-r2\e353-r2-side-by-side.jpg`
+   - **代表审片图（4 张）**：`E:\Workteree\SENKIRO-evidence\2026-12-29\p4-fleet-e353-rework-r2\plates\{01-front,02-quarter,03-side,11-rear-lamps}.png`
+   - **报告**：`docs/dispatch/reports/p4-fleet-batch-3-d3.md` §0A
+   - **检查结果**：5/5 `audit.py` 退出 0；15/15 `gltf-validator` 全部 0 错 0 警；本线集成验证 `rail-3d-assets` 519/519（0 跳过）、`pnpm check` 0、`pnpm build` 28/28。
+   - **未决项与跨线接线**：`apps/web/tests/journey-vehicles/vehicle-views.test.tsx:74` 仍锁旧版 `'jr-east-e353': '2026.12.27-1'`，请总控合入总线时同步更新；真实浏览器加载/帧率/显存未测；外观终审留给 Morii。
+   - **总控下一条命令**：`git fetch origin; git show origin/integration/phase-4-gemini:docs/dispatch/reports/p4-fleet-batch-3-d3.md`
+
+3. **`P4-Gemini-Visual` · 跨线实车对照复核（本线合并 `d00f3e0b`，施工提交 `86dfb8f5`，链修 `fe473232`）**
    - **报告**：`docs/dispatch/reports/p4-gemini-visual.md`（仅文档新增，未改任何车型代码/清单/测试；声明不代 Morii 终审）
-   - **核查基线与涵盖车系（6 款）**：
-     - `jr-east-e235-1000`（原包 `2026.12.27-1` / LOD `2026.12.27-1`）→ `E:\Workteree\SENKIRO-evidence\2026-12-29\p4-gemini-visual\jr-east-e235-1000-audit-sbs.jpg`
-     - `jr-east-e233-0`（原包 `2026.12.27-2` / LOD `2026.12.27-3`）→ `E:\Workteree\SENKIRO-evidence\2026-12-29\p4-gemini-visual\jr-east-e233-0-audit-sbs.jpg`
-     - `jr-east-e233-3000`（原包 `2026.12.27-1` / LOD `2026.12.27-2`）→ `E:\Workteree\SENKIRO-evidence\2026-12-29\p4-gemini-visual\jr-east-e233-3000-audit-sbs.jpg`
-     - `jr-west-225-100`（原包 `2026.12.26-1` / LOD `2026.12.27-1`）→ `E:\Workteree\SENKIRO-evidence\2026-12-29\p4-gemini-visual\jr-west-225-100-audit-sbs.jpg`
-     - `jr-east-e259`（原包 `2026.12.26-1` / LOD `2026.12.26-1`）→ `E:\Workteree\SENKIRO-evidence\2026-12-29\p4-gemini-visual\jr-east-e259-audit-sbs.jpg`
-     - `hankyu-9300`（原包 `2026.12.27-7` / LOD `2026.12.27-7`）→ `E:\Workteree\SENKIRO-evidence\2026-12-29\p4-gemini-visual\hankyu-9300-audit-sbs.jpg`
-   - **关键结论**：6 款均 **0 P0**；主要 P1 项汇总供总控/Morii 参考：E259 普通车头枕红区过大 & 绿色车弧顶误用木纹；E233-3000 窗高/门玻/吊环待对齐 R3 & 无障碍厕所平板门；阪急 9300 旧 5 节与 2359 栗色微差 & 普通椅缺黑色上嵌条；E235-1000 转向架偏炭黑与客室偏暗；225-100 补助椅/吊屏比例与客室曝光；E233-0 T24 前灯批次待查证。
-   - **检查结果**：施工树 `pnpm check` 退出 0（1795 文件 Biome 0/0 + 28/28 typecheck，0 跳过）；本线合入后 `git diff --check` 退出 0、已校验 6 份并排图存在且非空、无个人路径与二进制文件。
-   - **未决项**：各车未拍视角记于报告「未核实」列；外观终审留给 Morii。
+   - **核查基线与涵盖车系（6 款，均为 0 P0，详见报告 P1/P2 清单）**：
+     - `jr-east-e235-1000`（`2026.12.27-1` / LOD `2026.12.27-1`）→ `E:\Workteree\SENKIRO-evidence\2026-12-29\p4-gemini-visual\jr-east-e235-1000-audit-sbs.jpg`
+     - `jr-east-e233-0`（`2026.12.27-2` / LOD `2026.12.27-3`）→ `E:\Workteree\SENKIRO-evidence\2026-12-29\p4-gemini-visual\jr-east-e233-0-audit-sbs.jpg`
+     - `jr-east-e233-3000`（`2026.12.27-1` / LOD `2026.12.27-2`）→ `E:\Workteree\SENKIRO-evidence\2026-12-29\p4-gemini-visual\jr-east-e233-3000-audit-sbs.jpg`
+     - `jr-west-225-100`（`2026.12.26-1` / LOD `2026.12.27-1`）→ `E:\Workteree\SENKIRO-evidence\2026-12-29\p4-gemini-visual\jr-west-225-100-audit-sbs.jpg`
+     - `jr-east-e259`（`2026.12.26-1` / LOD `2026.12.26-1`）→ `E:\Workteree\SENKIRO-evidence\2026-12-29\p4-gemini-visual\jr-east-e259-audit-sbs.jpg`
+     - `hankyu-9300`（`2026.12.27-7` / LOD `2026.12.27-7`）→ `E:\Workteree\SENKIRO-evidence\2026-12-29\p4-gemini-visual\hankyu-9300-audit-sbs.jpg`
    - **总控下一条命令**：`git fetch origin; git show origin/integration/phase-4-gemini:docs/dispatch/reports/p4-gemini-visual.md`
 
 ## 请求
 
-- **提前预告（待三款返修换版合入后同步）**：`apps/web/tests/journey-vehicles/vehicle-views.test.tsx` L62–L78 的 `TRANSLATED` 显式锁定了 `yokohama-y500`（`2026.12.27-1`）、`hanshin-1000`（`2026.12.27-3`）、`jr-east-e353`（`2026.12.27-1`）版本；三款返修换版至 `2026.12.29-1` 合入本线后，请总控或有 `apps/web` 写区的线在合入总线时同步核对 `fleet-estimates.ts` 译文并更新该表（Gemini 线严守写区不改 `apps/web`）。
+- **跨线版本锁同步（待总控合入总线时处理）**：`apps/web/tests/journey-vehicles/vehicle-views.test.tsx` L70、L74 显式锁定了 `yokohama-y500`（旧 `2026.12.27-1`）与 `jr-east-e353`（旧 `2026.12.27-1`）版本号（后续阪神 1000 亦将由 `2026.12.27-3` 升至 `2026.12.29-1`），请总控合入总线时同步更新 `TRANSLATED` 并核对 `fleet-estimates.ts`（Gemini 线不改 `apps/web`）。
 
 ## 下一步
 
-1. 接收 E353、Y500、阪神 1000 的 M2 终包回报，逐单复核 40 样本终审图、原包/LOD 校验、带包 `vitest`、`pnpm check`/`build` 后串行 `--no-ff` 合入本线并逐批推送登记。
-2. 随到随审 315、281、丸之内 2000、17000、名铁 2000 五款新车的 M1 并排图，放行终包后空出名额补开剩余 4 款新车（东京地铁 18000、东急 2020、733-3000、函馆 9600），再做实景性能（`p4-gemini-runtime.md`）与双浏览器回归（`p4-gemini-browsers.md`）。
+1. 接收阪神 1000 R2（`1fc38e60`）M2 终包回报，复核合入后即完成全部 3 款返修，并立刻腾位补开最后 2 款新车（东急 2020、函馆 9600）。
+2. 随到随审 315、281、丸之内 2000、17000、名铁 2000、18000、733-3000 七款新车的 M1 并排图并放行终包。
+3. 车模队列收口前后按手册启动实景与车模性能实测（`p4-gemini-runtime.md`）与 Firefox/WebKit 回归（`p4-gemini-browsers.md`），随后按路线图/看板/遗留事项自主查缺续单。
 
 ---
 
