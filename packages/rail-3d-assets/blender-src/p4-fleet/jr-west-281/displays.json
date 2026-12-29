@@ -1,0 +1,108 @@
+{
+  "format": "senkiro-train-displays/1",
+  "series": "jr-west-281",
+  "about": "Screen contents of the JR West 281 series (standard original livery, 6-car basic consist, Kansai Airport Limited Express Haruka). Default frames show real train 1005M Limited Express Haruka 5 (Kyoto 06:44 -> Kansai Airport 08:19). Real 281 series has no front destination/type display; exterior LED is the vertical car-number / seat-class indicator beside each passenger door. No JR logos, Haruka emblems, or Hello Kitty wrapping.",
+  "train": {
+    "number": "1005M",
+    "type": "特急",
+    "typeEn": "Limited Express",
+    "name": "はるか5号",
+    "nameEn": "HARUKA 5",
+    "destination": "関西空港",
+    "destinationEn": "Kansai Airport",
+    "line": "京都線・大阪環状線・阪和線・関西空港線",
+    "day": "平日",
+    "station": "新大阪",
+    "stationEn": "Shin-Osaka",
+    "time": "07:14",
+    "departs": "07:14",
+    "next": "大阪",
+    "nextEn": "Osaka",
+    "source": ["timetable"],
+    "note": "Weekday Haruka 5 (1005M): Kyoto 06:44 -> Shin-Osaka 07:14 -> Osaka 07:19 -> Tennoji 07:35 -> Kansai Airport 08:19."
+  },
+  "sources": {
+    "timetable": {
+      "url": "https://timetable.jr-odekake.net/train-timetable/271?date=20261223",
+      "author": "JR West",
+      "licence": "all rights reserved; facts only",
+      "date": "read 2026-12-23",
+      "shows": "Weekday train 1005M Limited Express Haruka 5: Kyoto 06:44, Shin-Osaka 07:14, Osaka 07:19, Tennoji 07:35, Kansai Airport 08:19."
+    },
+    "saha-side": {
+      "url": "https://commons.wikimedia.org/wiki/File:Saha281-7-2019-6-22.jpg",
+      "author": "TRJN",
+      "licence": "CC BY-SA 4.0",
+      "date": "2019-06-22",
+      "shows": "Vertical orange-on-black LED car-number and seat-class indicator beside door: Car 3 showing '3 / 指定席' vertically, adjacent Car 2 showing '2 / Reserved' rotated 90 degrees."
+    }
+  },
+  "fonts": {
+    "jp": ["BIZ UDPGothic", "bold"],
+    "en": ["Arial", "bold"],
+    "enc": ["Arial Narrow", "bold"]
+  },
+  "inks": {
+    "O": "ff8c1a",
+    "A": "ffb240",
+    "k": "off"
+  },
+  "notPhotographed": [
+    "Front destination or type sign (real 281 series has no front display).",
+    "Driving cab desk and gauges (no photograph found; cab interior honestly omitted).",
+    "Interior overhead LED text message (illegible in available saloon photos).",
+    "Exterior vertical LED non-reserved and Green Car frames (only Reserved JP/EN frames photographed on Saha281-7-2019-6-22.jpg).",
+    "Dwell time and rotation interval of exterior vertical car-class LED."
+  ],
+  "screens": {
+    "sideCarClass": {
+      "nodes": ["sign_dest_side_L", "sign_dest_side_R"],
+      "material": "side_led",
+      "kind": "led",
+      "dots": [16, 64],
+      "dotPx": 16,
+      "counted": "Vertical 16x64 orange monochrome LED panel (1:4 aspect) beside passenger doors, measured from Saha281-7-2019-6-22.jpg.",
+      "default": "car3-reserved-jp",
+      "rotation": ["car3-reserved-jp", "car3-reserved-en"],
+      "bind": {
+        "carNumber": "Top numeral box [2, 2, 12, 14] changes per car (1-6); seat class below changes by car designation."
+      },
+      "frames": {
+        "car3-reserved-jp": {
+          "content": {
+            "car": "3",
+            "seatClass": "指定席"
+          },
+          "seconds": null,
+          "source": ["saha-side", "timetable"],
+          "zones": [],
+          "text": [
+            { "s": "3", "font": "en", "box": [3, 2, 10, 14], "ink": "A" },
+            { "s": "指", "font": "jp", "box": [2, 20, 12, 12], "ink": "O" },
+            { "s": "定", "font": "jp", "box": [2, 34, 12, 12], "ink": "O" },
+            { "s": "席", "font": "jp", "box": [2, 48, 12, 12], "ink": "O" }
+          ]
+        },
+        "car3-reserved-en": {
+          "content": {
+            "car": "3",
+            "seatClassEn": "Reserved"
+          },
+          "seconds": null,
+          "source": ["saha-side", "timetable"],
+          "zones": [],
+          "text": [
+            { "s": "3", "font": "en", "box": [3, 2, 10, 14], "ink": "A" },
+            { "s": "R", "font": "enc", "box": [3, 19, 10, 5], "ink": "O" },
+            { "s": "E", "font": "enc", "box": [3, 25, 10, 5], "ink": "O" },
+            { "s": "S", "font": "enc", "box": [3, 31, 10, 5], "ink": "O" },
+            { "s": "E", "font": "enc", "box": [3, 37, 10, 5], "ink": "O" },
+            { "s": "R", "font": "enc", "box": [3, 43, 10, 5], "ink": "O" },
+            { "s": "V", "font": "enc", "box": [3, 49, 10, 5], "ink": "O" },
+            { "s": "E", "font": "enc", "box": [3, 55, 10, 5], "ink": "O" }
+          ]
+        }
+      }
+    }
+  }
+}
