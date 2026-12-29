@@ -347,3 +347,84 @@
 | `pnpm build` | 0 | 28/28 包构建通过（4.941s） |
 
 - **未验证项**：浏览器运行时实机加载 `2026.12.27-5` GLB/LOD、真机帧率与显存实测、`side_led` 运行时车号绑定。
+
+---
+
+## 6. 横滨高速铁道 Y500 系外观返修第 2 轮（`2026.12.29-1`，总控复核返修验收）
+
+- **Status**: `READY_FOR_MERGE`
+- **Branch**: `gm/p4-d1-y500`
+- **Source Commit (`builtFrom.commit`)**: `8427237e1033e3e109395c56ba1b7f7c8ebd8901`（干净起点 `07d50250`）
+- **Pack Version**: 原车 `2026.12.29-1` / 分级 `2026.12.29-1`（仓外新增目录，保留既有 `2026.12.27-1` 未动）
+- **Model Used**: Gemini
+
+### 6.1 Owned Paths Check（Y500 R2）
+
+本轮返修全部严格限定在派单写区内：
+
+- `packages/rail-3d-assets/blender-src/p4-fleet/y500/{parts.py,art.ps1,spec.json}`
+- `packages/rail-3d-assets/src/manifests/p4-fleet-d1.ts`（仅更新 `yokohama-y500` 段，保留 `jr-west-323` 未动）
+- `packages/rail-3d-assets/src/manifests/p4-fleet-lod.ts`（仅更新 `yokohama-y500` 段，保留他车条目未动）
+- `docs/dispatch/reports/p4-fleet-batch-3-d1.md`（追加本节）
+- **未改动**：`p4-fleet/common/` 已有文件、`tools/fleet-lod/**`、其他车系、`apps/web/**`、契约、依赖与锁文件。
+- **未入库**：无 `.glb` / `.png` / `.jpg`、参考照片或本机个人目录路径进入 Git。
+
+### 6.2 仓外交付产物与实拍并排图
+
+- 原车包目录：`E:\Workteree\SENKIRO-packs\p4-fleet\yokohama-y500\2026.12.29-1\`（7 节 GLB + `pack-index.json`）
+- LOD 包目录：`E:\Workteree\SENKIRO-packs\p4-fleet-lod\yokohama-y500\2026.12.29-1\`（14 节 `mid`/`far` GLB + `pack-index.json`）
+- **终审 6 组左实右模并排图（40 采样）**：`E:\Workteree\SENKIRO-evidence\2026-12-29\p4-fleet-y500-rework-r2\y500-r2-side-by-side.jpg`（2128×3446，1,413,653 字节；覆盖正面 `Y511 vs 01-front`、四分之三 `Y502 vs 02-quarter`、正侧面 `Y504 vs 03-side`、尾灯 `Y507 vs 76-lamps-tail`、4×2 头灯 `Y511 vs 75-lamps-head`、客室 `interior_b vs 08-saloon`）
+- 里程碑 1 车头定形并排图（20 采样）：`E:\Workteree\SENKIRO-evidence\2026-12-29\p4-fleet-y500-rework-r2\y500-m1-sbs.jpg`
+- 40 采样全套 27 张终审图：`E:\Workteree\SENKIRO-evidence\2026-12-29\p4-fleet-y500-rework-r2\plates-40\`（代表图：`01-front.png`、`02-quarter.png`、`03-side.png`、`08-saloon.png`、`11-doors-open.png`、`20-mid-side.png`、`60-consist.png`、`75-lamps-head.png`、`76-lamps-tail.png`）
+- 贴图、图板与米网格标定图：`E:\Workteree\SENKIRO-evidence\2026-12-29\p4-fleet-y500-rework-r2\{tex\,framesheet.png,y504-grid.png}`
+
+### 6.3 核心返修实测依据与对照结论
+
+| 返修目标 | 实拍标定依据（`Y511` / `Y507` / `Y502` / `Y504`） | 模型实现与代表图结论 |
+|---|---|---|
+| **1. 前脸圆角、顶部弧拱与肩部后收** | `quarter_y507.jpg`（`493 px / 2.778 m = 177.5 px/m`）：金属天蓝 FRP 额头高 `47 px ≈ 0.265 m`，外角饱满圆弧平滑落入侧壁；`side_y504.jpg`（`hx=86.85 px/m, vy=87.0 px/m`）：FRP 竖缝在 `X≈9.52 m`（车体端 `9.48 m`），额头自 `Y=3.05 m` 向车顶平滑后收约 `0.34 m`，下巴 `Y=1.045..1.60 m` 轻度内收 `0.064 m`，最前端 `Y=1.60 m` 处 `X=9.9500 m`。 | 废除旧版竖直挤压方盒外框，在 `y500/parts.py` 子类化只读 `common/section_loft.Loft` 构造 `NoseY500(Loft)` 复合曲面 FRP 罩；同步柔化 `spec.json` 车体屋檐（`wall[1]=3.46`，4 段 `eave` 弧入 `crown=3.64`，严守宽 `2.7779 m`）；`u=0,1` 锁平切无缝衔接 `body_shell`，`u=2..4` 平面平滑收肩（`side_s: 1.000→0.938→0.794→0.552`，`roof_s: 1.000→0.82→0.64→0.44`）配 `eave_drop` 与 `loft.emit` 解析顶点法线。亮黑三窗面罩（`|z|<=1.235 m`）内退 `9 mm` 配橡胶收口，上角大圆弧 `R_z=0.435 / R_y=0.340 m` 同心紧贴蓝色额头，下角紧收 `0.045 m` 紧贴钴蓝→白金渐变腰带并去除了旧版底边伪绘深蓝条；`Y512`/`Y502` 与 `8 CARS` 改 6 段曲面贴合前窗；头灯恢复上外角紧凑 `4×2` 圆角胶囊 LED。`01-front` / `02-quarter` / `75-lamps-head` / `76-lamps-tail` / `60-consist` 复核轮廓圆润、零折面、零底角缝隙。 |
+| **2. 侧面波浪涂装与门窗交点** | `y504-grid.png` 逐点米网格标定：深钴蓝至窗底（`Y≈1.91 m`）→ 腰线银白雾（`Y≈1.78 m`）→ 下缘暖柠檬黄（`Y=1.04..1.60 m`）；车头波浪全覆乘务员门 `[8.71..9.33]`，门前银 V 缺口尖 `(8.44, 2.24)`，第 1 波峰跨 1 号门楣 `X=7.46..6.84` 且下缘黄波扫过 1 号客门门扇下部，第 2 大波峰 `(5.92..5.70, 3.33)` 跨 1 号窗前缘、第 3 副波峰 `(4.76, 3.23)` 略低于 `3.33 m` 露出浅蓝幕板，窗下双圆黄波谷 `(5.84, 1.34)` 与 `(4.86, 1.50)`，窗后细波尾收于 `(3.55, 2.87)` 避开 2 号门；连结端斜波跨越端窗并延续至邻车端，4–5 号车连结处无波浪。 | `spec.json` 车头波浪面板由 `x0=4.45` 扩至 `x0=3.35 m`；`art.ps1` 按真实米坐标重绘 `Panel A`（车头 S 波浪含上部淡蓝水波光晕）、`Panel B_R`（后端）与 `Panel B_L`（前端），双侧保持一致斜向（`dX/dY<0`）；`parts.py` 新增 `_door1_wave_overlay` 为 `door_L1/R1_a/b` 叠加随门移动且严守既有 AABB 的贴面（`|z|=1.3676 m`）。`03-side`、`11-doors-open`、`20-mid-side`、`60-consist` 复核波浪与门窗交点贴合 `Y504`、开关门无穿模、4 号车 `-X` 端保持素不锈钢、全程零「M」社徽/东急标/商业广告。 |
+| **3. 保留优点与商业标识红线** | 2.778 m 宽、2019+ 偏左大窗贯通门、不对称钴蓝+白金腰带、4×2 圆角胶囊头灯、水平 6 格红尾灯、无清漆拉丝/喷砂不锈钢车体 + 清漆金属蓝 FRP 前脸、单臂铝色受电弓与钴蓝车顶、莓紫客室与薰衣草灰隔板。 | `08-saloon`、`11-doors-open`、`20-mid-side`、`60-consist` 及 `y500-r2-side-by-side.jpg` 6 组并排图全部复核保持完好，零商业商标。 |
+
+### 6.4 `2026.12.29-1` 全编组哈希与 LOD 缩减
+
+| 号车 | 车号 | 车体 | `near` 三角面 / 字节 | `near` SHA-256 | `mid` 三角面 / 字节 | `far` 三角面 / 字节 |
+|---:|---|---|---:|---|---:|---:|
+| 1 | クハY512 | `lead` | 403,301 / 21,235,864 | `192b2afb308db53069ff7b55a038a5177bb3d717af9e6820850e36fbf2540c36` | 41,338 / 1,409,012 | 18,094 / 226,584 |
+| 2 | デハY542 | `mid-siv-wc` | 333,158 / 20,742,132 | `3a30c262fca1972caafeb85643fa1bd556a0a76e12ccfe49a23b175f31c7177a` | 36,134 / 1,235,544 | 14,983 / 183,444 |
+| 3 | デハY552 | `mid-panto` | 349,670 / 20,807,848 | `50cd37191957964dc21435bd79e64baeb1661becb5e1205a5a63f556dda455da` | 38,000 / 1,254,240 | 15,343 / 188,440 |
+| 4 | サハY562 | `mid-cp` | 330,978 / 20,720,716 | `c3568ac18db515d6658a431d3965eb48b74c445fc4bf9a8b515b1558673a46b1` | 34,647 / 1,227,160 | 14,482 / 176,716 |
+| 5 | サハY572 | `mid-cp`（复用绕 Y 转 180°） | — | 同 4 号车 | — | — |
+| 6 | デハY582 | `mid-siv` | 335,898 / 20,742,420 | `cb56dd16067101491fb7a0179b105c4536a4b9b1b860e8ea523768f38e442e69` | 36,242 / 1,236,564 | 14,975 / 183,340 |
+| 7 | デハY592 | `mid-panto-wc` | 346,926 / 20,807,520 | `463d8300e2647b67f4bcd4ba0ec4b34a022fff1de09a2f2d8efb1cfefc6da02d` | 37,892 / 1,253,288 | 15,349 / 188,544 |
+| 8 | クハY502 | `lead-rear` | 403,301 / 21,235,868 | `a3d7e37369df7a2252f485e136e645b991fe8026268e4c2ea30d44dc11c15065` | 41,338 / 1,409,012 | 18,094 / 226,580 |
+
+### 6.5 `2026.12.29-1` 验证命令、实际退出码与跳过数
+
+| 命令 | 退出码 | 跳过数 | 结果 |
+|---|---:|---:|---|
+| `pwsh -NoProfile -File y500/art.ps1 -OutputDir ...\tex`（及 `-FrameSheet ...\framesheet.png`） | 0 | 0 | 全套贴图与图板生成 |
+| `common/build.py --series y500`（Blender 5.3.1，7 车） | 0 | 0 | 7/7 构建导出成功 |
+| `common/audit.py --series y500`（7 车） | 0 | 0 | **7/7 `AUDIT OK`**（宽 `2.7779 m`；先头长 `19.7000 m` / 中间长 `19.5000 m`；每车 16 门扇扫掠、1 走道盒、4–5 玻璃射线、接触高 `5.15 m`） |
+| `common/pack.py --version 2026.12.29-1 --commit 8427237e... --manifest .../p4-fleet-d1.ts` | 0 | 0 | 7 个原车 GLB 写入 `p4-fleet\yokohama-y500\2026.12.29-1\` 并刷新 `p4-fleet-d1.ts` 对应段 |
+| `node tools/fleet-lod/build.ts --series yokohama-y500 --version 2026.12.29-1` | 0 | 0 | 14 个 LOD GLB 写入 `p4-fleet-lod\yokohama-y500\2026.12.29-1\` 并刷新 `p4-fleet-lod.ts` 对应段 |
+| `node tools/fleet-lod/build.ts --series yokohama-y500 --version 2026.12.29-1 --check` | 0 | 0 | **7/7 `SAME`**（字节级复现一致） |
+| Khronos `gltf-validator@2.0.0-dev.3.10`（7 个原车 GLB） | 0 | 0 | **7/7 `err=0 warn=0 hint=0`** |
+| Khronos `gltf-validator@2.0.0-dev.3.10`（14 个 LOD GLB） | 1（warn） | 0 | **7/7 `far.glb` 均 `err=0 warn=0 hint=0`**；**7/7 `mid.glb` 均 `err=0`**，含既有冻结 `tools/fleet-lod` 输出的 `MESH_PRIMITIVE_GENERATED_TANGENT_SPACE` 警告（21–22 条/文件，与 R1 一致，本单禁改分级工具） |
+| `common/review.py --samples 40 --scale 1`（全套 27 张） | 0 | 0 | 耗时 `159.2s`，取放 `E:\Workteree\.blender-render.lock` 合规；生成 `y500-r2-side-by-side.jpg`（2128×3446） |
+| `npx vitest run`（`packages/rail-3d-assets`，设 `SENKIRO_PACKS_DIR=E:\Workteree\SENKIRO-packs`） | 0 | **0** | **14/14 文件，519/519 用例全过，0 跳过**（含 `p4-fleet-spec.test.ts` 73、`p4-fleet-glb.test.ts` 132、`p4-fleet-lod.test.ts` 190） |
+| `pnpm check`（`biome check --error-on-warnings . && turbo run typecheck`） | 0 | 0 | 1,795 文件 Biome 0 错 0 警；28/28 包 typecheck 通过 |
+| `pnpm build` | 0 | 0 | 28/28 包构建通过（`15.994s`） |
+
+### 6.6 仓内引用旧版 `yokohama-y500` 接线盘点（未跨区修改，供总控转 Codex 接入横滨）
+
+| 路径 | 引用方式与版本说明 | 建议动作 |
+|---|---|---|
+| `packages/rail-3d-assets/src/manifests/p4-fleet-d1.ts`（L580–L1263） | 本单已更新至 `2026.12.29-1` | 随本单合入 |
+| `packages/rail-3d-assets/src/manifests/p4-fleet-lod.ts`（L2823–L3099） | 本单已更新至 `2026.12.29-1` | 随本单合入 |
+| `apps/web/tests/journey-vehicles/vehicle-views.test.tsx`（L70） | `TRANSLATED` 显式锁定 `'yokohama-y500': '2026.12.27-1'` | 需由具备 `apps/web` 写区的线在合入新包后同步改为 `'2026.12.29-1'` |
+| `apps/web/src/features/vehicles/fleet-estimates.ts`（L469） | 按 `spec.json` `estimated[]` 原文键映射译文（本单保留原键值未改，零断键） | 无需改动（若需补充 R2 曲面/波浪说明可由网页线补译） |
+| `apps/web/src/features/vehicles/fleet-models.ts`（L681） | 按 pack ID `'yokohama-y500'` 自动读取清单最新版 | 无需改版本号 |
+| `packages/rolling-stock/src/{catalog.ts,seat-layout/data/yokohama-y500.ts,seat-layout/index.ts}` 与 `tests/seat-layout-data.test.ts` | 静态席位与车型目录，不绑定包版本 | 无需改动 |
+
+- **未核实 / 未运行项**：浏览器运行时实机加载 `2026.12.29-1` 原车与 LOD 包、真机帧率与显存实测、`apps/web` 端 `vehicle-views.test.tsx` 与 e2e（因本单严禁修改 `apps/web`）、`60-consist.png` 中 5 号车绕 Y 轴 180° 旋转（`common/review.py` 不支持单车旋转）。
