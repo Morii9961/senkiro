@@ -285,7 +285,7 @@ async function compileTiles(
   const store = options.checkpoints;
   const fingerprint = fingerprintOf({
     compiler: COMPILER_VERSION,
-    ...(options.coastalWater ? { coastalWater: 'tp-zero' } : {}),
+    ...(options.coastalWater ? { coastalWater: 'tp-zero-banks' } : {}),
     config,
     tiles,
     ortho: orthoOpts,

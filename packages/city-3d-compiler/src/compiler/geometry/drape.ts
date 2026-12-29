@@ -147,10 +147,50 @@ export const planarUv = (east: number, north: number): readonly [number, number]
 
 /** Match terrain-mesh's all-four-corners rule and clip apron cells to the tile.
  * T.P. zero is the display datum, not a measured water height or a DEM replacement. */
-export function addCoastalWater(field: TerrainField, tile: TileIndex, water: SurfaceBuilder): void {
+export function addCoastalWater(
+  field: TerrainField,
+  tile: TileIndex,
+  water: SurfaceBuilder,
+  bank?: SurfaceBuilder,
+): void {
   const grid = field.grid(tile);
   const size = CITY_TILE_SIZE_M;
   const step = grid.spacingM;
+  // Follow the water polygon counter-clockwise. Sample the cell to the right,
+  // including across tile boundaries, and extend its plane to the clipped edge.
+  const shore = (ax: number, ay: number, bx: number, by: number): void => {
+    if (!bank) {
+      return;
+    }
+    const dx = bx - ax;
+    const dy = by - ay;
+    const east = tile.tx * size;
+    const north = tile.ty * size;
+    const neighbour = field.cellAt(east + (ax + bx + dy) / 2, north + (ay + by - dx) / 2);
+    const planes = field.cellPlanes(neighbour.grid, neighbour.col, neighbour.row);
+    if (!planes) {
+      return;
+    }
+    // The north and west edges of a cell belong to its upper-left triangle.
+    const p = planes[dx > 0 || dy > 0 ? 1 : 0];
+    const height = (x: number, y: number) => p.a + p.b * (east + x) + p.c * (north + y);
+    const za = height(ax, ay);
+    const zb = height(bx, by);
+    const length = Math.hypot(dx, dy);
+    const a = bank.vertex(ax, ay, za, 0, za);
+    const b = bank.vertex(bx, by, zb, length, zb);
+    const lowA = bank.vertex(ax, ay, 0, 0, 0);
+    const lowB = bank.vertex(bx, by, 0, length, 0);
+    if (za * zb < 0) {
+      const t = za / (za - zb);
+      const crossing = bank.vertex(ax + dx * t, ay + dy * t, 0, length * t, 0);
+      bank.triangle(a, crossing, lowA);
+      bank.triangle(crossing, b, lowB);
+    } else {
+      bank.triangle(a, b, lowB);
+      bank.triangle(a, lowB, lowA);
+    }
+  };
   for (let r = 0; r < grid.rows - 1; r++) {
     for (let c = 0; c < grid.cols - 1; c++) {
       if (field.cellPlanes(grid, c, r)) {
@@ -171,6 +211,19 @@ export function addCoastalWater(field: TerrainField, tile: TileIndex, water: Sur
       const ne = water.vertex(x1, y1, 0, x1, y1);
       water.triangle(sw, se, ne);
       water.triangle(sw, ne, nw);
+      // A cut through a cell is a tile seam, never a bank.
+      if (y0 === y) {
+        shore(x0, y0, x1, y0);
+      }
+      if (x1 === x + step) {
+        shore(x1, y0, x1, y1);
+      }
+      if (y1 === y + step) {
+        shore(x1, y1, x0, y1);
+      }
+      if (x0 === x) {
+        shore(x0, y1, x0, y0);
+      }
     }
   }
 }

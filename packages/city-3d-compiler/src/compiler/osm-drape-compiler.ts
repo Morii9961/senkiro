@@ -579,7 +579,7 @@ export class StreetSceneCompiler {
     }
 
     if (field !== terrain) {
-      addCoastalWater(terrain, tile, water);
+      addCoastalWater(terrain, tile, water, curb);
     }
     const instances = this.#instances(tile, terrain, roads);
     const attribution = new Set<string>();

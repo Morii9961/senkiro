@@ -6,7 +6,12 @@ import {
   terrainLatticeForTile,
 } from '@senkiro/city-3d-core';
 import { beforeAll, describe, expect, it } from 'vitest';
-import { DRAPE_OFFSETS_M, drapeTriangles, planarUv } from '../src/compiler/geometry/drape.ts';
+import {
+  addCoastalWater,
+  DRAPE_OFFSETS_M,
+  drapeTriangles,
+  planarUv,
+} from '../src/compiler/geometry/drape.ts';
 import { SurfaceBuilder } from '../src/compiler/geometry/mesh-builder.ts';
 import { clipRect, signedArea2, triangulate2 } from '../src/compiler/geometry/polygon.ts';
 import { ribbonTriangles } from '../src/compiler/geometry/stroke.ts';
@@ -93,6 +98,55 @@ function worstDeviation(
   }
   return worst;
 }
+
+it('closes the bank down to datum without walls between adjacent missing cells', () => {
+  const g = makeGrid(tile, true);
+  const terrain = new TerrainField(() => g);
+  const water = new SurfaceBuilder();
+  const bank = new SurfaceBuilder();
+  addCoastalWater(terrain, tile, water, bank);
+  expect(planArea(water.build() as DrapedSurface)).toBe(100);
+  const wall = bank.build() as DrapedSurface;
+  // One missing vertex removes four cells. Only the eight outside edges meet land.
+  expect(wall.indices.length).toBe(8 * 6);
+  for (let i = 0; i < wall.positions.length; i += 3) {
+    const x = (wall.positions[i] as number) + tile.tx * 256;
+    const y = (wall.positions[i + 1] as number) + tile.ty * 256;
+    const z = wall.positions[i + 2] as number;
+    expect(
+      Math.max(Math.abs(x - g.originEasting - 100), Math.abs(y - g.originNorthing - 100)),
+    ).toBe(5);
+    if (z !== 0) {
+      expect(z).toBeCloseTo(bumpy(x, y), 4);
+    }
+  }
+});
+
+it('cuts a bank crossing datum and a tile seam without closing the seam itself', () => {
+  const terrain = new TerrainField((t) => {
+    const g = makeGrid(t);
+    for (let i = 0; i < g.heights.length; i++) {
+      const x = g.originEasting + (i % g.cols) * 5;
+      const y = g.originNorthing + Math.floor(i / g.cols) * 5;
+      g.heights[i] = x === 255 && y === 100 ? Number.NaN : y - 102.5;
+    }
+    return g;
+  });
+  for (const tx of [0, 1]) {
+    const water = new SurfaceBuilder();
+    const bank = new SurfaceBuilder();
+    addCoastalWater(terrain, { tx, ty: 0 }, water, bank);
+    expect(planArea(water.build() as DrapedSurface)).toBe(tx === 0 ? 60 : 40);
+    const wall = bank.build() as DrapedSurface;
+    expect(wall.indices.length).toBe((tx === 0 ? 6 : 4) * 6);
+    for (let i = 0; i < wall.indices.length; i += 3) {
+      const vertices = Array.from(wall.indices.slice(i, i + 3), (j) => j * 3);
+      expect(vertices.every((j) => wall.positions[j] === (tx === 0 ? 256 : 0))).toBe(false);
+      const z = vertices.map((j) => wall.positions[j + 2] as number);
+      expect(Math.min(...z) * Math.max(...z)).toBeGreaterThanOrEqual(0);
+    }
+  }
+});
 
 describe('coplanar draping', () => {
   const field = new TerrainField((t) => makeGrid(t));
