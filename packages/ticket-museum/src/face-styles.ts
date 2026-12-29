@@ -51,9 +51,6 @@ export interface FaceStylePalette {
   readonly muted: string;
   readonly accent: string;
   readonly rule: string;
-  readonly ghost: string;
-  readonly bandBg: string;
-  readonly bandText: string;
 }
 
 export interface FaceStyleEvidence {
@@ -98,15 +95,10 @@ export const FACE_SIZE_BASIS = {
 } as const;
 
 const FACE_WIDTH = 860;
-const BAND_HEIGHT = 54;
 
 export interface StyledFaceCanvas {
   readonly width: number;
   readonly height: number;
-  /** Height of the paper area above the watermark band. */
-  readonly bodyHeight: number;
-  readonly watermarkBandY: number;
-  readonly watermarkBandHeight: number;
   readonly sizeBasis: keyof typeof FACE_SIZE_BASIS;
 }
 
@@ -114,13 +106,9 @@ export interface StyledFaceCanvas {
 export function styledFaceCanvas(kind: MuseumFareProductKind): StyledFaceCanvas {
   const basis = kind === 'jr-ltd-exp-reserved' ? 'mars' : 'edmondson';
   const size = FACE_SIZE_BASIS[basis];
-  const bodyHeight = Math.round((FACE_WIDTH * size.heightCm) / size.widthCm);
   return {
     width: FACE_WIDTH,
-    height: bodyHeight + BAND_HEIGHT,
-    bodyHeight,
-    watermarkBandY: bodyHeight,
-    watermarkBandHeight: BAND_HEIGHT,
+    height: Math.round((FACE_WIDTH * size.heightCm) / size.widthCm),
     sizeBasis: basis,
   };
 }
@@ -140,9 +128,6 @@ function palette(
     muted: MUTED_INK,
     accent,
     rule: ink,
-    ghost: 'rgba(30, 26, 22, 0.1)',
-    bandBg: '#211d19',
-    bandText: '#fbf8f2',
   };
 }
 

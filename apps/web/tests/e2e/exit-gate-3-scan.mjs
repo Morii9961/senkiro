@@ -33,13 +33,13 @@ for (const name of [
   'journey-poster',
 ]) {
   const svg = await readFile(new URL(`${name}.svg`, output), 'utf8');
-  assert.match(svg, /<text\b[^>]*>SAMPLE · 記念用 · 乗車不可<\/text>/);
+  assert.match(svg, /<text\b[^>]*>SENKIRO記念館<\/text>/);
   assert.doesNotMatch(svg, /<image\b|<foreignObject\b|<script\b|data:image/i);
   const png = await readFile(new URL(`${name}.png`, output));
   assert.equal(png.toString('hex', 0, 8), '89504e470d0a1a0a');
   const decoded = await readBarcodes(new Uint8Array(png), { formats, tryHarder: true });
   assert.equal(decoded.length, 0, `unexpected code in ${name}`);
   process.stdout.write(
-    `[gate3] ${name}: ${png.readUInt32BE(16)}×${png.readUInt32BE(20)}, zero code hits, SVG watermark present\n`,
+    `[gate3] ${name}: ${png.readUInt32BE(16)}×${png.readUInt32BE(20)}, zero code hits, SENKIRO記念館 present\n`,
   );
 }

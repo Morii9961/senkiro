@@ -15,6 +15,7 @@ import {
 } from '@senkiro/contracts';
 import { stableHash } from './hash.ts';
 import { buildRidePathIndex, type RideSection } from './ride-path.ts';
+import { calendarResolver } from './timetable.ts';
 
 export interface RouteNetworkInput {
   region: AppRegion;
@@ -236,7 +237,7 @@ export function buildRouteNetwork(input: RouteNetworkInput): RouteNetwork {
         profile,
       ]),
     ),
-    resolveServiceDay,
+    resolveServiceDay: resolveServiceDay ?? calendarResolver(serviceGraph.calendars ?? []),
     runs,
     rideSections,
     segmentLine: ridePathIndex.segmentLine,

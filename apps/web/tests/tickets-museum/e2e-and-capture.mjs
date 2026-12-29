@@ -32,7 +32,7 @@ const exportsDir = new URL('exports/', reportBaseDir);
 await mkdir(roundDir, { recursive: true });
 await mkdir(exportsDir, { recursive: true });
 
-const WATERMARK = 'SAMPLE · 記念用 · 乗車不可';
+const WATERMARK = 'SENKIRO記念館';
 const SCAN_FORMATS = ['QRCode', 'Aztec', 'Code128', 'PDF417'];
 
 async function calibrateBarcodeDetector() {

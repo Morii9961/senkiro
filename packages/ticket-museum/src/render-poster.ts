@@ -1,12 +1,8 @@
-import {
-  COMMEMORATIVE_WATERMARK,
-  type JourneyRideInput,
-  type Locale,
-  resolveLocalizedName,
-} from '@senkiro/contracts';
+import { type JourneyRideInput, type Locale, resolveLocalizedName } from '@senkiro/contracts';
 import { type MuseumTicketFace, validateMuseumTicketFace } from './fare-products.ts';
 import {
   escapeXml,
+  MUSEUM_MARK,
   type TicketRenderOptions,
   validatePosterInputStrict,
   validateRenderOptions,
@@ -248,7 +244,7 @@ function renderPosterInternal(
   const { locale, theme } = validateRenderOptions(rawOptions);
   const copy = POSTER_COPY[locale];
 
-  const { width: w, height: h, marginX, watermarkBandHeight } = POSTER_SPEC;
+  const { width: w, height: h, marginX } = POSTER_SPEC;
   const isDark = theme === 'dark';
 
   const p = isDark
@@ -260,8 +256,6 @@ function renderPosterInternal(
         muted: '#c6ceda',
         accent: '#ff8a65',
         trackBg: 'rgba(180, 188, 200, 0.2)',
-        watermarkBg: '#0e1014',
-        watermarkText: '#f5f6f8',
       }
     : {
         bg: '#f4f1ea',
@@ -271,8 +265,6 @@ function renderPosterInternal(
         muted: '#4f5662',
         accent: '#b8432a',
         trackBg: 'rgba(35, 39, 46, 0.14)',
-        watermarkBg: '#23272e',
-        watermarkText: '#fbfaf6',
       };
 
   const linkedRide = input.snapshot.timeline.find(({ ride }) => ride.id === input.ticket.rideId);
@@ -354,7 +346,7 @@ function renderPosterInternal(
   const trainText = linkedRide.ride.trainNumber ?? copy.unknownValue;
 
   const svg = [
-    `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" width="${w}" height="${h}" role="img" aria-label="${escapeXml(`${copy.title} — ${COMMEMORATIVE_WATERMARK}`)}">`,
+    `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" width="${w}" height="${h}" role="img" aria-label="${escapeXml(`${copy.title} — ${MUSEUM_MARK}`)}">`,
     `  <defs>${innerTicket.defs}</defs>`,
     `  <rect width="${w}" height="${h}" fill="${p.bg}" />`,
     `  <rect x="${marginX}" y="38" width="6" height="62" rx="2" fill="${p.accent}" />`,
@@ -372,8 +364,7 @@ function renderPosterInternal(
     `  <text x="${marginX + 20}" y="${summaryY + 16}" fill="${p.text}" font-family="${FONT_SANS}" font-size="14" font-weight="700" dominant-baseline="hanging">${escapeXml(copy.rideHeading)}</text>`,
     `  <text x="${marginX + 20}" y="${summaryY + 44}" fill="${p.muted}" font-family="${FONT_MONO}" font-size="12.5" dominant-baseline="hanging">${escapeXml(`${copy.rideDate}: ${linkedRide.ride.travelDate}   ·   ${copy.rideTrain}: ${trainText}   ·   ${copy.rideFare}: ${fareText}`)}</text>`,
     `  <text x="${marginX + 20}" y="${summaryY + 68}" fill="${p.muted}" font-family="${FONT_SANS}" font-size="11" dominant-baseline="hanging">${escapeXml(copy.honestyFooter)}</text>`,
-    `  <rect x="0" y="${h - watermarkBandHeight}" width="${w}" height="${watermarkBandHeight}" fill="${p.watermarkBg}" />`,
-    `  <text x="${w / 2}" y="${h - watermarkBandHeight / 2}" fill="${p.watermarkText}" font-family="${FONT_MONO}" font-size="18" font-weight="700" letter-spacing="0.18em" text-anchor="middle" dominant-baseline="central">${escapeXml(COMMEMORATIVE_WATERMARK)}</text>`,
+    `  <text x="${w - marginX}" y="${h - 27}" fill="${p.muted}" font-family="${FONT_SANS}" font-size="13" text-anchor="end" dominant-baseline="central">${MUSEUM_MARK}</text>`,
     `</svg>`,
   ].join('\n');
 

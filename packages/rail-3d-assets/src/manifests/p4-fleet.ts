@@ -1,3 +1,4 @@
+import { p4FleetCx } from './p4-fleet-cx.ts';
 import { p4FleetD1 } from './p4-fleet-d1.ts';
 import { p4FleetD2 } from './p4-fleet-d2.ts';
 import { p4FleetD3 } from './p4-fleet-d3.ts';
@@ -2512,6 +2513,7 @@ export const p4Fleet: Readonly<Record<string, P4FleetSeries>> = {
     },
   },
   // end jr-east-e259
+  ...p4FleetCx,
   ...p4FleetD1,
   ...p4FleetD2,
   ...p4FleetD3,
