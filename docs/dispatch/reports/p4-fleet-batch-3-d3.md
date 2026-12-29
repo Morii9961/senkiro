@@ -1,10 +1,91 @@
 # P4-S5-D3 交付与验收报告（先发探路车：`jr-east-e353`）
 
-- Status: `READY_FOR_MERGE`（2026-12-27 返工复验完成：4 项返工均已重建、审计、17 张 40 samples 重渲、5 组左实车右模型并排核对、新版本封包及 LOD 重出、全部测试与构建退出 `0`）
-- 分支：`gm/p4-d3-e353`（快进同步自 `f624996b`，返工初提交 `bf8da0b0`，终版收尾源码提交 `307291d0a7fdac0f4cfd8d1ea51df7c136eff6e8`）
-- 封包版本：`p4-fleet/jr-east-e353` **`2026.12.27-1`**（源提交 `307291d0a7fdac0f4cfd8d1ea51df7c136eff6e8`）
-- LOD 版本：`p4-fleet-lod/jr-east-e353` **`2026.12.27-3`**（来源 `p4-fleet/jr-east-e353/2026.12.27-1`）
-- 写区：`packages/rail-3d-assets/blender-src/p4-fleet/e353/**`、`packages/rail-3d-assets/src/manifests/p4-fleet-d3.ts`、`packages/rail-3d-assets/src/manifests/p4-fleet.ts`（仅引入并展开 `p4FleetD3`）、`packages/rail-3d-assets/src/manifests/p4-fleet-lod.ts`（仅刷新 `jr-east-e353` 分级清单）、`docs/dispatch/reports/p4-fleet-batch-3-d3.md`
+- Status: `READY_FOR_MERGE`（2026-12-29 R2 外观返修验收完成：车头斜楔轮廓、中央盾面宽度占比与深炭黑金属清漆校准全部落地并经 M1 目视放行；5 车重建、审计、15/15 `gltf-validator` 0/0、17 张 40 samples 重渲、6 组左实右模并排图核对、新包 `2026.12.29-1` 与 LOD `2026.12.29-1` + `--check`、`vitest` 519/519（0 跳过）、`pnpm check`、`pnpm build` 全部退出 `0`）
+- 分支：`gm/p4-d3-e353`（2026-12-29 R2 干净起点 `00af96f8`，R2 源码提交 `66856230013ae254822a95a5de3909de77df6608`；前序 R1 终版源码提交 `307291d0a7fdac0f4cfd8d1ea51df7c136eff6e8`）
+- 封包版本：`p4-fleet/jr-east-e353` **`2026.12.29-1`**（源提交 `66856230013ae254822a95a5de3909de77df6608`；旧版 `2026.12.26-1` / `2026.12.27-1` 按不可变规则保留）
+- LOD 版本：`p4-fleet-lod/jr-east-e353` **`2026.12.29-1`**（来源 `p4-fleet/jr-east-e353/2026.12.29-1`；旧版 `2026.12.27-1/2/3` 按不可变规则保留）
+- 写区：`packages/rail-3d-assets/blender-src/p4-fleet/e353/**`、`packages/rail-3d-assets/src/manifests/p4-fleet-d3.ts`（仅 `jr-east-e353` 段）、`packages/rail-3d-assets/src/manifests/p4-fleet-lod.ts`（仅 `jr-east-e353` 段）、`docs/dispatch/reports/p4-fleet-batch-3-d3.md`
+
+---
+
+## 0A. 2026-12-29 R2 外观返修（第 2 轮）实测与验收
+
+针对 2026-12-28 总控复核图（`E:\Workteree\SENKIRO-evidence\2026-12-28\coord-review\e353.jpg`）与 `HANDOFF.md` 指出的两项核心外观问题，先完成 M1 车头定形四联并排图（提交 `66856230`）并获 Gemini 临时主控目视放行，随后完成整列 5 车重建、新包 `2026.12.29-1`、LOD `2026.12.29-1`、17 张 40-sample 重渲与全套工程验证：
+
+### 0A.1 实拍量测与几何/材质改动
+
+1. **车头侧面斜楔轮廓 `X(Y)`（`e353/parts.py`）**：
+   - 在 `rf_car12_tc_e352-2.jpg`（4x 标定网格，比例尺 `53.29 px/m`，轨顶 `py=289.5`、高驾顶 `py=74 -> 4.045 m`、主裙底 `py=247 -> 0.798 m`）及 `rf_car4_tc_e353-2.jpg` 上逐行量测前缘、紫带后缘与下裙弧线。
+   - **实测前缘 `X(Y)`**：下裙水滴前尖 `10.750 m @ y=0.20 m`（裙后缘自 `x=8.95 m, y=0.80 m` 弧收至 `x=10.18 m, y=0.20 m`）→ `10.736 m @ 0.34 m` → `10.720 m @ 0.85 m` → 地板以上精确车长基准 `10.7150 m @ y=1.13 m`（`audit.py` 实测 `lead` 车长 `21.4300 m`）→ 顺畅后倾 `10.678 m @ 1.68 m` → `10.642 m @ 2.06 m` → `10.596 m @ 2.43 m` → `10.542 m @ 2.81 m` → `10.480 m @ 3.18 m`（风挡下沿）；曲面高驾风挡以约 `50°` 倾角由 `(10.480, 3.18)` 顺滑后倾至 `(9.860, 3.72)`，与 `4.045 m` 穹顶（`x=8.25`）无缝衔接，并配贴面环绕驾驶室侧窗与贴面双雨刷，同时修正旧版风挡法线朝向。
+   - **紫带与白鼻颊**：梓紫飘带后缘按实测 `10.56 m @ 0.85 m → 10.03 m @ 2.06 m → 9.50 m @ 2.81 m → 8.65 m @ 3.17 m` 斜扫后收，白色鼻颊采用 G1 切线三次 Bézier 曲面与 `x=8.65` 平直侧墙无缝相切。
+2. **中央面板宽占比与深炭黑金属漆明度校准（`e353/parts.py` / `e353/spec.json`）**：
+   - **宽度占比**：在正视 `front_s116.jpg`（`221.1 px/m`）主测、长焦 `front_s107.jpg`（`227 px/m`）复核，中央面板为上宽下收的倒梯形盾面，占车体宽度 **`41.6%–56.6%`**（`half_z` 由 `0.61 m @ y=0.90 m` → `0.70 m @ 1.68 m` → `0.75 m @ 2.19 m` → `0.80 m @ 2.70 m` → `0.82 m @ 3.00–3.18 m`），修正旧版 `33%–38%`（`0.46–0.56 m`）偏窄椭圆。
+   - **深色明度读数与材质**：实拍中央面板读数（对照白鼻颊 `Y=0.917`）：`front_s107` 暗侧中位数 `#393e45`（`Y=0.242`）、`front_s116` 暗侧 `#32373e`（`Y=0.212`）/ 整体 `#3b3f4a`（`Y=0.245`）、`side_s211` `#111825`（`Y=0.091`）、`car12_kuha352` `#203940`（`Y=0.195`），漫反射线性反照率约 `0.037–0.049`。将 `mask_paint` 由 `#5e6670`（`metallic 0.62, roughness 0.28`，旧图上部泛亮灰 `MED Y=0.342`）调为深炭黑金属漆 **`#262b33`**（`paint: true, metallic: 0.36, roughness: 0.30, clearcoat: 0.92, clearcoatRoughness: 0.07`），`cab_grey` 由 `#464d56` 调为 **`#303640`**（`metallic: 0.34, roughness: 0.28, clearcoat: 0.88`）。新模型实渲读数（`01-front` / `04-front-detail`）：下部 `MED #252b32`（`Y=0.165`）、上部 `MED #353a3f`（`Y=0.222`，保留清漆高光 `P80=(185,184,182)`）、近景 `MED #23292f`（`Y=0.156`）。
+3. **保留项与零商标**：保留 `0.052 m` 深凹哑光黑灯槽、内收 5 段垂直白光头灯 + 3 块红尾灯眉（增配 `8 mm` 细金属反光眉框）、连续白色下裙底梁与 `18 mm` 水平细黑分隔线（`y=0.830–0.848 m`）、车顶至裙底连续梓紫飘带、普通车黑白水磨石宽过道与穿孔中顶格栅；确认无 `E353` 徽标、JR 标或任何商业商标。
+
+### 0A.2 R2 新包（`2026.12.29-1`）与分级包（`2026.12.29-1`）逐车规格
+
+| 文件 | 编组车号 | 车位 | 原包 `near`（`2026.12.29-1`） | 中景 `mid`（`2026.12.29-1`） | 远景 `far`（`2026.12.29-1`） | 原包 SHA256 前 12 位 |
+| --- | --- | ---: | ---: | ---: | ---: | --- |
+| `lead.glb` | クハE352-2 | 12 | 255,922 tri / 3,152,540 B / 38 nodes | 32,230 tri / 534,144 B | 12,835 tri / 156,852 B | `cc1de1de3601` |
+| `mid.glb` | サハE353-2 | 8 | 246,594 tri / 2,964,200 B / 29 nodes | 28,633 tri / 483,368 B | 10,202 tri / 124,952 B | `825e9ac72302` |
+| `mid-pantograph.glb` | モハE353-2 | 10 | 262,790 tri / 3,035,004 B / 29 nodes | 31,606 tri / 505,028 B | 11,120 tri / 134,096 B | `fe87f429aa17` |
+| `mid-pantograph-twin.glb` | モハE353-502 | 5 | 273,602 tri / 3,082,212 B / 30 nodes | 33,036 tri / 516,780 B | 11,369 tri / 136,056 B | `d8bd9baded34` |
+| `green.glb` | サロE353-2 | 9 | 167,202 tri / 2,269,148 B / 29 nodes | 24,354 tri / 562,368 B | 9,183 tri / 120,472 B | `d410a86b1066` |
+
+### 0A.3 R2 终审 40 samples 6 组并排对照与 17 张全量回归核对
+
+全部 17 张 40-sample 审片图由打包后的 `p4-fleet/jr-east-e353/2026.12.29-1` 直接渲染（GPU OptiX 1m58s，已按协议取放 `.blender-render.lock`），并已由本会话亲自 `read_file` 高清检视 6 组左实右模并排图（`e353-r2-side-by-side.jpg`）及全部其余 11 张回归拼板（`plates-contact.jpg`）：
+
+| 对照项 | 实拍 | 模型（`2026.12.29-1`） | 结论 |
+| --- | --- | --- | --- |
+| 1. 正面（`front_s107.jpg` vs `01-front.png`） | 宽倒梯形深炭黑金属盾面、深凹灯槽、圆润紫肩、白色连续下裙与细黑分隔线 | 倒梯形盾面宽占比 `41.6%–56.6%`、深炭黑 `#262b33` 带清漆高光不发亮灰；紫肩收圆无尖角；白裙黑线连续、零商标 | 通过 |
+| 2. 四分之三（`car12_kuha352.jpg` vs `02-quarter.png`） | 下部水滴白裙前伸、斜扫紫带、后倾深色面罩与高驾风挡穹顶 | 斜楔姿态、水滴白裙弧线、紫带斜扫与深色高驾风挡高度吻合 | 通过 |
+| 3. 侧面（`rf_car12_tc_e352-2.jpg` vs `03-side.png`） | 水滴白裙前尖最靠前、前脸与高驾风挡流畅后倾、紫带大斜角后扫、暗色环绕侧窗 | `X(Y)` 轮廓、水滴下裙（`8.95→10.18→10.75 m`）、`50°` 后倾风挡与环绕驾驶室侧窗贴合实测网格 | 通过 |
+| 4. 头灯近景（`front_s116.jpg` vs `04-front-detail.png`） | 深凹哑光黑灯槽、竖排 5 段 LED（顶 3 亮白）与上方 3 块斜眉 | `0.052 m` 凹槽清晰、顶 3 亮白/下 2 暗锐利、上方 3 段眉线反光分明、面板清漆过渡自然 | 通过 |
+| 5. 尾灯近景（`tail_azusa33.jpg` vs `11-rear-lamps.png`） | 后部状态头灯全灭、顶部 3 块矩形红光尾灯眉点亮 | 3 块红光尾灯眉在深凹上槽内清晰点亮，下方 5 段头灯全暗无漏光 | 通过 |
+| 6. 普通车客室（`inside_std.jpg` vs `08-saloon-std.png`） | 黑白水磨石宽横带过道、亮白中顶双排穿孔格栅、蓝色波纹 2+2 座椅 | 客室零退化，过道横带、双排穿孔格栅、行李架指示灯与座椅一致 | 通过 |
+| 其余 11 张回归板（`05`/`06`/`07`/`09`/`10`/`12`–`17`） | 车顶、车底、高驾双屏、开门、侧 LED、中间车/双弓/绿车与 4 车编组 | 11 张全部检视无破面、无浮件、无穿模、无坏法线；`07-cab` 双屏清晰且新风挡与雨刷可见；`17-consist-quarter` 整列协调 | 通过 |
+
+### 0A.4 R2 仓外产物与证据路径（只增不改）
+
+- R2 新原车包（5 车 + `pack-index.json`）：`E:\Workteree\SENKIRO-packs\p4-fleet\jr-east-e353\2026.12.29-1\`
+- R2 新分级包（10 件 `.mid`/`.far.glb` + `pack-index.json`）：`E:\Workteree\SENKIRO-packs\p4-fleet-lod\jr-east-e353\2026.12.29-1\`
+- **R2 最终 6 组左实右模并排图**（`2042×4054`）：`E:\Workteree\SENKIRO-evidence\2026-12-29\p4-fleet-e353-rework-r2\e353-r2-side-by-side.jpg`
+- M1 首轮定形四联并排图：`E:\Workteree\SENKIRO-evidence\2026-12-29\p4-fleet-e353-rework-r2\e353-m1-sbs.jpg`
+- 标定网格图与其余 11 张回归拼板：`E:\Workteree\SENKIRO-evidence\2026-12-29\p4-fleet-e353-rework-r2\{grid_measure.png,ref_noses_zoom.png,plates-contact.jpg}`
+- 40 samples 全量 17 张目录：`E:\Workteree\SENKIRO-evidence\2026-12-29\p4-fleet-e353-rework-r2\plates\`
+- 代表审片图（4 张）：
+  - `E:\Workteree\SENKIRO-evidence\2026-12-29\p4-fleet-e353-rework-r2\plates\01-front.png`
+  - `E:\Workteree\SENKIRO-evidence\2026-12-29\p4-fleet-e353-rework-r2\plates\02-quarter.png`
+  - `E:\Workteree\SENKIRO-evidence\2026-12-29\p4-fleet-e353-rework-r2\plates\03-side.png`
+  - `E:\Workteree\SENKIRO-evidence\2026-12-29\p4-fleet-e353-rework-r2\plates\11-rear-lamps.png`
+
+### 0A.5 R2 验收命令、真实退出码与跳过数
+
+| 命令 | 退出码 | 跳过数 | 结果摘要 |
+| --- | ---: | ---: | --- |
+| `pwsh -NoProfile -File e353/art.ps1 -OutputDir ...\art` | `0` | `0` | 生成全套贴图（含 `displays.json` 默认帧） |
+| `common/build.py --series e353`（全部 5 节，源码 `66856230`） | `0` | `0` | 5/5 车导出成功 |
+| `common/audit.py --series e353`（全部 5 节） | `0` | `0` | `lead 2.9200 / 21.4300`（38 meshes）；`mid`/`panto`/`twin`/`green 2.9201 / 20.5000`（29/29/30/29 meshes）；门扫掠、通道净空、玻璃射线、`steel: false` 全过 |
+| `common/pack.py --series e353 --version 2026.12.29-1 --commit 66856230013ae254822a95a5de3909de77df6608 --manifest ...\p4-fleet-d3.ts` + `biome check --write` | `0` | `0` | 写出 `p4-fleet/jr-east-e353/2026.12.29-1/` 并仅刷新 `p4-fleet-d3.ts` 中 `jr-east-e353` 段 |
+| `node tools/fleet-lod/build.ts --series jr-east-e353 --version 2026.12.29-1 --packs E:\Workteree\SENKIRO-packs --jobs 2` | `0` | `0` | 生成 10 件 `.mid`/`.far.glb` + `pack-index.json`，仅刷新 `p4-fleet-lod.ts` 中 `jr-east-e353` 段 |
+| `node tools/fleet-lod/build.ts --series jr-east-e353 --version 2026.12.29-1 --packs E:\Workteree\SENKIRO-packs --jobs 2 --check` | `0` | `0` | 5/5 车 `SAME`，二进制一致 |
+| Khronos `gltf-validator@2.0.0-dev.3.10`（5 件原包 + 10 件 LOD） | `0` | `0` | **`GLTF_TOTAL=15 GLTF_BAD=0`**：全部 15 件 `.glb` 均为 **`0 err / 0 warn / 0 hint`** |
+| `common/review.py --series e353 --samples 40 --scale 1`（全部 17 张）+ `make_r2_sbs.ps1` | `0` | `0` | GPU OptiX 1m58s 完工并立即释锁，输出 17 张与 6 组并排图 |
+| `SENKIRO_PACKS_DIR=E:\Workteree\SENKIRO-packs npx vitest run`（`packages/rail-3d-assets`） | `0` | **`0`** | **14/14 文件、519/519 用例全过、0 跳过**（`p4-fleet-spec` 73、`p4-fleet-glb` 132、`p4-fleet-lod` 190） |
+| `pnpm check`（`biome check --error-on-warnings . && turbo run typecheck`） | `0` | `0` | 1,795 文件 0 错 0 警，28/28 包 typecheck 通过 |
+| `pnpm build` | `0` | `0` | 28/28 包构建通过（22.219s） |
+
+### 0A.6 R2 未核实 / 未运行项与跨线引用清单（供总控转 Codex）
+
+- **未核实 / 未运行**：真实浏览器加载、帧率、显存占用与 e2e 回归**未运行**（未触碰 `apps/web`）；外观终审仍待 Morii 确认。
+- **仓内其他引用 `jr-east-e353` 的文件（超出本单写区，未改动，交总控转 Codex 接线）**：
+  - `apps/web/tests/journey-vehicles/vehicle-views.test.tsx`（L74 硬编码旧版本 `'jr-east-e353': '2026.12.27-1'`，换版接入时需同步改为 `'2026.12.29-1'`）
+  - `apps/web/src/features/vehicles/fleet-models.ts`（L547 `'sk:vehicle:jp:jr-east-e353'` 映射 `pack: 'jr-east-e353'`，通过清单读取版本）
+  - `apps/web/src/features/vehicles/fleet-estimates.ts`（L610 `jr-east-e353` 估算条目）
+  - `packages/rolling-stock/src/catalog.ts`（L2339 `sk:vehicle:jp:jr-east-e353` 目录项）
+  - `packages/rolling-stock/src/seat-layout/data/jr-east-e353.ts`（L266 席位图数据）
 
 ---
 
