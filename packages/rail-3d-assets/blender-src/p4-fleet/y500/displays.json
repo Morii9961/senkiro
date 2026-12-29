@@ -1,0 +1,456 @@
+{
+  "format": "senkiro-train-displays/1",
+  "series": "y500",
+  "about": "Every screen of the Yokohama Minatomirai Railway Y500 series (set Y512F, post-2024 full-color LED update). Boxes are [x, y, width, height] from top left; LED boxes count dots, LCD boxes count canvas pixels. No circular M corporate logo, no TOQ Vision or commercial advertising, no mascot overlay.",
+  "train": {
+    "number": "null",
+    "type": "各停",
+    "typeEn": "Local",
+    "destination": "元町・中華街",
+    "destinationEn": "Motomachi-Chūkagai",
+    "line": "みなとみらい線",
+    "day": "平日",
+    "station": "横浜",
+    "stationEn": "Yokohama",
+    "stationNumber": "MM01",
+    "time": "10:12",
+    "departs": "10:12",
+    "next": "新高島",
+    "nextEn": "Shin-Takashima",
+    "nextNumber": "MM02",
+    "source": ["timetable"],
+    "note": "Minatomirai Line weekday Local (各停) departing Yokohama at 10:12 for Motomachi-Chūkagai (MM01 Yokohama -> MM02 Shin-Takashima -> MM03 Minatomirai -> MM04 Bashamichi -> MM05 Nihon-ōdōri -> MM06 Motomachi-Chūkagai). Official station PDF omits train/run numbers and rolling-stock assignments."
+  },
+  "sources": {
+    "timetable": {
+      "url": "https://www.mm21railway.co.jp/station/timestable/yokohama/pdf/yokohama_timeschedule.pdf",
+      "author": "Yokohama Minatomirai Railway",
+      "licence": "all rights reserved; facts only",
+      "date": "read 2026-12-24",
+      "shows": "Yokohama station weekday timetable (2026-03-14 revision), Local for Motomachi-Chūkagai at 10:12."
+    },
+    "front-y511": {
+      "url": "https://commons.wikimedia.org/wiki/File:Y511.JPG",
+      "author": "Rsa",
+      "licence": "CC BY-SA 3.0",
+      "date": "2006-08-18",
+      "shows": "Near-straight front of Y511: blue 各停/LOCAL left box, destination 元町・中華街 right box, red horizontal slit tail lamps lit."
+    },
+    "quarter-y507": {
+      "url": "https://commons.wikimedia.org/wiki/File:Yokohama-Kosoku-Y500.jpg",
+      "author": "MaedaAkihiko",
+      "licence": "CC BY-SA 4.0",
+      "date": "2019-08-20",
+      "shows": "Y507 (large gangway window, LED headlamps lit, front left run-number+type box, right destination 元町・中華街)."
+    },
+    "quarter-y502": {
+      "url": "https://commons.wikimedia.org/wiki/File:Yokohama-Series-Y502.jpg",
+      "author": "MaedaAkihiko",
+      "licence": "CC BY-SA 4.0",
+      "date": "2022-05-23",
+      "shows": "Y502 (large gangway window, blue 各停/LOCAL front LED, asymmetric yellow waist band, 8 CARS sticker)."
+    },
+    "side-led-2024": {
+      "url": "https://commons.wikimedia.org/wiki/File:Y500_full_color_LED.jpg",
+      "author": "胃フィ",
+      "licence": "CC BY-SA 4.0",
+      "date": "2024-02-16",
+      "shows": "Two separate flush side full-color LED windows: left 64x32 blue 各停/LOCAL, right 96x32 black 元町・中華街 (2024 update; mascot omitted)."
+    },
+    "mothji52-front": {
+      "url": "https://mothji52.ldblog.jp/tokyu/5050series/dest/full/front.html",
+      "author": "mothji52",
+      "licence": "facts only",
+      "date": "read 2026-12-25",
+      "shows": "Post-2024 full-color front LED dot counts: run number 32x32, type 48x32, destination 96x32."
+    },
+    "lcd-dual": {
+      "url": "https://commons.wikimedia.org/wiki/File:YMR_seriesY500_information_LCD.jpg",
+      "author": "特急スカイツリートレイン",
+      "licence": "CC BY-SA 4.0",
+      "date": "2021-11-10",
+      "shows": "Door header dual 16:9 LCDs in cream-white fairing with 19-hole circular speaker grille: right screen aqua-cyan route bar (red TY -> navy MM)."
+    },
+    "lcd-inside-2026": {
+      "url": "https://commons.wikimedia.org/wiki/File:Minatomirai_Line_Y500_inside_LCD.jpg",
+      "author": "Kyogo210wiki",
+      "licence": "CC BY-SA 4.0",
+      "date": "2026-04-12",
+      "shows": "Updated door LCD header bar: royal blue 各停 badge, 元町・中華街 ゆき, Car No. / 号車, ただいま, station code badge, clock box, bottom transfer bar."
+    },
+    "own-art": {
+      "url": "https://commons.wikimedia.org/wiki/File:YMR_seriesY500_information_LCD.jpg",
+      "author": "SENKIRO",
+      "licence": "original work",
+      "date": "2026-12-27",
+      "shows": "Original transit etiquette promo replacing photographed Tokyu corporate ad / TOQ Vision branding."
+    }
+  },
+  "fonts": {
+    "jp": ["BIZ UDPGothic", "bold"],
+    "jpm": ["BIZ UDPGothic", "regular"],
+    "en": ["Arial", "bold"],
+    "enr": ["Arial", "regular"],
+    "enc": ["Arial Narrow", "bold"],
+    "sym": ["Segoe UI Semibold", "regular"]
+  },
+  "inks": {
+    "W": "f2f8ff",
+    "C": "d6efff",
+    "k": "off"
+  },
+  "notPhotographed": [
+    "Run number for Yokohama 10:12 weekday Local (official station timetable PDF omits run numbers; left blank on the front run-number cell).",
+    "Exact full-color front destination English frame on Y511-Y515F (only Japanese 元町・中華街 photographed on Y507; 2004 Y511 showed orange 2-line English on legacy 3-color LED).",
+    "Side full-color LED English alternating frame (only Japanese 元町・中華街 photographed on side-led-2024; mascot graphic ended 2025-05 and is omitted).",
+    "Door LCD while stopped specifically at MM01 Yokohama (composed from photographed TY01 Shibuya header style and TY16 Kikuna horizontal route diagram style).",
+    "Official dwell time and rotation order of LED/LCD pages (kept null)."
+  ],
+  "screens": {
+    "frontType": {
+      "nodes": ["sign_type_front"],
+      "material": "front_type",
+      "kind": "led",
+      "dots": [96, 32],
+      "dotPx": 12,
+      "counted": "Combines blank 32x32 run-number cell (left, unverified run number omitted) + 16-dot dark pillar + 48x32 full-color type block (right) per mothji52/fleet-east.md §4.8.",
+      "default": "local",
+      "rotation": ["local"],
+      "frames": {
+        "local": {
+          "content": {
+            "type": "各停",
+            "typeEn": "Local"
+          },
+          "seconds": null,
+          "source": ["front-y511", "quarter-y502", "mothji52-front"],
+          "zones": [{ "rect": [46, 2, 48, 28], "color": "1444c2" }],
+          "text": [
+            { "s": "各停", "font": "jp", "box": [50, 4, 40, 15], "ink": "W" },
+            { "s": "Local", "font": "en", "box": [54, 21, 32, 7], "ink": "W" }
+          ]
+        }
+      }
+    },
+    "frontDest": {
+      "nodes": ["sign_dest_front"],
+      "material": "destination",
+      "kind": "led",
+      "dots": [96, 32],
+      "dotPx": 12,
+      "counted": "96x32 square dot matrix per fleet-east.md §4.8 (Yokohama-Kosoku-Y500.jpg).",
+      "default": "motomachi",
+      "rotation": ["motomachi", "motomachi-en"],
+      "frames": {
+        "motomachi": {
+          "content": {
+            "destination": "元町・中華街",
+            "destinationEn": "Motomachi-Chūkagai"
+          },
+          "seconds": null,
+          "source": ["front-y511", "quarter-y507", "mothji52-front"],
+          "text": [{ "s": "元町・中華街", "font": "jp", "box": [3, 6, 90, 20], "ink": "W" }]
+        },
+        "motomachi-en": {
+          "content": {
+            "destination": "元町・中華街",
+            "destinationEn": "Motomachi-Chūkagai"
+          },
+          "seconds": null,
+          "source": ["quarter-y507", "mothji52-front"],
+          "text": [
+            { "s": "Motomachi-", "font": "en", "box": [12, 3, 72, 12], "ink": "W" },
+            { "s": "Chūkagai", "font": "en", "box": [16, 17, 64, 12], "ink": "W" }
+          ]
+        }
+      }
+    },
+    "sideType": {
+      "nodes": ["sign_type_side_L", "sign_type_side_R"],
+      "material": "side_type",
+      "kind": "led",
+      "dots": [64, 32],
+      "dotPx": 16,
+      "counted": "64x32 square dot matrix (2.00:1) per fleet-east.md §4.8 (Y500_full_color_LED.jpg). Dark window bezel modelled by spec.json case.",
+      "default": "local",
+      "rotation": ["local", "express"],
+      "frames": {
+        "local": {
+          "content": {
+            "type": "各停",
+            "typeEn": "Local"
+          },
+          "seconds": null,
+          "source": ["side-led-2024"],
+          "zones": [{ "rect": [0, 0, 64, 32], "color": "1444c2" }],
+          "text": [
+            { "s": "各停", "font": "jp", "box": [8, 3, 48, 17], "ink": "W" },
+            { "s": "Local", "font": "en", "box": [14, 22, 36, 8], "ink": "W" }
+          ]
+        },
+        "express": {
+          "content": {
+            "type": "急行",
+            "typeEn": "Express"
+          },
+          "seconds": null,
+          "source": ["quarter-y507"],
+          "zones": [{ "rect": [0, 0, 64, 32], "color": "b82024" }],
+          "text": [
+            { "s": "急行", "font": "jp", "box": [8, 3, 48, 17], "ink": "W" },
+            { "s": "Express", "font": "en", "box": [8, 22, 48, 8], "ink": "W" }
+          ]
+        }
+      }
+    },
+    "sideDest": {
+      "nodes": ["sign_dest_side_L", "sign_dest_side_R"],
+      "material": "side_dest",
+      "kind": "led",
+      "dots": [96, 32],
+      "dotPx": 12,
+      "counted": "96x32 square dot matrix (3.00:1) per fleet-east.md §4.8 (Y500_full_color_LED.jpg). Mascot overlay omitted (ended 2025-05). Dark window bezel modelled by spec.json case.",
+      "default": "motomachi",
+      "rotation": ["motomachi"],
+      "frames": {
+        "motomachi": {
+          "content": {
+            "destination": "元町・中華街"
+          },
+          "seconds": null,
+          "source": ["side-led-2024"],
+          "text": [{ "s": "元町・中華街", "font": "jp", "box": [4, 5, 88, 22], "ink": "W" }]
+        }
+      }
+    },
+    "lcdInfo": {
+      "nodes": ["saloon_lcd_right"],
+      "material": "lcd_info",
+      "kind": "lcd",
+      "canvas": [1280, 720],
+      "default": "stops",
+      "rotation": ["stops"],
+      "bind": { "carNumber": "formation car number (1-8)" },
+      "composed": "Composed from photographed TY01 header layout (lcd-inside-2026) and TY16 horizontal aqua-cyan route bar (lcd-dual) adapted to MM01 Yokohama weekday 10:12 Local.",
+      "frames": {
+        "stops": {
+          "content": {
+            "type": "各停",
+            "typeEn": "Local",
+            "destination": "元町・中華街",
+            "destinationEn": "Motomachi-Chūkagai",
+            "station": "横浜",
+            "stationNumber": "MM01",
+            "next": "新高島",
+            "time": "10:12"
+          },
+          "seconds": null,
+          "source": ["lcd-inside-2026", "lcd-dual", "timetable"],
+          "elements": [
+            { "t": "rect", "box": [0, 0, 1280, 198], "color": "191e26" },
+            { "t": "round", "box": [32, 22, 148, 62], "radius": 8, "color": "144ec8" },
+            { "t": "text", "s": "各停", "font": "jp", "box": [52, 32, 108, 42], "color": "ffffff" },
+            {
+              "t": "text",
+              "s": "元町・中華街 ゆき",
+              "font": "jp",
+              "box": [202, 30, 390, 44],
+              "color": "f2f6fb"
+            },
+            {
+              "t": "text",
+              "s": "Car No.",
+              "font": "enr",
+              "box": [996, 38, 96, 26],
+              "color": "c4cbd6"
+            },
+            { "t": "round", "box": [1100, 22, 64, 58], "radius": 8, "color": "ffffff" },
+            { "t": "text", "s": "1", "font": "en", "box": [1118, 28, 28, 44], "color": "171c22" },
+            {
+              "t": "text",
+              "s": "号車",
+              "font": "jp",
+              "box": [1174, 36, 74, 30],
+              "color": "f2f6fb"
+            },
+            {
+              "t": "text",
+              "s": "ただいま",
+              "font": "jp",
+              "box": [38, 126, 134, 34],
+              "color": "d4e4f2"
+            },
+            { "t": "round", "box": [194, 98, 96, 88], "radius": 12, "color": "123d9c" },
+            { "t": "round", "box": [201, 105, 82, 74], "radius": 8, "color": "ffffff" },
+            { "t": "text", "s": "MM", "font": "en", "box": [214, 111, 56, 21], "color": "123d9c" },
+            { "t": "text", "s": "01", "font": "en", "box": [218, 137, 48, 34], "color": "171c22" },
+            {
+              "t": "text",
+              "s": "横浜",
+              "font": "jp",
+              "box": [316, 102, 160, 62],
+              "color": "ffffff"
+            },
+            {
+              "t": "text",
+              "s": "Yokohama",
+              "font": "en",
+              "box": [318, 166, 146, 24],
+              "color": "c8d8ec"
+            },
+            {
+              "t": "text",
+              "s": "次は 新高島",
+              "font": "jpm",
+              "box": [556, 132, 178, 32],
+              "color": "a4d4f8"
+            },
+            { "t": "round", "box": [1096, 114, 152, 62], "radius": 10, "color": "f4f6f9" },
+            {
+              "t": "text",
+              "s": "10:12",
+              "font": "en",
+              "box": [1114, 126, 116, 38],
+              "color": "161b22"
+            },
+            { "t": "rect", "box": [0, 198, 1280, 12], "color": "144ec8" },
+            { "t": "rect", "box": [0, 210, 1280, 510], "color": "d8f0f6", "to": "ecf7fa" },
+            { "t": "round", "box": [38, 240, 232, 42], "radius": 20, "color": "123d9c" },
+            {
+              "t": "text",
+              "s": "みなとみらい線",
+              "font": "jp",
+              "box": [62, 248, 184, 26],
+              "color": "ffffff"
+            },
+            { "t": "rect", "box": [126, 512, 1028, 38], "color": "1645a8" },
+            { "t": "poly", "points": [214, 510, 246, 531, 214, 552, 228, 531], "color": "f2f8ff" },
+            { "t": "disc", "at": [132, 531], "d": 48, "color": "ffffff" },
+            { "t": "disc", "at": [132, 531], "d": 36, "color": "144ec8" },
+            { "t": "text", "s": "横浜", "font": "jp", "box": [84, 344, 96, 40], "color": "123d9c" },
+            { "t": "text", "s": "MM01", "font": "en", "box": [92, 566, 80, 24], "color": "123d9c" },
+            { "t": "disc", "at": [336, 531], "d": 34, "color": "ffffff" },
+            { "t": "disc", "at": [336, 531], "d": 22, "color": "1645a8" },
+            {
+              "t": "text",
+              "s": "新高島",
+              "font": "jp",
+              "box": [276, 396, 120, 32],
+              "color": "1c2632"
+            },
+            {
+              "t": "text",
+              "s": "MM02",
+              "font": "en",
+              "box": [296, 566, 80, 22],
+              "color": "4a586a"
+            },
+            { "t": "disc", "at": [540, 531], "d": 34, "color": "ffffff" },
+            { "t": "disc", "at": [540, 531], "d": 22, "color": "1645a8" },
+            {
+              "t": "text",
+              "s": "みなとみらい",
+              "font": "jp",
+              "box": [448, 396, 184, 30],
+              "color": "1c2632"
+            },
+            {
+              "t": "text",
+              "s": "MM03",
+              "font": "en",
+              "box": [500, 566, 80, 22],
+              "color": "4a586a"
+            },
+            { "t": "disc", "at": [744, 531], "d": 34, "color": "ffffff" },
+            { "t": "disc", "at": [744, 531], "d": 22, "color": "1645a8" },
+            {
+              "t": "text",
+              "s": "馬車道",
+              "font": "jp",
+              "box": [686, 396, 116, 32],
+              "color": "1c2632"
+            },
+            {
+              "t": "text",
+              "s": "MM04",
+              "font": "en",
+              "box": [704, 566, 80, 22],
+              "color": "4a586a"
+            },
+            { "t": "disc", "at": [948, 531], "d": 34, "color": "ffffff" },
+            { "t": "disc", "at": [948, 531], "d": 22, "color": "1645a8" },
+            {
+              "t": "text",
+              "s": "日本大通り",
+              "font": "jp",
+              "box": [864, 396, 168, 30],
+              "color": "1c2632"
+            },
+            {
+              "t": "text",
+              "s": "MM05",
+              "font": "en",
+              "box": [908, 566, 80, 22],
+              "color": "4a586a"
+            },
+            { "t": "disc", "at": [1152, 531], "d": 42, "color": "ffffff" },
+            { "t": "disc", "at": [1152, 531], "d": 28, "color": "1645a8" },
+            {
+              "t": "text",
+              "s": "元町・中華街",
+              "font": "jp",
+              "box": [1028, 344, 218, 36],
+              "color": "123d9c"
+            },
+            {
+              "t": "text",
+              "s": "MM06",
+              "font": "en",
+              "box": [1112, 566, 80, 22],
+              "color": "123d9c"
+            },
+            {
+              "t": "text",
+              "s": "のりかえ / Transfer:",
+              "font": "jpm",
+              "box": [42, 626, 220, 28],
+              "color": "304054"
+            },
+            { "t": "round", "box": [284, 620, 128, 38], "radius": 6, "color": "0e69b8" },
+            {
+              "t": "text",
+              "s": "JR線",
+              "font": "jp",
+              "box": [310, 627, 76, 24],
+              "color": "ffffff"
+            },
+            { "t": "round", "box": [430, 620, 134, 38], "radius": 6, "color": "d42848" },
+            {
+              "t": "text",
+              "s": "京急線",
+              "font": "jp",
+              "box": [456, 627, 82, 24],
+              "color": "ffffff"
+            },
+            { "t": "round", "box": [582, 620, 134, 38], "radius": 6, "color": "1e4096" },
+            {
+              "t": "text",
+              "s": "相鉄線",
+              "font": "jp",
+              "box": [608, 627, 82, 24],
+              "color": "ffffff"
+            },
+            { "t": "round", "box": [734, 620, 198, 38], "radius": 6, "color": "205ca8" },
+            {
+              "t": "text",
+              "s": "市営地下鉄",
+              "font": "jp",
+              "box": [756, 627, 154, 24],
+              "color": "ffffff"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

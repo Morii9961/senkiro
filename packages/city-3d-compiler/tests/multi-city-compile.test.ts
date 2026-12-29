@@ -187,10 +187,11 @@ describe('tiles without any elevation', () => {
   );
   const [land, built] = city.tiles as [(typeof city.tiles)[number], (typeof city.tiles)[number]];
   const water = { tx: land.tx + 1, ty: land.ty };
-  const compile = async (tiles: readonly (typeof land)[]) => {
+  const compile = async (tiles: readonly (typeof land)[], coastalWater = false) => {
     const writer = new MemoryPackWriter();
     const { manifest } = await compileCityPack({
       config,
+      coastalWater,
       fetcher: city.fetcher,
       writer,
       scope: { kind: 'tiles', tiles: [...tiles] },
@@ -209,6 +210,21 @@ describe('tiles without any elevation', () => {
     expect(tile.stats).toMatchObject({ buildings: 0, giValidProbes: 0 });
     const report = await verifyPack(async (path) => writer.files.get(path) as Uint8Array);
     expect(report.seamsChecked).toBe(1);
+  });
+
+  it('adds a distinct water surface without filling DEM or invalid GI samples', async () => {
+    const before = await compile([land, water]);
+    const { manifest, writer } = await compile([land, water], true);
+    const tile = manifest.tiles.find((t) => t.tx === water.tx) as PackManifest['tiles'][number];
+    expect(tile.stats.waterTriangles).toBeGreaterThan(0);
+    expect(tile.stats.drapeNoDataPieces).toBe(0);
+    expect(tile.stats.giValidProbes).toBe(0);
+    for (const file of [tile.files.terrain, tile.files.giProbes]) {
+      expect(writer.files.get(file.path)).toEqual(before.writer.files.get(file.path));
+    }
+    const report = await verifyPack(async (path) => writer.files.get(path) as Uint8Array);
+    expect(report.seamsChecked).toBe(1);
+    await expect(compile([water], true)).rejects.toThrow(/any tile of the pack/);
   });
 
   it('refuses a tile that has buildings but no elevation, and a pack without any', async () => {

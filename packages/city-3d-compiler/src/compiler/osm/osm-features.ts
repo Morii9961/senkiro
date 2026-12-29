@@ -33,6 +33,7 @@ export interface AreaFeature {
 }
 
 export interface OverheadFeature {
+  readonly roadBridge?: boolean;
   readonly id: string;
   /** `polygon`: closed footprint; `line`: centre line swept to `width`. */
   readonly shape: 'polygon' | 'line';
@@ -304,6 +305,8 @@ export function extractOsmFeatures(data: OsmData, epsg: JprcsEpsg): OsmFeatures 
           shape: 'line',
           points: run,
           width,
+          roadBridge:
+            t.bridge !== undefined && t.bridge !== 'no' && ROAD_WIDTH_M[highway] !== undefined,
           clearanceM: Math.max(1, layerOf(t)) * LEVEL_HEIGHT_M,
           thicknessM: 1.5,
         });

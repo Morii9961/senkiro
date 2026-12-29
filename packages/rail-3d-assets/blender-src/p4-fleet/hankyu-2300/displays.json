@@ -116,10 +116,10 @@
           },
           "seconds": null,
           "source": ["front-2400", "quarter-2303"],
-          "zones": [{ "rect": [0, 0, 144, 64], "color": "ee1c22" }],
+          "zones": [{ "rect": [0, 0, 144, 64], "color": "9e0a12" }],
           "text": [
-            { "s": "特急", "font": "jp", "box": [18, 9, 108, 35], "ink": "w" },
-            { "s": "Limited Exp.", "font": "en", "box": [20, 47, 104, 11], "ink": "w" }
+            { "s": "特急", "font": "jp", "box": [10, 5, 124, 38], "ink": "w" },
+            { "s": "Limited Exp.", "font": "en", "box": [14, 46, 116, 13], "ink": "w" }
           ]
         }
       }
@@ -144,8 +144,8 @@
           "source": ["front-2400"],
           "zones": [],
           "text": [
-            { "s": "京都河原町", "font": "jp", "box": [8, 9, 128, 34], "ink": "w" },
-            { "s": "Kyoto-kawaramachi", "font": "en", "box": [10, 46, 124, 12], "ink": "w" }
+            { "s": "京都河原町", "font": "jp", "box": [4, 7, 136, 36], "ink": "w" },
+            { "s": "Kyoto-kawaramachi", "font": "en", "box": [6, 46, 132, 13], "ink": "w" }
           ]
         }
       }

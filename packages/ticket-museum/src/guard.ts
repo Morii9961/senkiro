@@ -1,6 +1,5 @@
 import {
   assertValidCommemorativeTicket,
-  COMMEMORATIVE_WATERMARK,
   type CommemorativeTicket,
   type CommemorativeTicketDraft,
   ContractViolationError,
@@ -235,7 +234,7 @@ const FORBIDDEN_SVG_PATTERNS: readonly { label: string; pattern: RegExp }[] = [
 
 export interface RenderedSvgSafetyReport {
   readonly ok: boolean;
-  readonly hasExactWatermark: boolean;
+  readonly hasMuseumMark: boolean;
   readonly forbiddenMatches: readonly string[];
   readonly viewBox: string | null;
 }
@@ -280,54 +279,64 @@ function isHiddenOrZeroOpacity(attrs: string): boolean {
   return false;
 }
 
-function hasVisibleWatermarkTextNode(
-  svgWithoutCommentsOrMetadata: string,
-  viewBoxParts: readonly [number, number, number, number] | null,
-): boolean {
-  if (viewBoxParts === null) {
-    return false;
-  }
-  const [minX, minY, vbW, vbH] = viewBoxParts;
-  if (vbW <= 0 || vbH <= 0) {
-    return false;
-  }
-  const escapedWatermark = escapeXml(COMMEMORATIVE_WATERMARK);
-  const textNodeRegex = /<text\b([^>]*)>([\s\S]*?)<\/text>/gi;
-  let match: RegExpExecArray | null = textNodeRegex.exec(svgWithoutCommentsOrMetadata);
-  while (match !== null) {
-    const attrs = match[1] ?? '';
-    const content = (match[2] ?? '').replace(/<[^>]*>/g, '').trim();
-    if (content === COMMEMORATIVE_WATERMARK || content === escapedWatermark) {
-      const hidden = isHiddenOrZeroOpacity(attrs);
-      const rawFontSize =
-        readStyleProperty(attrs, 'font-size') ?? readSvgAttribute(attrs, 'font-size');
-      const fontSize = rawFontSize === null ? Number.NaN : Number.parseFloat(rawFontSize);
-      const rawX = readSvgAttribute(attrs, 'x');
-      const rawY = readSvgAttribute(attrs, 'y');
-      const x = rawX === null ? Number.NaN : Number.parseFloat(rawX);
-      const y = rawY === null ? Number.NaN : Number.parseFloat(rawY);
-      const inBounds =
-        Number.isFinite(x) &&
-        Number.isFinite(y) &&
-        x >= minX &&
-        x <= minX + vbW &&
-        y >= minY &&
-        y <= minY + vbH;
+/**
+ * The one wording on every ticket and poster that tells it is not a real one, printed where a
+ * real ticket names its issuing office (P4-S12, Morii 2026-12-28). It replaces the drawn
+ * `COMMEMORATIVE_WATERMARK`, which stays the stored value of every ticket.
+ */
+export const MUSEUM_MARK = 'SENKIRO記念館';
 
-      if (!hidden && Number.isFinite(fontSize) && fontSize >= 12 && inBounds) {
-        return true;
-      }
+type ViewBox = readonly [number, number, number, number];
+
+function isInside([minX, minY, w, h]: ViewBox, x: number, y: number): boolean {
+  return x >= minX && x <= minX + w && y >= minY && y <= minY + h;
+}
+
+/** The mark as a text node, readable and inside the picture. */
+function hasVisibleMarkText(svg: string, box: ViewBox): boolean {
+  for (const [, attrs = '', inner = ''] of svg.matchAll(/<text\b([^>]*)>([\s\S]*?)<\/text>/gi)) {
+    if (inner.replace(/<[^>]*>/g, '').trim() !== MUSEUM_MARK || isHiddenOrZeroOpacity(attrs)) {
+      continue;
     }
-    match = textNodeRegex.exec(svgWithoutCommentsOrMetadata);
+    const size = Number.parseFloat(
+      readStyleProperty(attrs, 'font-size') ?? readSvgAttribute(attrs, 'font-size') ?? '',
+    );
+    const x = Number.parseFloat(readSvgAttribute(attrs, 'x') ?? '');
+    const y = Number.parseFloat(readSvgAttribute(attrs, 'y') ?? '');
+    if (size >= 12 && isInside(box, x, y)) {
+      return true;
+    }
+  }
+  return false;
+}
+
+/** The mark in printer dots: a filled path that is wide enough to read and wholly inside. */
+function hasVisibleMarkDots(svg: string, box: ViewBox): boolean {
+  const groups = svg.matchAll(
+    /<g data-museum-mark="([^"]*)"([^>]*)><path d="([^"]*)" fill="#[0-9a-f]{6}"\/>/g,
+  );
+  for (const [, mark, attrs = '', d = ''] of groups) {
+    const dots = [...d.matchAll(/M(-?\d+) (-?\d+)h(\d+)/g)].map(
+      ([, x, y, w]) => [Number(x), Number(y), Number(x) + Number(w)] as const,
+    );
+    if (mark !== MUSEUM_MARK || dots.length === 0 || /[\s;"](?!aria-label)[a-z-]+=/.test(attrs)) {
+      continue;
+    }
+    const width = Math.max(...dots.map(([, , end]) => end)) - Math.min(...dots.map(([x]) => x));
+    if (
+      width >= box[2] * 0.15 &&
+      dots.every(([x, y, end]) => isInside(box, x, y) && isInside(box, end, y + 1))
+    ) {
+      return true;
+    }
   }
   return false;
 }
 
 /**
  * Pure structural inspection helper for rendered SVGs.
- * Strips comments and non-rendered metadata, verifies a visible, non-zero-opacity,
- * in-bounds `<text>` node carries the exact `COMMEMORATIVE_WATERMARK`, and blocks
- * machine-readable/external image tags.
+ * Strips comments and non-rendered metadata, verifies that `MUSEUM_MARK` is drawn visibly
+ * and in bounds, and blocks machine-readable/external image tags.
  */
 export function inspectRenderedSvgSafety(svg: string): RenderedSvgSafetyReport {
   const sanitized = svg
@@ -348,10 +357,14 @@ export function inspectRenderedSvgSafety(svg: string): RenderedSvgSafetyReport {
       viewBoxParts = [nums[0] ?? 0, nums[1] ?? 0, nums[2] ?? 0, nums[3] ?? 0];
     }
   }
-  const hasExactWatermark = hasVisibleWatermarkTextNode(sanitized, viewBoxParts);
+  const hasMuseumMark =
+    viewBoxParts !== null &&
+    viewBoxParts[2] > 0 &&
+    viewBoxParts[3] > 0 &&
+    (hasVisibleMarkText(sanitized, viewBoxParts) || hasVisibleMarkDots(sanitized, viewBoxParts));
   return {
-    ok: hasExactWatermark && forbiddenMatches.length === 0 && viewBoxParts !== null,
-    hasExactWatermark,
+    ok: hasMuseumMark && forbiddenMatches.length === 0 && viewBoxParts !== null,
+    hasMuseumMark,
     forbiddenMatches,
     viewBox: viewBoxRaw,
   };

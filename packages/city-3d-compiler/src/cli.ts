@@ -6,7 +6,7 @@
  *           [--scope corridor|bbox] [--buffer <m>] [--tiles tx_ty,tx_ty]
  *           [--cache-dir <dir>] [--ortho-px 512] [--ortho-quality 72]
  *           [--gi-spacing 16] [--gi-rays 32] [--concurrency 6] [--retries 3]
- *           [--generated-at YYYY-MM-DD]
+ *           [--generated-at YYYY-MM-DD] [--coastal-water tp-zero]
  *   plan    --city <cityId> | --config <file.json> [--scope …] [--buffer <m>]
  *   verify  --pack <dir>
  *   index   --pack <dir> --version <v> --commit <full sha> --command <text>
@@ -143,7 +143,12 @@ async function main(): Promise<void> {
       if (!outDir) {
         throw new Error('compile needs --out <dir>.');
       }
+      const water = flags.get('coastal-water');
+      if (water !== undefined && water !== 'tp-zero') {
+        throw new Error('--coastal-water requires tp-zero.');
+      }
       const result = await compileCityPack({
+        coastalWater: water === 'tp-zero',
         config,
         fetcher,
         scratchDir: cacheDir,

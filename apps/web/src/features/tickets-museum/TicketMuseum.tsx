@@ -1,7 +1,6 @@
 import {
   type AppTheme,
   COMMEMORATIVE_TEMPLATE_IDS,
-  COMMEMORATIVE_WATERMARK,
   type CommemorativeTemplateId,
   type CommemorativeTicket,
   type CommemorativeTicketPartSet,
@@ -18,9 +17,11 @@ import type { ConnectionTicketCoverage } from '@senkiro/local-db';
 import { useCallback, useEffect, useId, useMemo, useState } from 'react';
 import { ConnectionCoverageList, ConnectionTicket } from './ConnectionTicket.tsx';
 import { FaceFieldTable } from './FaceFieldTable.tsx';
+import { FaceSamples } from './FaceSamples.tsx';
 import { type CollectAddOnChoice, type CollectBaseChoice, FACE_MESSAGES } from './face-messages.ts';
 import styles from './museum.module.css';
 import { CONNECTION_MESSAGES, MUSEUM_MESSAGES } from './museum-messages.ts';
+import { SAMPLE_MESSAGES } from './sample-messages.ts';
 import { STYLE_MESSAGES } from './style-messages.ts';
 import { TicketSpecimen } from './TicketSpecimen.tsx';
 import {
@@ -48,6 +49,7 @@ import {
   FARE_PRODUCT_SPECS,
   type FaceStyleMatch,
   faceCanvasOf,
+  MUSEUM_MARK,
   type MuseumFaceContext,
   type MuseumFareProductKind,
   type MuseumTicketFace,
@@ -72,7 +74,7 @@ export type TicketMuseumAccess = Pick<
   'readJourney' | 'readTicketCandidate' | 'saveTicket' | 'listTickets'
 >;
 
-export type TicketMuseumView = 'album' | 'collect' | 'detail' | 'poster';
+export type TicketMuseumView = 'album' | 'collect' | 'detail' | 'poster' | 'samples';
 
 export interface TicketExportRecord {
   readonly filename: string;
@@ -881,12 +883,44 @@ export function TicketMuseum({
           >
             {copy.navCollect}
           </button>
+          <button
+            type="button"
+            className={styles.button}
+            aria-pressed={view === 'samples'}
+            onClick={() => {
+              setExportStatus(null);
+              setExportError(null);
+              setConnectionMode(false);
+              setExpandedStationIdsTicketId(null);
+              setView('samples');
+            }}
+          >
+            {SAMPLE_MESSAGES[lang].nav}
+          </button>
         </nav>
       </header>
 
       <p className={styles.honestyBanner}>{copy.honestyBanner}</p>
 
-      {loading ? (
+      {view === 'samples' ? (
+        <>
+          <FaceSamples
+            lang={lang}
+            onFile={triggerDownload}
+            onError={(error) => setExportError(`${copy.exportError}${String(error)}`)}
+          />
+          {exportStatus !== null ? (
+            <p className={styles.statusMessage} role="status">
+              {exportStatus}
+            </p>
+          ) : null}
+          {exportError !== null ? (
+            <p className={styles.errorMessage} role="alert">
+              {exportError}
+            </p>
+          ) : null}
+        </>
+      ) : loading ? (
         <p className={styles.subtitle} role="status">
           {copy.loading}
         </p>
@@ -984,7 +1018,7 @@ export function TicketMuseum({
                     </div>
                     <TicketSpecimen
                       artifact={artifact}
-                      label={`${cardTitle} — ${COMMEMORATIVE_WATERMARK}`}
+                      label={`${cardTitle} — ${MUSEUM_MARK}`}
                       testId={`album-specimen-${ticket.id}`}
                     />
                     {isDetached ? (
@@ -1223,7 +1257,7 @@ export function TicketMuseum({
               {collectBase === 'legacy' && collectPreviewArtifact ? (
                 <TicketSpecimen
                   artifact={collectPreviewArtifact}
-                  label={`${copy.templateNames[collectTemplateId]} — ${COMMEMORATIVE_WATERMARK}`}
+                  label={`${copy.templateNames[collectTemplateId]} — ${MUSEUM_MARK}`}
                   testId="collect-preview-specimen"
                 />
               ) : null}
@@ -1262,7 +1296,7 @@ export function TicketMuseum({
                         </ul>
                         <TicketSpecimen
                           artifact={part.artifact}
-                          label={`${heading} — ${COMMEMORATIVE_WATERMARK}`}
+                          label={`${heading} — ${MUSEUM_MARK}`}
                           testId={`collect-part-${part.kind}`}
                         />
                         <FaceFieldTable
@@ -1378,7 +1412,7 @@ export function TicketMuseum({
 
           <TicketSpecimen
             artifact={posterArtifact}
-            label={`${copy.posterHeading} — ${COMMEMORATIVE_WATERMARK}`}
+            label={`${copy.posterHeading} — ${MUSEUM_MARK}`}
             testId="poster-specimen"
             poster
           />
@@ -1396,7 +1430,7 @@ export function TicketMuseum({
             <div className={styles.museum}>
               <TicketSpecimen
                 artifact={detailArtifact}
-                label={`${detailShownFace !== null ? faceCopy.kindNames[detailShownFace.kind] : copy.templateNames[effectiveDetailTicket.templateId]} — ${COMMEMORATIVE_WATERMARK}`}
+                label={`${detailShownFace !== null ? faceCopy.kindNames[detailShownFace.kind] : copy.templateNames[effectiveDetailTicket.templateId]} — ${MUSEUM_MARK}`}
                 testId="detail-specimen"
               />
               {siblingTickets.length > 1 ? (

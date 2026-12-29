@@ -1,4 +1,5 @@
 export { FaceFieldTable, type FaceFieldTableProps } from './FaceFieldTable.tsx';
+export { FaceSamples, type FaceSamplesProps } from './FaceSamples.tsx';
 export {
   type CollectAddOnChoice,
   type CollectBaseChoice,
@@ -6,6 +7,7 @@ export {
   type FaceMessages,
 } from './face-messages.ts';
 export { MUSEUM_MESSAGES, type MuseumMessages } from './museum-messages.ts';
+export { SAMPLE_MESSAGES, type SampleMessages } from './sample-messages.ts';
 export { STYLE_MESSAGES, type StyleMessages } from './style-messages.ts';
 export {
   type TicketExportRecord,

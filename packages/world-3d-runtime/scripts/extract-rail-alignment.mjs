@@ -613,6 +613,7 @@ const doc = {
     }),
   })),
   platforms,
+  ...(job.stationHalls ? { stationHalls: job.stationHalls } : {}),
   ...(job.stationSignage ? { stationSignage: job.stationSignage } : {}),
 };
 const outPath = resolve(here, '..', 'rail-alignments', `${job.outputId ?? job.cityId}.json`);

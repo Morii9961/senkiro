@@ -87,11 +87,32 @@ def leaf(m, spec, x, c, d, s):
         m.verts = [(a, b + s * spec["recess"], e) for a, b, e in m.verts]  # Blender axes: +Z of the model is -Y
 
 
+def door_at(spec, index):
+    """Resolve one doorway without changing the shared defaults or the next door."""
+    if "perDoor" not in spec:
+        return spec
+    entries = spec["perDoor"]
+    if len(entries) != len(spec["x"]):
+        raise ValueError("doors.perDoor must match doors.x")
+    entry = entries[index]
+    result = {**spec, "leaf": entry.get("leaf", spec["leaf"])}
+    if "opening" in entry:
+        result["opening"] = entry["opening"]
+        # Keep the same overhang at each end of the painted sill and header.
+        if "opening" in spec:
+            delta = 2 * (entry["opening"][0] - spec["opening"][0])
+            for key in ("sill", "header"):
+                if key in spec and "w" in spec[key]:
+                    result[key] = {**spec[key], "w": spec[key]["w"] + delta}
+    return result
+
+
 def doors(car):
-    spec = car["doors"]
-    w = spec["leaf"]
+    base = car["doors"]
     for s, side in SIDES:
-        for i, x in enumerate(spec["x"], 1):
+        for i, x in enumerate(base["x"], 1):
+            spec = door_at(base, i - 1)
+            w = spec["leaf"]
             if spec["kind"] == "double":
                 for d, letter in ((1, "a"), (-1, "b")):
                     m = Batch()
@@ -103,16 +124,17 @@ def doors(car):
                 m = Batch()
                 leaf(m, spec, x - d * w / 2, x, d, s)
                 m.emit(f"door_{side}{i}_a", (x, 1.13, s * 1.435), strokeX=d * w, castShadow=True)
-    {"double": portals, "single": portals_single, "plain": portals_plain}[spec.get("portal", spec["kind"])](car)
+    {"double": portals, "single": portals_single, "plain": portals_plain}[base.get("portal", base["kind"])](car)
 
 
 def portals_single(car):
     """Header, sill and seals of a single-leaf doorway. The leaf runs into the wall on one side."""
     spec = car["doors"]
-    w, m = spec["leaf"], Batch()
+    m = Batch()
     top = spec["centerY"] + spec["height"] / 2
     for s, _ in SIDES:
-        for x, d in zip(spec["x"], spec["slide"]):
+        for i, (x, d) in enumerate(zip(spec["x"], spec["slide"])):
+            w = door_at(spec, i)["leaf"]
             m.box("rubber", x, top + .013, s * 1.467, w - .004, .021, .012, .003)
             m.box("ivory", x, 3.118, s * 1.404, w, .266, .127)
             m.box("ivory", x, 3.11, s * 1.31, w + .10, .25, .07, .015, 3)
@@ -150,12 +172,14 @@ def portals_plain(car):
 
     header: section [[y, z], ...] of the cornice, w its width; housings [{node, material, dx, sides, w, h, y, z, tilt, frame}].
     """
-    spec, head = car["doors"], car["doors"]["header"]
-    floor, half, r = spec.get("floor", 1.13), spec["opening"][0], spec.get("recess", 0)
+    spec = car["doors"]
+    floor, r = spec.get("floor", 1.13), spec.get("recess", 0)
     top = spec["centerY"] + spec["height"] / 2
     m, nodes = Batch(), {}
     for s, side in SIDES:
         for i, x in enumerate(spec["x"]):
+            door = door_at(spec, i)
+            half, head = door["opening"][0], door["header"]
             m.box("rubber", x, top + .013, s * (1.455 - r), 2 * half - .004, .020, .010, .002)
             for d in BOTH:
                 for z in (1.4085 - r, 1.4640 - r):

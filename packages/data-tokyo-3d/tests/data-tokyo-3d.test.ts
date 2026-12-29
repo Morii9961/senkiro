@@ -249,7 +249,8 @@ describe('M3 · Shin-Okubo -> Shinjuku compiled corridor pack (determinism, seam
     // 5. Browser-safe R-tree spatial query around Shinjuku O-Guard (x=-64, z=142, r=300 m)
     const nearby = queryCorridorChunksByRadius(-64, 142, 300);
     expect(nearby.length).toBeGreaterThanOrEqual(4);
-  });
+    // Two full recompilations: past the default five seconds on a busy machine.
+  }, 60_000);
 
   it('hard-aborts corridor compilation when required authorization metadata is missing', async () => {
     const input = await buildShinOkuboShinjukuCompileInput();

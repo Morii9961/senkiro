@@ -119,6 +119,7 @@ describe('convertGtfs', () => {
   });
 
   it('returns the calendars, including one made only of single dates', () => {
+    expect(result.serviceGraph.calendars).toEqual(result.calendars);
     expect(result.calendars).toEqual([
       {
         calendarId: '平日',

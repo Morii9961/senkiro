@@ -7,6 +7,7 @@ import {
   type ItineraryFare,
   type Locale,
   type RouteItinerary,
+  type RouteRideLeg,
   resolveLocalizedName,
   type TicketType,
 } from '@senkiro/contracts';
@@ -50,9 +51,26 @@ export function durationText(itinerary: RouteItinerary, copy: RouteCopy): string
   });
 }
 
+/** Departure and arrival of real trains; null when either is not on record. */
+export function legTimesText(
+  first: RouteRideLeg | undefined,
+  last: RouteRideLeg | undefined,
+  copy: RouteCopy,
+): string | null {
+  const dep = first?.departureTime;
+  const arr = last?.arrivalTime;
+  return dep && arr
+    ? formatTemplate(copy.card.times, { dep: dep.slice(0, 5), arr: arr.slice(0, 5) })
+    : null;
+}
+
 /** «every M min» for one ride, «first train every M min» when there are more. */
 export function headwayText(itinerary: RouteItinerary, copy: RouteCopy): string {
   const rides = rideLegs(itinerary);
+  const times = legTimesText(rides[0], rides[rides.length - 1], copy);
+  if (itinerary.schedulePrecision === 'timetable' && times !== null) {
+    return times;
+  }
   const first = rides[0]?.headway ?? null;
   if (first === null) {
     return copy.card.headwayUnknown;
@@ -205,6 +223,13 @@ export function ItineraryCard({
           <strong data-duration="">
             <Figures text={durationText(itinerary, copy)} />
           </strong>
+          <span
+            className={styles.precision}
+            data-precision-mark={itinerary.schedulePrecision}
+            title={copy.card.nature[itinerary.schedulePrecision]}
+          >
+            {copy.card.precision[itinerary.schedulePrecision]}
+          </span>
           <span className={styles.headway}>
             {lang === 'en'
               ? `(${headwayText(itinerary, copy)})`
