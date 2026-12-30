@@ -3,7 +3,7 @@
 - Wide elliptical gloss-black smile-arc front glass mask with 4 symmetrical windscreen panes
   (twin main panes + twin wrap-around corner panes), upper LED row (32x32 run 49 + 128x32 M25 Ikebukuro),
   twin round crimson tail lamps at mask corners, single driver-side wiper, subtle 2001 front car number
-- Iconic peanut/gourd silver-bezel headlamp pods (10-petal Koito flower main LED lower-inner + aux upper-outer)
+- Iconic peanut/gourd silver-bezel headlamp pods (10-petal Koito flower main LED outer-upper + aux inner-lower)
 - Scarlet front bumper with 3 horizontal wrap-around grooves, central chrome accent bar, recessed coupler
   pocket with Shibata tightlock coupler and dark lower skirt/pilot blocks
 - Signature circular end windows (diameter 0.92 m) with brushed silver outer ring and dark gasket
@@ -370,12 +370,13 @@ def _peanut_contour(z_in, y_in, r_in, z_out, y_out, r_out, scale=1.0):
 
 
 def _build_headlamps_and_taillamps(loft, fit, glass):
-    """Iconic bold silver peanut/gourd headlamp pods (10-petal 3D Koito flower main LED + aux LED)
-    & round upper tail lamps aligned horizontally with the LED display row."""
+    """Iconic bold silver peanut/gourd headlamp pods (10-petal 3D Koito flower main LED at outer-upper
+    + smaller aux LED at inner-lower) & prominent round upper tail lamps aligned with the LED row."""
     lights = {}
-    # Generous bold peanut pod proportions matched to resp_lamp_1348370.jpg & resp_front_1348367.jpg
-    z_in, y_in, r_in = 0.950, 1.495, 0.106      # Inner-lower large lobe (10-petal Koito main LED)
-    z_out, y_out, r_out = 1.090, 1.608, 0.078   # Outer-upper smaller lobe (auxiliary LED)
+    # Bold peanut pod matched to resp_lamp_1348370.jpg (measured span 218-256 px upper vs 190-214 px lower):
+    # Larger circular main lamp at outer-upper, smaller circular aux lamp at inner-lower.
+    z_out, y_out, r_out = 1.080, 1.610, 0.105   # Outer-upper large lobe (10-petal Koito main LED)
+    z_in, y_in, r_in = 0.950, 1.495, 0.076      # Inner-lower smaller lobe (auxiliary LED)
 
     outer_zy = _peanut_contour(z_in, y_in, r_in, z_out, y_out, r_out, scale=1.10)
     rim_zy = _peanut_contour(z_in, y_in, r_in, z_out, y_out, r_out, scale=0.96)
@@ -393,42 +394,42 @@ def _build_headlamps_and_taillamps(loft, fit, glass):
         fit.join("lamp_cavity", b3 if s > 0 else b3[::-1], b4 if s > 0 else b4[::-1])
         fit.face("lamp_cavity", b4 if s > 0 else b4[::-1])
 
-        # 3D multi-bead Koito 10-petal flower main headlamp + crisp single auxiliary headlamp!
+        # 3D multi-bead Koito 10-petal flower main headlamp (outer-upper) + crisp aux headlamp (inner-lower)
         head_b = Batch()
-        # 1) Main 10-petal flower ring (inner-lower lobe)
-        u_m = loft.u_for_z(z_in, 7.0)
-        v_m = loft.v_for_y(u_m, y_in, 0.0, 9.0)
+        # 1) Main 10-petal flower ring (outer-upper large lobe)
+        u_m = loft.u_for_z(z_out, 7.0)
+        v_m = loft.v_for_y(u_m, y_out, 0.0, 9.0)
         nrm_m = loft.normal(u_m, v_m, s)
         right_m = UP_V.cross(nrm_m).normalized()
         up_m = nrm_m.cross(right_m).normalized()
-        cm = loft.point(u_m, v_m, s) - nrm_m * 0.004
-        fit.lathe("chrome", cm, tuple(nrm_m), [(0, 0.064), (0.006, 0.064), (0.007, 0.056)], 24)
-        # 10 individual flower-petal LED dies arranged in a ring + center emitter
-        ring_r = 0.036
-        bead_r = 0.0115
+        cm = loft.point(u_m, v_m, s) - nrm_m * 0.003
+        fit.lathe("chrome", cm, tuple(nrm_m), [(0, 0.068), (0.006, 0.068), (0.007, 0.059)], 24)
+        # 10 individual flower-petal LED dies arranged in a ring + bright center emitter
+        ring_r = 0.039
+        bead_r = 0.0135
         for k in range(10):
             ang = 2.0 * pi * k / 10.0
-            p = cm + nrm_m * 0.005 + right_m * (ring_r * cos(ang)) + up_m * (ring_r * sin(ang))
+            p = cm + nrm_m * 0.006 + right_m * (ring_r * cos(ang)) + up_m * (ring_r * sin(ang))
             sf = len(head_b.faces)
-            head_b.lathe("head", p, tuple(nrm_m), [(0, bead_r), (0.003, bead_r * 0.90), (0.005, bead_r * 0.45)], 10)
+            head_b.lathe("head", p, tuple(nrm_m), [(0, bead_r), (0.003, bead_r * 0.92), (0.006, bead_r * 0.50)], 10)
             for fi in range(sf, len(head_b.faces)):
                 idx, _ = head_b.attrs[fi]
                 head_b.attrs[fi] = (idx, [(0.75, 0.5) for _ in head_b.faces[fi]])
         # Center lens bead
         sf = len(head_b.faces)
-        head_b.lathe("head", cm + nrm_m * 0.005, tuple(nrm_m), [(0, 0.015), (0.004, 0.012)], 12)
+        head_b.lathe("head", cm + nrm_m * 0.006, tuple(nrm_m), [(0, 0.020), (0.005, 0.016)], 12)
         for fi in range(sf, len(head_b.faces)):
             idx, _ = head_b.attrs[fi]
             head_b.attrs[fi] = (idx, [(0.75, 0.5) for _ in head_b.faces[fi]])
 
-        # 2) Auxiliary round headlamp (outer-upper lobe)
-        u_a = loft.u_for_z(z_out, 7.0)
-        v_a = loft.v_for_y(u_a, y_out, 0.0, 9.0)
+        # 2) Auxiliary round headlamp (inner-lower smaller lobe)
+        u_a = loft.u_for_z(z_in, 7.0)
+        v_a = loft.v_for_y(u_a, y_in, 0.0, 9.0)
         nrm_a = loft.normal(u_a, v_a, s)
-        ca = loft.point(u_a, v_a, s) - nrm_a * 0.004
-        fit.lathe("chrome", ca, tuple(nrm_a), [(0, 0.042), (0.006, 0.042), (0.007, 0.035)], 20)
+        ca = loft.point(u_a, v_a, s) - nrm_a * 0.003
+        fit.lathe("chrome", ca, tuple(nrm_a), [(0, 0.044), (0.006, 0.044), (0.007, 0.037)], 20)
         sf = len(head_b.faces)
-        head_b.lathe("head", ca + nrm_a * 0.005, tuple(nrm_a), [(0, 0.030), (0.004, 0.026), (0.006, 0.014)], 18)
+        head_b.lathe("head", ca + nrm_a * 0.006, tuple(nrm_a), [(0, 0.033), (0.005, 0.028), (0.007, 0.016)], 18)
         for fi in range(sf, len(head_b.faces)):
             idx, _ = head_b.attrs[fi]
             head_b.attrs[fi] = (idx, [(0.75, 0.5) for _ in head_b.faces[fi]])
@@ -437,15 +438,15 @@ def _build_headlamps_and_taillamps(loft, fit, glass):
         cov = [_loft_pt(loft, s * z, y, 0.015) for z, y in inner_zy]
         glass.face("lamp_cover", cov if s > 0 else cov[::-1])
 
-        # Upper round crimson tail lamp aligned horizontally with LED row (z=+-0.74 m, y=3.195 m)
+        # Upper round crimson tail lamp aligned horizontally with LED row (z=+-0.735 m, y=3.195 m)
         tail_b = Batch()
-        tz, ty, tr = 0.740, 3.195, 0.056
+        tz, ty, tr = 0.735, 3.195, 0.068
         u_t = loft.u_for_z(tz, 7.0)
         v_t = loft.v_for_y(u_t, ty, 0.0, 9.0)
-        nrm_t = loft.normal(u_t, v_t, s)
-        ct = loft.point(u_t, v_t, s) + nrm_t * 0.005
-        fit.lathe("sash", ct - nrm_t * 0.002, tuple(nrm_t), [(0, tr + 0.008), (0.005, tr + 0.008), (0.006, tr)], 24)
-        tail_b.lathe("tail", ct, tuple(nrm_t), [(0, tr), (0.005, tr * 0.96), (0.009, tr * 0.72)], 24)
+        nrm_t = (loft.normal(u_t, v_t, s) + V((0.65, 0.0, 0.0))).normalized()
+        ct = loft.point(u_t, v_t, s) + loft.normal(u_t, v_t, s) * 0.007
+        fit.lathe("sash", ct - nrm_t * 0.003, tuple(nrm_t), [(0, tr + 0.010), (0.006, tr + 0.010), (0.007, tr)], 24)
+        tail_b.lathe("tail", ct, tuple(nrm_t), [(0, tr), (0.006, tr * 0.96), (0.011, tr * 0.76)], 24)
 
         lights[s] = {"head": head_b, "tail": tail_b}
     return lights
@@ -663,13 +664,22 @@ def _roof_and_underfloor(car):
     with kit.plain():
         # Main longitudinal central spine & modular pale-grey boxes on both sides
         uf.box("skirt_dark", 0.5 * (x0 + x1), 0.72, 0.0, x1 - x0, 0.34, 1.60, 0.015)
-        boxes = [
-            (x0 + 0.65, 1.18, 0.44, 1.16),
-            (x0 + 2.05, 1.38, 0.46, 1.18),
-            (x0 + 3.55, 1.30, 0.44, 1.16),
-            (x0 + 5.00, 1.26, 0.46, 1.18),
-            (x0 + 6.35, 1.06, 0.42, 1.14),
-        ]
+        if cfg.get("kind") == "mid-t":
+            # Trailer/auxiliary car (2200): SIV cabinet, air compressor, battery box & twin air tanks
+            boxes = [
+                (x0 + 0.85, 1.48, 0.44, 1.15),
+                (x0 + 2.65, 1.10, 0.42, 1.12),
+                (x0 + 4.45, 1.32, 0.44, 1.16),
+                (x0 + 6.10, 1.16, 0.40, 1.12),
+            ]
+        else:
+            boxes = [
+                (x0 + 0.65, 1.18, 0.44, 1.16),
+                (x0 + 2.05, 1.38, 0.46, 1.18),
+                (x0 + 3.55, 1.30, 0.44, 1.16),
+                (x0 + 5.00, 1.26, 0.46, 1.18),
+                (x0 + 6.35, 1.06, 0.42, 1.14),
+            ]
         for bx, bw, bh, bz in boxes:
             if bx + bw / 2 > x1 + 0.1:
                 continue

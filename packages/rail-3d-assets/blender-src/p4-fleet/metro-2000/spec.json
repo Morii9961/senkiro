@@ -1,7 +1,7 @@
 {
   "series": "tokyo-metro-2000",
   "title": "Tokyo Metro 2000 series, Marunouchi Line 6-car set 2101F (1,435 mm third-rail 600 V DC, Glowing Scarlet livery, circular end windows)",
-  "axes": "Metres. +X towards car 1 (Ogikubo end; front nose of lead 2001 faces +X per fleet template), +Y up, +Z right, rail top Y=0, L is -Z.",
+  "axes": "Metres. +X towards car 1 (Ogikubo end; front nose of lead 2001 and lead-rear 2101 both face +X per fleet template, with lead-rear rotated 180 degrees about Y in a consist), +Y up, +Z right, rail top Y=0, L is -Z.",
   "provenance": {
     "official": "Published dimensions from Nippon Sharyo official page (trta2000.htm) and Wikipedia (ja): gauge 1,435 mm, third-rail 600 V DC (no pantograph), body length 17,590 mm (lead) / 17,500 mm (mid), coupling length 18,000 mm, body width 2,780 mm, height 3,480 mm, floor height 1,065 mm, bolster single-link steering bogie SC108 with wheelbase 2,000 mm and wheel diameter 860 mm, 6-car formation 2001-2201-2301-2401-2501-2101.",
     "measured": "Front mask upper/lower smile arcs (y=1.504..3.404 m, half-width 1.305 m), 4-pane windscreen dividers (z=+-0.032, +-0.927 m), upper LED row (y=3.14 m, run 32x32 at z=+0.52 m, dest 128x32 at z=-0.10 m, round tail lamps at z=+-0.81 m), peanut/gourd twin headlamp pods (|z|=0.985/1.090 m, y=1.515/1.605 m), 3 horizontal bumper grooves (y=0.965/1.030/1.095 m) and coupler height (0.61 m) solved from upright front photo resp_front_1348367.jpg (105.76 px/m across, 105.75 px/m up, 0.01% distortion). Side 3-door pitch, double-pane main windows (2.30/2.16 x 0.94 m), circular end windows (diameter 0.92 m, center y=2.26 m), white sine-wave band (y=2.88..3.12 m) and lead diagonal drop band solved from coocan_METRO-2517.jpg, coocan_METRO-2017.jpg, round_window.jpg and quarter_2134.jpg.",
@@ -194,23 +194,23 @@
       "roughness": 0.24
     },
     "lamp_cover": {
-      "color": "dce6ee",
-      "metallic": 0.05,
-      "roughness": 0.04,
-      "alpha": 0.16
+      "color": "f0f6ff",
+      "metallic": 0.04,
+      "roughness": 0.03,
+      "alpha": 0.1
     },
     "head": {
       "color": "ffffff",
-      "unlit": "242c34",
+      "unlit": "1c222a",
       "metallic": 0.0,
-      "roughness": 0.12,
-      "emission": 7.0,
+      "roughness": 0.1,
+      "emission": 16.0,
       "texture": true
     },
     "tail": {
-      "color": "380d12",
-      "metallic": 0.16,
-      "roughness": 0.16
+      "color": "520b12",
+      "metallic": 0.06,
+      "roughness": 0.12
     },
     "service_id": {
       "color": "ffffff",
@@ -380,13 +380,7 @@
         ["floor_pink", 1.055, 0.02, 2.64, 0],
         ["ceil_white", 3.24, 0.02, 2.02, 0]
       ],
-      "eave": [
-        [3.08, 1.4695],
-        [3.18, 1.425],
-        [3.28, 1.33],
-        [3.37, 1.185],
-        [3.43, 1.0]
-      ],
+      "eave": [[3.08, 1.4695], [3.18, 1.425], [3.28, 1.33], [3.37, 1.185], [3.43, 1.0]],
       "eaveSkin": "scarlet",
       "crown": {
         "y": 3.48,
@@ -586,10 +580,7 @@
         "diagDrop": { "xTop": 3.35, "yTop": 3.0, "yBot": 0.87, "slope": 0.36, "w": 0.28 },
         "collectorShoe": true,
         "underBoxes": [-3.6, 3.4],
-        "bays": [
-          { "x": -3.225, "count": 7 },
-          { "x": 2.325, "count": 7 }
-        ],
+        "bays": [{ "x": -3.225, "count": 7 }, { "x": 2.325, "count": 7 }],
         "ends": [{ "x": -7.82, "count": 2, "freeSpaceSide": "L" }]
       },
       "sides": {
@@ -642,8 +633,8 @@
         "glazing": [[-7.84, 2.26], [-3.8, 2.28], [-2.65, 2.28], [1.75, 2.28], [2.9, 2.28]]
       }
     },
-    "mid": {
-      "file": "mid.glb",
+    "mid-t": {
+      "file": "mid-t.glb",
       "number": "2201",
       "position": 2,
       "doors": {
@@ -651,22 +642,19 @@
       },
       "bogies": {
         "centers": [-5.9, 5.9],
-        "motors": true
+        "motors": false
       },
       "m2000": {
-        "kind": "mid",
+        "kind": "mid-t",
         "sideNumRect": [384, 220, 384, 128],
         "roundWindows": [
           { "x": -7.65, "y": 2.26, "r": 0.46, "icons": true },
           { "x": 7.65, "y": 2.26, "r": 0.46, "icons": false }
         ],
         "bandSpan": [-8.75, 8.75],
-        "collectorShoe": true,
+        "collectorShoe": false,
         "underBoxes": [-3.6, 3.6],
-        "bays": [
-          { "x": -2.925, "count": 8 },
-          { "x": 2.925, "count": 8 }
-        ],
+        "bays": [{ "x": -2.925, "count": 8 }, { "x": 2.925, "count": 8 }],
         "ends": [
           { "x": -7.65, "count": 2, "freeSpaceSide": "L" },
           { "x": 7.65, "count": 3, "freeSpaceSide": null }
@@ -724,7 +712,214 @@
         "steel": false,
         "flange": 0.027,
         "clear": [[[-8.55, 1.18, -0.25], [8.55, 2.82, 0.25]]],
-        "glazing": [[-7.65, 2.26], [-3.5, 2.28], [-2.35, 2.28], [2.35, 2.28], [3.5, 2.28], [7.65, 2.26]]
+        "glazing": [
+          [-7.65, 2.26],
+          [-3.5, 2.28],
+          [-2.35, 2.28],
+          [2.35, 2.28],
+          [3.5, 2.28],
+          [7.65, 2.26]
+        ]
+      }
+    },
+    "mid": {
+      "file": "mid.glb",
+      "number": "2301",
+      "position": 3,
+      "doors": {
+        "x": [-5.85, 0.0, 5.85]
+      },
+      "bogies": {
+        "centers": [-5.9, 5.9],
+        "motors": true
+      },
+      "m2000": {
+        "kind": "mid",
+        "sideNumRect": [768, 220, 384, 128],
+        "roundWindows": [
+          { "x": -7.65, "y": 2.26, "r": 0.46, "icons": true },
+          { "x": 7.65, "y": 2.26, "r": 0.46, "icons": false }
+        ],
+        "bandSpan": [-8.75, 8.75],
+        "collectorShoe": true,
+        "underBoxes": [-3.6, 3.6],
+        "bays": [{ "x": -2.925, "count": 8 }, { "x": 2.925, "count": 8 }],
+        "ends": [
+          { "x": -7.65, "count": 2, "freeSpaceSide": "L" },
+          { "x": 7.65, "count": 3, "freeSpaceSide": null }
+        ]
+      },
+      "sides": {
+        "L": [
+          {
+            "from": -8.75,
+            "to": -6.5,
+            "finish": "main",
+            "panes": [{ "x": -7.65, "w": 0.96, "y": 2.26, "h": 0.96, "r": 0.45, "open": true }]
+          },
+          {
+            "from": -5.2,
+            "to": -0.65,
+            "finish": "main",
+            "panes": [
+              {
+                "x": -2.925,
+                "w": 2.3,
+                "y": 2.28,
+                "h": 0.94,
+                "r": 0.09,
+                "bars": [[0.0, 0.036, 0.004, "sash"]]
+              }
+            ]
+          },
+          {
+            "from": 0.65,
+            "to": 5.2,
+            "finish": "main",
+            "panes": [
+              {
+                "x": 2.925,
+                "w": 2.3,
+                "y": 2.28,
+                "h": 0.94,
+                "r": 0.09,
+                "bars": [[0.0, 0.036, 0.004, "sash"]]
+              }
+            ]
+          },
+          {
+            "from": 6.5,
+            "to": 8.75,
+            "finish": "main",
+            "panes": [{ "x": 7.65, "w": 0.96, "y": 2.26, "h": 0.96, "r": 0.45, "open": true }]
+          }
+        ],
+        "R": "L"
+      },
+      "audit": {
+        "length": 17.5,
+        "steel": false,
+        "flange": 0.027,
+        "clear": [[[-8.55, 1.18, -0.25], [8.55, 2.82, 0.25]]],
+        "glazing": [
+          [-7.65, 2.26],
+          [-3.5, 2.28],
+          [-2.35, 2.28],
+          [2.35, 2.28],
+          [3.5, 2.28],
+          [7.65, 2.26]
+        ]
+      }
+    },
+    "lead-rear": {
+      "file": "lead-rear.glb",
+      "number": "2101",
+      "position": 6,
+      "body": {
+        "rear": -8.75,
+        "front": 8.1,
+        "width": 2.78
+      },
+      "nose": {
+        "roofEnd": 8.1
+      },
+      "crewDoor": {
+        "type": "painted",
+        "x": 7.48,
+        "w": 0.56,
+        "y0": 1.05,
+        "y1": 2.84,
+        "rails": [1.3, 2.1],
+        "railX": 0.032,
+        "railOut": 0.012,
+        "rail": "chrome",
+        "handle": [-0.18, 1.78],
+        "sill": "alloy",
+        "steps": [0.76, 0.52]
+      },
+      "doors": {
+        "x": [-6.0, -0.45, 5.1]
+      },
+      "sideSign": [
+        {
+          "x": {
+            "L": [2.25],
+            "R": [2.25]
+          },
+          "y": 3.0,
+          "z": 1.4765,
+          "w": 0.64,
+          "h": 0.16,
+          "case": [0.68, 0.185, 1.4728],
+          "caseR": 0.022,
+          "material": "side_led",
+          "node": "sign_dest_side_"
+        }
+      ],
+      "bogies": {
+        "centers": [-5.9, 5.8],
+        "motors": true
+      },
+      "m2000": {
+        "kind": "lead",
+        "frontNumRect": [512, 20, 512, 160],
+        "sideNumRect": [0, 360, 384, 128],
+        "roundWindows": [{ "x": -7.84, "y": 2.26, "r": 0.46, "icons": true }],
+        "bandSpan": [-8.75, 3.35],
+        "diagDrop": { "xTop": 3.35, "yTop": 3.0, "yBot": 0.87, "slope": 0.36, "w": 0.28 },
+        "collectorShoe": true,
+        "underBoxes": [-3.6, 3.4],
+        "bays": [{ "x": -3.225, "count": 7 }, { "x": 2.325, "count": 7 }],
+        "ends": [{ "x": -7.82, "count": 2, "freeSpaceSide": "L" }]
+      },
+      "sides": {
+        "L": [
+          {
+            "from": -8.75,
+            "to": -6.65,
+            "finish": "main",
+            "panes": [{ "x": -7.84, "w": 0.96, "y": 2.26, "h": 0.96, "r": 0.45, "open": true }]
+          },
+          {
+            "from": -5.35,
+            "to": -1.1,
+            "finish": "main",
+            "panes": [
+              {
+                "x": -3.225,
+                "w": 2.16,
+                "y": 2.28,
+                "h": 0.94,
+                "r": 0.09,
+                "bars": [[0.0, 0.036, 0.004, "sash"]]
+              }
+            ]
+          },
+          {
+            "from": 0.2,
+            "to": 4.45,
+            "finish": "main",
+            "panes": [
+              {
+                "x": 2.325,
+                "w": 2.16,
+                "y": 2.28,
+                "h": 0.94,
+                "r": 0.09,
+                "bars": [[0.0, 0.036, 0.004, "sash"]]
+              }
+            ]
+          },
+          { "from": 5.75, "to": 8.1, "finish": "main", "panes": [] }
+        ],
+        "R": "L"
+      },
+      "audit": {
+        "length": 17.59,
+        "steel": false,
+        "flange": 0.027,
+        "clear": [[[-8.55, 1.18, -0.25], [6.8, 2.82, 0.25]]],
+        "glazing": [[-7.84, 2.26], [-3.8, 2.28], [-2.65, 2.28], [1.75, 2.28], [2.9, 2.28]]
       }
     }
   }
