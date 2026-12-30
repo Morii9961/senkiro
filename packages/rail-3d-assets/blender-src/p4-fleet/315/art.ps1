@@ -201,18 +201,22 @@ Save-Art 'labels'
 New-ClearCanvas 2048 2048
 
 # Exterior car codes on lower stainless body (no JR logo!) [0, 128*i, 768, 128]
-foreach($i in 0..3){
+$extCodes='クハ314-6','モハ315-506','サハ315-506','クハ315-6','モハ315-6'
+foreach($i in 0..4){
     $y=128*$i
-    Write-Label $codes[$i] 14 ($y+14) 84 '24282e'
+    Write-Label $extCodes[$i] 14 ($y+14) 84 '24282e'
 }
 
-# Blue car number plaques beside doors: 1, 2, 4, 8 [1024 + 256*i, 0, 224, 288]
+# Blue car number plaques beside doors: 1, 2, 4, 8 [1024 + 256*i, 0, 224, 288] + 3 at [1024, 1440, 224, 288]
 foreach($i in 0..3){
     $x=1024+$i*256
     Add-Round $x 8 220 272 14 'f2f4f6'
     Add-Round ($x+10) 18 200 252 10 $blue
     Write-Centered $cars[$i] ($x+10) 44 200 190 'ffffff'
 }
+Add-Round 1024 1448 220 272 14 'f2f4f6'
+Add-Round 1034 1458 200 252 10 $blue
+Write-Centered '3' 1034 1484 200 190 'ffffff'
 
 # Front windscreen white set number "C6" (bottom-outer corner of +Z window, zero JR logo!) [1024, 320, 384, 224]
 Write-Centered 'C6' 1024 344 384 166 'f4f6f8'

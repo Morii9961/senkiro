@@ -1,6 +1,6 @@
 """JR Central 315 series (set C6, 8-car 0-series, Chuo Main Line):
 - Compound-curved warm pearl-white FRP nose built on common/section_loft.Loft (zero edits to common/)
-- Lower metallic silver apron with central coupler recess & rounded-top gangway folding step plate
+- Continuous smooth white FRP lower nose curving cleanly into central coupler recess & rounded-top gangway folding step plate
 - Two separated glossy black upper face zones (wide stadium LED header + 3-pane windscreen)
 - Iconic 3-band JR Central front orange stripes (wide + 2 thin pinstripes)
 - Horizontal pill/stadium black lamp housings: outboard circular white LED headlight + inboard crimson LED tail matrix
@@ -231,35 +231,25 @@ def _build_skin(loft):
 
     def org_wide(u):
         z = z_u(u)
-        # Subtle clean corner taper on outer curved cheeks (front_c6.jpg)
+        # Calibrated to C5/C6 real photos: sleek 118 mm upper orange band with clean 90 mm white gap below windscreen
         t = max(0.0, min(1.0, (z - 1.24) / 0.132))
-        y1 = 1.922 - 0.014 * (t ** 1.6)
-        y0 = 1.772 + 0.022 * (t ** 1.6)
+        y1 = 1.915 - 0.012 * (t ** 1.6)
+        y0 = 1.797 + 0.018 * (t ** 1.6)
         return (loft.v_for_y(u, y1), loft.v_for_y(u, y0))
 
     def org_mid(u):
         z = z_u(u)
         t = max(0.0, min(1.0, (z - 1.24) / 0.132))
-        y1 = 1.744 - 0.004 * t
-        y0 = 1.696 + 0.008 * t
+        y1 = 1.771 - 0.004 * t
+        y0 = 1.733 + 0.006 * t
         return (loft.v_for_y(u, y1), loft.v_for_y(u, y0))
 
     def org_bot(u):
         z = z_u(u)
         t = max(0.0, min(1.0, (z - 1.24) / 0.132))
-        y1 = 1.658 - 0.003 * t
-        y0 = 1.628 + 0.006 * t
+        y1 = 1.709 - 0.003 * t
+        y0 = 1.685 + 0.005 * t
         return (loft.v_for_y(u, y1), loft.v_for_y(u, y0))
-
-    def lower_silver_full(u):
-        return (loft.v_for_y(u, 1.225), float(loft.v_max))
-
-    def lower_silver_above_cut(u):
-        # Smooth rounded upper corner of central coupler cutout (y=1.078 at center)
-        z = z_u(u)
-        t = max(0.0, min(1.0, (z - 0.34) / 0.08))
-        y_cut = 1.078 - 0.128 * (t ** 2.2)
-        return (loft.v_for_y(u, 1.225), loft.v_for_y(u, max(0.950, y_cut)))
 
     def coupler_hole(u):
         z = z_u(u)
@@ -283,9 +273,7 @@ def _build_skin(loft):
         (u_org, loft.u_max, org_wide, (skin_b, "front_orange")),
         (u_org, loft.u_max, org_mid, (skin_b, "front_orange")),
         (u_org, loft.u_max, org_bot, (skin_b, "front_orange")),
-        # Lower metallic silver chin apron + central coupler recess cutout
-        (0.0, u_cut, lower_silver_full, (skin_b, "front_silver")),
-        (u_cut, loft.u_max, lower_silver_above_cut, (skin_b, "front_silver")),
+        # Continuous smooth white FRP down to skirt edge with central coupler recess cutout
         (u_cut, loft.u_max, coupler_hole, None),
     ]
 
@@ -347,14 +335,14 @@ def _add_gangway_and_seams(loft, fit):
 
 
 def _curved_lamps(loft, chin, glass):
-    """Horizontal pill/stadium black lamp housings (|z|=0.740..1.162, y=1.594..1.802):
-    - Top edge bites ~28 mm into bottom of wide orange band; straddles both thin orange stripes
+    """Horizontal pill/stadium black lamp housings (|z|=0.740..1.162, y=1.617..1.813):
+    - Top edge bites ~16 mm into bottom of wide orange band; straddles both thin orange stripes
     - OUTBOARD: bright circular white LED projector headlight + small outer secondary LED pod
     - INBOARD: horizontal rounded-rectangle crimson LED tail lamp matrix (dark ruby unlit, vivid crimson lit)
     """
     lights = {}
-    zc, yc = 0.951, 1.698
-    hw, hh = 0.211, 0.104  # width 0.422 m, height 0.208 m
+    zc, yc = 0.951, 1.715
+    hw, hh = 0.211, 0.098  # width 0.422 m, height 0.196 m
 
     def stadium_pts(scale_w=1.0, scale_h=1.0, n_arc=14):
         w = hw * scale_w
@@ -411,10 +399,10 @@ def _curved_lamps(loft, chin, glass):
             idx, _ = head_b.attrs[fi]
             head_b.attrs[fi] = (idx, [(0.5, 0.5) for _ in head_b.faces[fi]])
 
-        # INBOARD: Horizontal rounded-rectangle crimson LED tail lamp matrix (|z|=0.775..0.958, y=1.652..1.744)
+        # INBOARD: Horizontal rounded-rectangle crimson LED tail lamp matrix (|z|=0.775..0.958, y=1.671..1.759)
         tail_b = Batch()
         tz0, tz1 = 0.775, 0.958
-        ty0, ty1 = 1.652, 1.744
+        ty0, ty1 = 1.671, 1.759
         tr = 0.036
         t_zy = []
         for i in range(9):
@@ -428,7 +416,7 @@ def _curved_lamps(loft, chin, glass):
         tail_b.join("tail", t_back if s > 0 else t_back[::-1], t_front if s > 0 else t_front[::-1])
         tail_b.face("tail", t_front if s > 0 else t_front[::-1])
         # Subtle dark matrix grid bars across tail lens (reads as LED array in close-ups)
-        for gy in (1.682, 1.714):
+        for gy in (1.700, 1.730):
             gp0 = _loft_pt(loft, s * (tz0 + 0.015), gy, 0.0086)
             gp1 = _loft_pt(loft, s * (tz1 - 0.015), gy, 0.0086)
             chin.rod("lamp_case", gp0, gp1, 0.0022, 6)

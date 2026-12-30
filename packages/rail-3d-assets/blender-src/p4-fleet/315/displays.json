@@ -129,7 +129,7 @@
           "source": ["lamps-c5-c4", "side-led-kuha315-15", "mothji52"],
           "composed": "Blue field from C5 front Rapid frame combined with Japanese 快速 typography from Kuha 315-15 side LED.",
           "zones": [{ "rect": [2, 2, 76, 28], "color": "1d52d8" }],
-          "text": [{ "s": "快 速", "font": "jp", "box": [8, 4, 64, 24], "ink": "W" }]
+          "text": [{ "s": "快速", "font": "jp", "box": [8, 4, 64, 24], "ink": "W" }]
         },
         "rapid-en": {
           "content": { "typeEn": "Rapid" },
@@ -219,7 +219,7 @@
           "text": [
             { "s": "1", "font": "en", "box": [4, 2, 14, 17], "ink": "O" },
             { "s": "号車", "font": "jp", "box": [2, 20, 18, 10], "ink": "O" },
-            { "s": "快 速", "font": "jp", "box": [28, 4, 56, 24], "ink": "W" },
+            { "s": "快速", "font": "jp", "box": [28, 4, 56, 24], "ink": "W" },
             { "s": "中津川", "font": "jp", "box": [94, 4, 76, 24], "ink": "W" }
           ]
         },
@@ -236,7 +236,7 @@
           "text": [
             { "s": "1", "font": "en", "box": [4, 2, 14, 17], "ink": "O" },
             { "s": "号車", "font": "jp", "box": [2, 20, 18, 10], "ink": "O" },
-            { "s": "快 速", "font": "jp", "box": [28, 4, 56, 24], "ink": "W" },
+            { "s": "快速", "font": "jp", "box": [28, 4, 56, 24], "ink": "W" },
             { "s": "中津川 行", "font": "jp", "box": [96, 2, 72, 14], "ink": "W" },
             { "s": "次は 金山", "font": "jp", "box": [96, 17, 72, 13], "ink": "G" }
           ]
@@ -254,6 +254,7 @@
         "route": {
           "content": {
             "type": "快速",
+            "typeEn": "Rapid",
             "destination": "中津川",
             "station": "名古屋",
             "stationNumber": "CF00",
@@ -267,42 +268,156 @@
             { "t": "rect", "box": [0, 0, 1280, 720], "color": "f2f4f7" },
             { "t": "rect", "box": [0, 0, 1280, 174], "color": "ffffff" },
             { "t": "round", "box": [28, 26, 210, 86], "radius": 10, "color": "1b54c8" },
-            { "t": "text", "s": "快 速", "font": "jp", "box": [46, 38, 174, 62], "color": "ffffff" },
-            { "t": "text", "s": "Rapid", "font": "en", "box": [78, 118, 110, 32], "color": "1b54c8" },
-            { "t": "text", "s": "中津川", "font": "jp", "box": [276, 32, 310, 96], "color": "161c24" },
+            { "t": "text", "s": "快速", "font": "jp", "box": [46, 38, 174, 62], "color": "ffffff" },
+            {
+              "t": "text",
+              "s": "Rapid",
+              "font": "en",
+              "box": [78, 118, 110, 32],
+              "color": "1b54c8"
+            },
+            {
+              "t": "text",
+              "s": "中津川",
+              "font": "jp",
+              "box": [276, 32, 310, 96],
+              "color": "161c24"
+            },
             { "t": "round", "box": [602, 42, 92, 82], "radius": 10, "color": "1b64c8" },
             { "t": "round", "box": [608, 48, 80, 70], "radius": 6, "color": "ffffff" },
             { "t": "text", "s": "CF", "font": "en", "box": [624, 52, 48, 24], "color": "1b64c8" },
             { "t": "text", "s": "19", "font": "en", "box": [620, 76, 56, 36], "color": "161c24" },
             { "t": "text", "s": "行", "font": "jp", "box": [712, 62, 68, 56], "color": "161c24" },
-            { "t": "text", "s": "ただいま 名古屋 CF00  09:23発", "font": "jpm", "box": [276, 128, 600, 34], "color": "404a56" },
+            {
+              "t": "text",
+              "s": "ただいま 名古屋 CF00  09:23発",
+              "font": "jpm",
+              "box": [276, 128, 600, 34],
+              "color": "404a56"
+            },
             { "t": "round", "box": [1084, 30, 166, 66], "radius": 8, "color": "1b64c8" },
-            { "t": "text", "s": "1号車", "font": "jp", "box": [1102, 40, 130, 46], "color": "ffffff" },
-            { "t": "text", "s": "次は 金山", "font": "jp", "box": [1072, 112, 180, 42], "color": "1b64c8" },
+            {
+              "t": "text",
+              "s": "1号車",
+              "font": "jp",
+              "box": [1102, 40, 130, 46],
+              "color": "ffffff"
+            },
+            {
+              "t": "text",
+              "s": "次は 金山",
+              "font": "jp",
+              "box": [1072, 112, 180, 42],
+              "color": "1b64c8"
+            },
             { "t": "rect", "box": [0, 174, 1280, 12], "color": "eb6220" },
             { "t": "rect", "box": [76, 308, 1128, 54], "color": "1e66c8" },
             { "t": "round", "box": [118, 286, 98, 98], "radius": 16, "color": "eb6220" },
             { "t": "round", "box": [132, 300, 70, 70], "radius": 10, "color": "ffffff" },
-            { "t": "text", "s": "CF00", "font": "en", "box": [136, 322, 62, 26], "color": "161c24" },
+            {
+              "t": "text",
+              "s": "CF00",
+              "font": "en",
+              "box": [136, 322, 62, 26],
+              "color": "161c24"
+            },
             { "t": "disc", "at": [356, 335], "d": 44, "color": "ffffff" },
             { "t": "disc", "at": [546, 335], "d": 44, "color": "ffffff" },
             { "t": "disc", "at": [736, 335], "d": 44, "color": "ffffff" },
             { "t": "disc", "at": [926, 335], "d": 44, "color": "ffffff" },
             { "t": "disc", "at": [1116, 335], "d": 44, "color": "ffffff" },
-            { "t": "text", "s": "名古屋", "font": "jp", "box": [104, 412, 126, 48], "color": "161c24" },
-            { "t": "text", "s": "金山", "font": "jp", "box": [306, 412, 100, 48], "color": "161c24" },
-            { "t": "text", "s": "鶴舞", "font": "jp", "box": [496, 412, 100, 48], "color": "161c24" },
-            { "t": "text", "s": "千種", "font": "jp", "box": [686, 412, 100, 48], "color": "161c24" },
-            { "t": "text", "s": "大曽根", "font": "jp", "box": [864, 412, 124, 48], "color": "161c24" },
-            { "t": "text", "s": "勝川", "font": "jp", "box": [1066, 412, 100, 48], "color": "161c24" },
-            { "t": "text", "s": "Nagoya", "font": "enr", "box": [112, 468, 110, 28], "color": "4a5460" },
-            { "t": "text", "s": "Kanayama", "font": "enr", "box": [294, 468, 124, 28], "color": "4a5460" },
-            { "t": "text", "s": "Tsurumai", "font": "enr", "box": [488, 468, 116, 28], "color": "4a5460" },
-            { "t": "text", "s": "Chikusa", "font": "enr", "box": [682, 468, 108, 28], "color": "4a5460" },
-            { "t": "text", "s": "Ozone", "font": "enr", "box": [880, 468, 92, 28], "color": "4a5460" },
-            { "t": "text", "s": "Kachigawa", "font": "enr", "box": [1052, 468, 128, 28], "color": "4a5460" },
+            {
+              "t": "text",
+              "s": "名古屋",
+              "font": "jp",
+              "box": [104, 412, 126, 48],
+              "color": "161c24"
+            },
+            {
+              "t": "text",
+              "s": "金山",
+              "font": "jp",
+              "box": [306, 412, 100, 48],
+              "color": "161c24"
+            },
+            {
+              "t": "text",
+              "s": "鶴舞",
+              "font": "jp",
+              "box": [496, 412, 100, 48],
+              "color": "161c24"
+            },
+            {
+              "t": "text",
+              "s": "千種",
+              "font": "jp",
+              "box": [686, 412, 100, 48],
+              "color": "161c24"
+            },
+            {
+              "t": "text",
+              "s": "大曽根",
+              "font": "jp",
+              "box": [864, 412, 124, 48],
+              "color": "161c24"
+            },
+            {
+              "t": "text",
+              "s": "勝川",
+              "font": "jp",
+              "box": [1066, 412, 100, 48],
+              "color": "161c24"
+            },
+            {
+              "t": "text",
+              "s": "Nagoya",
+              "font": "enr",
+              "box": [112, 468, 110, 28],
+              "color": "4a5460"
+            },
+            {
+              "t": "text",
+              "s": "Kanayama",
+              "font": "enr",
+              "box": [294, 468, 124, 28],
+              "color": "4a5460"
+            },
+            {
+              "t": "text",
+              "s": "Tsurumai",
+              "font": "enr",
+              "box": [488, 468, 116, 28],
+              "color": "4a5460"
+            },
+            {
+              "t": "text",
+              "s": "Chikusa",
+              "font": "enr",
+              "box": [682, 468, 108, 28],
+              "color": "4a5460"
+            },
+            {
+              "t": "text",
+              "s": "Ozone",
+              "font": "enr",
+              "box": [880, 468, 92, 28],
+              "color": "4a5460"
+            },
+            {
+              "t": "text",
+              "s": "Kachigawa",
+              "font": "enr",
+              "box": [1052, 468, 128, 28],
+              "color": "4a5460"
+            },
             { "t": "rect", "box": [36, 594, 1208, 90], "color": "e2e8f0" },
-            { "t": "text", "s": "中央線 快速  中津川方面（金山・鶴舞・千種・大曽根・勝川・春日井・高蔵寺・多治見停車）", "font": "jpm", "box": [64, 622, 1152, 34], "color": "202832" }
+            {
+              "t": "text",
+              "s": "中央線 快速  中津川方面（金山・鶴舞・千種・大曽根・勝川・春日井・高蔵寺・多治見停車）",
+              "font": "jpm",
+              "box": [64, 622, 1152, 34],
+              "color": "202832"
+            }
           ]
         }
       }
