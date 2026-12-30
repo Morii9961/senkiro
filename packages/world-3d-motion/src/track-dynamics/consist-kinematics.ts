@@ -253,6 +253,8 @@ export class ConsistKinematics {
     let s = frontS - b;
     let lo = frontS - 2 * b;
     let hi = frontS - 0.25 * b;
+    let bestS = s;
+    let bestResidual = Number.POSITIVE_INFINITY;
     for (let iter = 0; iter < 40; iter += 1) {
       const sm = this.point(s, out, this.sampleB);
       const dx = out.x - front.x;
@@ -262,6 +264,10 @@ export class ConsistKinematics {
       const g = d - b;
       if (Math.abs(g) < 1e-12) {
         return s;
+      }
+      if (Math.abs(g) < bestResidual) {
+        bestResidual = Math.abs(g);
+        bestS = s;
       }
       // g decreases as s increases towards the front bogie.
       if (g > 0) {
@@ -279,6 +285,12 @@ export class ConsistKinematics {
         return next;
       }
       s = next;
+    }
+    // A Newton step can round back to an endpoint at long chainages. Only after
+    // exhausting the original solve, recover the best sample within the pivot error budget.
+    if (bestResidual < 1e-9) {
+      this.point(bestS, out, this.sampleB);
+      return bestS;
     }
     throw new ConsistSolveError(`Rear bogie did not converge near chainage ${frontS}.`);
   }

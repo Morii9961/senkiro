@@ -203,6 +203,10 @@ export const phaseFourBoard = 'docs/dispatch/phase-4/board.json';
 export const phaseFourDir = 'docs/dispatch/phase-4/';
 // Unit id -> [[merge SHA, label]], one entry per first-parent merge into integration/phase-4.
 export const phaseFourMerges = {
+  'P4-S6-I': [
+    ['2fc6d73', '大阪环状线站点判定与双向闭环修复'],
+    ['4308654', '大阪全环线形与提取配置格式补正'],
+  ],
   'P4-S12-A': [['9856e1e', '学割、环线票、料金表与近郊区间']],
   'P4-S12-B': [['fc4042f', '九张版式样票与纪念馆发行标记']],
   'P4-S12-C': [['2294d05', '车票实物版式与资料来源']],

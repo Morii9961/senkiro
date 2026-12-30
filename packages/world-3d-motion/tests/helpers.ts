@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs';
 import { builtinCityPacks, type CityPackConfig, createCityFrame } from '@senkiro/city-3d-core';
 import { buildSmoothTrack, type SmoothTrack, type TrackControlPoint } from '../src/index.ts';
 
@@ -83,6 +84,18 @@ export function corridorControlPoints(pack: CityPackConfig): TrackControlPoint[]
   const corridor = pack.railCorridors[0];
   if (!corridor) {
     throw new Error(`${pack.cityId} has no rail corridor`);
+  }
+  if (corridor.anchorSequence[0] === corridor.anchorSequence.at(-1)) {
+    const file = new URL(
+      `../../world-3d-runtime/rail-alignments/${pack.cityId}.json`,
+      import.meta.url,
+    );
+    const doc = JSON.parse(readFileSync(file, 'utf8'));
+    return doc.tracks[0].points.map(([e, n, up]: number[]) => ({
+      east: (e as number) - frame.originJprcs.easting,
+      north: (n as number) - frame.originJprcs.northing,
+      up: up as number,
+    }));
   }
   return corridor.anchorSequence.map((id) => {
     const anchor = pack.stationHeroAnchors.find((a) => a.anchorId === id);

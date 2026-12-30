@@ -190,7 +190,16 @@ export class SmoothTrack {
   private readonly verticalScratch: VerticalSample = { heightM: 0, grade: 0, curvature: 0 };
 
   constructor(points: readonly TrackControlPoint[], options: SmoothTrackOptions = {}) {
-    const closed = options.closed ?? false;
+    const first = points[0];
+    const last = points.at(-1);
+    const closed =
+      options.closed ??
+      (points.length > 3 &&
+        first !== undefined &&
+        last !== undefined &&
+        first.east === last.east &&
+        first.north === last.north &&
+        first.up === last.up);
     this.closed = closed;
     // 1. Scene plan coordinates, de-duplicated.
     const px: number[] = [];

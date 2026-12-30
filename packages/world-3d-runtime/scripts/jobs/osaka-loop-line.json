@@ -1,0 +1,78 @@
+{
+  "cityId": "osaka-loop-line",
+  "corridorId": "jr-osaka-loop",
+  "bboxMarginDeg": 0.006,
+  "closedLoop": true,
+  "heightMedianWindowM": 60,
+  "maxGrade": 0.012,
+  "platformFaceMaxM": 2.9,
+  "platformMinLengthM": 120,
+  "tracks": [
+    {
+      "trackId": "osaka-loop-inner",
+      "relationId": 10073683,
+      "travel": "forward",
+      "name": {
+        "ja": "大阪環状線 内回り",
+        "en": "Osaka Loop Line inner loop"
+      },
+      "service": {
+        "lineNameJa": "大阪環状線",
+        "lineNameEn": "Osaka Loop Line",
+        "lineColorHex": "#dd1f38",
+        "carCount": 8,
+        "carLengthM": 20,
+        "directionJa": "内回り",
+        "directionEn": "inner loop",
+        "headCarNumber": 8,
+        "boardLayoutId": "jr-west-loop",
+        "nameSignLayoutId": "jr-west-white",
+        "guideSignLayoutId": "jr-west-white",
+        "trainType": {
+          "ja": "普通",
+          "en": "Local"
+        },
+        "fleetPack": null,
+        "rollingStock": {
+          "ja": "323系",
+          "en": "323 series"
+        },
+        "boardingLamps": "none"
+      }
+    },
+    {
+      "trackId": "osaka-loop-outer",
+      "relationId": 10073682,
+      "travel": "forward",
+      "name": {
+        "ja": "大阪環状線 外回り",
+        "en": "Osaka Loop Line outer loop"
+      },
+      "service": {
+        "lineNameJa": "大阪環状線",
+        "lineNameEn": "Osaka Loop Line",
+        "lineColorHex": "#dd1f38",
+        "carCount": 8,
+        "carLengthM": 20,
+        "directionJa": "外回り",
+        "directionEn": "outer loop",
+        "headCarNumber": 1,
+        "boardLayoutId": "jr-west-loop",
+        "nameSignLayoutId": "jr-west-white",
+        "guideSignLayoutId": "jr-west-white",
+        "trainType": {
+          "ja": "普通",
+          "en": "Local"
+        },
+        "fleetPack": null,
+        "rollingStock": {
+          "ja": "323系",
+          "en": "323 series"
+        },
+        "boardingLamps": "none"
+      }
+    }
+  ],
+  "attributionIds": ["osm-odbl", "gsi-dem5a", "gsi-dem10b"],
+  "notes": "Horizontal alignment, stops, mapped bridges and platform outlines from the cited OpenStreetMap snapshot. Rail heights use the compiler terrain profile and grade envelope, not surveyed rail elevations. No line-wide viaduct offset or station-specific sign text."
+}
