@@ -1,0 +1,273 @@
+{
+  "format": "senkiro-train-displays/1",
+  "series": "tokyu-2020",
+  "about": "Every screen of the Tokyu Railways 2020 series (Den-en-toshi Line, set 2141F). Boxes are [x, y, width, height] from top left; LED boxes count dots, LCD boxes count canvas pixels. Zero Tokyu corporate logos, Q SEAT marks, or third-party advertisements.",
+  "train": {
+    "number": "26K",
+    "type": "急行",
+    "typeEn": "Express",
+    "destination": "中央林間",
+    "destinationEn": "Chūō-Rinkan",
+    "line": "田園都市線",
+    "day": "平日",
+    "station": "渋谷",
+    "stationEn": "Shibuya",
+    "stationNumber": "DT01",
+    "time": "20:33",
+    "departs": "20:33",
+    "next": "三軒茶屋",
+    "nextEn": "Sangen-jaya",
+    "nextNumber": "DT03",
+    "source": ["timetable", "quarter-2141f"],
+    "note": "Weekday Express (急行) for Chūō-Rinkan (DT27) departing Shibuya (DT01) at 20:33 -> Sangen-jaya (DT03) -> Futako-tamagawa (DT07) -> ... -> Chūō-Rinkan (DT27) arr 21:14, verified on Tokyu published schedule PDF Dento_35a.pdf. Run number 26K is photographed on set 2141F displaying 急行 DT27 中央林間."
+  },
+  "sources": {
+    "timetable": {
+      "url": "https://www.tokyu.co.jp/special/hitomachimirai-train/timetable/Dento_35a.pdf",
+      "author": "Tokyu Railways",
+      "licence": "all rights reserved; facts only",
+      "date": "read 2026-12-24",
+      "shows": "Den-en-toshi Line weekday Express for Chūō-Rinkan departing Shibuya 20:33 and arriving Chūō-Rinkan 21:14."
+    },
+    "quarter-2141f": {
+      "url": "https://commons.wikimedia.org/wiki/File:Tokyu-Series2020-2141F.jpg",
+      "author": "MaedaAkihiko",
+      "licence": "CC BY-SA 4.0",
+      "date": "2021-10-14",
+      "shows": "Set 2141F (クハ2041): upper full-color LED displaying red 急行 + blue DT27 + white 中央林間, upper-left run number 26K, 4 lower headlamps lit, 2 upper high-beam pods and 2 flanking red tail lamps."
+    },
+    "quarter-2126f": {
+      "url": "https://commons.wikimedia.org/wiki/File:Tokyu-Series2020-2126F.jpg",
+      "author": "MaedaAkihiko",
+      "licence": "CC BY-SA 4.0",
+      "date": "2021-04-12",
+      "shows": "Set 2126F oblique front displaying 急行 中央林間 with lower headlamp clusters lit."
+    },
+    "tail-skytree": {
+      "url": "https://commons.wikimedia.org/wiki/File:Tokyu_Series_8500_and_Series_2020_with_TOKYO_SKYTREE.jpg",
+      "author": "Wikimizuki",
+      "licence": "CC BY-SA 4.0",
+      "date": "2021-01-07",
+      "shows": "2020 series with two circular red tail lamps lit immediately flanking left and right ends of the upper front LED sign."
+    },
+    "mothji52-2020": {
+      "url": "https://mothji52.ldblog.jp/tokyu/2020series/dest.html",
+      "author": "mothji52",
+      "licence": "facts only",
+      "date": "read 2026-12-25",
+      "shows": "2020 series LED dot matrix counts: front run number 96x24, front type+destination 288x48, side full-color LED 128x32."
+    },
+    "interior-saloon": {
+      "url": "https://commons.wikimedia.org/wiki/File:Tokyu_2020_kei_interior.jpg",
+      "author": "Toshinori baba",
+      "licence": "CC BY-SA 4.0",
+      "date": "2018-04-01",
+      "shows": "Saloon with grass-green high-back seats, grey cushions, wood-grain center floor, white grab straps, triple 21.5-inch LCDs above side windows."
+    },
+    "interior-display": {
+      "url": "https://commons.wikimedia.org/wiki/File:Tokyu_2020_kei_display.jpg",
+      "author": "Toshinori baba",
+      "licence": "CC BY-SA 4.0",
+      "date": "2018-04-01",
+      "shows": "Triple 21.5-inch over-window LCD frames in matte off-white cove housing."
+    },
+    "own-art": {
+      "url": "https://commons.wikimedia.org/wiki/File:Tokyu_2020_kei_display.jpg",
+      "author": "SENKIRO",
+      "licence": "original work",
+      "date": "2026-12-29",
+      "shows": "Original transit etiquette and route information graphics replacing third-party TOQ Vision advertising."
+    }
+  },
+  "fonts": {
+    "jp": ["BIZ UDPGothic", "bold"],
+    "jpm": ["BIZ UDPGothic", "regular"],
+    "en": ["Arial", "bold"],
+    "enr": ["Arial", "regular"],
+    "enc": ["Arial Narrow", "bold"],
+    "sym": ["Segoe UI Semibold", "regular"]
+  },
+  "inks": {
+    "W": "f2f8ff",
+    "Y": "ffd864",
+    "C": "d6f4ff",
+    "k": "off"
+  },
+  "notPhotographed": [
+    "Side 128x32 full-color LED specifically showing 急行 DT27 中央林間 (composed from photographed 2020 side 128x32 layout: left 32x32 type block + right upper station-number/destination + lower next-stop yellow line).",
+    "Door header LCD specifically stopped at DT01 Shibuya for 20:33 Express Chūō-Rinkan (composed from photographed 2020 door LCD header/route layout).",
+    "Official dwell time and rotation order of LED/LCD pages (kept null)."
+  ],
+  "screens": {
+    "frontRun": {
+      "nodes": ["sign_type_front"],
+      "material": "front_run",
+      "kind": "led",
+      "dots": [96, 24],
+      "dotPx": 12,
+      "counted": "96x24 white LED run-number unit inside upper-left corner of front gangway pane (mothji52-2020 & quarter-2141f showing 26K).",
+      "default": "run26k",
+      "rotation": ["run26k"],
+      "frames": {
+        "run26k": {
+          "content": { "number": "26K" },
+          "seconds": null,
+          "source": ["quarter-2141f", "mothji52-2020"],
+          "text": [{ "s": "26K", "font": "en", "box": [14, 3, 68, 18], "ink": "W" }]
+        }
+      }
+    },
+    "frontDest": {
+      "nodes": ["sign_dest_front"],
+      "material": "destination",
+      "kind": "led",
+      "dots": [288, 48],
+      "dotPx": 6,
+      "counted": "288x48 full-color LED (6.00:1) centered in upper black front brow (mothji52-2020 & quarter-2141f: red 急行 + DT27 badge + white 中央林間).",
+      "default": "chuorinkan",
+      "rotation": ["chuorinkan", "chuorinkan-en"],
+      "frames": {
+        "chuorinkan": {
+          "content": {
+            "type": "急行",
+            "typeEn": "Express",
+            "destination": "中央林間",
+            "destinationEn": "Chūō-Rinkan"
+          },
+          "seconds": null,
+          "source": ["quarter-2141f", "quarter-2126f", "mothji52-2020"],
+          "zones": [
+            { "rect": [4, 4, 84, 40], "color": "c42430" },
+            { "rect": [96, 6, 36, 36], "color": "109878" },
+            { "rect": [100, 10, 28, 28], "color": "0e141a" }
+          ],
+          "text": [
+            { "s": "急行", "font": "jp", "box": [12, 8, 68, 32], "ink": "W" },
+            { "s": "DT", "font": "en", "box": [102, 11, 24, 11], "ink": "W" },
+            { "s": "27", "font": "en", "box": [102, 23, 24, 13], "ink": "W" },
+            { "s": "中央林間", "font": "jp", "box": [138, 6, 144, 36], "ink": "W" }
+          ]
+        },
+        "chuorinkan-en": {
+          "content": {
+            "type": "急行",
+            "typeEn": "Express",
+            "destination": "中央林間",
+            "destinationEn": "Chūō-Rinkan"
+          },
+          "seconds": null,
+          "source": ["quarter-2141f", "mothji52-2020"],
+          "zones": [
+            { "rect": [4, 4, 84, 40], "color": "c42430" },
+            { "rect": [96, 6, 36, 36], "color": "109878" },
+            { "rect": [100, 10, 28, 28], "color": "0e141a" }
+          ],
+          "text": [
+            { "s": "EXP", "font": "en", "box": [14, 10, 64, 28], "ink": "W" },
+            { "s": "DT", "font": "en", "box": [102, 11, 24, 11], "ink": "W" },
+            { "s": "27", "font": "en", "box": [102, 23, 24, 13], "ink": "W" },
+            { "s": "Chūō-Rinkan", "font": "en", "box": [138, 12, 144, 24], "ink": "W" }
+          ]
+        }
+      }
+    },
+    "sideLed": {
+      "nodes": ["sign_side_L", "sign_side_R"],
+      "material": "side_led",
+      "kind": "led",
+      "dots": [128, 32],
+      "dotPx": 10,
+      "counted": "128x32 square dot matrix (4.00:1) per mothji52-2020 and fleet-east.md §11.6: left 32x32 type block + right upper station-number/destination + lower next-stop line.",
+      "default": "chuorinkan",
+      "rotation": ["chuorinkan", "chuorinkan-en"],
+      "frames": {
+        "chuorinkan": {
+          "content": {
+            "type": "急行",
+            "typeEn": "Express",
+            "destination": "中央林間",
+            "destinationEn": "Chūō-Rinkan",
+            "next": "三軒茶屋"
+          },
+          "seconds": null,
+          "source": ["quarter-2141f", "mothji52-2020"],
+          "zones": [
+            { "rect": [0, 0, 32, 32], "color": "c42430" },
+            { "rect": [36, 1, 16, 15], "color": "109878" },
+            { "rect": [38, 3, 12, 11], "color": "0c1016" }
+          ],
+          "text": [
+            { "s": "急行", "font": "jp", "box": [2, 6, 28, 20], "ink": "W" },
+            { "s": "27", "font": "en", "box": [38, 4, 12, 9], "ink": "W" },
+            { "s": "中央林間", "font": "jp", "box": [56, 1, 68, 16], "ink": "W" },
+            { "s": "次は三軒茶屋", "font": "jp", "box": [36, 18, 88, 13], "ink": "Y" }
+          ]
+        },
+        "chuorinkan-en": {
+          "content": {
+            "type": "急行",
+            "typeEn": "Express",
+            "destination": "中央林間",
+            "destinationEn": "Chūō-Rinkan",
+            "nextEn": "Sangen-jaya"
+          },
+          "seconds": null,
+          "source": ["quarter-2141f", "mothji52-2020"],
+          "zones": [{ "rect": [0, 0, 32, 32], "color": "c42430" }],
+          "text": [
+            { "s": "EXP", "font": "en", "box": [2, 9, 28, 14], "ink": "W" },
+            { "s": "Chūō-Rinkan", "font": "en", "box": [36, 2, 88, 13], "ink": "W" },
+            { "s": "Next Sangen-jaya", "font": "en", "box": [36, 18, 88, 12], "ink": "Y" }
+          ]
+        }
+      }
+    },
+    "doorInfo": {
+      "nodes": ["saloon_lcd_right"],
+      "material": "lcd_info",
+      "kind": "lcd",
+      "canvas": [1280, 720],
+      "counted": "17-inch 16:9 door-header transit information LCD showing Den-en-toshi Line Express stops from DT01 Shibuya to DT27 Chūō-Rinkan.",
+      "default": "route",
+      "rotation": ["route"],
+      "frames": {
+        "route": {
+          "content": {
+            "type": "急行",
+            "destination": "中央林間",
+            "station": "渋谷",
+            "next": "三軒茶屋",
+            "time": "20:33"
+          },
+          "seconds": null,
+          "source": ["timetable", "own-art"],
+          "elements": [
+            { "t": "rect", "box": [0, 0, 1280, 720], "color": "f4f6f5" },
+            { "t": "rect", "box": [0, 0, 1280, 185], "color": "183850" },
+            { "t": "round", "box": [28, 24, 190, 74], "r": 10, "color": "cc2834" },
+            { "t": "text", "s": "急行", "font": "jp", "box": [28, 34, 190, 52], "color": "ffffff", "align": "center" },
+            { "t": "text", "s": "中央林間 ゆき", "font": "jp", "box": [240, 34, 520, 54], "color": "ffffff" },
+            { "t": "text", "s": "次は  三軒茶屋  DT03", "font": "jp", "box": [240, 114, 620, 48], "color": "d8f6ec" },
+            { "t": "text", "s": "20:33", "font": "en", "box": [1080, 34, 168, 48], "color": "ffffff", "align": "right" },
+            { "t": "rect", "box": [64, 385, 1152, 26], "color": "069a7c" },
+            { "t": "disc", "at": [110, 398], "r": 26, "color": "ffffff" },
+            { "t": "disc", "at": [110, 398], "r": 18, "color": "069a7c" },
+            { "t": "disc", "at": [320, 398], "r": 22, "color": "ffffff" },
+            { "t": "disc", "at": [540, 398], "r": 22, "color": "ffffff" },
+            { "t": "disc", "at": [760, 398], "r": 22, "color": "ffffff" },
+            { "t": "disc", "at": [980, 398], "r": 22, "color": "ffffff" },
+            { "t": "disc", "at": [1170, 398], "r": 24, "color": "ffffff" },
+            { "t": "text", "s": "渋谷", "font": "jp", "box": [60, 440, 100, 36], "color": "18242c", "align": "center" },
+            { "t": "text", "s": "三軒茶屋", "font": "jp", "box": [240, 440, 160, 36], "color": "069a7c", "align": "center" },
+            { "t": "text", "s": "二子玉川", "font": "jp", "box": [460, 440, 160, 36], "color": "18242c", "align": "center" },
+            { "t": "text", "s": "溝の口", "font": "jp", "box": [680, 440, 160, 36], "color": "18242c", "align": "center" },
+            { "t": "text", "s": "長津田", "font": "jp", "box": [900, 440, 160, 36], "color": "18242c", "align": "center" },
+            { "t": "text", "s": "中央林間", "font": "jp", "box": [1090, 440, 160, 36], "color": "18242c", "align": "center" },
+            { "t": "rect", "box": [0, 620, 1280, 100], "color": "e4ece8" },
+            { "t": "text", "s": "Den-en-toshi Line  Express for Chūō-Rinkan  |  Next: Sangen-jaya", "font": "en", "box": [48, 650, 1184, 40], "color": "1e3630" }
+          ]
+        }
+      }
+    }
+  }
+}
