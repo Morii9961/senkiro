@@ -1,0 +1,262 @@
+{
+  "format": "senkiro-train-displays/1",
+  "series": "hakodate-9600",
+  "about": "Screen contents of the Hakodate City Enterprise Bureau Transportation Dept. type 9600 low-floor articulated tram (9601A+9601B). All default frames belong to one real weekday low-floor service.",
+  "train": {
+    "number": null,
+    "type": "2系統",
+    "typeEn": "Route 2",
+    "destination": "谷地頭",
+    "destinationEn": "Yachigashira",
+    "destinationNumber": "DY26",
+    "line": "函館市電2系統",
+    "day": "平日",
+    "station": "函館駅前",
+    "stationEn": "Hakodate-ekimae",
+    "stationNumber": "DY17",
+    "time": "11:11",
+    "departs": "11:11",
+    "next": "市役所前",
+    "nextEn": "Shiyakusho-mae",
+    "nextNumber": "DY18",
+    "source": ["timetable-weekday"],
+    "note": "Official Hakodate City weekday low-floor tram service (2026-05-10 timetable): Route 2 bound for Yachigashira, departing Yunokawa 10:38, Hakodate-ekimae 11:11, Jujigai 11:17, arriving Yachigashira 11:25. Vehicle assignment between type 9600 and 8100 is unpublished."
+  },
+  "sources": {
+    "timetable-weekday": {
+      "url": "https://www.city.hakodate.hokkaido.jp/docs/2014012100939/",
+      "author": "Hakodate City Enterprise Bureau Transportation Dept.",
+      "licence": "all rights reserved; facts only",
+      "date": "2026-05-10",
+      "shows": "Weekday low-floor tram timetable including Route 2 Yachigashira 11:11 at Hakodate-ekimae."
+    },
+    "front-9603b": {
+      "url": "https://commons.wikimedia.org/wiki/File:Hakodate_Transportation_Bureau_9600_series_9603.jpg",
+      "author": "Polaris322",
+      "licence": "CC BY-SA 4.0",
+      "date": "2021-04-28",
+      "shows": "Monochrome amber front LED on 9603B showing boxed 2 + 湯の川 and multilingual subtitle."
+    },
+    "front-9603a-station": {
+      "url": "https://commons.wikimedia.org/wiki/File:Hakodate_City_Tram_type_9600_near_Hakodate_Station.jpg",
+      "author": "Cheng-en Cheng",
+      "licence": "CC BY-SA 2.0",
+      "date": "2019-06-15",
+      "shows": "Monochrome amber front LED on 9603A showing boxed 2 + 谷地頭."
+    },
+    "front-9603a-dock": {
+      "url": "https://commons.wikimedia.org/wiki/File:Hakodate-City-Tram_Type9600-9603A.jpg",
+      "author": "MaedaAkihiko",
+      "licence": "CC BY-SA 4.0",
+      "date": "2023-07-10",
+      "shows": "Monochrome amber front LED on 9603A showing boxed 5 + 函館どつく前."
+    },
+    "side-9601": {
+      "url": "https://commons.wikimedia.org/wiki/File:Hakodate_Transportation_Bureau_type_9600_20110826.jpg",
+      "author": "Rsa",
+      "licence": "CC BY-SA 3.0",
+      "date": "2011-08-26",
+      "shows": "Compact amber side LED above the side window band on 9601B."
+    },
+    "saloon-lcd-9604": {
+      "url": "https://commons.wikimedia.org/wiki/File:%E5%87%BD%E9%A4%A8%E5%B8%82%E4%BA%A4%E9%80%9A%E5%B1%809600%E5%BD%A2%E9%9B%BB%E8%BB%8A%E3%83%BB9604%E5%8F%B7%E8%BB%8A%E5%86%85%E3%81%AE%E6%B6%B2%E6%99%B6%E3%83%87%E3%82%A3%E3%82%B9%E3%83%97%E3%83%AC%E3%82%A4%E3%82%BF%E3%82%A4%E3%83%97%E9%81%8B%E8%B3%83%E8%A1%A8%E7%A4%BA%E5%99%A8.jpg",
+      "author": "BATACHAN",
+      "licence": "CC BY-SA 4.0",
+      "date": "2018-10-13",
+      "shows": "Interior LCD fare & next-stop display layout (next stop header, ticket grid, upcoming stops column)."
+    }
+  },
+  "fonts": {
+    "jp": ["BIZ UDPGothic", "bold"],
+    "jpr": ["BIZ UDPGothic", "regular"],
+    "en": ["Arial", "bold"],
+    "enr": ["Arial", "regular"],
+    "sym": ["Arial", "bold"],
+    "num": ["Arial", "bold"]
+  },
+  "inks": {
+    "o": "ff9a22",
+    "y": "ffbb44",
+    "w": "f4f6fa"
+  },
+  "notPhotographed": [
+    "Side amber LED exact dot count and text frame (photographed only from a distance on 9601B; text fitted to match front LED Route 2 Yachigashira).",
+    "LED dwell times and multilingual subtitle alternation period.",
+    "Current fare yen table on the interior LCD (omitted per research instructions; placeholder dashes used in ticket boxes)."
+  ],
+  "screens": {
+    "frontDest": {
+      "nodes": ["sign_dest_front"],
+      "material": "destination",
+      "kind": "led",
+      "dots": [128, 40],
+      "dotPx": 8,
+      "margin": [2, 2],
+      "counted": "128x40 monochrome amber dot matrix (3.20:1) matching 9601-9603 front LED proportions measured on front-9603b and front-9603a-station.",
+      "default": "yachigashira",
+      "rotation": ["yachigashira"],
+      "frames": {
+        "yachigashira": {
+          "content": {
+            "type": "2系統",
+            "typeEn": "Route 2",
+            "destination": "谷地頭",
+            "destinationEn": "Yachigashira"
+          },
+          "seconds": null,
+          "source": ["front-9603a-station", "front-9603b"],
+          "zones": [
+            { "rect": [4, 4, 24, 24], "color": "3c2004" },
+            { "rect": [4, 4, 24, 2], "color": "ff9a22" },
+            { "rect": [4, 26, 24, 2], "color": "ff9a22" },
+            { "rect": [4, 4, 2, 24], "color": "ff9a22" },
+            { "rect": [26, 4, 2, 24], "color": "ff9a22" }
+          ],
+          "text": [
+            { "s": "2", "font": "num", "box": [9, 7, 14, 18], "ink": "y" },
+            { "s": "谷 地 頭", "font": "jp", "box": [34, 4, 88, 22], "ink": "o" },
+            { "s": "for Yachigashira", "font": "en", "box": [24, 29, 86, 8], "ink": "y" }
+          ]
+        },
+        "yunokawa": {
+          "content": {
+            "type": "2系統",
+            "typeEn": "Route 2",
+            "destination": "湯の川",
+            "destinationEn": "Yunokawa"
+          },
+          "seconds": null,
+          "source": ["front-9603b"],
+          "zones": [
+            { "rect": [4, 4, 24, 24], "color": "3c2004" },
+            { "rect": [4, 4, 24, 2], "color": "ff9a22" },
+            { "rect": [4, 26, 24, 2], "color": "ff9a22" },
+            { "rect": [4, 4, 2, 24], "color": "ff9a22" },
+            { "rect": [26, 4, 2, 24], "color": "ff9a22" }
+          ],
+          "text": [
+            { "s": "2", "font": "num", "box": [9, 7, 14, 18], "ink": "y" },
+            { "s": "湯 の 川", "font": "jp", "box": [34, 4, 88, 22], "ink": "o" },
+            { "s": "for Yunokawa", "font": "en", "box": [32, 29, 72, 8], "ink": "y" }
+          ]
+        },
+        "hakodate-dock": {
+          "content": {
+            "type": "5系統",
+            "typeEn": "Route 5",
+            "destination": "函館どつく前",
+            "destinationEn": "Hakodate-dock-mae"
+          },
+          "seconds": null,
+          "source": ["front-9603a-dock"],
+          "zones": [
+            { "rect": [4, 4, 24, 24], "color": "3c2004" },
+            { "rect": [4, 4, 24, 2], "color": "ff9a22" },
+            { "rect": [4, 26, 24, 2], "color": "ff9a22" },
+            { "rect": [4, 4, 2, 24], "color": "ff9a22" },
+            { "rect": [26, 4, 2, 24], "color": "ff9a22" }
+          ],
+          "text": [
+            { "s": "5", "font": "num", "box": [9, 7, 14, 18], "ink": "y" },
+            { "s": "函館どつく前", "font": "jp", "box": [32, 5, 92, 20], "ink": "o" },
+            { "s": "for Hakodate-dock-mae", "font": "en", "box": [22, 29, 96, 8], "ink": "y" }
+          ]
+        }
+      }
+    },
+    "sideDest": {
+      "nodes": ["sign_dest_side_L", "sign_dest_side_R"],
+      "material": "side_led",
+      "kind": "led",
+      "dots": [96, 32],
+      "dotPx": 11,
+      "margin": [1, 1],
+      "counted": "96x32 monochrome amber side matrix (3.00:1, matching 0.54x0.18 m panel) inferred from side-9601.",
+      "default": "yachigashira",
+      "rotation": ["yachigashira"],
+      "frames": {
+        "yachigashira": {
+          "content": {
+            "type": "2系統",
+            "typeEn": "Route 2",
+            "destination": "谷地頭",
+            "destinationEn": "Yachigashira"
+          },
+          "seconds": null,
+          "source": ["side-9601", "front-9603a-station"],
+          "zones": [
+            { "rect": [3, 4, 18, 18], "color": "3c2004" },
+            { "rect": [3, 4, 18, 2], "color": "ff9a22" },
+            { "rect": [3, 20, 18, 2], "color": "ff9a22" },
+            { "rect": [3, 4, 2, 18], "color": "ff9a22" },
+            { "rect": [19, 4, 2, 18], "color": "ff9a22" }
+          ],
+          "text": [
+            { "s": "2", "font": "num", "box": [7, 6, 10, 14], "ink": "y" },
+            { "s": "谷地頭", "font": "jp", "box": [26, 4, 64, 18], "ink": "o" },
+            { "s": "Yachigashira", "font": "en", "box": [18, 23, 66, 7], "ink": "y" }
+          ]
+        }
+      }
+    },
+    "saloonFare": {
+      "nodes": ["saloon_lcd_1"],
+      "material": "lcd",
+      "kind": "lcd",
+      "canvas": [1024, 576],
+      "default": "hakodate-ekimae",
+      "rotation": ["hakodate-ekimae"],
+      "frames": {
+        "hakodate-ekimae": {
+          "content": {
+            "type": "2系統",
+            "typeEn": "Route 2",
+            "destination": "谷地頭",
+            "destinationEn": "Yachigashira",
+            "station": "函館駅前",
+            "stationNumber": "DY17",
+            "next": "市役所前",
+            "time": "11:11"
+          },
+          "seconds": null,
+          "source": ["saloon-lcd-9604", "timetable-weekday"],
+          "elements": [
+            { "t": "rect", "box": [0, 0, 1024, 576], "color": "101b30" },
+            { "t": "rect", "box": [0, 0, 1024, 104], "color": "1d3360" },
+            { "t": "round", "box": [24, 18, 128, 68], "radius": 10, "color": "c92a2a" },
+            { "t": "text", "s": "2系統", "font": "jp", "box": [34, 28, 108, 48], "color": "ffffff" },
+            { "t": "text", "s": "函館駅前 DY17", "font": "jp", "box": [172, 22, 340, 40], "color": "dce8fa" },
+            { "t": "text", "s": "次は 市役所前 [DY18]", "font": "jp", "box": [172, 64, 380, 32], "color": "ffdd77" },
+            { "t": "text", "s": "谷地頭 ゆき", "font": "jp", "box": [660, 20, 210, 36], "color": "ffffff" },
+            { "t": "text", "s": "11:11", "font": "num", "box": [890, 24, 110, 36], "color": "9ec4f8" },
+            { "t": "rect", "box": [24, 124, 640, 428], "color": "172642" },
+            { "t": "text", "s": "整理券番号", "font": "jp", "box": [44, 136, 170, 28], "color": "9cb8e2" },
+            { "t": "round", "box": [44, 180, 140, 74], "radius": 8, "color": "223963" },
+            { "t": "text", "s": "1   ---", "font": "num", "box": [58, 198, 112, 36], "color": "f0f4fc" },
+            { "t": "round", "box": [198, 180, 140, 74], "radius": 8, "color": "223963" },
+            { "t": "text", "s": "2   ---", "font": "num", "box": [212, 198, 112, 36], "color": "f0f4fc" },
+            { "t": "round", "box": [352, 180, 140, 74], "radius": 8, "color": "223963" },
+            { "t": "text", "s": "3   ---", "font": "num", "box": [366, 198, 112, 36], "color": "f0f4fc" },
+            { "t": "round", "box": [506, 180, 140, 74], "radius": 8, "color": "223963" },
+            { "t": "text", "s": "4   ---", "font": "num", "box": [520, 198, 112, 36], "color": "f0f4fc" },
+            { "t": "round", "box": [44, 270, 140, 74], "radius": 8, "color": "223963" },
+            { "t": "text", "s": "5   ---", "font": "num", "box": [58, 288, 112, 36], "color": "f0f4fc" },
+            { "t": "round", "box": [198, 270, 140, 74], "radius": 8, "color": "223963" },
+            { "t": "text", "s": "6   ---", "font": "num", "box": [212, 288, 112, 36], "color": "f0f4fc" },
+            { "t": "round", "box": [352, 270, 140, 74], "radius": 8, "color": "223963" },
+            { "t": "text", "s": "7   ---", "font": "num", "box": [366, 288, 112, 36], "color": "f0f4fc" },
+            { "t": "round", "box": [506, 270, 140, 74], "radius": 8, "color": "223963" },
+            { "t": "text", "s": "8   ---", "font": "num", "box": [520, 288, 112, 36], "color": "f0f4fc" },
+            { "t": "rect", "box": [686, 124, 314, 428], "color": "1a2b4b" },
+            { "t": "text", "s": "停車電停", "font": "jp", "box": [706, 138, 150, 30], "color": "9cb8e2" },
+            { "t": "text", "s": "DY18 市役所前", "font": "jp", "box": [706, 192, 270, 34], "color": "ffdd77" },
+            { "t": "text", "s": "DY19 魚市場通", "font": "jp", "box": [706, 250, 270, 34], "color": "dce8fa" },
+            { "t": "text", "s": "DY20 十字街", "font": "jp", "box": [706, 308, 270, 34], "color": "dce8fa" },
+            { "t": "text", "s": "DY21 宝来町", "font": "jp", "box": [706, 366, 270, 34], "color": "dce8fa" },
+            { "t": "text", "s": "DY26 谷地頭", "font": "jp", "box": [706, 466, 270, 38], "color": "ffffff" }
+          ]
+        }
+      }
+    }
+  }
+}

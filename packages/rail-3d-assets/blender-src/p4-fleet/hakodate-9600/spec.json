@@ -1,0 +1,458 @@
+{
+  "series": "hakodate-9600",
+  "title": "Hakodate City Enterprise Bureau Transportation Dept. type 9600 low-floor articulated tram (9601A+9601B, standard Snow White & Evening Blue-Purple livery)",
+  "axes": "Metres. +Y up, +Z right, rail top Y=0, L is -Z. +X points towards the front nose of each articulated half-car; the runtime rotates car-b 180 degrees about Y so the two articulated bellows meet at the centre turntable.",
+  "provenance": {
+    "official": "Overall coupled length 13.250 m (single body 6.150 m + 6.150 m, coupling length 6.625 m per half-car), body width 2.340 m, folded roof/panto height 3.700 m (body roof shroud 3.200 m), track gauge 1.372 m, low floor 0.360-0.465 m, Sumitomo Metal SS05 bogie (8.600 m bogie-centre pitch across articulated set, 1.600 m wheelbase, 0.610 m wheel diameter) from Hakodate City official spec sheet and Wikipedia (ja).",
+    "measured": "Front nose rake, curved Evening Blue-Purple A-pillars, recessed 4-lamp cluster (outer round headlights, inner round taillights), recessed lower trapezoidal bumper apron, large side rear-view mirrors, continuous black window band, tall white roof fairing shroud, asymmetric diagonal door layout (L front bifold exit door + R rear single sliding entrance door), and car-a rear Z-type single-arm pantograph scaled from Wikimedia Commons production photographs of 9601A/B, 9603A/B and 9604.",
+    "paint": "No official paint code is published. Standard Snow White (#e8ebef) and Evening Blue-Purple (#39498f) were sampled on sunlit/even-lit panels of 9603b_front.jpg (blue #3555ae vs white #c7cfdb), 9601_20110826.jpg (blue #41558b vs white #cdd1d6) and 9603a_side34.jpg (blue #3254b9 vs white #f6ede3) and normalized against Snow White reflectance (~0.85)."
+  },
+  "sources": [
+    {
+      "title": "Hakodate City Enterprise Bureau Transportation Dept., Super low-floor tram type 9600",
+      "url": "https://www.city.hakodate.hokkaido.jp/docs/2015070300040/",
+      "license": "observation only",
+      "accessed": "2026-12-29"
+    },
+    {
+      "title": "Hakodate City Enterprise Bureau Transportation Dept., Tram timetable (weekday low-floor 2026-05-10)",
+      "url": "https://www.city.hakodate.hokkaido.jp/docs/2014012100939/",
+      "license": "observation only",
+      "accessed": "2026-12-29"
+    },
+    {
+      "title": "Wikipedia (ja), Hakodate City Transportation Bureau type 9600",
+      "url": "https://ja.wikipedia.org/wiki/%E5%87%BD%E9%A4%A8%E5%B8%82%E4%BA%A4%E9%80%9A%E5%B1%809600%E5%BD%A2%E9%9B%BB%E8%BB%8A",
+      "license": "CC BY-SA 4.0",
+      "accessed": "2026-12-29"
+    },
+    {
+      "title": "Wikimedia Commons, File:Hakodate Transportation Bureau type 9600 110826.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Hakodate_Transportation_Bureau_type_9600_110826.jpg",
+      "license": "CC BY-SA 3.0",
+      "accessed": "2026-12-29"
+    },
+    {
+      "title": "Wikimedia Commons, File:Hakodate Transportation Bureau type 9600 20110826.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Hakodate_Transportation_Bureau_type_9600_20110826.jpg",
+      "license": "CC BY-SA 3.0",
+      "accessed": "2026-12-29"
+    },
+    {
+      "title": "Wikimedia Commons, File:Hakodate Transportation Bureau 9600 series 9603.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Hakodate_Transportation_Bureau_9600_series_9603.jpg",
+      "license": "CC BY-SA 4.0",
+      "accessed": "2026-12-29"
+    },
+    {
+      "title": "Wikimedia Commons, File:Hakodate-City-Tram Type9600-9603A.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Hakodate-City-Tram_Type9600-9603A.jpg",
+      "license": "CC BY-SA 4.0",
+      "accessed": "2026-12-29"
+    },
+    {
+      "title": "Wikimedia Commons, File:Hakodate Tram 9600 inside.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Hakodate_Tram_9600_inside.jpg",
+      "license": "CC BY-SA 3.0",
+      "accessed": "2026-12-29"
+    },
+    {
+      "title": "Wikimedia Commons, File:Hakodate Tram 9601B inside.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Hakodate_Tram_9601B_inside.jpg",
+      "license": "CC BY-SA 3.0",
+      "accessed": "2026-12-29"
+    }
+  ],
+  "estimated": [
+    "缺驾驶室实拍，未建模：按派单与 fleet-d-gaps.md，前风挡后仅做简洁不透空的深色背板与客室隔墙，未臆造驾驶台与仪表细节。",
+    "Door widths and longitudinal positions (L front bifold exit door 0.86 m at x=+1.64 m; R rear single sliding entrance door 0.96 m at x=-2.30 m): unpublished; scaled from 9601_20110826.jpg, 9601a_34_std.jpg and 9603a_side34.jpg (~25 mm uncertainty).",
+    "Standard livery colours Snow White #e8ebef (clearcoat 0.92 / clearcoatRoughness 0.06) and Evening Blue-Purple #39498f (clearcoat 0.94 / clearcoatRoughness 0.05): no official paint code; white-balanced median samples across 9603b_front.jpg, 9601_20110826.jpg and 9603a_side34.jpg.",
+    "Single SS05 bogie per half-car (bogie_front at x=+1.00 m -> 8.600 m articulated bogie pitch, 1.372 m gauge, 1.600 m wheelbase, 0.610 m wheels); bogie_rear at x=-3.075 m represents the wheel-less articulated turntable pivot and yaw-damper cradle to satisfy both mechanical reality and fleet GLB node contracts.",
+    "Raised pantograph contact height 4.950 m on car-a (9601A) and roof HVAC/inverter shroud internals: scaled from streetcar wire geometry and oblique photos (no vertical top-down roof photograph exists)."
+  ],
+  "attributions": [
+    {
+      "text": "Original geometry and textures modelled for this project. Photographs were used for observation only; none are included. No 'Rakkuru-go' trademark lettering, Hakodate City bureau crests, or commercial wraps are reproduced.",
+      "url": null,
+      "license": "AGPL-3.0-only"
+    }
+  ],
+  "mesh": {
+    "smoothAngleDeg": 38
+  },
+  "materials": {
+    "snow_white": {
+      "paint": true,
+      "color": "e8ebef",
+      "metallic": 0.04,
+      "roughness": 0.24,
+      "clearcoat": 0.92,
+      "clearcoatRoughness": 0.06
+    },
+    "evening_blue": {
+      "paint": true,
+      "color": "39498f",
+      "metallic": 0.14,
+      "roughness": 0.20,
+      "clearcoat": 0.94,
+      "clearcoatRoughness": 0.05
+    },
+    "roof_white": {
+      "paint": true,
+      "color": "dfe3e8",
+      "metallic": 0.03,
+      "roughness": 0.30,
+      "clearcoat": 0.88,
+      "clearcoatRoughness": 0.07
+    },
+    "mask": {
+      "color": "0d1016",
+      "metallic": 0.08,
+      "roughness": 0.12
+    },
+    "cab_back": {
+      "color": "11141a",
+      "metallic": 0.02,
+      "roughness": 0.86
+    },
+    "train_glass": {
+      "color": "10242c",
+      "metallic": 0.16,
+      "roughness": 0.05,
+      "alpha": 0.44
+    },
+    "cab_glass": {
+      "color": "0e1f28",
+      "metallic": 0.24,
+      "roughness": 0.06,
+      "alpha": 0.52
+    },
+    "head": {
+      "color": "ffffff",
+      "unlit": "8a9096",
+      "metallic": 0.0,
+      "roughness": 0.12,
+      "emission": 7.0,
+      "texture": true
+    },
+    "tail": {
+      "color": "5a141c",
+      "metallic": 0.22,
+      "roughness": 0.16
+    },
+    "lamp_bezel": {
+      "color": "d4dae0",
+      "metallic": 0.86,
+      "roughness": 0.20
+    },
+    "lamp_glass": {
+      "color": "b8c4cc",
+      "metallic": 0.0,
+      "roughness": 0.04,
+      "alpha": 0.14
+    },
+    "mirror_glass": {
+      "color": "9eb0be",
+      "metallic": 0.94,
+      "roughness": 0.06
+    },
+    "roof": {
+      "color": "7a8086",
+      "metallic": 0.12,
+      "roughness": 0.68
+    },
+    "hvac": {
+      "color": "d6dade",
+      "metallic": 0.16,
+      "roughness": 0.46
+    },
+    "insulator": {
+      "color": "dcdbd6",
+      "metallic": 0.0,
+      "roughness": 0.30
+    },
+    "panto_arm": {
+      "color": "565b62",
+      "metallic": 0.56,
+      "roughness": 0.42
+    },
+    "bellows": {
+      "color": "1d2026",
+      "metallic": 0.04,
+      "roughness": 0.78
+    },
+    "bogie": {
+      "color": "383c42",
+      "metallic": 0.38,
+      "roughness": 0.62
+    },
+    "wheel": {
+      "color": "4a4d52",
+      "metallic": 0.55,
+      "roughness": 0.48
+    },
+    "wall_in": {
+      "color": "ecebe6",
+      "metallic": 0.02,
+      "roughness": 0.48
+    },
+    "ceiling_in": {
+      "color": "f2f1ec",
+      "metallic": 0.02,
+      "roughness": 0.42
+    },
+    "floor": {
+      "color": "ffffff",
+      "metallic": 0.0,
+      "roughness": 0.68,
+      "texture": true,
+      "uvScale": 0.7
+    },
+    "floor_under": {
+      "color": "282c32",
+      "metallic": 0.25,
+      "roughness": 0.72
+    },
+    "yellow_trim": {
+      "color": "e6b822",
+      "metallic": 0.06,
+      "roughness": 0.36
+    },
+    "moquette": {
+      "color": "ffffff",
+      "metallic": 0.0,
+      "roughness": 0.90,
+      "texture": true,
+      "uvScale": 2.4
+    },
+    "strap_white": {
+      "color": "e8eaed",
+      "metallic": 0.02,
+      "roughness": 0.45
+    },
+    "decals": {
+      "color": "ffffff",
+      "metallic": 0.0,
+      "roughness": 0.35,
+      "texture": true,
+      "alphaClip": true,
+      "flatSpecular": true
+    },
+    "destination": {
+      "color": "ffffff",
+      "metallic": 0.0,
+      "roughness": 0.35,
+      "emission": 2.1,
+      "texture": true
+    },
+    "side_led": {
+      "color": "ffffff",
+      "metallic": 0.0,
+      "roughness": 0.38,
+      "emission": 1.8,
+      "texture": true
+    },
+    "lcd": {
+      "color": "ffffff",
+      "metallic": 0.0,
+      "roughness": 0.25,
+      "emission": 0.85,
+      "texture": true
+    },
+    "lamp": {
+      "color": "fff5e4",
+      "metallic": 0.0,
+      "roughness": 0.24,
+      "emission": 4.2
+    }
+  },
+  "defaults": {
+    "couplingLength": 6.625,
+    "body": {
+      "rear": -3.075,
+      "front": 2.20,
+      "width": 2.340,
+      "wall": [0.22, 2.74],
+      "skin": { "z": 1.158, "t": 0.024 },
+      "glazing": { "z": 1.168 },
+      "lining": { "z": 1.075, "t": 0.030, "low": 0.38, "material": "wall_in" },
+      "finishes": {
+        "main": [
+          ["snow_white", 0.22, 0.66],
+          ["evening_blue", 0.66, 1.14],
+          ["mask", 1.14, 2.30],
+          ["snow_white", 2.30, 2.74]
+        ],
+        "door_zone": [
+          ["snow_white", 0.22, 0.38],
+          ["snow_white", 2.30, 2.74]
+        ]
+      },
+      "beads": { "main": [] },
+      "slabs": [
+        ["floor_under", 0.31, 0.14, 2.18, 0.01]
+      ],
+      "sills": [],
+      "rails": [],
+      "eave": [
+        [2.74, 1.170],
+        [2.76, 1.166],
+        [2.82, 1.152]
+      ],
+      "crown": { "y": 2.84, "drop": 0.02, "half": 1.152 },
+      "roofInner": [2.50, 1.04, 2.66]
+    },
+    "nose": {
+      "roofEnd": 2.20
+    },
+    "crewDoor": {
+      "type": "painted",
+      "none": true
+    },
+    "sides": {
+      "L": [
+        {
+          "from": -3.075,
+          "to": 1.19,
+          "finish": "main",
+          "panes": [
+            { "x": -2.24, "w": 1.24, "y": 1.74, "h": 1.04, "r": 0.03, "flush": { "seal": 0.010, "recess": 0.005, "inner": "wall_in" } },
+            { "x": -0.88, "w": 1.24, "y": 1.74, "h": 1.04, "r": 0.03, "flush": { "seal": 0.010, "recess": 0.005, "inner": "wall_in" } },
+            { "x": 0.44, "w": 1.14, "y": 1.74, "h": 1.04, "r": 0.03, "flush": { "seal": 0.010, "recess": 0.005, "inner": "wall_in" } }
+          ]
+        },
+        {
+          "from": 1.19,
+          "to": 2.09,
+          "finish": "door_zone",
+          "low": 2.30,
+          "high": 2.74,
+          "panes": []
+        },
+        {
+          "from": 2.09,
+          "to": 2.20,
+          "finish": "main",
+          "panes": []
+        }
+      ],
+      "R": [
+        {
+          "from": -3.075,
+          "to": -2.81,
+          "finish": "main",
+          "panes": []
+        },
+        {
+          "from": -2.81,
+          "to": -1.79,
+          "finish": "door_zone",
+          "low": 2.30,
+          "high": 2.74,
+          "panes": []
+        },
+        {
+          "from": -1.79,
+          "to": 2.20,
+          "finish": "main",
+          "panes": [
+            { "x": -1.04, "w": 1.20, "y": 1.74, "h": 1.04, "r": 0.03, "flush": { "seal": 0.010, "recess": 0.005, "inner": "wall_in" } },
+            { "x": 0.28, "w": 1.24, "y": 1.74, "h": 1.04, "r": 0.03, "flush": { "seal": 0.010, "recess": 0.005, "inner": "wall_in" } },
+            { "x": 1.54, "w": 1.06, "y": 1.74, "h": 1.04, "r": 0.03, "flush": { "seal": 0.010, "recess": 0.005, "inner": "wall_in" } }
+          ]
+        }
+      ]
+    },
+    "doors": {
+      "kind": "single",
+      "portal": "single",
+      "x": [],
+      "xBySide": {
+        "L": [1.64],
+        "R": [-2.30]
+      },
+      "leaf": 0.96,
+      "leafBySide": {
+        "L": [0.86],
+        "R": [0.96]
+      },
+      "slide": [],
+      "slideBySide": {
+        "L": [1],
+        "R": [1]
+      },
+      "height": 1.86,
+      "centerY": 1.32,
+      "glass": { "w": 0.66, "h": 1.56, "y": 1.36, "r": 0.03 },
+      "skin": { "material": "mask", "uv": "none" },
+      "leafLabels": []
+    },
+    "sideSign": {
+      "x": { "L": [-2.38], "R": [-1.22] },
+      "y": 2.52,
+      "z": 1.173,
+      "w": 0.56,
+      "h": 0.16,
+      "case": [0.60, 0.20, 1.1705],
+      "caseR": 0.012,
+      "material": "side_led",
+      "node": "sign_dest_side_"
+    },
+    "gangway": {
+      "bulkhead": [1.45, 2.0, 0.85, 0.40],
+      "lining": "wall_in",
+      "outer": "snow_white"
+    },
+    "bogies": {
+      "type": "tram_ss05",
+      "centers": [-3.075, 1.000],
+      "wheelbase": 1.600,
+      "wheel": 0.610,
+      "gauge": 1.372
+    },
+    "hvac": [],
+    "roof": {},
+    "saloon": {
+      "kit": "hakodate"
+    },
+    "audit": {
+      "steel": false,
+      "length": 6.150,
+      "widthTolerance": 0.002,
+      "flange": 0.025,
+      "clear": [
+        [[-2.90, 0.42, -0.22], [1.90, 2.18, 0.22]]
+      ],
+      "glazing": [
+        [-1.00, 1.60],
+        [-0.70, 1.60],
+        [0.20, 1.60],
+        [0.60, 1.60]
+      ]
+    }
+  },
+  "cars": {
+    "car-a": {
+      "file": "hakodate-9600-a.glb",
+      "number": "9601A",
+      "position": 1,
+      "carNumberRect": [64, 48, 896, 200],
+      "pantograph": {
+        "type": "tram_single",
+        "pivot": [-1.62, 3.16],
+        "knee": [-2.76, 4.06],
+        "head": -1.86,
+        "contact": 4.950
+      },
+      "audit": {
+        "contactHeight": 4.950
+      }
+    },
+    "car-b": {
+      "file": "hakodate-9600-b.glb",
+      "number": "9601B",
+      "position": 2,
+      "carNumberRect": [1088, 48, 896, 200]
+    }
+  }
+}
