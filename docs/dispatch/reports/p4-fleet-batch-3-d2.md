@@ -655,3 +655,73 @@
   - WDT55 / WTR239 转向架中心距（`±6.90 m`）、轴距（`2.10 m`）与车轮直径（`0.86 m`）无直接公开参数，参照 JR 西日本同期 1067 mm 特急无摇枕转向架估算；
   - 车底设备细节与车顶高压线走线依侧面/斜俯实拍近似建模，缺底盘仰拍与正俯拍近照（未核实）；
   - 车侧竖式 LED 贴图 `side_led.png` 全编组复用（显示 `3 指定席`），各号车逐车独立号车数贴图留待后续细化。
+
+## 37. `meitetsu-2000` 写区核对
+
+- `packages/rail-3d-assets/blender-src/p4-fleet/meitetsu-2000/**`（6 文件：`spec.json`、`displays.json`、`art.ps1`、`parts.py`、`saloon_2000.py`、`shots.json`）
+- `packages/rail-3d-assets/src/manifests/p4-fleet-d2.ts`（经 `common/pack.py` 写入 `meitetsu-2000` 段并经 Biome 格式化）
+- `packages/rail-3d-assets/src/manifests/p4-fleet-lod.ts`（经 `node tools/fleet-lod/build.ts --series meitetsu-2000 --version 2026.12.29-1` 写入 `meitetsu-2000` 段）
+- `docs/dispatch/reports/p4-fleet-batch-3-d2.md`（仅追加本节 §32–§36）
+
+## 38. 实拍解算、整车涂装与零商禁
+
+观测实拍均仅存仓外 `E:\Workteree\SENKIRO-evidence\2026-12-29\p4-fleet-meitetsu-2000\refs\`，绝不入 Git；**严禁且未绘制**蓝 μSKY 特别涂装、`centrair` 字标、名铁 `M` 社章、`Series 2000` 金色椭圆标或任何商业标志。
+
+| 项目 | 取值与实现 | 依据 |
+|---|---|---|
+| 编组与形式（4 辆固定） | 1 号车 `ク2002`（Tc · `lead`）、2 号车 `モ2052`（M 带洗手间/洗面/轮椅席 · `mid-toilet`）、3 号车 `モ2152`（M 单臂弓 · `mid`）、4 号车 `モ2102`（Mc 单臂弓 · `lead-rear`） | `fleet-west.md` §9 + `meitetsu-2000.ts` + RailFile `2002F` 四车侧视 |
+| 轨距 / 连结面距 / 车体长 / 车体宽 | `1.067 m` / 先头 `19.415 m`·中间 `19.600 m` / 先头 `18.9000 m`·中间 `19.0000 m` / `2.7000 m`（`audit.py` 4/4 零误差） | 日文维基 + yamatyuu + RailFile `2002F`（`~59.4 px/m`） |
+| 屋顶 / 空调顶 / 受电弓接触高 | `3.6385 m` / `4.0385 m` / `5.10 m`（单臂弓位于 3 号车 `+X` 端与 4 号车 `-X` 端，V 形折膝与 `rf_2152`/`rf_2102` 对齐） | 官方参数 + RailFile `2052`/`2152`/`2102` 实拍 |
+| 转向架 | SS064（1 号车 Tc，轮径 `0.86 m`、`motors: false`）与 SS164（2/3/4 号车 M/Mc，轮径 `0.81 m`、`motors: true`），中心距 `±6.60 m`（`13.20 m`）、轴距 `2.10 m` | 日文维基 + 鉄道ホビダス SS064 + RailFile |
+| 车门与连窗 | 每侧 2 组 `1.000 × 1.900 m` 双开内藏拉门（门叶宽 `0.520 m`，`strokeX = ±0.520 m`），整幅宝蓝门区含车顶肩弧延伸；门叶窗玻璃 `y = 2.275, h = 0.91 m` 与 6 格全景连窗带（`y = 1.82..2.73 m`）齐平；2 号车后门内移至 `x = -6.05 m`，后部 `[-9.50, -6.70]` 为洗手间实墙并配轮椅标识 | RailFile `2002`/`2052`/`2152`/`2102` 实测 |
+| 流线前脸与灯组 | 微倾弧形流线前脸（`X_JOIN = 8.85 m` → 鼻尖 `9.4500 m`）、中央两叶缎面银白贯通门罩（无商标）、亮黑聚碳酸酯角围、午夜藏蓝弧形前额、连续瓷白水平保险杠与分体宝蓝下裙（带百叶警笛格栅，止于 `X_JOIN` 不后探至乘务门下）；上排每侧三联水平投射头灯（内冷白 HID / 中暖白卤素 / 外琥珀标识灯），正下方紧贴细长水平红色 LED 尾灯条（M2 加厚至 `50 mm`、`metallic: 0.0`、`76-lamps-tail` `exposure: 0.25` 鲜明醒目） | Commons `013`、`012`、`konan_1633b`、`nagoya2000` 像素解算 |
+| 整车高光涂装规则 | 4 车均 `audit.steel: false`；`body_white`（`#eef0f3`, `clearcoat: 0.95/0.05`）、`meitetsu_blue`（`#143ea8`, `0.94/0.06`）、`cover_silver`（`#b8bec6`, `0.90/0.07`）、`mask_black`（`#0b0e14`, `0.96/0.05`）、`forehead_navy`（`#1d2c4a`, `0.92/0.06`）均标 `paint: true`；GLB 不含 `brushed`/`dull` | 整车涂装规则 + `p4-fleet-glb.test.ts` |
+| 客室与驾驶室 | 只读复用 `common/saloon_reclining.py`：`1,000 mm` 座距 2+2 青绿波纹回转躺椅配白色头枕套、蓝色饰边行李架、弧顶间接照明、条纹过道地毯、车端行李架与 22 英寸端墙 LCD；2 号车含无障碍洗手间/洗面舱与单人轮椅席；驾驶室按舞木检查场记录配深灰仪表台、中央屏幕、右侧双圆表、右手主控手柄与蓝色司机椅 | `fleet-west.md` §9.2/§9.5 + `ref_cabin.jpg` |
+| 方向幕与车内屏（`displays.json`） | 平日名铁常滑·空港线 **ミュースカイ 2 号**（名铁名古屋 `06:00` 发 → 金山 `06:05` → 神宫前 `06:08` → 中部国际空港 `06:30`）；前幕 `96×64`、侧幕 `144×48`（`0.78×0.26 m` 方点误差 `0.00%`）、端墙 LCD `1280×720`；全部画面零商业徽标，并在 `notPhotographed` 诚实注明新装 LED 侧屏与营业中 LCD 指引帧为按旧版式/规格合成 | 名铁 2026-03-14 平日时刻表 p.70 + Commons 方向幕实拍 |
+
+## 39. `2026.12.29-1` 原车包与 LOD 分级包清单
+
+- **原车包**：`E:\Workteree\SENKIRO-packs\p4-fleet\meitetsu-2000\2026.12.29-1\`
+- **分级包**：`E:\Workteree\SENKIRO-packs\p4-fleet-lod\meitetsu-2000\2026.12.29-1\`
+
+| 车体键 | 实车 | 号车 | 原包大小 (B) | 三角面 | 节点 | SHA-256 前 12 位 | LOD mid (B / tri) | LOD far (B / tri) | gltf-validator (near / mid / far err·warn) |
+|---|---|---:|---:|---:|---:|---|---|---|---|
+| `lead` | ク2002（Tc） | 1 | 6,251,064 | 419,958 | 49 | `2799c1fbc58e` | 880,020 / 32,357 | 281,184 / 12,693 | `0·0` / `0·0` / `0·0` |
+| `mid-toilet` | モ2052（M · 洗手间） | 2 | 6,126,072 | 433,096 | 39 | `af77025d228f` | 506,936 / 30,629 | 126,184 / 10,372 | `0·0` / `0·0` / `0·0` |
+| `mid` | モ2152（M · 受电弓） | 3 | 6,472,408 | 474,842 | 40 | `32c705e2e142` | 525,624 / 33,427 | 129,784 / 10,734 | `0·0` / `0·0` / `0·0` |
+| `lead-rear` | モ2102（Mc · 受电弓） | 4 | 6,377,228 | 451,442 | 50 | `19e3fc6a9637` | 911,580 / 37,258 | 292,928 / 13,870 | `0·0` / `0·0` / `0·0` |
+
+## 40. 40-sample Cycles 终审与 5 组实拍并排对照
+
+- **证据目录**：`E:\Workteree\SENKIRO-evidence\2026-12-29\p4-fleet-meitetsu-2000\`
+- **M1 定形并排图（18 spp，已获主控放行）**：`meitetsu-2000-m1-sbs.jpg`
+- **M2 终审 5 组并排图（40 spp）**：`meitetsu-2000-side-by-side.jpg`（含全 4 车侧视与客室对比）
+- **附加细节核验拼图（40 spp）**：`meitetsu-2000-extra-check.jpg`（`04-front-detail`、`07-cab`、`05-roof`、`60-consist`）
+- **代表图（4 张）**：`E:\Workteree\SENKIRO-evidence\2026-12-29\p4-fleet-meitetsu-2000\plates\{01-front,02-quarter,76-lamps-tail,08-saloon}.png`
+
+| 组别 / 视角 | 实拍 | 模型（`2026.12.29-1` · 40 spp Cycles） | 结论 |
+|---|---|---|---|
+| 1. 正面（`01-front`, `04-front-detail`） | Commons `013` | 缎面银白两叶贯通门罩、亮黑聚碳酸酯角围、午夜蓝弧形额头、连续白杠、分体宝蓝下裙配百叶格栅；已修复 M1 白杠穿模块与风挡上沿穿顶眉条，前幕 `ミュースカイ / 中部国際空港` 与 `2002` 深蓝胶囊完整清晰，零商用标 | **PASS** |
+| 2. 四分之三（`02-quarter`） | Commons `konan_1633b` | 宝蓝/瓷白高光清漆质感自然，整幅蓝门带含车顶肩弧延伸，蓝下裙止于 `X_JOIN` 不后探，1/2 号车连挂顺平 | **PASS** |
+| 3. 全 4 车正侧面（`03-side`, `21-car2-side`, `20-mid-side`, `22-car4-side`） | RailFile `2002`/`2052`/`2152`/`2102` | 4 车左至右与实拍方向完全一致；门叶窗与 6 格连窗带齐平；2 号车内移后门、洗手间实墙与轮椅标准确；3/4 号车 V 形单臂受电弓完整入镜无裁切 | **PASS** |
+| 4. 头尾灯组（`75-lamps-head`, `76-lamps-tail`） | Commons `013`、`012` | 头灯态三联投射灯（冷白/暖白/琥珀）清晰点亮、尾灯条呈暗红；尾灯态头灯全灭、下置细长红 LED 尾灯条鲜明醒目 | **PASS** |
+| 5. 客室与驾驶室（`08-saloon`, `07-cab`, `05-roof`, `60-consist`） | Commons `Cabin 01` | 青绿波纹 2+2 躺椅 + 白头枕套 + 蓝边行李架 + 间接照明 + 条纹地毯高度贴合；驾驶台中央屏、双圆表、右手主控清晰可见；4 辆编组与屋顶空调/受电弓零穿模 | **PASS** |
+
+## 41. `meitetsu-2000` 验收命令、退出码与未核实项
+
+| 命令 | 退出码 | 跳过数 | 结果 |
+|---|---:|---:|---|
+| `pwsh -NoProfile -File art.ps1`（贴图 + `FrameSheet`） | 0 | 0 | 全部贴图与 `framesheet.png` 生成成功 |
+| `build.py`（全 4 车） | 0 | 0 | `lead`/`mid-toilet`/`mid`/`lead-rear` 4/4 导出成功 |
+| `audit.py`（全 4 车） | 0 | 0 | 4/4 OK（`width 2.7000`, `lead`/`lead-rear` `18.9000`, `mid-toilet`/`mid` `19.0000`, `contactHeight 5.10`, 门扫掠/通道/玻璃射线全过） |
+| `pack.py`（`2026.12.29-1`，commit `90788867`） | 0 | 0 | 4/4 打包至 `p4-fleet\meitetsu-2000\2026.12.29-1\` 并更新 `p4-fleet-d2.ts` |
+| `node tools/fleet-lod/build.ts --series meitetsu-2000 --version 2026.12.29-1` 与 `--check` | 0 / 0 | 0 | 4/4 生成 8 件 LOD GLB，`--check` 4/4 `SAME`，更新 `p4-fleet-lod.ts` |
+| Khronos `gltf-validator@2.0.0-dev.3.10`（4 原车 + 8 LOD 共 12 件） | 0 | 0 | **12/12 `errors=0, warnings=0, hints=0`** |
+| `review.py --samples 40 --scale 1`（原子加/放 `.blender-render.lock`，13 镜全量 + 4 镜机位补渲） | 0 | 0 | 13/13 40-spp 终审图生成并释放渲染锁，拼出 5 组 `meitetsu-2000-side-by-side.jpg` 与 `meitetsu-2000-extra-check.jpg` 并目视复核 |
+| `SENKIRO_PACKS_DIR=E:\Workteree\SENKIRO-packs` 下 `packages/rail-3d-assets` `npx vitest run --maxWorkers=2` | 0 | 0 | **14/14 文件、539/539 用例通过，0 失败，0 跳过**（`p4-fleet-spec` 78/78、`p4-fleet-glb` 138/138、`p4-fleet-lod` 199/199） |
+| `TURBO_CACHE_DIR=...\gm-d2-meitetsu-2000\.turbo\cache` 下 `pnpm check` | 0 | 0 | Biome 1,801 文件 0 错 0 警 + 28/28 包 typecheck 通过 |
+| `pnpm build` | — | — | 未运行（本单仅修改 `rail-3d-assets` 源码/清单与报告，已完成全仓 28 包 typecheck 与 `rail-3d-assets` 全量 539 项 vitest） |
+
+- **未核实项**：
+  - 沿用 `fleet-west.md` §9 与 `displays.json` `notPhotographed` 记录：无正俯视车顶照片、无 2025 换装后侧面全彩 LED 清晰实拍（按旧液晶版式与方点比例合成）、无营业中停车站指引 LCD 实拍（按 22 英寸蓝框版式与官方时刻表合成）、无 Commons 驾驶室实拍（按舞木检查场文字描述建模）；
+  - 依据官方零商禁红线，未绘制蓝 μSKY 涂装、`centrair` 字标、名铁 `M` 社章与 `Series 2000` 金色椭圆标。
