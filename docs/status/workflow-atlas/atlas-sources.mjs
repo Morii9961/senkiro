@@ -203,6 +203,11 @@ export const phaseFourBoard = 'docs/dispatch/phase-4/board.json';
 export const phaseFourDir = 'docs/dispatch/phase-4/';
 // Unit id -> [[merge SHA, label]], one entry per first-parent merge into integration/phase-4.
 export const phaseFourMerges = {
+  'P4-S6-I': [
+    ['2fc6d73', '大阪环状线站点判定与双向闭环修复'],
+    ['4308654', '大阪全环线形与提取配置格式补正'],
+    ['0b90232', '横滨海岸缺口修复及两桥候选复验'],
+  ],
   'P4-S12-A': [['9856e1e', '学割、环线票、料金表与近郊区间']],
   'P4-S12-B': [['fc4042f', '九张版式样票与纪念馆发行标记']],
   'P4-S12-C': [['2294d05', '车票实物版式与资料来源']],
@@ -263,9 +268,15 @@ export const phaseFourMerges = {
   'P4-S5-G': [['2d4ec46', 'Gemini 线：二十八款席位图，附 323、阪急 2300 与 PRiVACE']],
   'P4-S5-C2': [['d4c228d', 'Codex 收工交接'], ['fa20024', 'N700S 十六辆，未终审']],
   'P4-S9': [['50186e4', '四家真实时刻表与查询']],
-  'P4-S5-D2': [['799e8b5', 'Gemini 线：四款返修与三款新车']],
+  'P4-S5-D2': [
+    ['799e8b5', 'Gemini 线：四款返修与三款新车'],
+    ['96af6c5', '六款车跨线实拍复核记录（含阪急 9300）'],
+  ],
   'P4-S5-E3': [['67352ac', 'Codex 线：转向架与车底设备，附车头曲面工具与分块编译']],
-  'P4-S5-D3': [['a4fdff6', 'Gemini 线：E353 与京阪 8000，外观待返修']],
+  'P4-S5-D3': [
+    ['a4fdff6', 'Gemini 线：E353 与京阪 8000，外观待返修'],
+    ['73b22df', 'E353 第二轮车头返修及分级'],
+  ],
   'P4-S10': [['3bc399f', '全国 JR 营业公里来源核对：没有可再分发的来源']],
   'P4-S5-R3': [['85dbf39', 'E233-0 按实拍复查，E233-3000 席位图车种']],
   'P4-S6-B': [

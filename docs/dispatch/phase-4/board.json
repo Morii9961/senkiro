@@ -5,7 +5,7 @@
   "integration_branch": "integration/phase-4",
   "integration_worktree": "E:/SENKIRO/worktrees/integration-phase-4",
   "fork": "38ba910",
-  "updated_at": "2026-12-29T09:42:00+08:00",
+  "updated_at": "2026-12-29T23:06:00+08:00",
   "units": [
     {
       "id": "P4-W0-S1",
@@ -988,7 +988,7 @@
       "status": "in_progress",
       "lane": "gemini",
       "launch": "66b3abf",
-      "note": "323 可送终审；Y500 车头与涂装再改一轮"
+      "note": "323 待终审。Y500 第二轮中景仍有切线警告，暂缓合入。"
     },
     {
       "id": "P4-S5-D2",
@@ -1014,7 +1014,7 @@
       ],
       "status": "in_progress",
       "lane": "gemini",
-      "note": "京阪 8000、阪急 2300 可送终审；阪神 1000 车头再改一轮",
+      "note": "京阪 8000、阪急 2300 待终审。阪神 1000 第二轮中景仍有切线警告，暂缓合入。",
       "launch": "66b3abf"
     },
     {
@@ -1041,7 +1041,9 @@
       "status": "in_progress",
       "lane": "gemini",
       "launch": "66b3abf",
-      "note": "大阪地铁 400 可送终审；E353 车头再改一轮"
+      "note": "E353 第二轮已合入，与大阪地铁 400 待终审。其余三款未完成。",
+      "head": "1149364",
+      "merge": "73b22df"
     },
     {
       "id": "P4-S5-E1",
@@ -1163,8 +1165,10 @@
       ],
       "status": "in_progress",
       "lane": "codex",
-      "note": "复现大阪站误判为天王寺，查明首处偏差后最小修复，补全环和邻线回归。横滨、东京不在本次范围。",
-      "launch": "8b2f3a6"
+      "note": "大阪站点与横滨岸缝修复已合入。大阪网页入口待接。横滨桥面和池岸需再修，未切包。山手全环未编。",
+      "launch": "8b2f3a6",
+      "head": "4093d74",
+      "merge": "0b90232"
     },
     {
       "id": "P4-S9",
@@ -1457,7 +1461,7 @@
       "executor": "Codex GPT-6.3 Astra",
       "trailer": "Co-authored-by: Codex <267193182+codex@users.noreply.github.com>",
       "lane": "codex",
-      "note": "横滨用 Y500，大阪用 323 与 400 系"
+      "note": "先接大阪环状线 323 系。难波千日前线不接中央线 400 系。横滨等 Y500。"
     },
     {
       "id": "P4-S15",

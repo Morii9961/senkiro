@@ -2358,8 +2358,8 @@ export const p4FleetLod: Readonly<Record<string, FleetLodSeries>> = {
   // jr-east-e353
   'jr-east-e353': {
     packId: 'p4-fleet-lod/jr-east-e353',
-    version: '2026.12.27-3',
-    sourceVersion: '2026.12.27-1',
+    version: '2026.12.29-1',
+    sourceVersion: '2026.12.29-1',
     droppedNodes: {
       mid: ['luggage_racks', 'saloon_end_front', 'saloon_end_rear', 'saloon_fittings'],
       far: [
@@ -2399,37 +2399,37 @@ export const p4FleetLod: Readonly<Record<string, FleetLodSeries>> = {
     },
     cars: {
       lead: {
-        sourceSha256: '7cc6acd9d145ecfd4225dfbdc929248f89168807eb09938290eaed228db86529',
+        sourceSha256: 'cc1de1de3601d409724bce77423ce7dfaaecfdc9986749313706479699a4111c',
         near: {
-          triangles: 255140,
-          draws: 157,
+          triangles: 255922,
+          draws: 158,
           mergedDraws: 33,
-          vertices: 330037,
+          vertices: 330570,
           textureBytes: 39239484,
         },
         mid: {
           file: 'lead.mid.glb',
-          bytes: 529568,
-          sha256: 'd5e76399f6452508ef1c159550278991b59fb078040a04ef6ec73b259a06ba06',
-          triangles: 31556,
-          draws: 146,
+          bytes: 534144,
+          sha256: 'df50bd788a7579a8afa7d133e71bfb23afcf0ed1b870c39de081bf4df854e875',
+          triangles: 32230,
+          draws: 148,
           mergedDraws: 29,
-          vertices: 42262,
+          vertices: 42784,
           textureBytes: 7741172,
         },
         far: {
           file: 'lead.far.glb',
-          bytes: 154284,
-          sha256: '0cf3bad4ab95f910120d86a69ccfc272092e8ac35e11eb176c2e03e49fd8c067',
-          triangles: 12381,
+          bytes: 156852,
+          sha256: '8b80b1120bd8fcad88522465760ea21a960ac8effd6f6ca7e66477f10974c82c',
+          triangles: 12835,
           draws: 64,
           mergedDraws: 20,
-          vertices: 21328,
+          vertices: 21797,
           textureBytes: 1605624,
         },
       },
       mid: {
-        sourceSha256: 'ca180193c29a76d40ec79d653b3bed4b2aac16364625f2bff3aa3dc6fa74df04',
+        sourceSha256: '825e9ac72302bb41a08e97353f505fea955433d53ac7a60ba1257473dbcd0daa',
         near: {
           triangles: 246594,
           draws: 128,
@@ -2489,7 +2489,7 @@ export const p4FleetLod: Readonly<Record<string, FleetLodSeries>> = {
         },
       },
       'mid-pantograph-twin': {
-        sourceSha256: '28cab5992ec7ccdedc4a4af7d25b1fda5a44807ade7e8a64c6b85869a43053c9',
+        sourceSha256: 'd8bd9baded341840106424c6db4258241dc1a8a927aa901ce569641bf6a66e92',
         near: {
           triangles: 273602,
           draws: 139,

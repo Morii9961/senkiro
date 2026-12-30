@@ -1,14 +1,14 @@
 # Phase 4 · 三主控并行规则
 
-2026-12-28 起，**总控由 Codex 担任**，Claude 与 Gemini 按派单施工（Morii）。本文定分工、写区、分支与汇合办法；[Phase 4 README](../README.md) §3、§4、§7 的共同规则照旧有效，与本文冲突时以本文为准。下文写「Claude 主控」「总汇合」的地方，自交接起都指 Codex 总控；交接的分界点见[交接说明](../COORD-HANDOFF-CODEX.md) §1。
+2026-12-28 起，**总控由 Codex 担任**。12 月 29 日 Morii 授权 [Gemini 临时主控](gemini/HANDOFF.md)独立管理本线，做完队列后自主续单。Claude 仍按派单施工。本文定分工、写区、分支与汇合办法；[Phase 4 README](../README.md) §3、§4、§7 的共同规则照旧有效，与本文冲突时以本文为准。下文写「Claude 主控」「总汇合」的地方，自交接起都指 Codex 总控；交接的分界点见[交接说明](../COORD-HANDOFF-CODEX.md) §1。
 
 ## 1. 分工
 
 | 主控 | 负责 | 单号 | 集成分支与工作树 |
 |---|---|---|---|
-| **Codex**（P4-Coord，全权总控）<br>**通常一次一单。12 月 29 日本轮仅大阪站误判与 N700S 返修两单并行，均用 6.3 Astra 高档** | 规划、派单、复核、合并、登记、推送；N700S、大阪与山手线全环、横滨水面、实景接车、E5/H5、神户与函馆 | `P4-S5-C2`、`P4-S6-I`、`P4-S14`、`P4-S15`、`P4-S5-E1`、`P4-S6-H`、`P4-EXIT` | `integration/phase-4`<br>`E:\SENKIRO\worktrees\integration-phase-4` |
+| **Codex**（P4-Coord，全权总控）<br>**维持两条独立施工线，先交先审，空位即补。非调研单用 6.3 Astra 高档** | 规划、派单、复核、合并、登记、推送；N700S、大阪与山手线全环、横滨水面、实景接车、E5/H5、神户与函馆 | `P4-S5-C2`、`P4-S6-I`、`P4-S14`、`P4-S15`、`P4-S5-E1`、`P4-S6-H`、`P4-EXIT` | `integration/phase-4`<br>`E:\SENKIRO\worktrees\integration-phase-4` |
 | **Claude**（施工） | 车型图鉴、近铁 80000 与小田急 70000、车票规则、九张样票、实票资料、时刻表网页 | `P4-S8`、`P4-S5-E2`、`P4-S12-A/B/C`、`P4-S13` | `claude/p4-<短名>`，只在本机提交，交总控复核合并 |
-| **Gemini**（P4-GM-Coord） | 16 款车批产；先返修 E353、Y500、阪神 1000 | `P4-S5-D1`、`P4-S5-D2`、`P4-S5-D3`、`P4-S5-G` | `integration/phase-4-gemini`<br>`E:\SENKIRO\worktrees\integration-phase-4-gemini` |
+| **Gemini 临时主控** | 先返修 E353、Y500、阪神 1000，再做九款新车、性能实测、浏览器回归与交叉审片 | [本线队列和自主选单](gemini/HANDOFF.md) | `integration/phase-4-gemini`<br>`E:\SENKIRO\worktrees\integration-phase-4-gemini` |
 
 车系归属，一款车只属于一条线：
 
@@ -33,6 +33,7 @@
 ## 3. 分支与汇合
 
 - 只有 Codex 总控能合入和推送 `integration/phase-4`。施工分支只在本机提交。任何人不碰 `main` 和 `integration/phase-3.5*`。
+- Gemini 临时主控只合入、推送 `integration/phase-4-gemini`，在本线 `lanes/gemini/STATUS.md` 逐批交付。Codex 核对远端本线的提交和实物对照，复核后合入总线。
 - 施工分支从本线的集成分支切出：Gemini 用 `gm/p4-<短名>`，Codex 用 `cx/p4-<短名>`；工作树一律建在 `E:\Workteree\SENKIRO\`，建好就 `git worktree lock`。**不要**让应用把工作树自动建到 C 盘，C 盘空间不够。
 - 开新单前，先把 `origin/integration/phase-4` 用 `--no-ff` 合进本线，拿到别人已汇合的成果。
 - Claude 的图鉴页交付记录在本机分支的 `lanes/claude/STATUS.md`。实票资料直接交文件，其余各交分支内的报告。总控复核后统一合入、登记和推送。
@@ -50,7 +51,7 @@
 | `packages/rail-3d-assets/tests/p4-fleet-{spec,glb}.test.ts` | 只有 `P4-S5-C3`。别的单要加检查，新建 `p4-fleet-<车系>.test.ts` |
 | `packages/rolling-stock/src/seat-layout/**`、`packages/rolling-stock/tests/seat-layout-*`、`packages/rolling-stock/src/catalog.ts`（只加条目）与 `tests/archive-inventory.test.ts` 的总数 | Gemini 的 `P4-S5-G`；目录里 E235-1000、E233-0、E233-3000、E259 四条由 Claude 的 `P4-S8` 加，两边各加各的，合入时总数重算 |
 | `apps/web/src/assets/fonts/**` | Claude。别的线缺字写进 `STATUS.md`，汇合时统一生成 |
-| `packages/rail-3d-assets/tools/fleet-lod/**`、`src/manifests/p4-fleet-lod.ts` | Claude 的 `P4-S5-F` |
+| `packages/rail-3d-assets/tools/fleet-lod/**`、`src/manifests/p4-fleet-lod.ts` | 工具归原维护线。分级清单允许 Gemini 与 Codex 分别登记自己车系的条目，不改他车 |
 | `docs/dispatch/phase-4/lanes/<本线>/STATUS.md`、本线各单的报告与派单书 | 本线主控与施工会话 |
 | Phase 4 的 `README.md`、`board.json`、`BOARD.md`、`ROADMAP.md`、`lanes/README.md`、`lanes/*/INBOX.md`、指令盘 | 只有总控 |
 | `pnpm-lock.yaml`、根目录配置、`v3-*`、`docs/dispatch/phase-3.5/**` | 谁都不改；确有需要写进 `STATUS.md` 的「请求」。`P4-S5-F` 获准加派单书列出的三个依赖并更新锁文件 |
@@ -99,6 +100,10 @@
 ```
 
 ## 8. 队列与续工
+
+12 月 29 日起，Gemini 依[临时主控手册](gemini/HANDOFF.md)自主派单、复核、续单，最多两个施工会话。Codex 按[滚动队列](codex/INBOX.md)保持两条长线施工并行。两条线夜间都不自动续跑。下方旧排期中关于 Codex 和 Gemini 的安排由本段及各自最新派单取代。
+
+### 原有排期
 
 1. **两条轨道同时走**。用 Blender 的单和不用 Blender 的单各保持至少一单在做。显卡或内存轮不到时，去做不用 Blender 的单，不算停工理由。
 
