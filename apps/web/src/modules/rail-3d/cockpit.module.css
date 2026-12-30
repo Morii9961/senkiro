@@ -259,6 +259,13 @@
   align-items: center;
 }
 
+.stationList {
+  display: flex;
+  flex-wrap: wrap;
+  max-height: 7rem;
+  overflow-y: auto;
+}
+
 .hint {
   margin: 0;
   color: var(--sk-color-text-muted);

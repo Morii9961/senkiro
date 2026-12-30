@@ -183,6 +183,20 @@ const clock = (hour: number): string => {
 const prefersReducedMotion = (): boolean =>
   window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false;
 
+// The full loop has no multilingual station signs in its alignment yet.
+const LOOP_ZH: Readonly<Record<string, string>> = {
+  天満: '天满',
+  桜ノ宮: '樱之宫',
+  京橋: '京桥',
+  大阪城公園: '大阪城公园',
+  森ノ宮: '森之宫',
+  鶴橋: '鹤桥',
+  新今宮: '新今宫',
+  今宮: '今宫',
+  芦原橋: '芦原桥',
+  福島: '福岛',
+};
+
 export function WorldCockpit(props: Rail3dSlotProps) {
   const { corridor, camera, lang, onExitToAtlas, onEnterShinjukuStation, onOpenShinjukuFallback } =
     props;
@@ -195,6 +209,7 @@ export function WorldCockpit(props: Rail3dSlotProps) {
   const [source, setSource] = useState<WorldSource | null>(null);
   const host = useRef<HTMLDivElement>(null);
   const runtime = useRef<WorldRuntime | null>(null);
+  const [outerLoop, setOuterLoop] = useState(false);
   const [attempt, setAttempt] = useState(0);
   const [fault, setFault] = useState<Fault | null>(() => initialFault(props));
   const [progress, setProgress] = useState<LoadProgress>({ stage: 'materials', fraction: 0 });
@@ -249,10 +264,19 @@ export function WorldCockpit(props: Rail3dSlotProps) {
     setLeavingToStation(true);
     leavingTimerRef.current = window.setTimeout(commit, 200);
   };
+  const localName = (ja: string, en: string) => {
+    if (lang === 'en') {
+      return en;
+    }
+    if (lang === 'zh-CN' && (corridor === 'osaka-loop-line' || corridor === 'osaka-umeda-loop')) {
+      return LOOP_ZH[ja] ?? ja;
+    }
+    return ja;
+  };
   const stationName = (anchorId: string): string => {
     const name = source?.config.stationHeroAnchors.find((a) => a.anchorId === anchorId)?.name;
     const simplified = source?.alignment.stationSignage?.[anchorId]?.zhHans;
-    return (lang === 'en' ? name?.en : lang === 'zh-CN' ? simplified : null) ?? name?.ja ?? '';
+    return lang === 'zh-CN' && simplified ? simplified : localName(name?.ja ?? '', name?.en ?? '');
   };
   const left = useRef(false);
   const switchCity = useCallback(
@@ -330,7 +354,7 @@ export function WorldCockpit(props: Rail3dSlotProps) {
       canvas.remove();
     };
     const build = async (): Promise<WorldRuntime | null> => {
-      const loaded = await loadWorldSource(world);
+      const loaded = await loadWorldSource(world, outerLoop);
       if (cancelled) {
         return null;
       }
@@ -384,7 +408,7 @@ export function WorldCockpit(props: Rail3dSlotProps) {
       cancelled = true;
       end();
     };
-  }, [attempt, blocked]);
+  }, [attempt, blocked, outerLoop]);
 
   useEffect(() => {
     if (blocked) {
@@ -590,7 +614,7 @@ export function WorldCockpit(props: Rail3dSlotProps) {
                         ? m.board.arriving
                         : m.board.next}
                   </small>
-                  <strong>{lang === 'en' ? board.stationEn : board.stationJa}</strong>
+                  <strong>{localName(board.stationJa, board.stationEn)}</strong>
                 </p>
                 <dl className={styles.boardFacts}>
                   <div>
@@ -785,7 +809,9 @@ export function WorldCockpit(props: Rail3dSlotProps) {
 
             <fieldset className={styles.group} data-group="hub">
               <legend>{m.groups.hub}</legend>
-              <div className={styles.row}>
+              <div
+                className={world.corridor === 'osaka-loop-line' ? styles.stationList : styles.row}
+              >
                 {stations.map((a) => (
                   <button
                     key={a.anchorId}
@@ -838,6 +864,32 @@ export function WorldCockpit(props: Rail3dSlotProps) {
 
             <fieldset className={styles.group} data-group="run">
               <legend>{m.groups.run}</legend>
+              {world.corridor === 'osaka-loop-line' || world.corridor === 'osaka-umeda-loop' ? (
+                <div className={styles.row}>
+                  {m.loopDirections.map((name, i) => (
+                    <button
+                      key={name}
+                      type="button"
+                      className={styles.tab}
+                      data-world-3d-loop={i === 0 ? 'inner' : 'outer'}
+                      aria-pressed={outerLoop === (i === 1)}
+                      disabled={!ready}
+                      onClick={() => {
+                        if (outerLoop !== (i === 1)) {
+                          useRail3dStore
+                            .getState()
+                            .setStartAnchorId(runtime.current?.snapshot().nearestHubId ?? null);
+                          setState(null);
+                          setProgress({ stage: 'materials', fraction: 0 });
+                          setOuterLoop(i === 1);
+                        }
+                      }}
+                    >
+                      {name}
+                    </button>
+                  ))}
+                </div>
+              ) : null}
               {world.train ? (
                 <div className={styles.row}>
                   <button

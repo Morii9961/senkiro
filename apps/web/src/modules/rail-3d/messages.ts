@@ -22,6 +22,7 @@ export interface World3dMessages {
   readonly presets: Record<'noon' | 'sunset' | 'blue' | 'night', string>;
   readonly time: string;
   readonly pause: string;
+  readonly loopDirections: readonly [string, string];
   readonly resume: string;
   readonly rate: string;
   readonly quality: Record<'compat' | 'default' | 'high', string>;
@@ -115,6 +116,7 @@ export const WORLD_3D_MESSAGES: Record<Locale, World3dMessages> = {
     presets: { noon: '正午', sunset: '落日', blue: '蓝调', night: '夜景' },
     time: '时刻',
     pause: '暂停',
+    loopDirections: ['内环', '外环'],
     resume: '继续',
     rate: '倍率',
     quality: { compat: '兼容', default: '默认', high: '高档' },
@@ -217,6 +219,7 @@ export const WORLD_3D_MESSAGES: Record<Locale, World3dMessages> = {
     presets: { noon: '正午', sunset: '夕日', blue: '薄明', night: '夜景' },
     time: '時刻',
     pause: '一時停止',
+    loopDirections: ['内回り', '外回り'],
     resume: '再開',
     rate: '倍率',
     quality: { compat: '互換', default: '標準', high: '高画質' },
@@ -327,6 +330,7 @@ export const WORLD_3D_MESSAGES: Record<Locale, World3dMessages> = {
     presets: { noon: 'Noon', sunset: 'Sunset', blue: 'Blue hour', night: 'Night' },
     time: 'Time',
     pause: 'Pause',
+    loopDirections: ['Inner loop', 'Outer loop'],
     resume: 'Resume',
     rate: 'Rate',
     quality: { compat: 'Compatible', default: 'Default', high: 'High' },

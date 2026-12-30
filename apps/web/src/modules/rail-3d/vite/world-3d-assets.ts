@@ -33,6 +33,7 @@ const MODEL_GROUPS = ['v3-fleet', 'v3-station', 'v2-shared'] as const;
 /** City packs kept outside the repository. */
 export const EXTERNAL_PACKS = [
   'osaka-umeda-loop',
+  'osaka-loop-line',
   'osaka-namba',
   'kyoto-station-shijo',
   'yokohama-minatomirai',
