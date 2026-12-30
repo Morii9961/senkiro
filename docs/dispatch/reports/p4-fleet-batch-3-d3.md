@@ -437,3 +437,88 @@
   - `packages/rolling-stock/src/seat-layout/index.ts`（L43 导出）
   - `packages/rolling-stock/tests/seat-layout-data.test.ts`（L527 单测）
   - `apps/web/src/features/vehicles/fleet-models.ts` / `fleet-estimates.ts`（后续前端接线由 Codex 统一处理）
+
+## 8. JR 北海道 733 系 3000 番台「快速エアポート」（`jr-hokkaido-733-3000`）
+
+千岁线・函馆本线快速「快速エアポート」6 辆编组 `B-3110 + B-3210`（1 号车 `クハ733-3110` — 2 号车 `モハ733-3110` — 3 号车 `サハ733-3110` — 4 号车 `サハ733-3210` u-seat 指定席 — 5 号车 `モハ733-3210` — 6 号车 `クハ733-3210`），窄轨 `1,067 mm`，20 kV 50 Hz 交流电化（`mid` 配寒地单臂受电弓与车顶特高压瓷碍子/避雷器/VCB/高压走线），无清漆拉丝不锈钢车体（`brushed`/`dull` 裸钢，`audit.steel` 保持默认 `true`）+ 涂装金属银/萌黄绿/亮黑高驾驶台前脸（`paint: true`, `clearcoat 0.86–0.92`）。**按 `HANDOFF.md` §2 与 `fleet-d-gaps.md` 诚实不建驾驶室内部（风挡与侧窗后仅设不透空深色背板），严禁且零 JR 北海道徽标、u-seat 商业商标字徽或商业广告。**
+
+- Status: `READY_FOR_MERGE`
+- 分支：`gm/p4-d3-733-3000`（干净起点 `51468e93`，M1 提交 `caf258bc` 经主控复核放行，合并 `integration/phase-4-gemini` `421e6f04`）
+- 封包源提交 SHA（`builtFrom.commit`）：`a43d80bb39057a46164b336f442251231a7a3c1e`
+- 版本号：原包 `p4-fleet/jr-hokkaido-733-3000` **`2026.12.29-1`**；分级包 `p4-fleet-lod/jr-hokkaido-733-3000` **`2026.12.29-1`**（`sourceVersion: '2026.12.29-1'`，`--check` 5/5 `SAME`）
+- 写区：`packages/rail-3d-assets/blender-src/p4-fleet/733-3000/**`、`packages/rail-3d-assets/src/manifests/p4-fleet-d3.ts`（仅追加 `jr-hokkaido-733-3000` 段）、`packages/rail-3d-assets/src/manifests/p4-fleet-lod.ts`（仅追加 `jr-hokkaido-733-3000` 段）、`docs/dispatch/reports/p4-fleet-batch-3-d3.md`（纯追加本章节）
+
+### 8.1 车型、文件与分级（LOD）映射（`2026.12.29-1` / LOD `2026.12.29-1`）
+
+| 文件 | 编组代表车号 | 车位 | 车长 / 连结长 (m) | 原包 `near`（`2026.12.29-1`） | 中景 `mid`（`2026.12.29-1`） | 远景 `far`（`2026.12.29-1`） | 原包 SHA256 前 12 位 | 关键特征 |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | --- | --- |
+| `lead.glb` | `クハ733-3110` | 1 | `21.2000 / 21.67` | 258,538 tri / 18,904,420 B / 32 nodes | 38,143 tri / 1,152,208 B | 16,458 tri / 240,808 B | `ad648f71cf5f` | 新千岁机场端先导车（`B-3110`），涂装银/绿/黑高驾驶台前脸、银色贯通幌框、高位绿带阶梯包角、寒地 V 型排障器、车尾左侧厕所盲窗、无驾驶室内部 |
+| `mid.glb` | `モハ733-3110` | 2（兼代表 5 号车 `モハ733-3210`） | `20.8000 / 21.30` | 279,848 tri / 18,896,340 B / 28 nodes | 42,422 tri / 984,820 B | 18,333 tri / 194,964 B | `cdf5095b28d5` | 交流动力车（带电机 `N-DT733` 转向架），20 kV 单臂受电弓（接触高 `5.05 m`）+ 特高压瓷碍子/VCB/避雷器/红高压母线 + `N-AU733` 穹顶空调 |
+| `mid-trailer.glb` | `サハ733-3110` | 3 | `20.8000 / 21.30` | 246,586 tri / 18,562,940 B / 27 nodes | 31,291 tri / 932,124 B | 12,071 tri / 154,384 B | `3b49003a28f5` | 普通拖车（无弓、无电机），居中 `N-AU733` 空调，车尾右侧无障碍大厕所盲墙，普通绿长椅+橙色优先席 |
+| `useat.glb` | `サハ733-3210` | 4 | `20.8000 / 21.30` | 458,086 tri / 22,788,912 B / 33 nodes | 36,909 tri / 982,076 B | 13,457 tri / 161,864 B | `c006e40eb504` | **4 号车 u-seat 指定席**：钴蓝 `#1d499e` + 绯红 `#c82634` 腰带、端门旁通高钴蓝立柱、3 号车端车掌门+绿带过渡、3 扇裸不锈钢单开门配钴蓝门内面、实拍多窗节奏（`0.62 m + 1.32 m × 2`）、`saloon_useat.py` 11 排 43 席 2+2 蓝红回转躺椅+白色头枕巾+行李置场、零 u-seat 商标 |
+| `lead-rear.glb` | `クハ733-3210` | 6 | `21.2000 / 21.67` | 260,324 tri / 18,928,492 B / 32 nodes | 38,592 tri / 1,154,024 B | 16,830 tri / 242,392 B | `c9aa84c2c385` | 札幌・小樽端先导车（`B-3210`），无厕所（后端两侧全开端窗+轮椅空间），无驾驶室内部 |
+
+### 8.2 尺寸、实拍解算与材质合规（未进 Git）
+
+11 张实拍参考照片均存放于仓外 `E:\Workteree\SENKIRO-evidence\2026-12-29\p4-fleet-733-3000\refs\`（Wikimedia Commons CC0 / CC BY / CC BY-SA 实拍，仅作观测，不入库）。
+
+| 项目 | 公开值 | 实测 / 解算 | 依据 |
+| --- | --- | --- | --- |
+| 车体长（先头 / 中间） | `21.200 / 20.800 m` | `audit.py` 实测：`lead`/`lead-rear` `21.2000 m`，`mid`/`mid-trailer`/`useat` `20.8000 m` | 日文维基 / `jr-hokkaido-733-3000.ts` |
+| 车体宽 / 地板高 / 空调顶高 | `2.892 / 1.050 / 4.045 m` | `audit.py` 实测：`lead`/`lead-rear` `2.8921 m`，其余 3 车 `2.8920 m`；`N-AU733` 顶高 `4.045 m` | 同上 |
+| 轨距 / 轮径 / 转向架中心距与轴距 | `1.067 m` / `0.810 m` / 未公开 | `N-DT733` 轴梁式转向架，轮径 `0.810 m`，中心距 `±7.10 m`、轴距 `2.10 m`（照片估算） | `side_b102.jpg`、`bogie_ndt733.jpg` |
+| 客用单开门 / 固定侧窗 | `1.150 × 1.870 m` / `1.990 × 0.935 m × 2` | 每侧 3 扇单开门向 `-X` 滑动（`slide = [-1, -1, -1]`），门扇扫掠与全部窗框净空通过 `audit.py`；普通车双窗间为裸不锈钢柱 | 日文维基 / `side_b102.jpg` / `qtr_b3109.jpg` |
+| 4 号车 u-seat 外观实拍核实 | 3 门不锈钢车体（`サハ733-3200`） | 实拍 `JRH-Saha733-3201.jpg` 与 `JRH_733-3000_u-seat_car_20150105.JPG` 证实 733-3000 u-seat 为 3 扇裸不锈钢门 + 端门旁通高钴蓝立柱 + 蓝红腰带 + 蓝色门内壁 + 车掌门，与 721 系全蓝外门不同；已如实按 733-3000 实拍建模并记录于 `estimated` | `useat_ext.jpg`、`useat_3201.jpg` |
+| 侧面 LED 点阵与比例 | `128 × 48` | `led_side_jp.jpg` 红底区（`516×501 px`）FFT 点距 ~`10.4 px` → 48 行 × 128 列方阵；有效屏 `0.64 × 0.24 m`（`2.667:1`，方点误差 `0.0%`）；前 LED `96 × 32`（`0.62 × 0.20 m`） | `led_side_jp.jpg`、`led_side_en.jpg`、`front_3110.jpg` |
+| 裸不锈钢与前脸涂装清漆 | 不锈钢无清漆 + 前脸涂装清漆 | 全部 5 车 `audit.steel` 保持默认 `true`（`brushed`/`dull` 2048 px 法线/粗糙度贴图且无 `clearcoat`）；前脸 `front_silver` `#b0b6bc` / `front_green` `#6ec038` / `front_black` `#15191d` / `front_skirt` `#6b727a` 均设 `paint: true`, `clearcoat 0.86–0.92`, `clearcoatRoughness 0.06–0.08`；车侧绿/蓝/红色带为无清漆贴膜 | `p4-fleet-glb.test.ts` `checkLacquer` 全过 |
+
+### 8.3 方向幕（`displays.json`）
+
+- `series` = `"733-3000"`（与目录名一致）；唯一真实车次：**快速エアポート 40 号（`3840M`，札幌 `09:00` → 新千歳空港 `09:37`，次站 新札幌）**，默认帧共享字段 `14` 项（> 10）。
+- `frontType`（`96 × 32` 红底白字种别幕 `快速エアポート / Rapid Airport`）、`sideLed`（`128 × 48` 红底种别 + 白底飞机图标 + `新千歳空港` / 英文轮播帧）、`saloonLed`（`160 × 16` 门上交错三色 LED，已如实入 `notPhotographed`）。
+
+### 8.4 终审 40 samples 15 张审片与 5 组并排对照
+
+全部 15 张 40-sample 审片图（GPU OptiX 1m13s，原子锁 `.blender-render.lock` 渲完即释）经本会话亲自 `read_file` 高清检视 5 组左实右模并排图（`733-3000-side-by-side.jpg`）及全部其余 10 张回归拼板（`plates-contact.jpg`）：
+
+| 对照项 | 实拍 | 模型（`2026.12.29-1`） | 结论 |
+| --- | --- | --- | --- |
+| 1. 正面（`front_3110.jpg` vs `01-front.png`） | 涂装金属银前脸、银色贯通幌框、高位萌黄绿带、黑风挡罩、双排头尾灯与寒地 V 排障器 | 比例、银色贯通框、阶梯绿带、`B-3110` 编组号与不透空无驾驶室背板一致，零 JR 标 | 通过 |
+| 2. 四分之三（`qtr_b3109.jpg` vs `02-quarter.png`） | 前脸绿带包角停于纯银乘务员门前，门后转低位绿带，2 号车交流受电弓 | 涂装过渡、裸不锈钢侧壁、20 kV 受电弓与瓷碍子高度还原 | 通过 |
+| 3. 正侧面（`side_b102.jpg` vs `03-side.png`） | 3 扇单开裸不锈钢门、双联窗间裸不锈钢柱、防雪车底护板、`N-DT733` 转向架 | 全车门窗节奏、防雪护板、转向架与车侧 LED 均准确 | 通过 |
+| 4. 4 号车 u-seat 外观（`useat_ext.jpg` vs `11-useat-ext.png` / `12-useat-side.png`） | 钴蓝+绯红腰带、通高蓝立柱、车掌门+绿带、窄+宽+宽多窗、不锈钢门 | 色带、蓝立柱、车掌门、窄/宽窗节奏、蓝门内面与通用 `4`/`指定席` 标高度一致，零 u-seat 商标 | 通过 |
+| 5. 客室对照（`interior_ord.jpg` vs `10-saloon-ord.png` & `13-useat-saloon.png`） | 普通车青绿长椅+橙色优先席；u-seat 2+2 蓝红回转躺椅+行李架 | 普通车长椅/优先席/吊环与 u-seat 11 排 43 席 2+2 躺椅/白头枕巾/蓝端壁/行李架均干净无穿模 | 通过 |
+| 其余回归板（`04`–`09`、`14`、`15`、`frames.png`） | 上下灯组切换、车顶特高压、转向架、128×48 LED、单开门滑动、4 车编组、`B-3210` | 全部 10 张零破面、零浮件、零坏法线；`05-lamps-rear` 额头红尾灯清晰且前照全灭 | 通过 |
+
+### 8.5 仓外产出与证据路径
+
+- 原始 GLB 包（5 车 + `pack-index.json`）：`E:\Workteree\SENKIRO-packs\p4-fleet\jr-hokkaido-733-3000\2026.12.29-1\`
+- 分级 LOD 包（10 件 `.mid`/`.far.glb` + `pack-index.json`）：`E:\Workteree\SENKIRO-packs\p4-fleet-lod\jr-hokkaido-733-3000\2026.12.29-1\`
+- **终审 5 组左实右模并排图**：`E:\Workteree\SENKIRO-evidence\2026-12-29\p4-fleet-733-3000\733-3000-side-by-side.jpg`
+- 其余 10 张回归拼板与 M1 过程并排图：`E:\Workteree\SENKIRO-evidence\2026-12-29\p4-fleet-733-3000\{plates-contact.jpg,733-3000-m1-sbs.jpg}`
+- 40 samples 全量 15 张目录：`E:\Workteree\SENKIRO-evidence\2026-12-29\p4-fleet-733-3000\plates\`
+- 代表审片图（4 张）：
+  - `E:\Workteree\SENKIRO-evidence\2026-12-29\p4-fleet-733-3000\plates\01-front.png`
+  - `E:\Workteree\SENKIRO-evidence\2026-12-29\p4-fleet-733-3000\plates\02-quarter.png`
+  - `E:\Workteree\SENKIRO-evidence\2026-12-29\p4-fleet-733-3000\plates\11-useat-ext.png`
+  - `E:\Workteree\SENKIRO-evidence\2026-12-29\p4-fleet-733-3000\plates\13-useat-saloon.png`
+
+### 8.6 验收命令、真实退出码与跳过数
+
+| 命令 | 退出码 | 跳过数 | 结果摘要 |
+| --- | ---: | ---: | --- |
+| `pwsh -NoProfile -File 733-3000/art.ps1 -OutputDir ...\art -FrameSheet` | `0` | `0` | 生成全套贴图、`frames.png`、u-seat 织物/地毯与零商标贴花 |
+| `common/build.py --series 733-3000`（全部 5 节，源提交 `a43d80bb`） | `0` | `0` | 5/5 车导出成功（`lead`/`mid`/`mid-trailer`/`useat`/`lead-rear`） |
+| `common/audit.py --series 733-3000`（全部 5 节） | `0` | `0` | `lead`/`lead-rear`: `2.8921 / 21.2000`（32 meshes）；`mid`/`mid-trailer`/`useat`: `2.8920 / 20.8000`（28/27/33 meshes）；门扫掠、通道净空、玻璃射线、裸不锈钢检查全过 |
+| `common/pack.py --series 733-3000 --version 2026.12.29-1 --commit a43d80bb39057a46164b336f442251231a7a3c1e --manifest ...\p4-fleet-d3.ts` | `0` | `0` | 写出 `p4-fleet/jr-hokkaido-733-3000/2026.12.29-1/` 并仅追加 `p4-fleet-d3.ts` |
+| `node tools/fleet-lod/build.ts --series jr-hokkaido-733-3000 --version 2026.12.29-1 --packs E:\Workteree\SENKIRO-packs --jobs 2` | `0` | `0` | 生成 10 件 `.mid`/`.far.glb` + `pack-index.json` 并仅追加 `p4-fleet-lod.ts` |
+| `node tools/fleet-lod/build.ts --series jr-hokkaido-733-3000 --version 2026.12.29-1 --packs E:\Workteree\SENKIRO-packs --jobs 2 --check` | `0` | `0` | **5/5 车 `SAME`**，确定性校验一致 |
+| Khronos `gltf-validator@2.0.0-dev.3.10`（5 原包 + 10 LOD） | `0`（原包 5/5 + 远景 5/5） | `0` | **原包 5/5 与远景 `far` 5/5 全部 `0 err / 0 warn / 0 hint`**；中景 `mid` 5/5 均为 `0 err`（9–10 条 `MESH_PRIMITIVE_GENERATED_TANGENT_SPACE` warning，系共享 `tools/fleet-lod` 对不锈钢 `mid` LOD 保留 `normalTexture` 但省去 `TANGENT` 属性所致，与参考不锈钢车 `jr-east-e233-0/lead.mid.glb` 21 条同类 warning 一致，未改分级工具） |
+| `common/review.py --series 733-3000 --samples 40 --scale 1`（15 张）+ `make_m2_sbs.ps1` | `0` | `0` | GPU OptiX 1m13s 完工并立即释锁，输出 15 张、5 组并排图与回归拼板 |
+| `SENKIRO_PACKS_DIR=E:\Workteree\SENKIRO-packs npx vitest run --maxWorkers=2`（`packages/rail-3d-assets`） | `0` | **`0`** | **14/14 文件、542/542 用例全过、0 跳过**（`p4-fleet-spec` 78、`p4-fleet-glb` 139、`p4-fleet-lod` 201） |
+| `pnpm check`（`biome check --error-on-warnings . && turbo run typecheck`） | `0` | `0` | 1,801 文件 0 错 0 警，28/28 包 typecheck 通过（24.997s） |
+
+### 8.7 未核实 / 未运行项
+
+- **未运行**：真实浏览器加载、帧率、显存占用、e2e 回归及 `pnpm build` 未运行（未触碰 `apps/web` 与 `fleet-estimates.ts`）。
+- **未核实**：驾驶室内部缺实拍故按规范留空不建；u-seat 客室 2+2 座椅细节与门上三色 LED 缺近景特写实拍，已如实记入 `spec.json` `estimated` 与 `displays.json` `notPhotographed`；最终视觉验收仍待主控复核。

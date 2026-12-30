@@ -1,0 +1,216 @@
+{
+  "format": "senkiro-train-displays/1",
+  "series": "733-3000",
+  "about": "Exterior front/side LEDs and interior over-door LED of the JR Hokkaido 733-3000 series (6-car Rapid Airport formation, set B-3110+B-3210). All default frames depict Rapid Airport 40 (3840M) departing Sapporo at 09:00 bound for New Chitose Airport. Boxes are [x, y, width, height] from top-left in LED dots.",
+  "train": {
+    "number": "3840M",
+    "type": "快速エアポート",
+    "typeEn": "Rapid Airport",
+    "destination": "新千歳空港",
+    "destinationEn": "New Chitose Airport",
+    "line": "千歳線",
+    "day": "毎日",
+    "station": "札幌",
+    "stationEn": "Sapporo",
+    "stationNumber": "01",
+    "time": "09:00",
+    "departs": "09:00",
+    "next": "新札幌",
+    "nextEn": "Shin-Sapporo",
+    "source": ["timetable"],
+    "note": "Daily Rapid Airport 40 (3840M) departing Sapporo track 6 at 09:00, calling at Shin-Sapporo, Kita-Hiroshima, Eniwa, Chitose, Minami-Chitose, arriving New Chitose Airport at 09:37 (JR Hokkaido timetable service vtime.php?s=9651)."
+  },
+  "sources": {
+    "timetable": {
+      "url": "https://jrhokkaidonorikae.com/vtime/vtime.php?s=9651",
+      "author": "JR Hokkaido",
+      "licence": "all rights reserved; facts only",
+      "date": "read 2026-12-28",
+      "shows": "Rapid Airport 40 (3840M), Sapporo 09:00 -> New Chitose Airport 09:37, daily stops."
+    },
+    "front-3203": {
+      "url": "https://commons.wikimedia.org/wiki/File:JR_Hokkaido733_Airport_Rapid_train_B-3203_20140921.jpg",
+      "author": "Rsa",
+      "licence": "CC BY-SA 3.0",
+      "date": "2014-09-21",
+      "shows": "Front LED above gangway showing type only: red block with white 快速エアポート and smaller Rapid Airport underneath."
+    },
+    "front-3110": {
+      "url": "https://commons.wikimedia.org/wiki/File:Kuha_733-3110_Airport_at_Sapporo_Station.jpg",
+      "author": "Suikotei",
+      "licence": "CC BY-SA 4.0",
+      "date": "2018-08-16",
+      "shows": "Front elevation of Kuha 733-3110 (set B-3110) with front LED bezel, lamps, green front stripe and snowplow skirt."
+    },
+    "side-led-jp": {
+      "url": "https://commons.wikimedia.org/wiki/File:JRH-733.Rollsign-AP-Japanese.B3102%2B3202.jpg",
+      "author": "RJD",
+      "licence": "CC BY 3.0",
+      "date": "2015-05-09",
+      "shows": "Side full-color LED Japanese frame on B-3102+3202: left red block 快速 / エアポート with dark outline, right black field with white-boxed airplane pictogram above white 新千歳空港."
+    },
+    "side-led-en": {
+      "url": "https://commons.wikimedia.org/wiki/File:JRH-733.Rollsign-AP-English.B3102%2B3202.jpg",
+      "author": "RJD",
+      "licence": "CC BY 3.0",
+      "date": "2015-05-09",
+      "shows": "Side full-color LED English frame on B-3102+3202: left red block RAPID / AIRPORT, right black field with white-boxed airplane pictogram above For NEW CHITOSE / AIRPORT."
+    },
+    "interior-ord": {
+      "url": "https://commons.wikimedia.org/wiki/File:JRH-733_inside_20120901.jpg",
+      "author": "Rsa",
+      "licence": "CC BY-SA 3.0",
+      "date": "2012-09-01",
+      "shows": "Ordinary car interior showing staggered over-door LED housing above doorway, green cantilevered benches and orange priority seats."
+    }
+  },
+  "fonts": {
+    "jp": ["BIZ UDPGothic", "bold"],
+    "jpm": ["BIZ UDPGothic", "regular"],
+    "en": ["Arial", "bold"],
+    "enc": ["Arial Narrow", "bold"]
+  },
+  "inks": {
+    "W": "f4f7fb",
+    "Y": "ffd84d",
+    "O": "ff8a28",
+    "G": "4be87a",
+    "R": "e83030",
+    "k": "off"
+  },
+  "notPhotographed": [
+    "Exact dot matrix count of the front LED (modelled at 96x32 dots = 3.00:1 matching the bezel proportion in front-3203 and front-3110).",
+    "Exact dwell seconds and rotation cadence between Japanese and English side LED frames (seconds kept null).",
+    "Close-up lit frame of the 3000-series staggered over-door 1-line interior LED (layout synthesized from Wikipedia description of staggered LED text display to show Rapid Airport 40 train data).",
+    "Driving cab desk and cab instruments (no 733-series cab photograph found; cab interior omitted honestly per HANDOFF)."
+  ],
+  "screens": {
+    "frontType": {
+      "nodes": ["sign_dest_front"],
+      "material": "front_type",
+      "kind": "led",
+      "dots": [96, 32],
+      "dotPx": 10,
+      "margin": [2, 2],
+      "counted": "Modelled at 96x32 dots (3.00:1 active ratio) matching the wide red type-only front LED above the gangway in front-3203.",
+      "default": "rapid-airport",
+      "rotation": ["rapid-airport"],
+      "frames": {
+        "rapid-airport": {
+          "content": {
+            "type": "快速エアポート",
+            "typeEn": "Rapid Airport"
+          },
+          "seconds": null,
+          "source": ["front-3203", "timetable"],
+          "zones": [{ "rect": [0, 0, 96, 32], "color": "c92420" }],
+          "text": [
+            {
+              "s": "快速エアポート",
+              "font": "jp",
+              "box": [3, 2, 90, 17],
+              "ink": "W",
+              "halo": true
+            },
+            { "s": "Rapid Airport", "font": "en", "box": [12, 21, 72, 9], "ink": "W" }
+          ]
+        }
+      }
+    },
+    "sideLed": {
+      "nodes": ["sign_dest_side_L", "sign_dest_side_R"],
+      "material": "side_led",
+      "kind": "led",
+      "dots": [128, 48],
+      "dotPx": 8,
+      "margin": [0, 0],
+      "counted": "FFT on side-led-jp red zone (516x501 px) gave pitch ~10.4 px (48 rows, 48-col red square block, 128-col total active field = 2.667:1). Model panel 0.64x0.24 m = 2.667:1 (0.0% square-dot error) inside 0.68x0.28 m rounded bezel.",
+      "default": "airport-jp",
+      "rotation": ["airport-jp", "airport-en"],
+      "frames": {
+        "airport-jp": {
+          "content": {
+            "type": "快速エアポート",
+            "typeEn": "Rapid Airport",
+            "destination": "新千歳空港",
+            "destinationEn": "New Chitose Airport"
+          },
+          "seconds": null,
+          "source": ["side-led-jp", "timetable"],
+          "zones": [
+            { "rect": [0, 0, 48, 48], "color": "cb2220" },
+            { "rect": [78, 3, 18, 18], "color": "f4f7fb" },
+            { "rect": [86, 5, 2, 14], "color": "060708" },
+            { "rect": [80, 10, 14, 2], "color": "060708" },
+            { "rect": [82, 9, 10, 2], "color": "060708" },
+            { "rect": [84, 16, 6, 2], "color": "060708" }
+          ],
+          "text": [
+            { "s": "快速", "font": "jp", "box": [6, 4, 36, 20], "ink": "W", "halo": true },
+            { "s": "エアポート", "font": "jp", "box": [2, 29, 44, 14], "ink": "W", "halo": true },
+            { "s": "新千歳空港", "font": "jp", "box": [51, 24, 75, 21], "ink": "W" }
+          ]
+        },
+        "airport-en": {
+          "content": {
+            "type": "快速エアポート",
+            "typeEn": "Rapid Airport",
+            "destination": "新千歳空港",
+            "destinationEn": "New Chitose Airport"
+          },
+          "seconds": null,
+          "source": ["side-led-en", "timetable"],
+          "zones": [
+            { "rect": [0, 0, 48, 48], "color": "cb2220" },
+            { "rect": [78, 3, 18, 18], "color": "f4f7fb" },
+            { "rect": [86, 5, 2, 14], "color": "060708" },
+            { "rect": [80, 10, 14, 2], "color": "060708" },
+            { "rect": [82, 9, 10, 2], "color": "060708" },
+            { "rect": [84, 16, 6, 2], "color": "060708" }
+          ],
+          "text": [
+            { "s": "RAPID", "font": "en", "box": [5, 8, 38, 13], "ink": "W", "halo": true },
+            { "s": "AIRPORT", "font": "enc", "box": [3, 28, 42, 13], "ink": "W", "halo": true },
+            { "s": "For NEW CHITOSE", "font": "enc", "box": [51, 24, 75, 10], "ink": "W" },
+            { "s": "AIRPORT", "font": "en", "box": [65, 36, 48, 10], "ink": "W" }
+          ]
+        }
+      }
+    },
+    "saloonLed": {
+      "nodes": ["saloon_led_door"],
+      "material": "saloon_led",
+      "kind": "led",
+      "dots": [160, 16],
+      "dotPx": 6,
+      "margin": [2, 2],
+      "counted": "Synthesized 160x16 3-color over-door LED text strip (staggered placement per Wikipedia); no close-up 3000-series interior LED photo available.",
+      "default": "airport-40",
+      "rotation": ["airport-40"],
+      "frames": {
+        "airport-40": {
+          "content": {
+            "type": "快速エアポート",
+            "typeEn": "Rapid Airport",
+            "destination": "新千歳空港",
+            "destinationEn": "New Chitose Airport",
+            "station": "札幌",
+            "stationNumber": "01",
+            "next": "新札幌",
+            "time": "09:00"
+          },
+          "seconds": null,
+          "source": ["interior-ord", "timetable"],
+          "zones": [],
+          "text": [
+            { "s": "快速エアポート", "font": "jp", "box": [1, 2, 46, 12], "ink": "O" },
+            { "s": "新千歳空港", "font": "jp", "box": [49, 2, 34, 12], "ink": "G" },
+            { "s": "札幌", "font": "jp", "box": [85, 2, 16, 12], "ink": "Y" },
+            { "s": "09:00", "font": "en", "box": [103, 2, 22, 12], "ink": "Y" },
+            { "s": "次新札幌", "font": "jp", "box": [127, 2, 32, 12], "ink": "G" }
+          ]
+        }
+      }
+    }
+  }
+}
