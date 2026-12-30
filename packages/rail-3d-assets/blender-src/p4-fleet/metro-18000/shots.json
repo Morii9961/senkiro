@@ -1,0 +1,148 @@
+{
+  "01-front": {
+    "cars": { "lead": 0 },
+    "eye": [21.8, 1.98, 0],
+    "look": [10.0, 1.92, 0],
+    "lens": 62
+  },
+  "02-quarter": {
+    "cars": { "lead": 0 },
+    "eye": [18.8, 2.75, 8.8],
+    "look": [4.8, 1.95, 0],
+    "lens": 44
+  },
+  "03-side": {
+    "cars": { "lead": 0 },
+    "eye": [0.25, 2.02, 54],
+    "look": [0.25, 2.02, 0],
+    "lens": 88,
+    "size": [3840, 960]
+  },
+  "04-front-detail": {
+    "cars": { "lead": 0 },
+    "eye": [13.8, 1.75, 2.1],
+    "look": [10.0, 1.68, 0.0],
+    "lens": 36
+  },
+  "05-roof": {
+    "cars": { "lead": 0 },
+    "eye": [14.2, 8.2, 6.8],
+    "look": [2.0, 3.6, 0],
+    "lens": 38
+  },
+  "06-underside": {
+    "cars": { "lead": 0 },
+    "eye": [9.6, 0.65, 4.4],
+    "look": [6.5, 0.62, 0.6],
+    "lens": 30
+  },
+  "07-cab": {
+    "cars": { "lead": 0 },
+    "eye": [8.64, 2.5, -0.36],
+    "look": [9.56, 2.04, -0.48],
+    "lens": 18,
+    "exposure": 1.15
+  },
+  "08-saloon": {
+    "cars": { "lead": 0 },
+    "eye": [6.1, 2.35, 0.0],
+    "look": [-4.5, 2.22, 0.0],
+    "lens": 21,
+    "exposure": 0.7
+  },
+  "11-doors-open": {
+    "cars": { "lead": 0 },
+    "eye": [4.2, 2.1, 6.2],
+    "look": [2.37, 2.0, 0.0],
+    "lens": 36,
+    "doors": 1
+  },
+  "20-mid-side": {
+    "cars": { "mid-panto": 0 },
+    "eye": [0, 2.02, 54],
+    "look": [0, 2.02, 0],
+    "lens": 88,
+    "size": [3840, 960]
+  },
+  "21-mid-plain-side": {
+    "cars": { "mid": 0 },
+    "eye": [0, 2.02, 54],
+    "look": [0, 2.02, 0],
+    "lens": 88,
+    "size": [3840, 960]
+  },
+  "22-weakac-side": {
+    "cars": { "mid-panto-weakac": 0 },
+    "eye": [-3.0, 2.7, 7.8],
+    "look": [-3.0, 2.7, 0.0],
+    "lens": 45
+  },
+  "30-panto": {
+    "cars": { "mid-panto": 0 },
+    "eye": [-3.8, 5.4, 5.6],
+    "look": [-7.3, 4.3, 0.0],
+    "lens": 48
+  },
+  "31-lead-rear": {
+    "cars": { "lead-rear": 0 },
+    "eye": [18.8, 2.75, 8.8],
+    "look": [4.8, 1.95, 0],
+    "lens": 44,
+    "rear": true
+  },
+  "70-sign-front": {
+    "cars": { "lead": 0 },
+    "eye": [14.5, 3.16, 0.1],
+    "look": [9.8, 3.12, 0.1],
+    "lens": 65,
+    "exposure": -0.3
+  },
+  "71-sign-side": {
+    "cars": { "lead": 0 },
+    "eye": [4.74, 3.14, 3.4],
+    "look": [4.74, 3.14, 1.39],
+    "lens": 85,
+    "exposure": -0.25
+  },
+  "72-screens-door": {
+    "cars": { "lead": 0 },
+    "eye": [2.37, 2.95, -0.35],
+    "look": [2.37, 3.1, 1.15],
+    "lens": 34,
+    "exposure": 0.45
+  },
+  "75-lamps-head": {
+    "cars": { "lead": 0 },
+    "eye": [18.8, 1.95, 0],
+    "look": [10.0, 1.85, 0],
+    "lens": 46,
+    "size": [1600, 1200],
+    "exposure": -0.35
+  },
+  "76-lamps-tail": {
+    "cars": { "lead": 0 },
+    "eye": [18.8, 1.95, 0],
+    "look": [10.0, 1.85, 0],
+    "lens": 46,
+    "size": [1600, 1200],
+    "exposure": -0.2,
+    "rear": true
+  },
+  "77-lamp-close": {
+    "cars": { "lead": 0 },
+    "eye": [13.6, 1.85, 2.2],
+    "look": [9.85, 1.78, 1.02],
+    "lens": 140,
+    "size": [1600, 1000],
+    "exposure": -0.35
+  },
+  "78-lamp-close-rear": {
+    "cars": { "lead": 0 },
+    "eye": [13.6, 1.85, 2.2],
+    "look": [9.85, 1.78, 1.02],
+    "lens": 140,
+    "size": [1600, 1000],
+    "exposure": -0.1,
+    "rear": true
+  }
+}
