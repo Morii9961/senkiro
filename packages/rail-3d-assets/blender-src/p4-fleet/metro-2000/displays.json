@@ -1,0 +1,386 @@
+{
+  "format": "senkiro-train-displays/1",
+  "series": "metro-2000",
+  "about": "Screen contents of the Tokyo Metro 2000 series (Marunouchi Line). All default frames show one weekday train for Ikebukuro (M25) departing Higashi-Koenji (M04) at 10:16, next stop Shin-Nakano (M05). No Tokyo Metro heart-M logo or commercial advertising is drawn.",
+  "train": {
+    "number": null,
+    "type": "各駅停車",
+    "typeEn": "Local",
+    "destination": "池袋",
+    "destinationEn": "Ikebukuro",
+    "destinationNumber": "M25",
+    "line": "丸ノ内線",
+    "day": "平日",
+    "station": "東高円寺",
+    "stationEn": "Higashi-Koenji",
+    "stationNumber": "M04",
+    "time": "10:16",
+    "departs": "10:16",
+    "next": "新中野",
+    "nextEn": "Shin-Nakano",
+    "nextNumber": "M05",
+    "source": ["timetable-yahoo", "led-front-ikebukuro"],
+    "note": "Tokyo Metro official timetable pages returned HTTP 403 to automated fetches; weekday 10:16 Higashi-Koenji (M04) departure for Ikebukuro (M25) is taken from third-party Yahoo! Transit reference (fleet-east.md section 10.5). Run number 49 is from the 2019-02-24 Commons photograph."
+  },
+  "sources": {
+    "timetable-yahoo": {
+      "url": "https://transit.yahoo.co.jp/timetable/22932/3280",
+      "author": "Yahoo! Transit Japan",
+      "licence": "all rights reserved; facts only",
+      "date": "read 2026-12-24",
+      "shows": "Weekday Marunouchi Line timetable at Higashi-Koenji towards Ikebukuro (10:16 departure)."
+    },
+    "led-front-ikebukuro": {
+      "url": "https://commons.wikimedia.org/wiki/File:TokyoMetro2000-LED_Front_For_Ikebukuro.jpg",
+      "author": "ソバ",
+      "licence": "CC BY-SA 4.0",
+      "date": "2019-02-24",
+      "shows": "Front LED pair: 32x32 run number 49 on left, 128x32 red ring M25 + 池袋 / IKEBUKURO on right."
+    },
+    "led-side-ogikubo": {
+      "url": "https://commons.wikimedia.org/wiki/File:TokyoMetro2000-LED_For_Ogikubo.jpg",
+      "author": "ソバ",
+      "licence": "CC BY-SA 4.0",
+      "date": "2019-02-24",
+      "shows": "Side 128x32 full-colour LED: red ring M01 + 荻窪 / OGIKUBO inside rounded black bezel."
+    },
+    "lcd-inside": {
+      "url": "https://commons.wikimedia.org/wiki/File:Tokyo-Metro_Series2000_LCD.jpg",
+      "author": "MaedaAkihiko",
+      "licence": "CC BY-SA 4.0",
+      "date": "read 2026-12-29",
+      "shows": "Three over-door 16:9 LCDs: left info/video, center Japanese destination + M-line strip, right Chinese destination + strip."
+    },
+    "mothji52-dots": {
+      "url": "https://mothji52.ldblog.jp/tokyometro/2000series/dest.html",
+      "author": "mothji52",
+      "licence": "facts only",
+      "date": "read 2026-12-26",
+      "shows": "Dot matrix dimensions: front run number 32x32, front destination 128x32, side destination 128x32."
+    }
+  },
+  "fonts": {
+    "jp": ["BIZ UDPGothic", "bold"],
+    "jpr": ["BIZ UDPGothic", "regular"],
+    "en": ["Arial", "bold"],
+    "enr": ["Arial", "regular"],
+    "zh": ["Microsoft YaHei", "bold"],
+    "sym": ["Arial", "bold"]
+  },
+  "inks": {
+    "w": "f4f8ff",
+    "r": "e63228",
+    "k": "off"
+  },
+  "notPhotographed": [
+    "Dwell times and page rotation order for front LED, side LED and over-door triple LCDs.",
+    "Side 128x32 LED showing Ikebukuro M25 directly (synthesized from photographed Ogikubo M01 side dot layout and Ikebukuro M25 front layout).",
+    "Over-door LCD frames specifically showing Higashi-Koenji / Shin-Nakano for Ikebukuro M25 (synthesized from photographed Ogikubo M01 triple-LCD layout).",
+    "Official Tokyo Metro timetable pages (HTTP 403)."
+  ],
+  "screens": {
+    "frontRun": {
+      "nodes": ["sign_type_front"],
+      "material": "service_id",
+      "kind": "led",
+      "dots": [32, 32],
+      "dotPx": 32,
+      "margin": [2, 2],
+      "counted": "Front run number matrix 32x32 per mothji52 and led-front-ikebukuro (1.000:1 active ratio).",
+      "default": "run-49",
+      "rotation": ["run-49"],
+      "frames": {
+        "run-49": {
+          "content": {
+            "run": "49"
+          },
+          "seconds": null,
+          "source": ["led-front-ikebukuro", "mothji52-dots"],
+          "zones": [],
+          "text": [{ "s": "49", "font": "en", "box": [3, 6, 26, 20], "ink": "w" }]
+        }
+      }
+    },
+    "frontDest": {
+      "nodes": ["sign_dest_front"],
+      "material": "front_dest",
+      "kind": "led",
+      "dots": [128, 32],
+      "dotPx": 8,
+      "margin": [2, 2],
+      "counted": "Front destination matrix 128x32 per mothji52 and led-front-ikebukuro (4.000:1 active ratio).",
+      "default": "ikebukuro-jp",
+      "rotation": ["ikebukuro-jp", "ogikubo-jp"],
+      "frames": {
+        "ikebukuro-jp": {
+          "content": {
+            "destination": "池袋",
+            "destinationEn": "Ikebukuro"
+          },
+          "seconds": null,
+          "source": ["led-front-ikebukuro", "mothji52-dots", "timetable-yahoo"],
+          "zones": [
+            { "rect": [8, 4, 16, 24], "color": "e63228" },
+            { "rect": [6, 6, 20, 20], "color": "e63228" },
+            { "rect": [4, 8, 24, 16], "color": "e63228" },
+            { "rect": [10, 7, 12, 18], "color": "f4f8ff" },
+            { "rect": [8, 9, 16, 14], "color": "f4f8ff" },
+            { "rect": [7, 11, 18, 10], "color": "f4f8ff" }
+          ],
+          "text": [
+            { "s": "M", "font": "en", "box": [11, 8, 10, 7], "ink": "k" },
+            { "s": "25", "font": "en", "box": [9, 16, 14, 8], "ink": "k" },
+            { "s": "池", "font": "jp", "box": [44, 3, 24, 18], "ink": "w" },
+            { "s": "袋", "font": "jp", "box": [84, 3, 24, 18], "ink": "w" },
+            { "s": "IKEBUKURO", "font": "en", "box": [42, 22, 68, 8], "ink": "w" }
+          ]
+        },
+        "ogikubo-jp": {
+          "content": {
+            "destination": "荻窪",
+            "destinationEn": "Ogikubo"
+          },
+          "seconds": null,
+          "source": ["led-side-ogikubo", "mothji52-dots"],
+          "zones": [
+            { "rect": [8, 4, 16, 24], "color": "e63228" },
+            { "rect": [6, 6, 20, 20], "color": "e63228" },
+            { "rect": [4, 8, 24, 16], "color": "e63228" },
+            { "rect": [10, 7, 12, 18], "color": "f4f8ff" },
+            { "rect": [8, 9, 16, 14], "color": "f4f8ff" },
+            { "rect": [7, 11, 18, 10], "color": "f4f8ff" }
+          ],
+          "text": [
+            { "s": "M", "font": "en", "box": [11, 8, 10, 7], "ink": "k" },
+            { "s": "01", "font": "en", "box": [9, 16, 14, 8], "ink": "k" },
+            { "s": "荻", "font": "jp", "box": [44, 3, 24, 18], "ink": "w" },
+            { "s": "窪", "font": "jp", "box": [84, 3, 24, 18], "ink": "w" },
+            { "s": "OGIKUBO", "font": "en", "box": [46, 22, 60, 8], "ink": "w" }
+          ]
+        }
+      }
+    },
+    "sideLed": {
+      "nodes": ["sign_dest_side_L", "sign_dest_side_R"],
+      "material": "side_led",
+      "kind": "led",
+      "dots": [128, 32],
+      "dotPx": 8,
+      "margin": [0, 0],
+      "counted": "Side full-colour LED 128x32 per mothji52 and led-side-ogikubo (4.000:1 active ratio). Model panel 0.64x0.16 m = 4.000:1 inside 0.68x0.185 m bezel (aspect 3.68 vs photo ~3.75).",
+      "default": "ikebukuro-jp",
+      "rotation": ["ikebukuro-jp", "ogikubo-jp"],
+      "frames": {
+        "ikebukuro-jp": {
+          "content": {
+            "destination": "池袋",
+            "destinationEn": "Ikebukuro"
+          },
+          "seconds": null,
+          "source": ["led-side-ogikubo", "led-front-ikebukuro", "mothji52-dots", "timetable-yahoo"],
+          "zones": [
+            { "rect": [10, 4, 16, 24], "color": "e63228" },
+            { "rect": [8, 6, 20, 20], "color": "e63228" },
+            { "rect": [6, 8, 24, 16], "color": "e63228" },
+            { "rect": [12, 7, 12, 18], "color": "f4f8ff" },
+            { "rect": [10, 9, 16, 14], "color": "f4f8ff" },
+            { "rect": [9, 11, 18, 10], "color": "f4f8ff" }
+          ],
+          "text": [
+            { "s": "M", "font": "en", "box": [13, 8, 10, 7], "ink": "k" },
+            { "s": "25", "font": "en", "box": [11, 16, 14, 8], "ink": "k" },
+            { "s": "池", "font": "jp", "box": [46, 3, 24, 18], "ink": "w" },
+            { "s": "袋", "font": "jp", "box": [86, 3, 24, 18], "ink": "w" },
+            { "s": "IKEBUKURO", "font": "en", "box": [44, 22, 68, 8], "ink": "w" }
+          ]
+        },
+        "ogikubo-jp": {
+          "content": {
+            "destination": "荻窪",
+            "destinationEn": "Ogikubo"
+          },
+          "seconds": null,
+          "source": ["led-side-ogikubo", "mothji52-dots"],
+          "zones": [
+            { "rect": [10, 4, 16, 24], "color": "e63228" },
+            { "rect": [8, 6, 20, 20], "color": "e63228" },
+            { "rect": [6, 8, 24, 16], "color": "e63228" },
+            { "rect": [12, 7, 12, 18], "color": "f4f8ff" },
+            { "rect": [10, 9, 16, 14], "color": "f4f8ff" },
+            { "rect": [9, 11, 18, 10], "color": "f4f8ff" }
+          ],
+          "text": [
+            { "s": "M", "font": "en", "box": [13, 8, 10, 7], "ink": "k" },
+            { "s": "01", "font": "en", "box": [11, 16, 14, 8], "ink": "k" },
+            { "s": "荻", "font": "jp", "box": [46, 3, 24, 18], "ink": "w" },
+            { "s": "窪", "font": "jp", "box": [86, 3, 24, 18], "ink": "w" },
+            { "s": "OGIKUBO", "font": "en", "box": [48, 22, 60, 8], "ink": "w" }
+          ]
+        }
+      }
+    },
+    "lcdCenter": {
+      "nodes": ["saloon_lcd_center"],
+      "material": "lcd_center",
+      "kind": "lcd",
+      "canvas": [1280, 720],
+      "default": "ikebukuro-jp",
+      "rotation": ["ikebukuro-jp"],
+      "frames": {
+        "ikebukuro-jp": {
+          "content": {
+            "destination": "池袋",
+            "destinationEn": "Ikebukuro",
+            "next": "新中野",
+            "nextEn": "Shin-Nakano",
+            "station": "東高円寺",
+            "time": "10:16"
+          },
+          "seconds": null,
+          "source": ["lcd-inside", "timetable-yahoo"],
+          "elements": [
+            { "t": "rect", "box": [0, 0, 1280, 720], "color": "f4f5f7" },
+            { "t": "rect", "box": [0, 0, 1280, 190], "color": "ffffff" },
+            { "t": "rect", "box": [0, 190, 1280, 12], "color": "e63228" },
+            {
+              "t": "text",
+              "s": "つぎは 新中野",
+              "font": "jp",
+              "box": [44, 28, 320, 44],
+              "color": "4a4e56"
+            },
+            {
+              "t": "text",
+              "s": "池袋 ゆき",
+              "font": "jp",
+              "box": [420, 52, 420, 96],
+              "color": "181a1e"
+            },
+            { "t": "disc", "at": [940, 100], "d": 124, "color": "e63228" },
+            { "t": "disc", "at": [940, 100], "d": 84, "color": "ffffff" },
+            { "t": "text", "s": "M", "font": "en", "box": [920, 68, 40, 28], "color": "181a1e" },
+            { "t": "text", "s": "25", "font": "en", "box": [910, 98, 60, 38], "color": "181a1e" },
+            { "t": "round", "box": [1120, 34, 116, 116], "radius": 14, "color": "e63228" },
+            { "t": "round", "box": [1130, 44, 96, 96], "radius": 8, "color": "ffffff" },
+            { "t": "text", "s": "1", "font": "en", "box": [1154, 56, 48, 72], "color": "181a1e" },
+            { "t": "rect", "box": [60, 320, 1160, 44], "color": "e63228" },
+            { "t": "disc", "at": [140, 342], "d": 32, "color": "ffffff" },
+            { "t": "disc", "at": [340, 342], "d": 32, "color": "ffffff" },
+            { "t": "disc", "at": [540, 342], "d": 32, "color": "ffffff" },
+            { "t": "disc", "at": [740, 342], "d": 32, "color": "ffffff" },
+            { "t": "disc", "at": [940, 342], "d": 32, "color": "ffffff" },
+            { "t": "disc", "at": [1140, 342], "d": 32, "color": "ffffff" },
+            {
+              "t": "text",
+              "s": "東高円寺",
+              "font": "jp",
+              "box": [84, 400, 120, 34],
+              "color": "666a72"
+            },
+            {
+              "t": "text",
+              "s": "新中野",
+              "font": "jp",
+              "box": [288, 400, 108, 34],
+              "color": "e63228"
+            },
+            {
+              "t": "text",
+              "s": "新宿",
+              "font": "jp",
+              "box": [504, 400, 74, 34],
+              "color": "181a1e"
+            },
+            {
+              "t": "text",
+              "s": "四ツ谷",
+              "font": "jp",
+              "box": [692, 400, 96, 34],
+              "color": "181a1e"
+            },
+            {
+              "t": "text",
+              "s": "大手町",
+              "font": "jp",
+              "box": [892, 400, 96, 34],
+              "color": "181a1e"
+            },
+            {
+              "t": "text",
+              "s": "池袋",
+              "font": "jp",
+              "box": [1104, 400, 74, 34],
+              "color": "181a1e"
+            },
+            {
+              "t": "text",
+              "s": "丸ノ内線  10:16 東高円寺発",
+              "font": "jpr",
+              "box": [64, 620, 440, 34],
+              "color": "5a5e66"
+            }
+          ]
+        }
+      }
+    },
+    "lcdRight": {
+      "nodes": ["saloon_lcd_right"],
+      "material": "lcd_right",
+      "kind": "lcd",
+      "canvas": [1280, 720],
+      "default": "ikebukuro-en",
+      "rotation": ["ikebukuro-en"],
+      "frames": {
+        "ikebukuro-en": {
+          "content": {
+            "typeEn": "Local",
+            "destinationEn": "Ikebukuro",
+            "next": "新中野",
+            "nextEn": "Shin-Nakano",
+            "time": "10:16"
+          },
+          "seconds": null,
+          "source": ["lcd-inside", "timetable-yahoo"],
+          "elements": [
+            { "t": "rect", "box": [0, 0, 1280, 720], "color": "f4f5f7" },
+            { "t": "rect", "box": [0, 0, 1280, 190], "color": "ffffff" },
+            { "t": "rect", "box": [0, 190, 1280, 12], "color": "e63228" },
+            {
+              "t": "text",
+              "s": "Next: Shin-Nakano (M05)",
+              "font": "en",
+              "box": [44, 28, 440, 38],
+              "color": "4a4e56"
+            },
+            {
+              "t": "text",
+              "s": "For Ikebukuro",
+              "font": "en",
+              "box": [44, 88, 620, 78],
+              "color": "181a1e"
+            },
+            { "t": "disc", "at": [940, 100], "d": 124, "color": "e63228" },
+            { "t": "disc", "at": [940, 100], "d": 84, "color": "ffffff" },
+            { "t": "text", "s": "M", "font": "en", "box": [920, 68, 40, 28], "color": "181a1e" },
+            { "t": "text", "s": "25", "font": "en", "box": [910, 98, 60, 38], "color": "181a1e" },
+            { "t": "rect", "box": [60, 320, 1160, 44], "color": "e63228" },
+            {
+              "t": "text",
+              "s": "Higashi-Koenji  ->  Shin-Nakano  ->  Shinjuku  ->  Otemachi  ->  Ikebukuro",
+              "font": "en",
+              "box": [64, 410, 1152, 34],
+              "color": "181a1e"
+            },
+            {
+              "t": "text",
+              "s": "Marunouchi Line  Local  10:16",
+              "font": "enr",
+              "box": [64, 620, 420, 32],
+              "color": "5a5e66"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

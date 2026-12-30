@@ -1,0 +1,262 @@
+{
+  "format": "senkiro-train-displays/1",
+  "series": "metro-17000",
+  "about": "Signs and passenger displays for Tokyo Metro 17000 series (Yurakucho / Fukutoshin Line, 10-car set 17105F). No operator heart-M logos or commercial advertisements. null means unverified.",
+  "train": {
+    "number": "81S",
+    "type": "各駅停車",
+    "typeEn": "Local",
+    "destination": "新木場",
+    "destinationEn": "SHIN-KIBA",
+    "line": "有楽町線",
+    "day": "平日",
+    "station": "月島",
+    "stationEn": "Tsukishima",
+    "stationNumber": "Y21",
+    "time": "12:03",
+    "departs": "12:03",
+    "next": "月島",
+    "nextEn": "Tsukishima",
+    "nextNumber": "Y21",
+    "source": ["timetable"],
+    "note": "Yurakucho Line through service (Seibu train 6512: Kotesashi 10:48 -> Kotake-mukaihara 11:31 -> Shin-Kiba 12:09; Tokyo Metro run number 81S photographed on set 17101F for Local Y24 Shin-Kiba)."
+  },
+  "sources": {
+    "timetable": {
+      "url": "https://www.seiburailway.jp/railways/2026digitaltimetable/",
+      "author": "Seibu Railway",
+      "licence": "all rights reserved; facts only",
+      "date": "read 2026-12-24",
+      "shows": "Weekday Yurakucho Line through timetable pp. 72-73, train 6512 (Kotesashi 10:48 -> Kotake-mukaihara 11:31 -> Shin-Kiba 12:09)."
+    },
+    "front-17105": {
+      "url": "https://commons.wikimedia.org/wiki/File:Tokyo_Metro_17000_series_17105F.jpg",
+      "author": "Wikimedia Commons contributor",
+      "licence": "CC BY-SA 4.0",
+      "date": "read 2026-12-29",
+      "shows": "Front three-quarter view of 17105F showing run number LED on left windscreen and 160x32 full-color destination LED on right windscreen."
+    },
+    "front-17101": {
+      "url": "https://news.mynavi.jp/article/20200812-17000/",
+      "author": "Mynavi News",
+      "licence": "all rights reserved; observation only",
+      "date": "2020-08-12",
+      "shows": "Straight front of 17101F showing 81S run number and Local Y24 Shin-Kiba destination sign."
+    },
+    "side-led": {
+      "url": "https://commons.wikimedia.org/wiki/File:Tokyo-Metro-Series17000_LED.jpg",
+      "author": "MaedaAkihiko",
+      "licence": "CC BY-SA 4.0",
+      "date": "2021-06-06",
+      "shows": "Side 160x32 full-color LED: blue Local box (各駅停車 / LOCAL), gold ring Y24, white 新木場 / SHIN-KIBA."
+    },
+    "door-lcd": {
+      "url": "https://commons.wikimedia.org/wiki/File:Tokyo-Metro-Series17000_Inside_Digital-Signage.jpg",
+      "author": "MaedaAkihiko",
+      "licence": "CC BY-SA 4.0",
+      "date": "2021-06-06",
+      "shows": "Twin 17-inch 16:9 door LCDs: left promo screen, right white transit info screen for Local for Shin-kiba, Soon Y21 Tsukishima, platform diagram."
+    },
+    "own-art": {
+      "url": "https://commons.wikimedia.org/wiki/File:Tokyo-Metro-Series17000_Inside_Digital-Signage.jpg",
+      "author": "SENKIRO",
+      "licence": "original work",
+      "date": "2026-12-29",
+      "shows": "Original non-commercial passenger courtesy artwork replacing third-party advertisement on left door LCD."
+    }
+  },
+  "fonts": {
+    "jp": ["BIZ UDPGothic", "bold"],
+    "jpm": ["BIZ UDPGothic", "regular"],
+    "en": ["Arial", "bold"],
+    "enr": ["Arial", "regular"],
+    "enc": ["Arial Narrow", "bold"],
+    "sym": ["Segoe UI Semibold", "regular"]
+  },
+  "inks": {
+    "W": "f2f6ff",
+    "Y": "f0c430",
+    "B": "2468c8",
+    "k": "off"
+  },
+  "notPhotographed": [
+    "Official dwell times and page rotation cadence for front LED, side LED, and interior LCD screens.",
+    "Japanese-language station announcement frame on the right interior LCD (English frame photographed).",
+    "Driver cab desk LCD meter layout in service (no Wikimedia Commons cab photograph available)."
+  ],
+  "screens": {
+    "frontRun": {
+      "nodes": ["sign_run_front"],
+      "material": "service_id",
+      "kind": "led",
+      "dots": [48, 32],
+      "dotPx": 16,
+      "margin": [2, 2],
+      "counted": "48x32 full-color LED per mothji52 dot survey and straight front 17101F proportion (1.50:1).",
+      "default": "run81s",
+      "rotation": ["run81s"],
+      "frames": {
+        "run81s": {
+          "content": {
+            "number": "81S"
+          },
+          "seconds": null,
+          "source": ["front-17101", "front-17105"],
+          "text": [{ "s": "81S", "font": "en", "box": [4, 4, 40, 24], "ink": "W" }]
+        }
+      }
+    },
+    "frontDest": {
+      "nodes": ["sign_dest_front"],
+      "material": "destination",
+      "kind": "led",
+      "dots": [160, 32],
+      "dotPx": 8,
+      "margin": [2, 1],
+      "counted": "160x32 full-color LED per mothji52 dot survey; matches 5.00:1 panel in right windscreen of 17101F/17105F.",
+      "default": "shinkiba",
+      "rotation": ["shinkiba"],
+      "frames": {
+        "shinkiba": {
+          "content": {
+            "type": "各駅停車",
+            "typeEn": "Local",
+            "destination": "新木場",
+            "destinationEn": "SHIN-KIBA"
+          },
+          "seconds": null,
+          "source": ["front-17101", "side-led"],
+          "zones": [{ "rect": [0, 0, 44, 32], "color": "1e5cb8" }],
+          "text": [
+            { "s": "各駅", "font": "jp", "box": [3, 1, 38, 12], "ink": "W" },
+            { "s": "停車", "font": "jp", "box": [3, 12, 38, 11], "ink": "W" },
+            { "s": "LOCAL", "font": "enc", "box": [4, 24, 36, 7], "ink": "W" },
+            { "s": "Y24", "font": "enc", "box": [50, 7, 22, 18], "ink": "Y" },
+            { "s": "新木場", "font": "jp", "box": [78, 1, 78, 22], "ink": "W" },
+            { "s": "SHIN-KIBA", "font": "enc", "box": [82, 23, 72, 8], "ink": "W" }
+          ]
+        }
+      }
+    },
+    "side": {
+      "nodes": ["sign_dest_side_L", "sign_dest_side_R"],
+      "material": "side_led",
+      "kind": "led",
+      "dots": [160, 32],
+      "dotPx": 8,
+      "margin": [2, 1],
+      "counted": "160x32 square dot matrix verified on Tokyo-Metro-Series17000_LED.jpg (lit W/H = 5.00, bezel W/H ~4.4).",
+      "default": "shinkiba",
+      "rotation": ["shinkiba"],
+      "frames": {
+        "shinkiba": {
+          "content": {
+            "type": "各駅停車",
+            "typeEn": "Local",
+            "destination": "新木場",
+            "destinationEn": "SHIN-KIBA"
+          },
+          "seconds": null,
+          "source": ["side-led"],
+          "zones": [{ "rect": [0, 0, 44, 32], "color": "1e5cb8" }],
+          "text": [
+            { "s": "各駅", "font": "jp", "box": [3, 1, 38, 12], "ink": "W" },
+            { "s": "停車", "font": "jp", "box": [3, 12, 38, 11], "ink": "W" },
+            { "s": "LOCAL", "font": "enc", "box": [4, 24, 36, 7], "ink": "W" },
+            { "s": "Y24", "font": "enc", "box": [50, 7, 22, 18], "ink": "Y" },
+            { "s": "新木場", "font": "jp", "box": [78, 1, 78, 22], "ink": "W" },
+            { "s": "SHIN-KIBA", "font": "enc", "box": [82, 23, 72, 8], "ink": "W" }
+          ]
+        }
+      }
+    },
+    "doorInfo": {
+      "nodes": ["saloon_lcd_right"],
+      "material": "lcd_info",
+      "kind": "lcd",
+      "canvas": [1280, 720],
+      "default": "tsukishima",
+      "rotation": ["tsukishima"],
+      "frames": {
+        "tsukishima": {
+          "content": {
+            "type": "各駅停車",
+            "typeEn": "Local",
+            "destination": "新木場",
+            "destinationEn": "SHIN-KIBA",
+            "station": "月島",
+            "stationEn": "Tsukishima",
+            "stationNumber": "Y21",
+            "next": "月島",
+            "nextEn": "Tsukishima",
+            "time": "12:03"
+          },
+          "seconds": null,
+          "source": ["door-lcd", "timetable"],
+          "elements": [
+            { "t": "rect", "box": [0, 0, 1280, 720], "color": "f4f5f2" },
+            { "t": "rect", "box": [0, 0, 1280, 88], "color": "e6e7e2" },
+            { "t": "rect", "box": [0, 88, 1280, 10], "color": "e4b41c" },
+            { "t": "round", "box": [24, 16, 170, 56], "radius": 10, "color": "1e5cb8" },
+            {
+              "t": "text",
+              "s": "各駅停車",
+              "font": "jp",
+              "box": [32, 22, 154, 44],
+              "color": "ffffff"
+            },
+            {
+              "t": "text",
+              "s": "新木場 ゆき  Local for Shin-kiba",
+              "font": "jp",
+              "box": [216, 26, 760, 40],
+              "color": "202428"
+            },
+            {
+              "t": "text",
+              "s": "12:03",
+              "font": "en",
+              "box": [1110, 26, 140, 40],
+              "color": "4a5058"
+            },
+            {
+              "t": "text",
+              "s": "まもなく  Soon",
+              "font": "jp",
+              "box": [48, 142, 310, 42],
+              "color": "3c4248"
+            },
+            { "t": "symbol", "top": "Y", "bottom": "21", "box": [380, 126, 84], "ring": "e4b41c" },
+            {
+              "t": "text",
+              "s": "月島  Tsukishima",
+              "font": "jp",
+              "box": [488, 128, 720, 78],
+              "color": "181c20"
+            },
+            { "t": "rect", "box": [64, 248, 1152, 4], "color": "d4d6d0" },
+            { "t": "rect", "box": [96, 360, 1088, 160], "color": "e8eaec" },
+            { "t": "rect", "box": [128, 396, 1024, 88], "color": "ffffff" },
+            {
+              "t": "text",
+              "s": "ホーム案内  Platform Map  (10両 / 10 Cars)",
+              "font": "jp",
+              "box": [140, 300, 960, 38],
+              "color": "3c4248"
+            },
+            { "t": "rect", "box": [156, 424, 88, 34], "color": "c85a28" },
+            { "t": "rect", "box": [254, 424, 88, 34], "color": "e4b41c" },
+            { "t": "rect", "box": [352, 424, 88, 34], "color": "d8dce0" },
+            { "t": "rect", "box": [450, 424, 88, 34], "color": "d8dce0" },
+            { "t": "rect", "box": [548, 424, 88, 34], "color": "d8dce0" },
+            { "t": "rect", "box": [646, 424, 88, 34], "color": "d8dce0" },
+            { "t": "rect", "box": [744, 424, 88, 34], "color": "d8dce0" },
+            { "t": "rect", "box": [842, 424, 88, 34], "color": "d8dce0" },
+            { "t": "rect", "box": [940, 424, 88, 34], "color": "d8dce0" },
+            { "t": "rect", "box": [1038, 424, 88, 34], "color": "d8dce0" }
+          ]
+        }
+      }
+    }
+  }
+}
