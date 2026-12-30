@@ -119,8 +119,13 @@
       "clearcoat": 0.94,
       "clearcoatRoughness": 0.085
     },
+    "apron": {
+      "color": "66686b",
+      "metallic": 0.22,
+      "roughness": 0.5
+    },
     "skirt_grey": {
-      "color": "858a8e",
+      "color": "75797e",
       "metallic": 0.14,
       "roughness": 0.44
     },
@@ -161,8 +166,8 @@
     },
     "lamp_mirror": {
       "color": "eff3fa",
-      "metallic": 0.99,
-      "roughness": 0.075
+      "metallic": 0.96,
+      "roughness": 0.16
     },
     "reflector": {
       "color": "e5ebf0",
@@ -170,7 +175,7 @@
       "roughness": 0.24
     },
     "lamp_dish": {
-      "color": "434852",
+      "color": "909ca7",
       "metallic": 0.35,
       "roughness": 0.25
     },
@@ -179,11 +184,6 @@
       "metallic": 0.0,
       "roughness": 0.04,
       "alpha": 0.08
-    },
-    "lens_dark": {
-      "color": "14181e",
-      "metallic": 0.25,
-      "roughness": 0.12
     },
     "head": {
       "color": "fff8ec",
@@ -194,7 +194,7 @@
       "texture": true
     },
     "tail": {
-      "color": "49282b",
+      "color": "545059",
       "metallic": 0.12,
       "roughness": 0.16
     },
@@ -354,7 +354,7 @@
       "roughness": 0.86
     },
     "deck_floor": {
-      "color": "5c6266",
+      "color": "98958b",
       "metallic": 0.02,
       "roughness": 0.65
     },
@@ -375,13 +375,13 @@
       "alpha": 0.32
     },
     "side_glass": {
-      "color": "2f414d",
+      "color": "556776",
       "metallic": 0.18,
       "roughness": 0.09,
       "alpha": 0.88
     },
     "cab_glass": {
-      "color": "335761",
+      "color": "58818b",
       "metallic": 0.22,
       "roughness": 0.07,
       "alpha": 0.7

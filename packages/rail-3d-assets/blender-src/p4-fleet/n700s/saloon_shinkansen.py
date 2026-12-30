@@ -18,8 +18,8 @@ def linen(m, x, y, z, d, width):
         row = []
         for i in range(-5, 6):
             t = i / 5
-            u = a + fold * (.012 + .009*cos(2*pi*t+4*b) + .004*sin(3*pi*t))
-            v = b - .013*fold*(1-t*t)
+            u = a + fold * (.019 + .014*cos(2*pi*t+7*b) + .005*sin(3*pi*t))
+            v = b - .022*fold*(1-t*t)
             row.append((x + d*(u*cos(.20)-v*sin(.20)), y + u*sin(.20)+v*cos(.20), z+t*width*taper/2))
         if previous:
             m.strip("headrest", previous[::d], row[::d])
@@ -66,10 +66,12 @@ def build_ordinary_seat_unit(m, x, z_center, count, facing, floor_y=1.30):
             z_arm += widths[idx] + 0.032
 
     # Aisle-side top spherical grip knob (visible in 743-27_Inside.jpg!)
-    aisle_z = (z_center - total_w / 2.0 + 0.04) if z_center > 0 else (z_center + total_w / 2.0 - 0.04)
+    # Centre the foot on the tilted backrest, inside its rounded upper corner.
+    edge = total_w/2 - .032 - .009 - .043
+    aisle_z = z_center - edge if z_center > 0 else z_center + edge
     m.lathe(
-        "seat_shell", (x - d * 0.24, floor_y + 1.11, aisle_z), (0, 1, 0),
-        [(0.0, 0.018), (0.015, 0.034), (0.035, 0.036), (0.055, 0.022), (0.064, 0.005)], 14,
+        "seat_shell", (x - d*(.18 + .34*sin(.20)), floor_y + .77 + .34*cos(.20), aisle_z), (0, 1, 0),
+        [(-.012,.016), (.005,.018), (.014,.024), (.026,.026), (.038,.022), (.046,.014), (.05,.004)], 16,
     )
 
 
@@ -133,19 +135,25 @@ def build_luggage_racks(m, x0, x1, is_green, windows, floor_y=1.30):
         # The lining rises from each window into a separate arched bay.
         for pane in windows:
             x = pane["x"]
-            half = pane["w"]*.5 + .06
+            half = min(pitch*.48, x-x0, x1-x)
             if not x0 < x < x1:
                 continue
-            arch, top = [], []
-            for i in range(-10, 11):
-                t = i/10
-                spread = 1-t*t
-                arch.append((x+half*t, 2.72+.115*spread, s*1.575))
-                top.append((x+half*t, y_rack-.06-.075*t*t, s*(1.565-.15*spread)))
-            m.strip(rack_mat, arch[::-s], top[::-s])
-            if is_green:
-                m.tube(lamp_mat, top[2:-2], .018, 8)
-            m.tube(rack_mat, arch, .010, 8)
+            # Bend the liner into the shelf, with the ends buried in the wall.
+            previous = None
+            for i in range(9):
+                a = i*pi/16
+                row = []
+                for j in range(-10, 11):
+                    t = j/10
+                    # Blend into the 1.58 m lining without entering the door pocket.
+                    z = 1.58 - (.16 - .07*t**6)*(1 - cos(a))
+                    y = 2.71 + .21*sin(a) - .045*t**4
+                    row.append((x+half*t, y, s*z))
+                if previous:
+                    m.strip("wall_green" if is_green else "ivory", previous[::s], row[::s])
+                if is_green and i == 5:
+                    m.tube(lamp_mat, [(px,py-.007,pz-s*.011) for px,py,pz in row[5:-5]], .012, 10)
+                previous = row
         # Downward recessed reading spots spaced every ~1.04 m (ordinary) or 1.16 m (green)
         for i in range(count):
             sx = x0 + (i+.5)*(x1-x0)/count
@@ -169,12 +177,12 @@ def build_ceiling(m, x0, x1, is_green, floor_y=1.30):
     m.strip(ceil_mat, r1, r0)
 
     # Central longitudinal recessed indirect lighting trough (visible in both 743-27_Inside and Green Car photos!)
-    m.box(ceil_mat, (x0 + x1) / 2.0, 3.41, 0.0, x1 - x0, 0.04, 0.56, 0.015, 2)
+    m.box(ceil_mat, (x0 + x1) / 2.0, 3.41, 0.0, x1 - x0 - .70, 0.04, 0.56, 0.015, 2)
     for s in BOTH:
         # Twin continuous linear indirect LED light diffusers flanking the center duct
-        m.box(lamp_mat, (x0 + x1) / 2.0, 3.395, s * 0.42, x1 - x0 - 0.16, 0.022, 0.16, 0.008, 2)
+        m.box(lamp_mat, (x0 + x1) / 2.0, 3.395, s * 0.42, x1 - x0 - .70, 0.022, 0.16, 0.008, 2)
         # Subtle air-conditioning diffuser slot beside the light strip
-        m.box("graphite", (x0 + x1) / 2.0, 3.405, s * 0.28, x1 - x0 - 0.16, 0.008, 0.018)
+        m.box("graphite", (x0 + x1) / 2.0, 3.405, s * 0.28, x1 - x0 - .70, 0.008, 0.018)
 
 
 def build_bulkhead_with_led(m, lcd_batch, x, dir_in, is_green, material, floor_y=1.30):
@@ -289,9 +297,12 @@ def build(car):
         # Full car interior floor base
         fl.box("deck_floor", (body_rear + body_front) / 2.0, floor_y - 0.02, 0.0, body_front - body_rear, 0.04, 3.16)
         # Saloon aisle & under-seat zones
-        fl.box(aisle_mat, (cab_x0 + cab_x1) / 2.0, floor_y + 0.002, 0.0, cab_x1 - cab_x0, 0.008, 0.74)
+        side = -1 if car["position"] == 16 else 1
+        aisle = 0 if is_green else side*.215
+        fl.box(aisle_mat, (cab_x0 + cab_x1) / 2.0, floor_y + 0.002, aisle, cab_x1 - cab_x0, 0.008, 0.74)
         for s in BOTH:
-            fl.box(side_mat, (cab_x0 + cab_x1) / 2.0, floor_y + 0.002, s * 0.96, cab_x1 - cab_x0, 0.008, 1.18)
+            fl.box(side_mat, (cab_x0 + cab_x1) / 2.0, floor_y + 0.002, s*.96 + aisle/2,
+                   cab_x1 - cab_x0, 0.008, 1.18 - s*aisle)
         # Half of the 500 mm gangway bridge, flush with this car's deck.
         for d, end in ((-1, body_rear), (1, body_front)):
             if d < 0 or not car.get("nose"):
@@ -320,7 +331,6 @@ def build(car):
         row_xs = spec["rowXs"]
         wheelchair_rows = set(spec.get("wheelchairRows", []))
         work_rows = set(spec.get("workRows", []))
-        side = -1 if car["position"] == 16 else 1
         for idx, rx in enumerate(row_xs):
             if is_green:
                 for z in (-.92,.92):
