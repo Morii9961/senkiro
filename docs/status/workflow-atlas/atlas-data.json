@@ -1,7 +1,7 @@
 {
   "snapshot": {
-    "hash": "bd0e1673f311935395235476754987663413297c",
-    "date": "2026-12-29T14:49:35+08:00",
+    "hash": "efe77a856d975ed22cc76febcbb071e28e9daa60",
+    "date": "2026-12-29T23:06:32+08:00",
     "at": "2026-12-17T21:29:56+08:00",
     "summary": "Phase 3.5 第二轮 15 单已合入集成线，E1、E3、E4、E7、E10 已修复。余 7 个 E 项，另列 WebKit 图库风险与发布前验收。main 仍为 a489c20。",
     "path": "docs/status/project-status.json"
@@ -57,7 +57,7 @@
     }
   ],
   "phaseFour": {
-    "updatedAt": "2026-12-29T14:48:00+08:00",
+    "updatedAt": "2026-12-29T23:06:00+08:00",
     "branch": "integration/phase-4"
   },
   "environment": "Blender 5.3.1 已装好并核对（E:\\Program Files\\Blender Foundation\\Blender 5.3）",
@@ -29732,14 +29732,84 @@
             "insertions": 26,
             "deletions": 10
           }
+        },
+        {
+          "hash": "fb969e45584b457a5cea227e05fffc766a09a7fb",
+          "parents": [
+            "bd0e1673f311935395235476754987663413297c"
+          ],
+          "date": "2026-12-29T14:54:16+08:00",
+          "author": "Morii9961",
+          "subject": "docs(status): 登记大阪站点修复及格式补正的指令盘",
+          "shortstat": {
+            "files": 2,
+            "insertions": 1142,
+            "deletions": 42
+          }
+        },
+        {
+          "hash": "c05a900e91c6ae86ac9daa5b4f3074c9872f8d43",
+          "parents": [
+            "fb969e45584b457a5cea227e05fffc766a09a7fb"
+          ],
+          "date": "2026-12-29T14:54:20+08:00",
+          "author": "Morii9961",
+          "subject": "docs(phase-4): 按真实线路拆分大阪环状线接车任务",
+          "shortstat": {
+            "files": 3,
+            "insertions": 19,
+            "deletions": 2
+          }
+        },
+        {
+          "hash": "713905a9840cf79182b8d23bb00eb7745bb0184e",
+          "parents": [
+            "c05a900e91c6ae86ac9daa5b4f3074c9872f8d43"
+          ],
+          "date": "2026-12-29T22:59:06+08:00",
+          "author": "Morii9961",
+          "subject": "docs(phase-4): 记录大阪集成回归和数据库独立复测",
+          "shortstat": {
+            "files": 1,
+            "insertions": 6,
+            "deletions": 0
+          }
+        },
+        {
+          "hash": "035a9fc43452a91e5d06a202c126f2f89f11e08e",
+          "parents": [
+            "73b22dfb180fad85721c61c95d1d29117a85ffe2"
+          ],
+          "date": "2026-12-29T23:04:54+08:00",
+          "author": "Morii9961",
+          "subject": "docs(phase-4): 登记六款车审片与 E353 返修并回执两款中景警告",
+          "shortstat": {
+            "files": 6,
+            "insertions": 32,
+            "deletions": 14
+          }
+        },
+        {
+          "hash": "efe77a856d975ed22cc76febcbb071e28e9daa60",
+          "parents": [
+            "0b90232ae08128c5a2f6617389d5ca19b5463941"
+          ],
+          "date": "2026-12-29T23:06:32+08:00",
+          "author": "Morii9961",
+          "subject": "docs(phase-4): 登记横滨岸缝修复和共享包保留理由",
+          "shortstat": {
+            "files": 5,
+            "insertions": 13,
+            "deletions": 9
+          }
         }
       ],
       "signals": [],
       "milestones": [],
       "shortstat": {
-        "files": 641,
-        "insertions": 96393,
-        "deletions": 28983
+        "files": 658,
+        "insertions": 97605,
+        "deletions": 29050
       },
       "touched": [],
       "packages": [],
@@ -39717,7 +39787,7 @@
           "path": "docs/dispatch/phase-4/board.json"
         },
         {
-          "text": "323 可送终审；Y500 车头与涂装再改一轮",
+          "text": "323 待终审。Y500 第二轮中景仍有切线警告，暂缓合入。",
           "path": "docs/dispatch/phase-4/board.json"
         }
       ],
@@ -39774,6 +39844,19 @@
           "packages": [
             "rail-3d-assets"
           ]
+        },
+        {
+          "hash": "96af6c5bc1600e4f6dcb4579b3139087ae4b571d",
+          "parents": [
+            "713905a9840cf79182b8d23bb00eb7745bb0184e",
+            "50b517813c2c87830eb604bb811b6bb7a2f78e74"
+          ],
+          "date": "2026-12-29T23:02:21+08:00",
+          "author": "Morii9961",
+          "subject": "merge(phase-4): 六款车实拍交叉复核记录",
+          "kind": "unit",
+          "label": "六款车跨线实拍复核记录（含阪急 9300）",
+          "packages": []
         }
       ],
       "commits": [
@@ -40588,14 +40671,117 @@
             "insertions": 32,
             "deletions": 19
           }
+        },
+        {
+          "hash": "7dae626198a0b393b9e3dbce8656f080912a825a",
+          "parents": [
+            "18e3d27162f7330eaa9042a5ded42df078d6d83d",
+            "0420effdb9acaa4c9ea98dfc3541f55a9aadfd4d"
+          ],
+          "date": "2026-12-29T09:49:37+08:00",
+          "author": "Morii9961",
+          "subject": "Merge remote-tracking branch 'origin/integration/phase-4' into integration/phase-4-gemini",
+          "shortstat": null
+        },
+        {
+          "hash": "36e9d510646c4960976b8bc6a59b32b451937100",
+          "parents": [
+            "7dae626198a0b393b9e3dbce8656f080912a825a"
+          ],
+          "date": "2026-12-29T09:52:08+08:00",
+          "author": "Morii9961",
+          "subject": "docs(p4-gemini): record 2026-12-29 takeover and launch E353 & Y500 rework",
+          "shortstat": {
+            "files": 1,
+            "insertions": 36,
+            "deletions": 1
+          }
+        },
+        {
+          "hash": "b67a34a8253aec80333f4f054e1444a7f5f24e58",
+          "parents": [
+            "36e9d510646c4960976b8bc6a59b32b451937100"
+          ],
+          "date": "2026-12-29T09:54:34+08:00",
+          "author": "Morii9961",
+          "subject": "docs(p4-gemini): switch E353 & Y500 rework to independent sessions c640252d and f7515688",
+          "shortstat": {
+            "files": 1,
+            "insertions": 7,
+            "deletions": 7
+          }
+        },
+        {
+          "hash": "883e3ba704a82f13a0e54781a8eb579932e240b5",
+          "parents": [
+            "b67a34a8253aec80333f4f054e1444a7f5f24e58"
+          ],
+          "date": "2026-12-29T10:00:58+08:00",
+          "author": "Morii9961",
+          "subject": "docs(p4-gemini): expand parallel wave to 7 independent sessions (Hanshin 1000, 315, 281, Metro 2000, visual audit)",
+          "shortstat": {
+            "files": 1,
+            "insertions": 15,
+            "deletions": 12
+          }
+        },
+        {
+          "hash": "86dfb8f5a9df4d225771aa02cae18fbed34f5780",
+          "parents": [
+            "b67a34a8253aec80333f4f054e1444a7f5f24e58"
+          ],
+          "date": "2026-12-29T10:13:07+08:00",
+          "author": "Morii9961",
+          "subject": "docs(p4-gemini-visual): add cross-lane real-photo visual audit report",
+          "shortstat": {
+            "files": 1,
+            "insertions": 200,
+            "deletions": 0
+          }
+        },
+        {
+          "hash": "d00f3e0baefc66650c4b811493782807fe8340bb",
+          "parents": [
+            "883e3ba704a82f13a0e54781a8eb579932e240b5",
+            "86dfb8f5a9df4d225771aa02cae18fbed34f5780"
+          ],
+          "date": "2026-12-29T10:14:04+08:00",
+          "author": "Morii9961",
+          "subject": "Merge commit '86dfb8f5a9df4d225771aa02cae18fbed34f5780' into integration/phase-4-gemini",
+          "shortstat": null
+        },
+        {
+          "hash": "fe473232108a1b5d6b042fa951f665844cdd8135",
+          "parents": [
+            "d00f3e0baefc66650c4b811493782807fe8340bb"
+          ],
+          "date": "2026-12-29T14:49:43+08:00",
+          "author": "Morii9961",
+          "subject": "docs(p4-gemini): fix relative manifest links in p4-gemini-visual.md and register audit merge + Metro 17000/Meitetsu 2000",
+          "shortstat": {
+            "files": 2,
+            "insertions": 31,
+            "deletions": 19
+          }
+        },
+        {
+          "hash": "50b517813c2c87830eb604bb811b6bb7a2f78e74",
+          "parents": [
+            "fe473232108a1b5d6b042fa951f665844cdd8135",
+            "added613d9529ac79a51cdb43bd6486c3c0d0841"
+          ],
+          "date": "2026-12-29T14:49:44+08:00",
+          "author": "Morii9961",
+          "subject": "Merge remote-tracking branch 'origin/integration/phase-4' into integration/phase-4-gemini",
+          "shortstat": null
         }
       ],
       "signals": [],
       "milestones": [],
       "shortstat": {
-        "files": 155,
-        "insertions": 16477,
-        "deletions": 3863
+        "files": 161,
+        "insertions": 16766,
+        "deletions": 3902
       },
       "touched": [
         "rail-3d-assets"
@@ -40617,7 +40803,7 @@
           "path": "docs/dispatch/phase-4/board.json"
         },
         {
-          "text": "京阪 8000、阪急 2300 可送终审；阪神 1000 车头再改一轮",
+          "text": "京阪 8000、阪急 2300 待终审。阪神 1000 第二轮中景仍有切线警告，暂缓合入。",
           "path": "docs/dispatch/phase-4/board.json"
         }
       ],
@@ -40671,6 +40857,21 @@
           "subject": "Merge integration/phase-4-gemini into integration/phase-4 (P4-S5-D3 JR East E353, P4-S5-D2 Keihan 8000)",
           "kind": "unit",
           "label": "Gemini 线：E353 与京阪 8000，外观待返修",
+          "packages": [
+            "rail-3d-assets"
+          ]
+        },
+        {
+          "hash": "73b22dfb180fad85721c61c95d1d29117a85ffe2",
+          "parents": [
+            "96af6c5bc1600e4f6dcb4579b3139087ae4b571d",
+            "114936408205df4e89cfb56ac2c657b0008d1c86"
+          ],
+          "date": "2026-12-29T23:02:22+08:00",
+          "author": "Morii9961",
+          "subject": "merge(phase-4): E353 车头第二轮返修及整列分级",
+          "kind": "unit",
+          "label": "E353 第二轮车头返修及分级",
           "packages": [
             "rail-3d-assets"
           ]
@@ -40963,14 +41164,72 @@
             "insertions": 20,
             "deletions": 11
           }
+        },
+        {
+          "hash": "00af96f8c701de6758f92d76512da6036f275e0d",
+          "parents": [
+            "0b6b381b138862fdf7a68558101afe8bc949879b",
+            "7dae626198a0b393b9e3dbce8656f080912a825a"
+          ],
+          "date": "2026-12-29T09:50:34+08:00",
+          "author": "Morii9961",
+          "subject": "Merge branch 'integration/phase-4-gemini' into gm/p4-d3-e353",
+          "shortstat": null
+        },
+        {
+          "hash": "66856230013ae254822a95a5de3909de77df6608",
+          "parents": [
+            "00af96f8c701de6758f92d76512da6036f275e0d"
+          ],
+          "date": "2026-12-29T10:09:37+08:00",
+          "author": "Morii9961",
+          "subject": "fix(rail-3d-assets): rework E353 sloped nose wedge, wide shield and charcoal paint (M1)",
+          "shortstat": {
+            "files": 2,
+            "insertions": 473,
+            "deletions": 254
+          }
+        },
+        {
+          "hash": "114936408205df4e89cfb56ac2c657b0008d1c86",
+          "parents": [
+            "66856230013ae254822a95a5de3909de77df6608"
+          ],
+          "date": "2026-12-29T14:51:22+08:00",
+          "author": "Morii9961",
+          "subject": "chore(rail-3d-assets): publish E353 R2 pack 2026.12.29-1, LOD and report (M2)",
+          "shortstat": {
+            "files": 3,
+            "insertions": 110,
+            "deletions": 29
+          }
         }
       ],
       "signals": [],
-      "milestones": [],
+      "milestones": [
+        {
+          "id": "M1",
+          "label": "",
+          "path": "docs/dispatch/phase-4/s5-d-fleet-batch-3.md",
+          "hashes": [
+            "66856230013ae254822a95a5de3909de77df6608"
+          ],
+          "recorded": true
+        },
+        {
+          "id": "M2",
+          "label": "",
+          "path": "docs/dispatch/phase-4/s5-d-fleet-batch-3.md",
+          "hashes": [
+            "114936408205df4e89cfb56ac2c657b0008d1c86"
+          ],
+          "recorded": true
+        }
+      ],
       "shortstat": {
-        "files": 50,
-        "insertions": 8274,
-        "deletions": 933
+        "files": 55,
+        "insertions": 8857,
+        "deletions": 1216
       },
       "touched": [
         "rail-3d-assets"
@@ -40991,7 +41250,7 @@
           "path": "docs/dispatch/phase-4/board.json"
         },
         {
-          "text": "大阪地铁 400 可送终审；E353 车头再改一轮",
+          "text": "E353 第二轮已合入，与大阪地铁 400 待终审。其余三款未完成。",
           "path": "docs/dispatch/phase-4/board.json"
         }
       ],
@@ -42440,6 +42699,21 @@
           "packages": [
             "world-3d-runtime"
           ]
+        },
+        {
+          "hash": "0b90232ae08128c5a2f6617389d5ca19b5463941",
+          "parents": [
+            "035a9fc43452a91e5d06a202c126f2f89f11e08e",
+            "4093d74480faa31ba6a718fc4599476aab2c579e"
+          ],
+          "date": "2026-12-29T23:05:24+08:00",
+          "author": "Morii9961",
+          "subject": "merge(phase-4): 横滨岸缝修复与跨水桥梁候选复验",
+          "kind": "unit",
+          "label": "横滨海岸缺口修复及两桥候选复验",
+          "packages": [
+            "city-3d-compiler"
+          ]
         }
       ],
       "commits": [
@@ -42615,6 +42889,34 @@
             "insertions": 376,
             "deletions": 12
           }
+        },
+        {
+          "hash": "a3b24d8e369d0e143bbdfdfe913305486aa59175",
+          "parents": [
+            "added613d9529ac79a51cdb43bd6486c3c0d0841"
+          ],
+          "date": "2026-12-29T14:58:02+08:00",
+          "author": "Morii9961",
+          "subject": "fix(city-3d-compiler): close exposed banks at coastal DEM gaps",
+          "shortstat": {
+            "files": 4,
+            "insertions": 111,
+            "deletions": 4
+          }
+        },
+        {
+          "hash": "4093d74480faa31ba6a718fc4599476aab2c579e",
+          "parents": [
+            "a3b24d8e369d0e143bbdfdfe913305486aa59175"
+          ],
+          "date": "2026-12-29T23:03:51+08:00",
+          "author": "Morii9961",
+          "subject": "docs(phase-4): 记录横滨水面、岸缝与两桥实包复验",
+          "shortstat": {
+            "files": 1,
+            "insertions": 73,
+            "deletions": 0
+          }
         }
       ],
       "signals": [],
@@ -42649,14 +42951,15 @@
         }
       ],
       "shortstat": {
-        "files": 32,
-        "insertions": 8528,
-        "deletions": 469
+        "files": 37,
+        "insertions": 8712,
+        "deletions": 473
       },
       "touched": [
         "city-3d-core",
         "world-3d-motion",
-        "world-3d-runtime"
+        "world-3d-runtime",
+        "city-3d-compiler"
       ],
       "packages": [],
       "owned": [
@@ -42675,7 +42978,7 @@
           "path": "docs/dispatch/phase-4/board.json"
         },
         {
-          "text": "大阪全环站点与闭环修复已合入。网页入口、内环大正开门侧待核。横滨水面在独立分支验收。山手全环未编。",
+          "text": "大阪站点与横滨岸缝修复已合入。大阪网页入口待接。横滨桥面和池岸需再修，未切包。山手全环未编。",
           "path": "docs/dispatch/phase-4/board.json"
         }
       ],
@@ -46475,7 +46778,7 @@
           "path": "docs/dispatch/phase-4/board.json"
         },
         {
-          "text": "横滨用 Y500，大阪用 323 与 400 系",
+          "text": "先接大阪环状线 323 系。难波千日前线不接中央线 400 系。横滨等 Y500。",
           "path": "docs/dispatch/phase-4/board.json"
         }
       ],
@@ -66738,6 +67041,310 @@
         "world-3d-runtime"
       ],
       "validation": null
+    },
+    {
+      "hash": "fb969e45584b457a5cea227e05fffc766a09a7fb",
+      "label": "docs(status): 登记大阪站点修复及格式补正的指令盘",
+      "phase": "P4",
+      "unitId": "P4-Coord",
+      "date": "2026-12-29T14:54:16+08:00",
+      "workspaces": [
+        "api",
+        "web",
+        "city-3d-compiler",
+        "city-3d-core",
+        "contracts",
+        "data-japan",
+        "data-kansai",
+        "data-pipeline",
+        "data-stations",
+        "data-tokyo-3d",
+        "domain-core",
+        "fare-engine",
+        "journey-store",
+        "local-db",
+        "rail-3d-assets",
+        "rail-3d-core",
+        "rail-3d-pipeline",
+        "rail-3d-scene",
+        "rolling-stock",
+        "route-engine",
+        "station-3d",
+        "sync-client",
+        "ticket-museum",
+        "ui-kit",
+        "world-3d-assets",
+        "world-3d-motion",
+        "world-3d-renderer",
+        "world-3d-runtime"
+      ],
+      "validation": null
+    },
+    {
+      "hash": "c05a900e91c6ae86ac9daa5b4f3074c9872f8d43",
+      "label": "docs(phase-4): 按真实线路拆分大阪环状线接车任务",
+      "phase": "P4",
+      "unitId": "P4-Coord",
+      "date": "2026-12-29T14:54:20+08:00",
+      "workspaces": [
+        "api",
+        "web",
+        "city-3d-compiler",
+        "city-3d-core",
+        "contracts",
+        "data-japan",
+        "data-kansai",
+        "data-pipeline",
+        "data-stations",
+        "data-tokyo-3d",
+        "domain-core",
+        "fare-engine",
+        "journey-store",
+        "local-db",
+        "rail-3d-assets",
+        "rail-3d-core",
+        "rail-3d-pipeline",
+        "rail-3d-scene",
+        "rolling-stock",
+        "route-engine",
+        "station-3d",
+        "sync-client",
+        "ticket-museum",
+        "ui-kit",
+        "world-3d-assets",
+        "world-3d-motion",
+        "world-3d-renderer",
+        "world-3d-runtime"
+      ],
+      "validation": null
+    },
+    {
+      "hash": "713905a9840cf79182b8d23bb00eb7745bb0184e",
+      "label": "docs(phase-4): 记录大阪集成回归和数据库独立复测",
+      "phase": "P4",
+      "unitId": "P4-Coord",
+      "date": "2026-12-29T22:59:06+08:00",
+      "workspaces": [
+        "api",
+        "web",
+        "city-3d-compiler",
+        "city-3d-core",
+        "contracts",
+        "data-japan",
+        "data-kansai",
+        "data-pipeline",
+        "data-stations",
+        "data-tokyo-3d",
+        "domain-core",
+        "fare-engine",
+        "journey-store",
+        "local-db",
+        "rail-3d-assets",
+        "rail-3d-core",
+        "rail-3d-pipeline",
+        "rail-3d-scene",
+        "rolling-stock",
+        "route-engine",
+        "station-3d",
+        "sync-client",
+        "ticket-museum",
+        "ui-kit",
+        "world-3d-assets",
+        "world-3d-motion",
+        "world-3d-renderer",
+        "world-3d-runtime"
+      ],
+      "validation": null
+    },
+    {
+      "hash": "96af6c5bc1600e4f6dcb4579b3139087ae4b571d",
+      "label": "六款车跨线实拍复核记录（含阪急 9300）",
+      "phase": "P4",
+      "unitId": "P4-S5-D2",
+      "date": "2026-12-29T23:02:21+08:00",
+      "workspaces": [
+        "api",
+        "web",
+        "city-3d-compiler",
+        "city-3d-core",
+        "contracts",
+        "data-japan",
+        "data-kansai",
+        "data-pipeline",
+        "data-stations",
+        "data-tokyo-3d",
+        "domain-core",
+        "fare-engine",
+        "journey-store",
+        "local-db",
+        "rail-3d-assets",
+        "rail-3d-core",
+        "rail-3d-pipeline",
+        "rail-3d-scene",
+        "rolling-stock",
+        "route-engine",
+        "station-3d",
+        "sync-client",
+        "ticket-museum",
+        "ui-kit",
+        "world-3d-assets",
+        "world-3d-motion",
+        "world-3d-renderer",
+        "world-3d-runtime"
+      ],
+      "validation": null
+    },
+    {
+      "hash": "73b22dfb180fad85721c61c95d1d29117a85ffe2",
+      "label": "E353 第二轮车头返修及分级",
+      "phase": "P4",
+      "unitId": "P4-S5-D3",
+      "date": "2026-12-29T23:02:22+08:00",
+      "workspaces": [
+        "api",
+        "web",
+        "city-3d-compiler",
+        "city-3d-core",
+        "contracts",
+        "data-japan",
+        "data-kansai",
+        "data-pipeline",
+        "data-stations",
+        "data-tokyo-3d",
+        "domain-core",
+        "fare-engine",
+        "journey-store",
+        "local-db",
+        "rail-3d-assets",
+        "rail-3d-core",
+        "rail-3d-pipeline",
+        "rail-3d-scene",
+        "rolling-stock",
+        "route-engine",
+        "station-3d",
+        "sync-client",
+        "ticket-museum",
+        "ui-kit",
+        "world-3d-assets",
+        "world-3d-motion",
+        "world-3d-renderer",
+        "world-3d-runtime"
+      ],
+      "validation": null
+    },
+    {
+      "hash": "035a9fc43452a91e5d06a202c126f2f89f11e08e",
+      "label": "docs(phase-4): 登记六款车审片与 E353 返修并回执两款中景警告",
+      "phase": "P4",
+      "unitId": "P4-Coord",
+      "date": "2026-12-29T23:04:54+08:00",
+      "workspaces": [
+        "api",
+        "web",
+        "city-3d-compiler",
+        "city-3d-core",
+        "contracts",
+        "data-japan",
+        "data-kansai",
+        "data-pipeline",
+        "data-stations",
+        "data-tokyo-3d",
+        "domain-core",
+        "fare-engine",
+        "journey-store",
+        "local-db",
+        "rail-3d-assets",
+        "rail-3d-core",
+        "rail-3d-pipeline",
+        "rail-3d-scene",
+        "rolling-stock",
+        "route-engine",
+        "station-3d",
+        "sync-client",
+        "ticket-museum",
+        "ui-kit",
+        "world-3d-assets",
+        "world-3d-motion",
+        "world-3d-renderer",
+        "world-3d-runtime"
+      ],
+      "validation": null
+    },
+    {
+      "hash": "0b90232ae08128c5a2f6617389d5ca19b5463941",
+      "label": "横滨海岸缺口修复及两桥候选复验",
+      "phase": "P4",
+      "unitId": "P4-S6-I",
+      "date": "2026-12-29T23:05:24+08:00",
+      "workspaces": [
+        "api",
+        "web",
+        "city-3d-compiler",
+        "city-3d-core",
+        "contracts",
+        "data-japan",
+        "data-kansai",
+        "data-pipeline",
+        "data-stations",
+        "data-tokyo-3d",
+        "domain-core",
+        "fare-engine",
+        "journey-store",
+        "local-db",
+        "rail-3d-assets",
+        "rail-3d-core",
+        "rail-3d-pipeline",
+        "rail-3d-scene",
+        "rolling-stock",
+        "route-engine",
+        "station-3d",
+        "sync-client",
+        "ticket-museum",
+        "ui-kit",
+        "world-3d-assets",
+        "world-3d-motion",
+        "world-3d-renderer",
+        "world-3d-runtime"
+      ],
+      "validation": null
+    },
+    {
+      "hash": "efe77a856d975ed22cc76febcbb071e28e9daa60",
+      "label": "docs(phase-4): 登记横滨岸缝修复和共享包保留理由",
+      "phase": "P4",
+      "unitId": "P4-Coord",
+      "date": "2026-12-29T23:06:32+08:00",
+      "workspaces": [
+        "api",
+        "web",
+        "city-3d-compiler",
+        "city-3d-core",
+        "contracts",
+        "data-japan",
+        "data-kansai",
+        "data-pipeline",
+        "data-stations",
+        "data-tokyo-3d",
+        "domain-core",
+        "fare-engine",
+        "journey-store",
+        "local-db",
+        "rail-3d-assets",
+        "rail-3d-core",
+        "rail-3d-pipeline",
+        "rail-3d-scene",
+        "rolling-stock",
+        "route-engine",
+        "station-3d",
+        "sync-client",
+        "ticket-museum",
+        "ui-kit",
+        "world-3d-assets",
+        "world-3d-motion",
+        "world-3d-renderer",
+        "world-3d-runtime"
+      ],
+      "validation": null
     }
   ],
   "matrix": [
@@ -66918,8 +67525,8 @@
     }
   ],
   "kpis": {
-    "commits": 1721,
-    "merges": 205,
+    "commits": 1735,
+    "merges": 208,
     "relays": 28,
     "parallelMean": 3,
     "parallelPeak": 4
