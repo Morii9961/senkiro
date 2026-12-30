@@ -566,3 +566,92 @@
   - 沿用 §20 未核实范围（无高空俯视车顶照片、无转向架/车底设备近景照、无非驾驶室端外墙照、无客室门上 LED 点亮照、无驾驶室后隔墙照）；
   - 本轮未复渲未改动部位单镜（`08-saloon`、`09b-wheelchair`、`10/11-doors`、`20-mid-side`、`30/31-panto`、`71-sign-side`，相关中间车与客室几何未变更且 `audit.py` 6/6 与 `p4-fleet-glb` 132/132 全过）；
   - `plates/{05-roof,06-underside,07-cab,12-crew-door,60-consist,70-sign-front}.png` 与 `plates_orange/12-crew-door.png` 已渲染落地但未全部拼入并排长图，仅重点并排核验了 11 组核心实拍对照。
+
+---
+
+# Dispatch Report — P4-S5-D2 JR 西日本 281 系关空特急「はるか / Haruka」新车（`2026.12.29-1`，6 辆基本编组，整车涂装，无驾驶室）
+
+- **Status**: `READY_FOR_MERGE`
+- **Worktree**: `E:\Workteree\SENKIRO\gm-d2-281`
+- **Branch**: `gm/p4-d2-281`
+- **Source Commits (packed `2026.12.29-1`)**:
+  - `8106eb81`（里程碑 1：`lead` 先导车 + `mid` 普通车外观定形，已凭 `281-m1-sbs.jpg` 获主控目视放行）
+  - `028c6159`（里程碑 2：全 6 辆基本编组 5 款 GLB、`1005M` 客室隔墙 LED、头/尾灯亮度与反光修正、40-spp 终审机位）
+  - `623c2dd63f89ca27e7bb8bd3f13e38bdd3da758a`（打包源码定稿：导出前清理 `common/saloon_reclining.py` 留下的 3 个零面占位节点，确保全部 `saloon_lcd_*` 节点具实几何与 `TEXCOORD_0`）
+- **Scope**: 仅新增 `jr-west-281` 全套建模源码并登记 `2026.12.29-1` 原车包与 LOD 分级包；严禁且未触碰 `common/` 已有文件、`tools/fleet-lod/`、`fleet-estimates.ts`、`apps/web/`、其他车型、契约、依赖或锁文件。
+
+## 32. 写区文件清单
+
+- `packages/rail-3d-assets/blender-src/p4-fleet/jr-west-281/{art.ps1,displays.json,parts.py,shots.json,spec.json}`
+- `packages/rail-3d-assets/src/manifests/p4-fleet-d2.ts`（仅追加 `jr-west-281` 段，既有车系逐字保留）
+- `packages/rail-3d-assets/src/manifests/p4-fleet-lod.ts`（仅追加 `jr-west-281` 段，既有车系逐字保留）
+- `docs/dispatch/reports/p4-fleet-batch-3-d2.md`（仅追加本节 §32–§36，§1–§31 逐字保留）
+
+## 33. 实拍核验、涂装规范与诚实无驾驶室设计
+
+1. **6 辆基本编组（2M4T，248 座，核对 `packages/rolling-stock/src/seat-layout/data/jr-west-281.ts`）**：
+   - `lead`（1 号车 `クロ280-1`，绿色车厢，车体长 `20.422 m` / 编组长 `20.74 m`，2+1 30 座白色头枕套与深色地毯，单侧后门 `-7.95 m` + 端室卫生间/洗手台）
+   - `mid-pantograph`（2 号车 `モハ281-7`，兼任 5 号车 `モハ281-8`，`20.00 m`，2+2 普通车 48 座明黄头枕套，VVVF 百叶箱与动力转向架，车门 `-8.35 / +6.75 m` 与京都端 `+8.58 m` 宽甲板窗核对自 `side_moha281.jpg`，车顶 `+7.35 m` 搭载 **WPS27D 下框交叉受电弓** `pantograph_main` 接触线高 `5.100 m` 及 `+8.95 m` 避雷器/高压箱 `roof_hv_gear`）
+   - `mid`（3 号车 `サハ281-7`，`20.00 m`，普通车 42 座含 10D/11D 轮椅位，双侧门 `±8.35 m` + 无障碍卫生间）
+   - `mid-wc`（4 号车 `サハ281-107`，`20.00 m`，普通车满排 12 排 48 座，双侧门 `±8.35 m` + 标准卫生间 + SIV/CP 车底设备）
+   - `lead-rear`（6 号车 `クハ281-8`，`20.74 m`，普通车 8 排 32 座，标志性 `+1.95..+7.42 m` **封闭原行李室白墙**及内部实墙隔断 `baggageWallX: 1.85` 核对自 `quarter_kuha281.jpg`）
+2. **整车涂装规则**：
+   - 5 车 `audit.steel: false`，`white`（闪耀白 `#f1f3f5`）、`strato_blue`（地层蓝 `#1e468c`）、`cosmo_grey`（宇宙灰 `#435478`）均标 `"paint": true`（清漆 `0.90–1.0`，`clearcoatRoughness 0.05–0.06`），全 GLB 无 `brushed`/`dull` 材质。
+   - **严禁商业标志与联名涂装**：严格制作标准量产原色涂装，零 Hello Kitty 联名贴画、零 JR 西日本条纹/车顶徽标、零「はるか」红圆五重塔徽标，仅保留几何 3×3 与 1×3 地层蓝方格阵。
+3. **诚实无驾驶室**：
+   - 依 `HANDOFF.md` §2 与 `fleet-d-gaps.md`，281 系缺少驾驶室实拍，未虚构驾驶室内部细节；前风挡后设严密不透空深色遮罩背板（`cab_dark`），并在 `spec.json` `estimated` 与本报告如实注明「缺驾驶室实拍，未建模」。
+4. **灯组与客室显示**：
+   - 针对 M1 主控点评强化头灯芯暖金白亮度（`head.png` 高亮灯芯 + `emission: 26.0`）并将尾灯改为 `flatSpecular: true` + `metallic: 0.0` + `roughness: 0.34` 搭配深黑遮光灯窝与外凸灯镜，实测尾灯在 `rear=True` 下呈鲜明正红、无天空高光泛白。
+   - 客室端墙门楣上方（`y = 3.33 m`）增设 `saloon_lcd_end_rear` / `saloon_lcd_end_front`（`1005M` 平日 `特急 はるか5号 関西空港 07:14 / 新大阪 次は 大阪`），与车侧竖式 LED 共享一致班次数据。
+
+## 34. `2026.12.29-1` 原车包与 LOD 分级包清单
+
+- **新原车包**：`E:\Workteree\SENKIRO-packs\p4-fleet\jr-west-281\2026.12.29-1\`
+- **新分级包**：`E:\Workteree\SENKIRO-packs\p4-fleet-lod\jr-west-281\2026.12.29-1\`
+
+| 车体键 | 实车 | 号车 | 原包大小 (B) | 三角面 | 节点 | 顶高 `topM` (m) | SHA-256 前 12 位 | LOD mid (B / tri) | LOD far (B / tri) | gltf-validator (near / mid / far err·warn·hint) |
+|---|---|---:|---:|---:|---:|---:|---|---|---|---|
+| `lead` | クロ280-1（Tsc） | 1 | 5,105,292 | 396,344 | 35 | 3.946 | `e36296b19867` | 451,176 / 32,638 | 149,732 / 13,859 | `0·0·0` / `0·0·0` / `0·0·0` |
+| `mid-pantograph` | モハ281-7（M） | 2（兼 5） | 6,943,660 | 529,844 | 39 | 5.100 | `54cf01b5942b` | 546,932 / 37,826 | 140,108 / 13,281 | `0·0·0` / `0·0·0` / `0·0·0` |
+| `mid` | サハ281-7（T） | 3 | 6,259,484 | 464,388 | 38 | 3.946 | `c9fabe0d9545` | 499,560 / 30,659 | 122,016 / 11,061 | `0·0·0` / `0·0·0` / `0·0·0` |
+| `mid-wc` | サハ281-107（T） | 4 | 6,846,860 | 504,278 | 38 | 3.946 | `2c0f813953b3` | 510,740 / 32,520 | 124,852 / 11,367 | `0·0·0` / `0·0·0` / `0·0·0` |
+| `lead-rear` | クハ281-8（Tc） | 6 | 5,126,568 | 370,696 | 35 | 3.946 | `424a53c4d9ae` | 503,712 / 31,243 | 147,516 / 13,046 | `0·0·0` / `0·0·0` / `0·0·0` |
+
+## 35. 40-sample Cycles 终审与并排对比图（实拍 / 模型 / 结论）
+
+- **新证据目录**：`E:\Workteree\SENKIRO-evidence\2026-12-29\p4-fleet-281\`
+- **里程碑 1 并排图（16 spp，已获主控放行）**：`281-m1-sbs.jpg`
+- **终审 5 组主并排图（40 spp，纯 ASCII 标题无乱码）**：`281-side-by-side.jpg`
+- **终审 4 组变体与编组并排图（40 spp）**：`281-variants-sbs.jpg`
+- **代表图（4 张）**：`E:\Workteree\SENKIRO-evidence\2026-12-29\p4-fleet-281\m2-plates\{01-front,02-quarter,03b-panto-moha,06-saloon-ord}.png`
+
+| 视角 / 图号 | 实拍 | 模型（`2026.12.29-1` · 40 spp Cycles） | 结论 |
+|---|---|---|---|
+| `01-front`（先导车正面） | `front_shinosaka_2012.jpg` | 流线型斜前鼻、地层蓝前额与屋肩包覆、暗色风挡配不透空深色背板（无驾驶室）、双雨刷、嵌入式贯通门罩与暗缝、亮白金头灯、地层蓝排障器、深黑保险杠与双红尾灯、零商业标 | **PASS** |
+| `02-quarter`（1 号车クロ 280 3/4） | `quarter_kuro280.jpg` | 闪耀白整车清漆光泽、地层蓝上肩/下裙带、3×3 与 1×3 几何方格阵、连续黑窗带、乘务员门与后客门、WAU703 空调及转向架接地自然 | **PASS** |
+| `03-side-mid`（3 号车サハ 281 正侧） | `side_saha281.jpg` | 连续深窗带、地层蓝上下饰带、清晰 `サハ281-7` 车号、车顶双 WAU703 与车底灰/浅棕设备箱比例一致 | **PASS** |
+| `04-lamps-head` / `05-lamps-tail`（头灯与尾灯特写） | `front_quarter_umeda.jpg`、`front_kyoto_2016.jpg` | 头灯态双灯窝内双圆灯芯明亮暖白金；尾灯态上部头灯全灭、下部保险杠左右竖条尾灯呈鲜明正红且无天空泛白 | **PASS** |
+| `06-saloon-ord` / `07-saloon-green`（普通车与绿车客室） | `inside_ord.jpg`、`inside_green.jpg` | 普通车 2+2 棕灰布椅配标志性明黄头枕套，绿车 2+1 灰褐宽椅配白头枕套，顶灯带、行李架与端墙上方 `1005M` 橙绿 LED 清晰可见 | **PASS** |
+| `03b-panto-moha` / `03c-quarter-kuha` / `08-consist`（受电弓、行李室墙与编组） | `side_moha281.jpg`、`quarter_kuha281.jpg`、`side_full_haruka.jpg` | モハ 281 车顶 WPS27D 下框交叉受电弓 + 高压箱 + 宽甲板窗吻合实拍；クハ 281 封闭原行李室大白墙无窗无徽标吻合实拍；4 车连挂编组连贯 | **PASS** |
+
+## 36. 验收命令、退出码与未核实/估算项
+
+| 命令 | 退出码 | 跳过数 | 结果 |
+|---|---:|---:|---|
+| `pwsh -NoProfile -File ...\jr-west-281\art.ps1` | 0 | 0 | 生成 12 张贴图与 `framesheet_281.png` |
+| `build.py`（5 车全量，源码 `623c2dd6`） | 0 | 0 | `lead` / `mid-pantograph` / `mid` / `mid-wc` / `lead-rear` 5/5 导出成功 |
+| `audit.py`（5 车全量） | 0 | 0 | 5/5 `AUDIT OK`（`lead`/`lead-rear` `2.9151 × 20.4223 m`；`mid*` `2.9151 × 19.5000 m`） |
+| `review.py --samples 40 --scale 1`（原子 `.blender-render.lock`，10 镜全量 + 客室 2 镜复渲） | 0 | 0 | 10/10 40-spp GPU 终审图生成并释放锁，拼出 `281-side-by-side.jpg` 与 `281-variants-sbs.jpg` |
+| `pack.py`（`2026.12.29-1`，commit `623c2dd63f89ca27e7bb8bd3f13e38bdd3da758a`） | 0 | 0 | 5/5 写入 `p4-fleet\jr-west-281\2026.12.29-1\` 并刷新 `p4-fleet-d2.ts` |
+| `node tools/fleet-lod/build.ts --series jr-west-281 --version 2026.12.29-1` 与 `--check` | 0 / 0 | 0 | 5/5 生成 10 件 LOD GLB，`--check` 5/5 `SAME`，刷新 `p4-fleet-lod.ts` |
+| Khronos `gltf-validator@2.0.0-dev.3.10`（5 near + 10 LOD 共 15 件） | 0 | 0 | **15/15 `err=0 warn=0 hint=0`** |
+| `SENKIRO_PACKS_DIR=E:\Workteree\SENKIRO-packs` 下 `packages/rail-3d-assets` `npx vitest run --maxWorkers=2` | 0 | 0 | **14/14 文件、542/542 用例通过，0 失败，0 跳过**（`p4-fleet-spec` 78/78、`p4-fleet-glb` 139/139、`p4-fleet-lod` 201/201） |
+| `TURBO_CACHE_DIR=...\gm-d2-281\.turbo\cache` 下 `pnpm check` | 0 | 0 | Biome 1,798 文件 0 错 0 警 + 28/28 包 typecheck 通过 |
+| `TURBO_CACHE_DIR=...\gm-d2-281\.turbo\cache` 下 `pnpm build` | 0 | 0 | 28/28 包构建通过（31.893s） |
+| `apps/web` e2e | — | — | 未运行（本单严格未改动 `apps/web/` 与 `fleet-estimates.ts`） |
+
+- **未核实与估算项**：
+  - 驾驶室内部：缺驾驶室实拍（`fleet-d-gaps.md`），未建模，前风挡后仅保留深色遮罩背板；
+  - WDT55 / WTR239 转向架中心距（`±6.90 m`）、轴距（`2.10 m`）与车轮直径（`0.86 m`）无直接公开参数，参照 JR 西日本同期 1067 mm 特急无摇枕转向架估算；
+  - 车底设备细节与车顶高压线走线依侧面/斜俯实拍近似建模，缺底盘仰拍与正俯拍近照（未核实）；
+  - 车侧竖式 LED 贴图 `side_led.png` 全编组复用（显示 `3 指定席`），各号车逐车独立号车数贴图留待后续细化。
