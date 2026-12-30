@@ -428,3 +428,73 @@
 | `packages/rolling-stock/src/{catalog.ts,seat-layout/data/yokohama-y500.ts,seat-layout/index.ts}` 与 `tests/seat-layout-data.test.ts` | 静态席位与车型目录，不绑定包版本 | 无需改动 |
 
 - **未核实 / 未运行项**：浏览器运行时实机加载 `2026.12.29-1` 原车与 LOD 包、真机帧率与显存实测、`apps/web` 端 `vehicle-views.test.tsx` 与 e2e（因本单严禁修改 `apps/web`）、`60-consist.png` 中 5 号车绕 Y 轴 180° 旋转（`common/review.py` 不支持单车旋转）。
+
+---
+
+## 7. JR 东海 315 系（中央本线，C6 编成，8 辆 0 番台）
+
+- **Status**: `READY_FOR_MERGE`（M1 定形与 M2 40-spp 终审 5 组并排图均经主控目视放行）
+- **Branch**: `gm/p4-d1-315`
+- **Source Commit (`builtFrom.commit`)**: `d77cdda925db9aafa258014632d1a077cdd6948d`（干净起点 `b67a34a8`，合入 `integration/phase-4-gemini` `f21b1a23`）
+- **Pack Version**: 原车 `2026.12.29-1` / 分级 `2026.12.29-1`
+- **Model Used**: Gemini
+
+### 7.1 Owned Paths Check（`jr-central-315`）
+
+改动全部严格限定在派单写区内：
+
+- `packages/rail-3d-assets/blender-src/p4-fleet/315/{spec.json,parts.py,bogie_315.py,cab_315.py,displays.json,art.ps1,shots.json}`
+- `packages/rail-3d-assets/src/manifests/p4-fleet-d1.ts`（在 `// new series go above` 上方追加 `jr-central-315` 段，保留既有 `jr-west-323` 与 `yokohama-y500` 段未动）
+- `packages/rail-3d-assets/src/manifests/p4-fleet-lod.ts`（仅经 `node tools/fleet-lod/build.ts --series jr-central-315 --version 2026.12.29-1` 追加 `jr-central-315` 段）
+- `docs/dispatch/reports/p4-fleet-batch-3-d1.md`（追加本章节，保留前 6 节未动）
+- **未改动**：`p4-fleet/common/` 已有文件、`tools/fleet-lod/**`、其他车系、`apps/web/**`（含 `fleet-estimates.ts`）、契约、依赖与锁文件。
+- **未入库**：无 `.glb` / `.png` / `.jpg`、参考照片或本机个人目录路径进入 Git。
+
+### 7.2 仓外交付产物与实拍并排图
+
+- 原车包目录：`E:\Workteree\SENKIRO-packs\p4-fleet\jr-central-315\2026.12.29-1\`（5 节唯一车体 GLB + `pack-index.json`）
+- LOD 包目录：`E:\Workteree\SENKIRO-packs\p4-fleet-lod\jr-central-315\2026.12.29-1\`（10 节 `mid`/`far` GLB + `pack-index.json`）
+- **终审 5 组左实右模并排图（40 采样）**：`E:\Workteree\SENKIRO-evidence\2026-12-29\p4-fleet-315\315-side-by-side.jpg`（1,261,618 字节；覆盖正面 `C6 vs 01-front`、四分之三 `Kuha314-4 vs 02-quarter`、正侧面 `Moha315-508 vs 20-mid-side`、头尾灯 `C5/C4 vs 75-lamps-head & 76-lamps-tail`、客室与驾驶室 `Kuha315-3041 / Kuha314-4 vs 08-saloon & 07-cab`）
+- 里程碑 1 车头定形并排图：`E:\Workteree\SENKIRO-evidence\2026-12-29\p4-fleet-315\315-m1-sbs.jpg`
+- 40 采样全套 25 张终审图：`E:\Workteree\SENKIRO-evidence\2026-12-29\p4-fleet-315\plates-40\`（代表图：`01-front.png`、`02-quarter.png`、`03-side.png`、`07-cab.png`、`08-saloon.png`、`11-doors-open.png`、`20-mid-side.png`、`30-panto.png`、`31-lead-rear.png`、`32-toilet-end.png`、`60-consist.png`、`70-sign-front.png`、`71-sign-side.png`、`72-screens-door.png`、`75-lamps-head.png`、`76-lamps-tail.png`）
+- 贴图与图板：`E:\Workteree\SENKIRO-evidence\2026-12-29\p4-fleet-315\{tex\,framesheet.png}`
+- 参考照片（仅本机对照观察）：`E:\Workteree\SENKIRO-evidence\2026-12-29\p4-fleet-315\refs\`（15 张 Wikimedia Commons 实拍）
+
+#### 编组映射（1 号车朝名古屋方向 `+X`，8 辆 0 番台 C6 编成）
+
+| 号车 | 车号 | 车体 GLB | 车长 (m) | 车宽 (m) | 最高点 (m) | 三角面 (`near`) | 字节 (`near`) | `near` SHA-256 | `mid` 三角面 / 字节 | `far` 三角面 / 字节 | 说明 |
+|---:|---|---|---:|---:|---:|---:|---:|---|---:|---:|---|
+| 1 | クハ314-6 | `lead.glb` | 19.6700 | 2.9499 | 3.972 | 422,668 | 20,741,416 | `94ccd5dc30d78524f294519f95bd546401aef6c6b6cbe070e25f92c839454483` | 48,123 / 1,476,496 | 23,761 / 319,108 | Tc' 先头车、无障碍卫生间（L 侧实体无窗）+ R 侧轮椅位、44 座、蓝牌 `1` |
+| 2 | モハ315-506 | `mid-panto.glb` | 19.6000 | 2.9501 | 5.150 | 374,736 | 20,613,984 | `78acf57e88ff972b2039916357adfbb2a7479c2845175f1ea9c0f18027b06d50` | 44,629 / 1,308,708 | 21,052 / 234,008 | M2 动力车、C-DT69、单臂受电弓、`弱冷房車` 贴纸、蓝牌 `2` |
+| 3 | モハ315-6 | `mid-panto-m1.glb` | 19.6000 | 2.9501 | 5.150 | 374,736 | 20,613,984 | `1fb20e3e0b29687648dd2a66ce668dcef80efe962af4b4fa2e653ca077fbef97` | 44,629 / 1,308,704 | 21,052 / 234,012 | M1 动力车、C-DT69、单臂受电弓、标准空调、蓝牌 `3`（6/7 号车复用） |
+| 4 | サハ315-506 | `mid.glb` | 19.6000 | 2.9501 | 3.972 | 357,152 | 20,508,692 | `610ab9222e2c53fa6f449d1425fb1c20fbfc78b5f9fe734df5e1b5c805bc34bc` | 40,551 / 1,281,040 | 19,453 / 219,772 | T2 拖车、C-TR257、无受电弓、蓝牌 `4`（5 号车复用） |
+| 5 | サハ315-6 | `mid.glb` | 19.6000 | 2.9501 | 3.972 | — | — | 同 4 号车 | — | — | 运行时复用 `mid.glb` |
+| 6 | モハ315-506 | `mid-panto-m1.glb` | 19.6000 | 2.9501 | 5.150 | — | — | 同 3 号车 | — | — | 运行时复用 `mid-panto-m1.glb` |
+| 7 | モハ315-6 | `mid-panto-m1.glb` | 19.6000 | 2.9501 | 5.150 | — | — | 同 3 号车 | — | — | 运行时复用 `mid-panto-m1.glb` |
+| 8 | クハ315-6 | `lead-rear.glb` | 19.6700 | 2.9499 | 3.972 | 425,962 | 20,965,752 | `e9197654e5eab85760d8f67803f8276698caefb8523e728357ff5af14d44013c` | 48,810 / 1,569,836 | 24,147 / 321,352 | Tc 尾端先头车（编组绕 Y 转 180°）、无卫生间、端席优先席 + 轮椅位、双侧端窗、蓝牌 `8` |
+
+### 7.3 尺寸、实拍像素标定与不锈钢/清漆核查
+
+- **官方尺寸**：连结面距 `20,100 mm`、转向架中心距 `13,800 mm`（`±6.90 m`）、固定轴距 `2,100 mm`、轨距 `1,067 mm`、车顶高 `3,630 mm`、车体宽 `2,950 mm`（平直不锈钢壁；含雨槽/把手最大宽 `2,978 mm`）、车体长由国土交通省悬出距推算为先头 `19,670 mm` / 中间 `19,600 mm`、3 门节距 `[-6.70, 0.00, +6.70] m`（开口 `1,300 mm`）、扉间三连窗 `800 + 1,600 + 800 mm`（中梃 `310 mm`，`y=1.960..2.850 m`）。客室地板高采用 `common/saloon_moulded.py` 常量 `1.13 m`（比官方 `1,140 mm` 低 `10 mm`，已于 `spec.json` `estimated` 如实说明）。
+- **前脸实拍标定与 M2 精修**：基于 `Series315_C6.jpg`（`hx=516.6 px/m, vy=525.0 px/m`，纵横比差 `1.6%`）及 `JR_Central_315_C5-C4_20220313.jpg`、`JR_C315_01_Kuha314-4_20220313.jpg`，子类化 `common/section_loft.Loft` 构造 `Nose315` 暖白珠光 FRP 复合弧面车头。按 M1 放行意见完成 2 处精修并直入 M2：（1）移除车头下缘深色横带，改由连续 `front_white` 曲面自然过渡至灰排障裙板上沿；（2）校准前脸三条橙带（宽带 `1.797..1.915 m`、`118 mm`；中带 `1.733..1.771 m`；底带 `1.685..1.709 m`）与长圆灯框（`|z|=0.740..1.162 m, y=1.617..1.813 m`，外侧圆白 LED 前照灯 + 内侧水平暗红/鲜红矩阵尾灯）的咬合比例，与 `C5/C6` 对齐。
+- **不锈钢与清漆规则核查**：属「不锈钢车带涂装前脸」，`audit` 未写 `steel: false`；全车 5 个 GLB 均保留无清漆 `brushed` 与 `dull`。仅前脸涂装 FRP/裙板材质标 `"paint": true` 且清漆在 `0.85–1.0`（`front_white` `0.92`、`front_orange` `0.92`、`front_black` `0.90`、`front_skirt` `0.86`）；侧带 `stripe_orange`、`film_white` 为无清漆贴膜。
+- **方向幕与商业标识红线**：`displays.json` `series: "315"`，默认真实列车为 JR 东海 2026-03 时刻表平日名古屋 `09:23` 8 番线发 **快速 `Rapid` → 中津川 `Nakatsugawa`**（前 `80×32` 双屏、侧 `176×32` 精准 `5.50:1` 方点屏、门上 `1280×720` LCD）；全车零 JR 标、零公司徽标、零第三方商业广告。
+
+### 7.4 验证命令、实际退出码与跳过数（`jr-central-315`）
+
+| 命令 | 退出码 | 跳过数 | 结果 |
+|---|---:|---:|---|
+| `pwsh -NoProfile -File 315/art.ps1 -OutputDir ...\tex`（及 `-FrameSheet ...\framesheet.png`） | 0 | 0 | 全套贴图（含 `クハ314-6` / `モハ315-506` / `モハ315-6` / `サハ315-506` / `クハ315-6`、蓝牌 `1/2/3/4/8`、三角纹座椅与地板、原创海报）与图板生成 |
+| `common/build.py --series 315`（Blender 5.3.1，5 车） | 0 | 0 | 5/5 构建导出成功 |
+| `common/audit.py --series 315`（5 车） | 0 | 0 | **5/5 `AUDIT OK`**（`lead` / `lead-rear` `width 2.9499 / length 19.6700`，其余 `width 2.9501 / length 19.6000`；每车 12 门扇扫掠、1 走道盒、6–8 玻璃射线、接触高 `5.15 m`） |
+| `common/review.py --samples 40 --scale 1`（全套 25 张） | 0 | 0 | 耗时 `377.2s`，合规取放 `E:\Workteree\.blender-render.lock`；合成 5 组终审并排拼图 `315-side-by-side.jpg`（1,261,618 字节） |
+| `common/pack.py --version 2026.12.29-1 --commit d77cdda9... --manifest .../p4-fleet-d1.ts` | 0 | 0 | 5 个原车 GLB 写入 `p4-fleet\jr-central-315\2026.12.29-1\` 并追加 `p4-fleet-d1.ts` 对应段 |
+| `node tools/fleet-lod/build.ts --series jr-central-315 --version 2026.12.29-1` | 0 | 0 | 10 个 LOD GLB 写入 `p4-fleet-lod\jr-central-315\2026.12.29-1\` 并追加 `p4-fleet-lod.ts` 对应段 |
+| `node tools/fleet-lod/build.ts --series jr-central-315 --version 2026.12.29-1 --check` | 0 | 0 | **5/5 `SAME`**（字节级复现一致） |
+| Khronos `gltf-validator@2.0.0-dev.3.10`（5 个打包原车 GLB） | 0 | 0 | **5/5 `err=0 warn=0 hint=0`** |
+| Khronos `gltf-validator@2.0.0-dev.3.10`（10 个 LOD GLB，附测） | 0（原包口径） | 0 | **5/5 `far.glb` 均 `err=0 warn=0 hint=0`**；**5/5 `mid.glb` 均 `err=0`**，含既有冻结 `tools/fleet-lod` 输出的 `MESH_PRIMITIVE_GENERATED_TANGENT_SPACE` 警告（16–18 条/文件） |
+| `npx vitest run --maxWorkers=2`（`packages/rail-3d-assets`，设 `SENKIRO_PACKS_DIR=E:\Workteree\SENKIRO-packs`） | 0 | **0** | **14/14 文件，542/542 用例全过，0 跳过**（含 `p4-fleet-spec.test.ts` 78、`p4-fleet-glb.test.ts` 139、`p4-fleet-lod.test.ts` 201） |
+| `pnpm check`（`biome check --error-on-warnings . && turbo run typecheck`） | 0 | 0 | 1,798 文件 Biome 0 错 0 警；28/28 包 typecheck 通过 |
+| `pnpm build` | 0 | 0 | 28/28 包构建通过（`19.87s`） |
+
+- **未核实 / 未运行项**：浏览器运行时实机加载 `jr-central-315` `2026.12.29-1` 原车与 LOD 包、真机帧率与显存实测、`side_led` 运行时车号动态替换、`apps/web` 接线与译文表登记（本单严禁修改 `apps/web` 与 `fleet-estimates.ts`）。
