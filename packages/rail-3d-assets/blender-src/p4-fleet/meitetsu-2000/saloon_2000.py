@@ -114,6 +114,26 @@ def _luggage_racks(m, spec, floor):
             m.rod("inox", (x0 + 0.02, floor + y + 0.05, s * (z0 + 0.025)), (x1 - 0.02, floor + y + 0.05, s * (z0 + 0.025)), 0.012, 12)
 
 
+def _toilet_module(m, spec, floor):
+    """Car 2 accessible toilet (-Z) & washroom (+Z) module tucked strictly behind rear door sweep, keeping walkway clear."""
+    t = spec.get("toilet")
+    if not t:
+        return
+    x0, x1 = t["from"], t["to"]
+    cx, lx = (x0 + x1) / 2, x1 - x0
+    h = 2.18
+    cy = floor + h / 2
+    # Accessible toilet cabin on -Z (z in [-1.22, -0.44]), washroom counter on +Z (z in [0.46, 1.22])
+    m.box("deck_wall", cx, cy, -0.83, lx, h, 0.78, 0.015, 3)
+    m.box("panel", cx, floor + 0.92, -0.435, 0.76, 1.84, 0.024, 0.008, 2)
+    m.plate((x1 + 0.004, floor + 1.50, -0.82), (0, 0, -1), 0.30, 0.15, [0, 0, 1024, 512], UP, k="labels")
+    # Washroom recess on +Z
+    m.box("deck_wall", x0 + 0.06, cy, 0.84, 0.12, h, 0.76, 0.006)
+    m.box("deck_wall", x1 - 0.06, cy, 0.84, 0.12, h, 0.76, 0.006)
+    m.box("panel", cx, floor + 0.82, 0.94, lx - 0.24, 0.10, 0.52, 0.012, 2)
+    m.box("inox", cx, floor + 1.38, 1.18, lx - 0.36, 0.68, 0.02, 0.008, 2)
+
+
 def _gangway_end_doors(spec, car, floor):
     """Car-end gangway walls & sliding doors (rest open, slideZ closes)."""
     for d in spec.get("endDoors", []):
@@ -156,6 +176,7 @@ def build(car):
         _overhead_and_ceiling(fit, spec, floor)
         _floors(fit, spec, floor)
         _luggage_racks(fit, spec, floor)
+        _toilet_module(fit, spec, floor)
         fit.emit("saloon_fittings")
 
         _partitions_and_lcds(spec, floor)

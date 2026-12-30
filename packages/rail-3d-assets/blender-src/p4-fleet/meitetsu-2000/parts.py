@@ -174,11 +174,11 @@ def _nose_surface(m, glass, car):
                 _emit_grid(m, [w_rows[j], w_rows[j + 1]], "body_white", s)
                 _emit_grid(m, [c_rows[j], c_rows[j + 1]], "body_white", s)
 
-        # Wrap lower royal blue skirt side cheek cleanly back to x = 8.42 m below the crew door!
-        sk_ys = [0.36, 0.56, 0.78, 0.89, 0.93]
+        # Close rear edge of royal blue lower skirt cleanly inward at X_JOIN (does NOT extend under crew door)
+        sk_ys = [0.36, 0.56, 0.78, 0.89]
         sk_f = [(X_JOIN, y, s * _side_w(y)) for y in sk_ys]
-        sk_b = [(8.42, y, s * _side_w(y)) for y in sk_ys]
-        m.strip("meitetsu_blue", sk_f if s > 0 else sk_b, sk_b if s > 0 else sk_f)
+        sk_in = [(X_JOIN, y, s * (_side_w(y) - 0.16)) for y in sk_ys]
+        m.strip("meitetsu_blue", sk_f if s > 0 else sk_in, sk_in if s > 0 else sk_f)
         # Close bottom edge of blue skirt wings
         bot_out = w_rows[0]
         bot_in = [(p[0] - 0.14, 0.36, p[2] * 0.92) for p in bot_out]
@@ -327,25 +327,26 @@ def _nose_surface(m, glass, car):
             m.face(mat, q[::-1] if s > 0 else q)
 
     # --- 5. Front destination sign (viewer's left = +Z) & car number plate (viewer's right = -Z) inside glass ---
-    # Destination display inside +Z windscreen upper corner
-    sign_z = 0.88
-    sign_y = 2.97
+    # Destination display inside +Z windscreen upper corner (centered cleanly inside clear glass)
+    sign_z = 0.84
+    sign_y = 2.98
     sn = _nose_normal(sign_y, sign_z, 1)
     sr = V(UP).cross(sn).normalized()
-    sc = V((_plan_x(sign_y, sign_z), sign_y, sign_z)) - sn * 0.022
-    m.box("frit", sc.x - 0.016, sc.y, sc.z, 0.024, 0.275, 0.415, 0.006)
+    sc = V((_plan_x(sign_y, sign_z), sign_y, sign_z)) - sn * 0.012
+    sb = sc - sn * 0.018
+    m.box("frit", sb.x, sb.y, sb.z, 0.020, 0.235, 0.355, 0.005)
     dest_b = Batch()
-    dest_b.panel("destination", sc + sn * 0.003, sr, UP, 0.375, 0.245)
+    dest_b.panel("destination", sc, sr, UP, 0.335, 0.215)
     dest_b.emit("sign_dest_front")
 
     # Car number plate inside -Z windscreen upper corner (e.g. 2002 / 2102 from labels atlas)
-    num_z = -0.88
-    num_y = 3.00
+    num_z = -0.84
+    num_y = 2.99
     nn = _nose_normal(num_y, abs(num_z), -1)
     nr = V(UP).cross(nn).normalized()
-    nc = V((_plan_x(num_y, abs(num_z)), num_y, num_z)) - nn * 0.022
+    nc = V((_plan_x(num_y, abs(num_z)), num_y, num_z)) - nn * 0.012
     plate_rect = car.get("frontNumberRect", [0, 512, 512, 256])
-    m.plate(nc + nn * 0.003, nr, 0.32, 0.145, plate_rect, UP, inset=4, k="labels")
+    m.plate(nc, nr, 0.30, 0.138, plate_rect, UP, inset=4, k="labels")
 
     # --- 6. Twin black windscreen wipers resting cleanly on both panes ---
     for s, name in SIDES:
@@ -396,7 +397,7 @@ def _lamp_clusters(m, glass):
 
         # Horizontal slim red LED tail-lamp bar directly underneath the 3 headlamps (y = 1.320 m, z = 0.64..1.02)
         yt = 1.320
-        th = 0.020  # half-height -> 40 mm tall bar
+        th = 0.025  # half-height -> 50 mm tall luminous LED bar
         n_seg = 10
         bar_lo, bar_hi = [], []
         bar_lo_b, bar_hi_b = [], []
@@ -404,11 +405,11 @@ def _lamp_clusters(m, glass):
             z = _lerp(1.015, 0.645, i / n_seg)
             n = _nose_normal(yt, z, s)
             # Slight pill taper at ends
-            end_k = 0.68 if i in (0, n_seg) else 1.0
+            end_k = 0.72 if i in (0, n_seg) else 1.0
             p_lo = V((_plan_x(yt - th * end_k, z), yt - th * end_k, s * z))
             p_hi = V((_plan_x(yt + th * end_k, z), yt + th * end_k, s * z))
-            bar_lo.append(tuple(p_lo + n * 0.007))
-            bar_hi.append(tuple(p_hi + n * 0.007))
+            bar_lo.append(tuple(p_lo + n * 0.0085))
+            bar_hi.append(tuple(p_hi + n * 0.0085))
             bar_lo_b.append(tuple(p_lo + n * 0.001))
             bar_hi_b.append(tuple(p_hi + n * 0.001))
         tb.strip("tail", bar_lo if s > 0 else bar_hi, bar_hi if s > 0 else bar_lo)
@@ -423,10 +424,10 @@ def _lamp_clusters(m, glass):
 
 def _coupler_and_under_nose(m):
     """Recessed dark coupler pocket, Shibata tight-lock coupler and lower black electric coupler box."""
-    # Dark pocket backing & floor below bumper (all strictly below y = 1.13 m so audit.length is exact!)
+    # Dark pocket backing & floor below bumper (strictly tucked inside curved nose plan so zero blocks poke out)
     m.box("under_dark", 9.02, 0.64, 0.0, 0.22, 0.54, 0.88, 0.01)
-    m.box("under_dark", 9.10, 0.89, 0.0, 0.52, 0.04, 1.90, 0.01)
-    m.box("graphite", 9.06, 0.96, 0.0, 0.65, 0.12, 2.30, 0.02)
+    m.box("under_dark", 9.02, 0.89, 0.0, 0.40, 0.04, 1.40, 0.01)
+    m.box("graphite", 8.98, 0.96, 0.0, 0.42, 0.12, 1.72, 0.02)
 
     # Shibata tight-lock coupler (face at x = 9.54 m, y = 0.72 m)
     cx, cy = 9.54, 0.72
@@ -454,9 +455,18 @@ def _cab_interior(car):
         # Driving desk on left (-Z) side, passenger-side equipment cabinet on +Z side
         cab.box("desk", 8.95, fy + 0.46, -0.78, 0.56, 0.78, 0.76, 0.03, 3)
         cab.box("desk_top", 8.90, fy + 0.87, -0.78, 0.52, 0.08, 0.76, 0.02, 3)
+        # Angled instrument binnacle with central LCD monitor & twin right-side gauges (fleet-west.md 9.2)
+        cab.box("desk_top", 9.04, fy + 0.97, -0.78, 0.26, 0.16, 0.72, 0.02, 3)
+        cab.box("bezel", 8.92, fy + 0.99, -0.80, 0.03, 0.13, 0.20, 0.006, 2)
+        cab.box("lcd", 8.904, fy + 0.99, -0.80, 0.004, 0.105, 0.17, 0.002)
+        for gz in (-0.63, -0.53):
+            cab.rod("bezel", (8.92, fy + 1.00, gz), (8.902, fy + 1.00, gz), 0.040, 20)
+            cab.rod("panel", (8.903, fy + 1.00, gz), (8.898, fy + 1.00, gz), 0.033, 20)
+        # Left auxiliary handle & overhead gauge box
+        cab.box("rubber", 8.78, fy + 0.93, -1.04, 0.05, 0.08, 0.05, 0.01)
         cab.box("desk", 8.95, fy + 0.46, 0.78, 0.52, 0.76, 0.70, 0.03, 3)
-        # Central walkthrough passage framing
-        cab.box("cabceiling", 8.55, 3.30, 0.0, 1.20, 0.05, 2.10, 0.01)
+        # Central walkthrough ceiling tucked strictly behind X_JOIN = 8.85 (zero eyebrow protrusion!)
+        cab.box("cabceiling", 8.42, 3.30, 0.0, 0.86, 0.05, 1.90, 0.01)
         cab.emit("cab_interior")
 
         # Master controller (right hand on Meitetsu 2000 desk)

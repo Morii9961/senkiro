@@ -49,12 +49,12 @@ New-Canvas 2048 2048 'eceff2'
 Add-Block 0 0 1024 512 '1a3464'
 Add-Round 40 40 432 432 24 $paper; Add-Wheelchair 60 52 400 '1a3464' $paper
 Write-Label 'お手洗' 520 74 112 $paper; Write-Label 'Toilet' 526 232 76 $paper; Write-Label '押してください' 526 356 44 'c8dcf8'
-# [0, 512, 512, 256] Front cab glass car number plate: 2002 (pale silver plate, crisp dark numerals)
-Add-Round 16 528 480 224 26 'bfc6ce'
-Write-Centered '2002' 16 568 480 132 '182438'
-# [512, 512, 512, 256] Front cab glass car number plate: 2102
-Add-Round 528 528 480 224 26 'bfc6ce'
-Write-Centered '2102' 528 568 480 132 '182438'
+# [0, 512, 512, 256] Front cab glass car number plate: 2002 (deep navy capsule, crisp white numerals)
+Add-Round 16 528 480 224 28 '142646'
+Write-Centered '2002' 16 566 480 136 'f4f7fb'
+# [512, 512, 512, 256] Front cab glass car number plate: 2102 (deep navy capsule, crisp white numerals)
+Add-Round 528 528 480 224 28 '142646'
+Write-Centered '2102' 528 566 480 136 'f4f7fb'
 # [0, 768, 1024, 256] Luggage bay neutral notice
 Add-Block 0 768 1024 256 '1a3464'
 Write-Centered '荷物置場  Luggage Space' 0 806 1024 72 $paper
