@@ -105,7 +105,13 @@
           "source": ["front-3203", "timetable"],
           "zones": [{ "rect": [0, 0, 96, 32], "color": "c92420" }],
           "text": [
-            { "s": "快速エアポート", "font": "jp", "box": [3, 2, 90, 17], "ink": "W", "halo": true },
+            {
+              "s": "快速エアポート",
+              "font": "jp",
+              "box": [3, 2, 90, 17],
+              "ink": "W",
+              "halo": true
+            },
             { "s": "Rapid Airport", "font": "en", "box": [12, 21, 72, 9], "ink": "W" }
           ]
         }

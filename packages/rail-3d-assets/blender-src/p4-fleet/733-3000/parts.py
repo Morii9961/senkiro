@@ -170,9 +170,10 @@ def build_front_cap(m, glass, nose):
         m.rod("rubber", (bx0, by0, bz0), (bx1, by1, bz1), 0.007, 8)
         m.rod("cast", (wx - 0.015, wy, wz), (wx + 0.008, wy, wz), 0.016, 12)
 
-    # Set number decal ("B-3110", white) on upper viewer's-left (+Z) cab windscreen — zero JR logos!
+    # Set number decal ("B-3110" / "B-3210", white) on upper viewer's-left (+Z) cab windscreen — zero JR logos!
     sx, sy, sz = front_pt(0.76, 2.885, 0.0065)
-    m.plate((sx, sy, sz), (0, 0, -1), 0.28, 0.086, [64, 64, 512, 160], up=UP, inset=0, k="decals")
+    rect = [640, 64, 512, 160] if nose.get("setNumber") == "B-3210" else [64, 64, 512, 160]
+    m.plate((sx, sy, sz), (0, 0, -1), 0.28, 0.086, rect, up=UP, inset=0, k="decals")
 
 
 def build_gangway(m, glass, tip_x):

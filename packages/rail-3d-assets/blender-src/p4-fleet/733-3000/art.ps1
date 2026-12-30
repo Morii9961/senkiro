@@ -77,16 +77,30 @@ Write-Centered '2' 560 196 480 154 'ffffff'
 Add-Round 1104 176 480 224 18 '1e5ca8'
 Write-Centered '優先席' 1104 202 480 96 'ffffff'
 Write-Centered 'PRIORITY SEAT' 1104 316 480 42 'e8f0ff'
+# [0,448,512,256] Car number plate: 3
+Add-Round 16 464 480 224 18 '58ae30'
+Write-Centered '3' 16 484 480 154 'ffffff'
+# [544,448,512,256] Car number plate: 6
+Add-Round 560 464 480 224 18 '58ae30'
+Write-Centered '6' 560 484 480 154 'ffffff'
 Save-Art 'labels'
 
-# 7. Alpha-clipped decals atlas (2048x2048, transparent background — ZERO commercial/JR logos!)
+# 7. Alpha-clipped decals atlas (2048x2048, transparent background — ZERO commercial/JR/u-seat logos!)
 New-ClearCanvas 2048 2048
 # [64, 64, 512, 160] Front windscreen set number: B-3110 (white bold sans)
 Write-Centered 'B-3110' 64 78 512 116 'f6f8fa'
+# [640, 64, 512, 160] Front windscreen set number: B-3210 (Car 6)
+Write-Centered 'B-3210' 640 78 512 116 'f6f8fa'
 # [64, 256, 768, 160] Side car number: クハ733-3110 (dark charcoal lettering on bare steel)
 Write-Centered 'クハ733-3110' 64 282 768 88 '1a1e22'
 # [64, 448, 768, 160] Side car number: モハ733-3110
 Write-Centered 'モハ733-3110' 64 474 768 88 '1a1e22'
+# [64, 640, 768, 160] Side car number: サハ733-3110
+Write-Centered 'サハ733-3110' 64 666 768 88 '1a1e22'
+# [64, 832, 768, 160] Side car number: サハ733-3210 (Car 4 u-seat)
+Write-Centered 'サハ733-3210' 64 858 768 88 '1a1e22'
+# [896, 256, 768, 160] Side car number: クハ733-3210 (Car 6)
+Write-Centered 'クハ733-3210' 896 282 768 88 '1a1e22'
 # [960, 64, 256, 256] Door caution sticker (generic yellow triangle)
 Add-Poly @(1088,88, 1196,292, 980,292) 'f0b818'
 Add-Poly @(1088,118, 1172,276, 1004,276) '1c2024'
@@ -98,4 +112,36 @@ Add-Wheelchair 1320 104 176 'ffffff' '1a56a8'
 # [1568, 64, 256, 256] Stroller accessibility mark
 Add-Round 1584 80 224 224 22 '1a56a8'
 Add-Pram 1608 104 176 'ffffff' '1a56a8'
+# [960, 480, 256, 288] Generic Car 4 square number badge (black frame, white field, "4" — zero u-seat logo)
+Add-Block 968 488 240 272 '181c20'
+Add-Block 984 504 208 240 'f6f8fa'
+Write-Centered '4' 984 522 208 188 '181c20'
+# [1280, 480, 384, 480] Generic reserved car door-side notice ("指定席 Reserved", zero commercial branding)
+Add-Round 1292 492 360 456 22 '1d499e'
+Add-Round 1308 508 328 148 14 '4da83b'
+Write-Centered '指定席' 1308 524 328 96 'ffffff'
+Write-Centered 'Reserved' 1308 688 328 66 'ffffff'
+Write-Centered 'CAR 4' 1308 790 328 72 'dce8ff'
 Save-Art 'decals'
+
+# 8. Car 4 u-seat deep royal-blue & crimson woven seat moquette (512x512)
+New-Canvas 512 512 '1d4082'
+for ($y = 0; $y -lt 512; $y += 8) { Add-Block 0 $y 512 4 '18366e' }
+for ($x = 0; $x -lt 512; $x += 16) { Add-Block $x 0 4 512 '26509a' }
+for ($y = 0; $y -lt 512; $y += 32) {
+    for ($x = 0; $x -lt 512; $x += 32) {
+        Add-Block ($x + 6) ($y + 6) 8 8 '9c2434'
+        Add-Block ($x + 20) ($y + 20) 6 6 '3562b4'
+    }
+}
+Save-Art 'useat_moquette'
+
+# 9. Car 4 u-seat dark slate-navy speckled aisle carpet (512x512)
+New-Canvas 512 512 '273142'
+$rng4 = [Random]::new(7334)
+for ($i = 0; $i -lt 3400; $i++) {
+    $x = $rng4.Next(0, 508); $y = $rng4.Next(0, 508)
+    $c = if ($i % 5 -eq 0) { '3a4c69' } elseif ($i % 3 -eq 0) { '1d2532' } else { '303c4f' }
+    Add-Block $x $y 4 4 $c
+}
+Save-Art 'useat_carpet'
