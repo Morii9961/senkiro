@@ -1,0 +1,426 @@
+{
+  "format": "senkiro-train-displays/1",
+  "series": "315",
+  "about": "Full-color LED and interior door LCD specifications for JR Central 315 series (8-car 0-series set C6, Chuo Main Line). Boxes are [x, y, width, height] from the top left; LED boxes count dots, LCD boxes count canvas pixels. null means not confirmed from primary sources.",
+  "train": {
+    "number": "null",
+    "type": "快速",
+    "typeEn": "Rapid",
+    "destination": "中津川",
+    "destinationEn": "Nakatsugawa",
+    "line": "中央線",
+    "day": "平日",
+    "station": "名古屋",
+    "stationEn": "Nagoya",
+    "stationNumber": "CF00",
+    "time": "09:23",
+    "departs": "09:23",
+    "next": "金山",
+    "nextEn": "Kanayama",
+    "nextNumber": "CF01",
+    "source": ["timetable"],
+    "note": "Weekday Chuo Main Line outbound Rapid for Nakatsugawa departing Nagoya platform 8 at 09:23 (JR Central station timetable PDF 2026-03; train number not published on station timetable)."
+  },
+  "sources": {
+    "timetable": {
+      "url": "https://railway.jr-central.co.jp/time-schedule/srch/_pdf/data/202603/chuo_Nagoya_A_w_d.pdf",
+      "author": "JR Central",
+      "licence": "all rights reserved; facts only",
+      "date": "2026-03",
+      "shows": "Weekday Chuo Main Line outbound timetable from Nagoya: 09:23 platform 8 Rapid for Nakatsugawa."
+    },
+    "front-c6": {
+      "url": "https://commons.wikimedia.org/wiki/File:Series315_C6.jpg",
+      "author": "ひろばのさるの",
+      "licence": "CC BY-SA 4.0",
+      "date": "read 2026-12-29",
+      "shows": "Straight front of set C6 displaying Local (普通) for Nakatsugawa (中津川) in upper black LED header."
+    },
+    "lamps-c5-c4": {
+      "url": "https://commons.wikimedia.org/wiki/File:JR_Central_315_C5-C4_20220313.jpg",
+      "author": "Rsa",
+      "licence": "CC BY-SA 3.0",
+      "date": "2022-03-13",
+      "shows": "Sets C5 and C4 side by side: C5 displays blue-field Rapid / Mizunami with head lamps lit; C4 displays black-field Local / Nagoya with inboard crimson tail lamps lit."
+    },
+    "front-c11": {
+      "url": "https://commons.wikimedia.org/wiki/File:JRC_Series315-0_C11.jpg",
+      "author": "MaedaAkihiko",
+      "licence": "CC0",
+      "date": "2025-05-08",
+      "shows": "Set C11 displaying green-field Semi Rapid (区間快速) for Mizunami (瑞浪)."
+    },
+    "quarter-kuha314": {
+      "url": "https://commons.wikimedia.org/wiki/File:JR_C315_01_Kuha314-4_20220313.jpg",
+      "author": "Rsa",
+      "licence": "CC BY-SA 3.0",
+      "date": "2022-03-13",
+      "shows": "Set C4 Kuha 314-4 front LED displaying 普通 / 名古屋."
+    },
+    "side-led-kuha315-15": {
+      "url": "https://commons.wikimedia.org/wiki/File:JRC_Kuha315-15_Outside-LED.jpg",
+      "author": "MaedaAkihiko",
+      "licence": "CC0",
+      "date": "2025-01-18",
+      "shows": "176x32 side full-color LED on Kuha 315-15: orange 8号車 at left, blue box white 快速 in center, white 中津川 at right."
+    },
+    "side-led-rapid": {
+      "url": "https://commons.wikimedia.org/wiki/File:JRCentral315_sideLEDboard_Rapid_for_nagoya_20220313.jpg",
+      "author": "Rsa",
+      "licence": "CC BY-SA 3.0",
+      "date": "2022-03-13",
+      "shows": "176x32 side LED two-row frame: orange 4号車, blue 快速, top white 名古屋 行, bottom yellow-green 次は 美乃坂本."
+    },
+    "lcd-kuha314": {
+      "url": "https://commons.wikimedia.org/wiki/File:JRC_Kuha314-4_Inside-LCD.jpg",
+      "author": "MaedaAkihiko",
+      "licence": "CC0",
+      "date": "read 2026-12-29",
+      "shows": "Interior over-door LCD: top bar with type badge, orange/red accent rule, destination, station code CF, car number; lower blue Chuo Line route bar."
+    },
+    "lcd-info": {
+      "url": "https://commons.wikimedia.org/wiki/File:JRCentral315_LCD_information_board.jpg",
+      "author": "Kaze315",
+      "licence": "CC BY-SA 4.0",
+      "date": "read 2026-12-29",
+      "shows": "Interior LCD layout showing Chuo Line route map and vertical kanji station names."
+    },
+    "mothji52": {
+      "url": "https://mothji52.ldblog.jp/jrcentral/315series/dest.html",
+      "author": "mothji52",
+      "licence": "all rights reserved; facts only",
+      "date": "read 2026-12-29",
+      "shows": "LED dot matrix dimensions: front type 80x32, front destination 80x32, side 176x32."
+    }
+  },
+  "fonts": {
+    "jp": ["BIZ UDPGothic", "bold"],
+    "jpm": ["BIZ UDPGothic", "regular"],
+    "en": ["Arial", "bold"],
+    "enr": ["Arial", "regular"],
+    "enc": ["Arial Narrow", "bold"]
+  },
+  "inks": {
+    "W": "f4f8ff",
+    "O": "ff8a24",
+    "G": "9ae848",
+    "k": "off"
+  },
+  "notPhotographed": [
+    "Front Japanese 快速 frame on 315 series (composed from photographed front English blue Rapid frame on C5 and photographed side blue 快速 glyph on Kuha 315-15).",
+    "Front English Nakatsugawa frame (layout follows photographed Mizunami/Nagoya English frames on C5/C4).",
+    "Side English alternating frame and interior door LCD stopped at Nagoya CF00 for Rapid Nakatsugawa (composed from photographed Kuha 314-4 Chuo Line LCD layout and 2026-03 weekday timetable).",
+    "Official dwell seconds for front, side, and interior LCD rotations (left null)."
+  ],
+  "screens": {
+    "frontType": {
+      "nodes": ["sign_type_front"],
+      "material": "front_type",
+      "kind": "led",
+      "dots": [80, 32],
+      "dotPx": 14,
+      "counted": "80x32 full-color LED per mothji52 315 series LED reference, aspect 2.50:1 matching front_c6.jpg.",
+      "default": "rapid-jp",
+      "rotation": ["rapid-jp", "rapid-en"],
+      "frames": {
+        "rapid-jp": {
+          "content": { "type": "快速" },
+          "seconds": null,
+          "source": ["lamps-c5-c4", "side-led-kuha315-15", "mothji52"],
+          "composed": "Blue field from C5 front Rapid frame combined with Japanese 快速 typography from Kuha 315-15 side LED.",
+          "zones": [{ "rect": [2, 2, 76, 28], "color": "1d52d8" }],
+          "text": [{ "s": "快速", "font": "jp", "box": [8, 4, 64, 24], "ink": "W" }]
+        },
+        "rapid-en": {
+          "content": { "typeEn": "Rapid" },
+          "seconds": null,
+          "source": ["lamps-c5-c4", "mothji52"],
+          "zones": [{ "rect": [2, 2, 76, 28], "color": "1d52d8" }],
+          "text": [{ "s": "Rapid", "font": "en", "box": [12, 6, 56, 20], "ink": "W" }]
+        },
+        "local-jp": {
+          "content": { "type": "普通" },
+          "seconds": null,
+          "source": ["front-c6", "quarter-kuha314"],
+          "text": [{ "s": "普 通", "font": "jp", "box": [8, 4, 64, 24], "ink": "W" }]
+        },
+        "local-en": {
+          "content": { "typeEn": "Local" },
+          "seconds": null,
+          "source": ["lamps-c5-c4"],
+          "text": [{ "s": "Local", "font": "en", "box": [14, 6, 52, 20], "ink": "W" }]
+        },
+        "semi-rapid-jp": {
+          "content": { "type": "区間快速" },
+          "seconds": null,
+          "source": ["front-c11"],
+          "zones": [{ "rect": [2, 2, 76, 28], "color": "1a9848" }],
+          "text": [{ "s": "区間快速", "font": "jp", "box": [4, 5, 72, 22], "ink": "W" }]
+        }
+      }
+    },
+    "frontDest": {
+      "nodes": ["sign_dest_front"],
+      "material": "destination",
+      "kind": "led",
+      "dots": [80, 32],
+      "dotPx": 14,
+      "counted": "80x32 full-color LED per mothji52 315 series LED reference, aspect 2.50:1 matching front_c6.jpg.",
+      "default": "nakatsugawa-jp",
+      "rotation": ["nakatsugawa-jp", "nakatsugawa-en"],
+      "frames": {
+        "nakatsugawa-jp": {
+          "content": { "destination": "中津川" },
+          "seconds": null,
+          "source": ["front-c6", "mothji52"],
+          "text": [{ "s": "中津川", "font": "jp", "box": [6, 4, 68, 24], "ink": "W" }]
+        },
+        "nakatsugawa-en": {
+          "content": { "destinationEn": "Nakatsugawa" },
+          "seconds": null,
+          "source": ["lamps-c5-c4", "mothji52"],
+          "composed": "English typography from photographed Mizunami/Nagoya front frames adapted to Nakatsugawa.",
+          "text": [{ "s": "Nakatsugawa", "font": "enc", "box": [4, 7, 72, 18], "ink": "W" }]
+        },
+        "nagoya-jp": {
+          "content": { "destination": "名古屋" },
+          "seconds": null,
+          "source": ["quarter-kuha314"],
+          "text": [{ "s": "名古屋", "font": "jp", "box": [6, 4, 68, 24], "ink": "W" }]
+        },
+        "nagoya-en": {
+          "content": { "destinationEn": "Nagoya" },
+          "seconds": null,
+          "source": ["lamps-c5-c4"],
+          "text": [{ "s": "Nagoya", "font": "en", "box": [12, 6, 56, 20], "ink": "W" }]
+        }
+      }
+    },
+    "side": {
+      "nodes": ["sign_dest_side_L", "sign_dest_side_R"],
+      "material": "side_led",
+      "kind": "led",
+      "dots": [176, 32],
+      "dotPx": 8,
+      "margin": [2, 1],
+      "counted": "176x32 square-dot full-color LED per mothji52 and Kuha 315-15 side LED photo (5.50:1).",
+      "default": "rapid-nakatsugawa",
+      "rotation": ["rapid-nakatsugawa", "rapid-next"],
+      "bind": { "carNumber": "formation car number at left edge (1-8)" },
+      "frames": {
+        "rapid-nakatsugawa": {
+          "content": {
+            "type": "快速",
+            "destination": "中津川"
+          },
+          "seconds": null,
+          "source": ["side-led-kuha315-15", "mothji52"],
+          "zones": [{ "rect": [24, 2, 64, 28], "color": "1d52d8" }],
+          "text": [
+            { "s": "1", "font": "en", "box": [4, 2, 14, 17], "ink": "O" },
+            { "s": "号車", "font": "jp", "box": [2, 20, 18, 10], "ink": "O" },
+            { "s": "快速", "font": "jp", "box": [28, 4, 56, 24], "ink": "W" },
+            { "s": "中津川", "font": "jp", "box": [94, 4, 76, 24], "ink": "W" }
+          ]
+        },
+        "rapid-next": {
+          "content": {
+            "type": "快速",
+            "destination": "中津川",
+            "next": "金山"
+          },
+          "seconds": null,
+          "source": ["side-led-rapid", "timetable"],
+          "composed": "Two-row layout from photographed Rapid Nagoya / 次は美乃坂本 frame adapted to 09:23 Rapid Nakatsugawa next stop Kanayama.",
+          "zones": [{ "rect": [24, 2, 64, 28], "color": "1d52d8" }],
+          "text": [
+            { "s": "1", "font": "en", "box": [4, 2, 14, 17], "ink": "O" },
+            { "s": "号車", "font": "jp", "box": [2, 20, 18, 10], "ink": "O" },
+            { "s": "快速", "font": "jp", "box": [28, 4, 56, 24], "ink": "W" },
+            { "s": "中津川 行", "font": "jp", "box": [96, 2, 72, 14], "ink": "W" },
+            { "s": "次は 金山", "font": "jp", "box": [96, 17, 72, 13], "ink": "G" }
+          ]
+        }
+      }
+    },
+    "doorLcd": {
+      "nodes": ["saloon_lcd_door"],
+      "material": "lcd_info",
+      "kind": "lcd",
+      "canvas": [1280, 720],
+      "default": "route",
+      "rotation": ["route"],
+      "frames": {
+        "route": {
+          "content": {
+            "type": "快速",
+            "typeEn": "Rapid",
+            "destination": "中津川",
+            "station": "名古屋",
+            "stationNumber": "CF00",
+            "next": "金山",
+            "time": "09:23"
+          },
+          "seconds": null,
+          "source": ["lcd-kuha314", "lcd-info", "timetable"],
+          "composed": "JR Central 315 interior LCD layout from Kuha 314-4 photo adapted to weekday 09:23 Chuo Line Rapid for Nakatsugawa departing Nagoya CF00.",
+          "elements": [
+            { "t": "rect", "box": [0, 0, 1280, 720], "color": "f2f4f7" },
+            { "t": "rect", "box": [0, 0, 1280, 174], "color": "ffffff" },
+            { "t": "round", "box": [28, 26, 210, 86], "radius": 10, "color": "1b54c8" },
+            { "t": "text", "s": "快速", "font": "jp", "box": [46, 38, 174, 62], "color": "ffffff" },
+            {
+              "t": "text",
+              "s": "Rapid",
+              "font": "en",
+              "box": [78, 118, 110, 32],
+              "color": "1b54c8"
+            },
+            {
+              "t": "text",
+              "s": "中津川",
+              "font": "jp",
+              "box": [276, 32, 310, 96],
+              "color": "161c24"
+            },
+            { "t": "round", "box": [602, 42, 92, 82], "radius": 10, "color": "1b64c8" },
+            { "t": "round", "box": [608, 48, 80, 70], "radius": 6, "color": "ffffff" },
+            { "t": "text", "s": "CF", "font": "en", "box": [624, 52, 48, 24], "color": "1b64c8" },
+            { "t": "text", "s": "19", "font": "en", "box": [620, 76, 56, 36], "color": "161c24" },
+            { "t": "text", "s": "行", "font": "jp", "box": [712, 62, 68, 56], "color": "161c24" },
+            {
+              "t": "text",
+              "s": "ただいま 名古屋 CF00  09:23発",
+              "font": "jpm",
+              "box": [276, 128, 600, 34],
+              "color": "404a56"
+            },
+            { "t": "round", "box": [1084, 30, 166, 66], "radius": 8, "color": "1b64c8" },
+            {
+              "t": "text",
+              "s": "1号車",
+              "font": "jp",
+              "box": [1102, 40, 130, 46],
+              "color": "ffffff"
+            },
+            {
+              "t": "text",
+              "s": "次は 金山",
+              "font": "jp",
+              "box": [1072, 112, 180, 42],
+              "color": "1b64c8"
+            },
+            { "t": "rect", "box": [0, 174, 1280, 12], "color": "eb6220" },
+            { "t": "rect", "box": [76, 308, 1128, 54], "color": "1e66c8" },
+            { "t": "round", "box": [118, 286, 98, 98], "radius": 16, "color": "eb6220" },
+            { "t": "round", "box": [132, 300, 70, 70], "radius": 10, "color": "ffffff" },
+            {
+              "t": "text",
+              "s": "CF00",
+              "font": "en",
+              "box": [136, 322, 62, 26],
+              "color": "161c24"
+            },
+            { "t": "disc", "at": [356, 335], "d": 44, "color": "ffffff" },
+            { "t": "disc", "at": [546, 335], "d": 44, "color": "ffffff" },
+            { "t": "disc", "at": [736, 335], "d": 44, "color": "ffffff" },
+            { "t": "disc", "at": [926, 335], "d": 44, "color": "ffffff" },
+            { "t": "disc", "at": [1116, 335], "d": 44, "color": "ffffff" },
+            {
+              "t": "text",
+              "s": "名古屋",
+              "font": "jp",
+              "box": [104, 412, 126, 48],
+              "color": "161c24"
+            },
+            {
+              "t": "text",
+              "s": "金山",
+              "font": "jp",
+              "box": [306, 412, 100, 48],
+              "color": "161c24"
+            },
+            {
+              "t": "text",
+              "s": "鶴舞",
+              "font": "jp",
+              "box": [496, 412, 100, 48],
+              "color": "161c24"
+            },
+            {
+              "t": "text",
+              "s": "千種",
+              "font": "jp",
+              "box": [686, 412, 100, 48],
+              "color": "161c24"
+            },
+            {
+              "t": "text",
+              "s": "大曽根",
+              "font": "jp",
+              "box": [864, 412, 124, 48],
+              "color": "161c24"
+            },
+            {
+              "t": "text",
+              "s": "勝川",
+              "font": "jp",
+              "box": [1066, 412, 100, 48],
+              "color": "161c24"
+            },
+            {
+              "t": "text",
+              "s": "Nagoya",
+              "font": "enr",
+              "box": [112, 468, 110, 28],
+              "color": "4a5460"
+            },
+            {
+              "t": "text",
+              "s": "Kanayama",
+              "font": "enr",
+              "box": [294, 468, 124, 28],
+              "color": "4a5460"
+            },
+            {
+              "t": "text",
+              "s": "Tsurumai",
+              "font": "enr",
+              "box": [488, 468, 116, 28],
+              "color": "4a5460"
+            },
+            {
+              "t": "text",
+              "s": "Chikusa",
+              "font": "enr",
+              "box": [682, 468, 108, 28],
+              "color": "4a5460"
+            },
+            {
+              "t": "text",
+              "s": "Ozone",
+              "font": "enr",
+              "box": [880, 468, 92, 28],
+              "color": "4a5460"
+            },
+            {
+              "t": "text",
+              "s": "Kachigawa",
+              "font": "enr",
+              "box": [1052, 468, 128, 28],
+              "color": "4a5460"
+            },
+            { "t": "rect", "box": [36, 594, 1208, 90], "color": "e2e8f0" },
+            {
+              "t": "text",
+              "s": "中央線 快速  中津川方面（金山・鶴舞・千種・大曽根・勝川・春日井・高蔵寺・多治見停車）",
+              "font": "jpm",
+              "box": [64, 622, 1152, 34],
+              "color": "202832"
+            }
+          ]
+        }
+      }
+    }
+  }
+}
