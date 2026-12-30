@@ -5,7 +5,7 @@
   "integration_branch": "integration/phase-4",
   "integration_worktree": "E:/SENKIRO/worktrees/integration-phase-4",
   "fork": "38ba910",
-  "updated_at": "2026-12-29T23:06:00+08:00",
+  "updated_at": "2026-12-30T10:31:00+08:00",
   "units": [
     {
       "id": "P4-W0-S1",
@@ -703,10 +703,10 @@
         "packages/rail-3d-assets/src/manifests/p4-fleet-lod.ts（仅 N700S）"
       ],
       "status": "in_progress",
-      "note": "原车返修。先比对量产车前窗、车肩、灰裙和灯组，再查端门及客室。换版后重建整列分级。",
+      "note": "量产车车肩、灰裙、灯杯和客室返修中。灯杯已查几何遮挡，待实拍对照和整列分级，未换包。",
       "launch": "974c6d3",
       "lane": "codex",
-      "head": "c6bde95"
+      "head": "b3d3e16"
     },
     {
       "id": "P4-S5-C3",
@@ -1447,21 +1447,24 @@
       "title": "实景线路接上新车模",
       "effort": "high",
       "branch": "cx/p4-s14",
-      "worktree": null,
-      "brief": "docs/dispatch/phase-4/ROADMAP.md",
+      "worktree": "E:/Workteree/SENKIRO/cx-s14",
+      "brief": "docs/dispatch/phase-4/s14-osaka-trains.md",
       "report": "docs/dispatch/reports/p4-city-trains.md",
       "depends_on": [
         "P4-S5-D1",
         "P4-S6-B"
       ],
       "owned_paths": [
-        "packages/world-3d-runtime/**"
+        "packages/world-3d-runtime/{rail-alignments,scripts/jobs}/{osaka-loop-line,osaka-umeda-loop}.json",
+        "packages/world-3d-runtime/（仅上述两线的加载、运行与测试）",
+        "apps/web/src/{features,modules}/rail-3d/**（仅大阪两线及配套测试）"
       ],
-      "status": "planned",
+      "status": "in_progress",
       "executor": "Codex GPT-6.3 Astra",
       "trailer": "Co-authored-by: Codex <267193182+codex@users.noreply.github.com>",
       "lane": "codex",
-      "note": "先接大阪环状线 323 系。难波千日前线不接中央线 400 系。横滨等 Y500。"
+      "note": "先接已合入的 323 系。大阪全环和梅田区间各留入口。横滨等水面与 Y500，难波千日前线不接中央线 400 系。",
+      "launch": "155a946"
     },
     {
       "id": "P4-S15",
