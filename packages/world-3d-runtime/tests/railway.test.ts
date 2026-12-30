@@ -1,4 +1,4 @@
-import { createCityFrame } from '@senkiro/city-3d-core';
+import { createCityFrame, getBuiltinCityPack } from '@senkiro/city-3d-core';
 import { buildSmoothTrack, ConsistKinematics } from '@senkiro/world-3d-motion';
 import * as THREE from 'three';
 import { describe, expect, it } from 'vitest';
@@ -7,6 +7,7 @@ import { placeRiddenSegments } from '../src/footprint-layer.ts';
 import { planPlatforms, planStops, TRAIN_HALF_WIDTH_M } from '../src/platform-plan.ts';
 import {
   alignmentControlPoints,
+  hubPlaces,
   parseRailAlignment,
   type RailAlignment,
 } from '../src/rail-alignment.ts';
@@ -57,6 +58,89 @@ describe('rail alignment', () => {
     expect(() => parseRailAlignment(change(rawAlignment() as RailAlignment), CITY)).toThrow(
       expect.objectContaining({ code: 'ALIGNMENT_INVALID' }),
     );
+  });
+});
+
+describe('mapped Osaka loop', () => {
+  const config = getBuiltinCityPack('osaka-loop-line');
+  const loop = parseRailAlignment(rawAlignment(config.cityId), config);
+  const local = createCityFrame(config).originJprcs;
+  const rails = new Map(
+    loop.tracks.map((t) => [t.trackId, buildSmoothTrack(alignmentControlPoints(t, local))]),
+  );
+  const platforms = planPlatforms(loop, rails, local);
+
+  it.each([
+    [728097835, 'osaka', 79.54, 72.4],
+    [842117653, 'tennoji', 1856.06, 6159.46],
+    [842117652, 'tennoji', 1740.02, 6150.32],
+    [728098166, 'temma', 1592.42, -265.01],
+  ] as const)('keeps platform %i at %s across the relation cut', (way, id, x, z) => {
+    const run = platforms.find((r) => r.platformId === way);
+    if (!run) {
+      throw new Error('Missing mapped platform');
+    }
+    expect(run.anchorId).toBe(id);
+    const track = rails.get(run.trackId);
+    if (!track) {
+      throw new Error('Missing mapped track');
+    }
+    // These positions are from the original cut. A stop can be near one end of its face.
+    const spec = loop.tracks.find((t) => t.trackId === run.trackId);
+    const stop = spec?.stops.find((s) => s.anchorId === id);
+    const face = loop.platforms
+      .find((p) => p.wayId === way)
+      ?.faces.find((f) => f.trackId === run.trackId);
+    if (!stop || !face) {
+      throw new Error('Missing mapped stop or face');
+    }
+    const p = track.sample(stop.chainageM);
+    expect(Math.hypot(p.x - x, p.z - z)).toBeLessThan(0.5);
+    expect(run.fromM).toBeGreaterThanOrEqual(face.fromM);
+    expect(run.toM).toBeLessThanOrEqual(face.toM);
+    expect(stop.chainageM).toBeGreaterThanOrEqual(run.fromM);
+    expect(stop.chainageM).toBeLessThanOrEqual(run.toM);
+    for (const bay of run.bays) {
+      const q = track.sample(bay.chainageM);
+      expect(Math.hypot(q.x - x, q.z - z)).toBeLessThan(face.toM - face.fromM);
+    }
+  });
+
+  it('keeps every platform bay closest to its own station', () => {
+    const hubs = hubPlaces(config);
+    for (const run of platforms) {
+      const track = rails.get(run.trackId);
+      if (!track) {
+        throw new Error('Missing mapped track');
+      }
+      for (const bay of run.bays) {
+        const p = track.sample(bay.chainageM);
+        const nearest = hubs
+          .map((h) => ({
+            id: h.hubId,
+            d: Math.hypot(h.scene[0] - p.x, h.scene[2] - p.z),
+          }))
+          .sort((a, b) => a.d - b.d)[0];
+        expect(nearest?.id, String(run.platformId)).toBe(run.anchorId);
+      }
+    }
+  });
+
+  it.each(loop.tracks)('$trackId closes and gives each of the 19 stations its own stop', (t) => {
+    const rail = rails.get(t.trackId);
+    expect(rail?.closed).toBe(true);
+    expect(rail?.sample(rail.lengthM)).toEqual(rail?.sample(0));
+    const length = trainLengthM(t.service.carCount, t.service.carLengthM);
+    const stops = planStops(loop, t.trackId, length);
+    expect(stops).toHaveLength(19);
+    expect(new Set(stops.map((s) => s.anchorId))).toEqual(
+      new Set(config.stationHeroAnchors.map((h) => h.anchorId)),
+    );
+    for (const [i, stop] of stops.entries()) {
+      const at = t.stops[i]?.chainageM ?? NaN;
+      expect(stop.headChainageM).toBeGreaterThan(stops[i - 1]?.headChainageM ?? 0);
+      expect(Math.abs(stop.headChainageM - length / 2 - at), stop.anchorId).toBeLessThan(100);
+    }
   });
 });
 

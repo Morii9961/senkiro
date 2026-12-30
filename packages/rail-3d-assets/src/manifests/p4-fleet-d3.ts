@@ -4,7 +4,7 @@ export const p4FleetD3: Readonly<Record<string, P4FleetSeries>> = {
   // jr-east-e353
   'jr-east-e353': {
     packId: 'p4-fleet/jr-east-e353',
-    version: '2026.12.27-1',
+    version: '2026.12.29-1',
     title:
       'JR East E353 series, Central Line Limited Express Azusa/Kaiji, 9-car basic set S102 (cars 4-12)',
     sources: [
@@ -67,7 +67,7 @@ export const p4FleetD3: Readonly<Record<string, P4FleetSeries>> = {
       'High-cab nose contour, diagonal Azusa Violet chevron sweep, dark gunmetal mask, 5-unit vertical headlamp channel and 3-panel tail-lamp brow: scaled from front_s107.jpg, front_s116.jpg, tail_azusa33.jpg and RailFile tc_e352-2.',
       'Side LED bezel 0.574 x 0.162 m (ratio 3.54, matches measured 3.532-3.591) enclosing square-dot 128 x 32 active matrix 0.520 x 0.130 m (ratio 4.000).',
       'Raised pantograph contact height 5.10 m (standard JR East DC overhead wire height); folded spare height 3.950 m is published.',
-      'Alpin White (#e4e7eb) and Azusa Violet (#443cb0, derived from 10-photo sampling median #5d6bba / 6-photo Commons median #665dc4); narrow metallic-grey nose mask (#5e6670) read from front_s107.jpg; no official Munsell/sRGB paint code published.',
+      'Alpin White (#e4e7eb) and Azusa Violet (#443cb0, derived from 10-photo sampling median #5d6bba / 6-photo Commons median #665dc4); deep charcoal-metallic front center shield (#262b33, 42-56% width) and cab dome (#303640) calibrated from front_s107.jpg, front_s116.jpg, side_s211.jpg and car12_kuha352.jpg; no official Munsell/sRGB paint code published.',
       'High-floor driving cab desk (floor y=2.48 m, published +1.35 m over saloon) built from Response 2015-08-02 textual preview (no Commons cab photo).',
     ],
     cars: {
@@ -75,9 +75,9 @@ export const p4FleetD3: Readonly<Record<string, P4FleetSeries>> = {
         file: 'lead.glb',
         number: 'クハE352-2',
         position: 12,
-        bytes: 3148504,
-        sha256: '7cc6acd9d145ecfd4225dfbdc929248f89168807eb09938290eaed228db86529',
-        triangles: 255140,
+        bytes: 3152540,
+        sha256: 'cc1de1de3601d409724bce77423ce7dfaaecfdc9986749313706479699a4111c',
+        triangles: 255922,
         bodyLengthM: 21.43,
         couplingLengthM: 21.7,
         bodyWidthM: 2.92,
@@ -133,7 +133,7 @@ export const p4FleetD3: Readonly<Record<string, P4FleetSeries>> = {
         number: 'サハE353-2',
         position: 8,
         bytes: 2964200,
-        sha256: 'ca180193c29a76d40ec79d653b3bed4b2aac16364625f2bff3aa3dc6fa74df04',
+        sha256: '825e9ac72302bb41a08e97353f505fea955433d53ac7a60ba1257473dbcd0daa',
         triangles: 246594,
         bodyLengthM: 20.5,
         couplingLengthM: 20.8,
@@ -229,7 +229,7 @@ export const p4FleetD3: Readonly<Record<string, P4FleetSeries>> = {
         number: 'モハE353-502',
         position: 5,
         bytes: 3082212,
-        sha256: '28cab5992ec7ccdedc4a4af7d25b1fda5a44807ade7e8a64c6b85869a43053c9',
+        sha256: 'd8bd9baded341840106424c6db4258241dc1a8a927aa901ce569641bf6a66e92',
         triangles: 273602,
         bodyLengthM: 20.5,
         couplingLengthM: 20.8,

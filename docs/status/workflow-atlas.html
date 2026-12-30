@@ -622,8 +622,8 @@ h1 { font-size: clamp(32px, 3.8vw, 59px); line-height: 1.12; letter-spacing: .06
   </dialog>
   <script id="atlas-data" type="application/json">{
   "snapshot": {
-    "hash": "9f93cdddd5b32894617654c8a0987d1a319197af",
-    "date": "2026-12-28T21:59:01+08:00",
+    "hash": "bd0e1673f311935395235476754987663413297c",
+    "date": "2026-12-29T14:49:35+08:00",
     "at": "2026-12-17T21:29:56+08:00",
     "summary": "Phase 3.5 第二轮 15 单已合入集成线，E1、E3、E4、E7、E10 已修复。余 7 个 E 项，另列 WebKit 图库风险与发布前验收。main 仍为 a489c20。",
     "path": "docs/status/project-status.json"
@@ -679,7 +679,7 @@ h1 { font-size: clamp(32px, 3.8vw, 59px); line-height: 1.12; letter-spacing: .06
     }
   ],
   "phaseFour": {
-    "updatedAt": "2026-12-28T21:58:00+08:00",
+    "updatedAt": "2026-12-29T14:48:00+08:00",
     "branch": "integration/phase-4"
   },
   "environment": "Blender 5.3.1 已装好并核对（E:\\Program Files\\Blender Foundation\\Blender 5.3）",
@@ -30284,14 +30284,84 @@ h1 { font-size: clamp(32px, 3.8vw, 59px); line-height: 1.12; letter-spacing: .06
             "insertions": 49,
             "deletions": 28
           }
+        },
+        {
+          "hash": "7d1e199f79353231228d6772b0f184ff5598def9",
+          "parents": [
+            "9f93cdddd5b32894617654c8a0987d1a319197af"
+          ],
+          "date": "2026-12-28T22:00:46+08:00",
+          "author": "Morii9961",
+          "subject": "docs(status): 刷新样票合入后的指令盘",
+          "shortstat": {
+            "files": 2,
+            "insertions": 1686,
+            "deletions": 244
+          }
+        },
+        {
+          "hash": "c56fe8c7c951d919d3d060a32d7da551ff095d0a",
+          "parents": [
+            "7d1e199f79353231228d6772b0f184ff5598def9"
+          ],
+          "date": "2026-12-29T09:42:29+08:00",
+          "author": "Morii9961",
+          "subject": "docs(phase-4): 并行派发大阪站误判修复和 N700S 原车返修",
+          "shortstat": {
+            "files": 6,
+            "insertions": 33,
+            "deletions": 17
+          }
+        },
+        {
+          "hash": "0420effdb9acaa4c9ea98dfc3541f55a9aadfd4d",
+          "parents": [
+            "c56fe8c7c951d919d3d060a32d7da551ff095d0a"
+          ],
+          "date": "2026-12-29T09:47:50+08:00",
+          "author": "Morii9961",
+          "subject": "docs(phase-4): 交接 Gemini 独立临时主控并登记两条 Codex 施工线",
+          "shortstat": {
+            "files": 6,
+            "insertions": 125,
+            "deletions": 68
+          }
+        },
+        {
+          "hash": "added613d9529ac79a51cdb43bd6486c3c0d0841",
+          "parents": [
+            "0420effdb9acaa4c9ea98dfc3541f55a9aadfd4d"
+          ],
+          "date": "2026-12-29T09:55:25+08:00",
+          "author": "Morii9961",
+          "subject": "docs(phase-4): 改为两条施工线滚动派单并准备横滨验收",
+          "shortstat": {
+            "files": 8,
+            "insertions": 50,
+            "deletions": 15
+          }
+        },
+        {
+          "hash": "bd0e1673f311935395235476754987663413297c",
+          "parents": [
+            "4308654798142a1ae1322440078b38ab8b52cd78"
+          ],
+          "date": "2026-12-29T14:49:35+08:00",
+          "author": "Morii9961",
+          "subject": "docs(phase-4): 登记大阪环状线双向复核及横滨续工",
+          "shortstat": {
+            "files": 6,
+            "insertions": 26,
+            "deletions": 10
+          }
         }
       ],
       "signals": [],
       "milestones": [],
       "shortstat": {
-        "files": 613,
-        "insertions": 94473,
-        "deletions": 28629
+        "files": 641,
+        "insertions": 96393,
+        "deletions": 28983
       },
       "touched": [],
       "packages": [],
@@ -37819,7 +37889,6 @@ h1 { font-size: clamp(32px, 3.8vw, 59px); line-height: 1.12; letter-spacing: .06
       "declaredBase": null,
       "worktree": "E:/Workteree/SENKIRO/cx-n700s",
       "crew": [
-        "Gemini",
         "Codex"
       ],
       "nextCrew": null,
@@ -38088,7 +38157,8 @@ h1 { font-size: clamp(32px, 3.8vw, 59px); line-height: 1.12; letter-spacing: .06
       "packages": [],
       "owned": [
         "`packages/rail-3d-assets/blender-src/p4-fleet/n700s/**`",
-        "`packages/rail-3d-assets/src/manifests/p4-fleet-cx.ts`"
+        "`packages/rail-3d-assets/src/manifests/p4-fleet-cx.ts`",
+        "`packages/rail-3d-assets/src/manifests/p4-fleet-lod.ts（仅 N700S）`"
       ],
       "phase0Details": [],
       "readOnly": [],
@@ -38098,7 +38168,7 @@ h1 { font-size: clamp(32px, 3.8vw, 59px); line-height: 1.12; letter-spacing: .06
           "path": "docs/dispatch/phase-4/board.json"
         },
         {
-          "text": "原车已在集成分支。车肩、前窗、灯罩和端门退回返修。16 辆分级仅在本机，换车后重做。",
+          "text": "原车返修。先比对量产车前窗、车肩、灰裙和灯组，再查端门及客室。换版后重建整列分级。",
           "path": "docs/dispatch/phase-4/board.json"
         }
       ],
@@ -38120,7 +38190,7 @@ h1 { font-size: clamp(32px, 3.8vw, 59px); line-height: 1.12; letter-spacing: .06
       "p4Dispatch": {
         "role": "S5-C2",
         "lane": "Codex",
-        "executor": "Gemini 4 Neon + Codex GPT-6.3 Astra · XHigh"
+        "executor": "Codex GPT-6.3 Astra · High"
       }
     },
     {
@@ -42960,8 +43030,215 @@ h1 { font-size: clamp(32px, 3.8vw, 59px); line-height: 1.12; letter-spacing: .06
       "nextCrew": null,
       "relay": null,
       "starts": "8b2f3a65015bf5e6653e68268f92e92c254a1176",
-      "merges": [],
-      "commits": [],
+      "merges": [
+        {
+          "hash": "2fc6d7307f7a99bce2d51db8f11d53ca286b6e05",
+          "parents": [
+            "added613d9529ac79a51cdb43bd6486c3c0d0841",
+            "a53d83ab1c71f1b3cadd8efa1b12cfbe69e4d8ba"
+          ],
+          "date": "2026-12-29T10:00:05+08:00",
+          "author": "Morii9961",
+          "subject": "merge(phase-4): 大阪环状线站点识别、环线闭合与双向回归",
+          "kind": "unit",
+          "label": "大阪环状线站点判定与双向闭环修复",
+          "packages": [
+            "city-3d-core",
+            "world-3d-motion",
+            "world-3d-runtime"
+          ]
+        },
+        {
+          "hash": "4308654798142a1ae1322440078b38ab8b52cd78",
+          "parents": [
+            "2fc6d7307f7a99bce2d51db8f11d53ca286b6e05",
+            "8aaf10c4a4426685ac3fe76588f454d7334aa0ce"
+          ],
+          "date": "2026-12-29T14:47:45+08:00",
+          "author": "Morii9961",
+          "subject": "merge(phase-4): 大阪全环线形与提取配置格式补正",
+          "kind": "unit",
+          "label": "大阪全环线形与提取配置格式补正",
+          "packages": [
+            "world-3d-runtime"
+          ]
+        }
+      ],
+      "commits": [
+        {
+          "hash": "2e60a6d2685aa3ff53a69004c836526bec66f468",
+          "parents": [
+            "f0c383a36e25e7cb266181dcc042c8b44cadcd9b",
+            "ea1c21c72409c304866b92368be9f18ee80426c5"
+          ],
+          "date": "2026-12-26T21:15:07+08:00",
+          "author": "Morii9961",
+          "subject": "Merge commit 'ea1c21c' into cx/p4-city-loops",
+          "shortstat": null
+        },
+        {
+          "hash": "0fb79127e99da185f6df67291ecf0495d17afb1f",
+          "parents": [
+            "2e60a6d2685aa3ff53a69004c836526bec66f468"
+          ],
+          "date": "2026-12-26T21:23:30+08:00",
+          "author": "Morii9961",
+          "subject": "docs(p4-s6-i): record live pack regressions and Osaka loop solver failure",
+          "shortstat": {
+            "files": 1,
+            "insertions": 21,
+            "deletions": 2
+          }
+        },
+        {
+          "hash": "86ab60570873656a3d92d8bde7c3ad67348e16ea",
+          "parents": [
+            "0fb79127e99da185f6df67291ecf0495d17afb1f"
+          ],
+          "date": "2026-12-27T10:04:52+08:00",
+          "author": "Morii9961",
+          "subject": "fix(motion): recover the best valid pivot only after exhausting the bogie solve",
+          "shortstat": {
+            "files": 3,
+            "insertions": 35,
+            "deletions": 1
+          }
+        },
+        {
+          "hash": "e1bf871bb2c53627f1a303b8e202833a95352938",
+          "parents": [
+            "86ab60570873656a3d92d8bde7c3ad67348e16ea",
+            "7b9d10be218c9b9ef592c2048808c168860b008d"
+          ],
+          "date": "2026-12-27T15:45:52+08:00",
+          "author": "Morii9961",
+          "subject": "Merge branch 'integration/phase-4-codex' into cx/p4-city-loops",
+          "shortstat": null
+        },
+        {
+          "hash": "6e867cbac06a3dfe579647c004344a3c5231b11c",
+          "parents": [
+            "e1bf871bb2c53627f1a303b8e202833a95352938"
+          ],
+          "date": "2026-12-27T15:50:02+08:00",
+          "author": "Morii9961",
+          "subject": "feat(motion): stage Osaka loop relations and close the rail grade envelope",
+          "shortstat": {
+            "files": 8,
+            "insertions": 7222,
+            "deletions": 1
+          }
+        },
+        {
+          "hash": "66bde4bd30f28b51c98136442e53848b391d19fd",
+          "parents": [
+            "6e867cbac06a3dfe579647c004344a3c5231b11c"
+          ],
+          "date": "2026-12-27T20:50:20+08:00",
+          "author": "Morii9961",
+          "subject": "feat(city-3d-compiler): add opt-in coastal water and mapped road spans across DEM gaps",
+          "shortstat": {
+            "files": 8,
+            "insertions": 167,
+            "deletions": 10
+          }
+        },
+        {
+          "hash": "ee94ff357f765eed78d460aa8a76fbc4f06993a6",
+          "parents": [
+            "66bde4bd30f28b51c98136442e53848b391d19fd"
+          ],
+          "date": "2026-12-27T20:50:24+08:00",
+          "author": "Morii9961",
+          "subject": "style(motion): apply Biome fixes to loop closure script",
+          "shortstat": {
+            "files": 1,
+            "insertions": 14,
+            "deletions": 6
+          }
+        },
+        {
+          "hash": "7da5225cb27ed0f0c358ec2fbbdb786b4041aa16",
+          "parents": [
+            "ee94ff357f765eed78d460aa8a76fbc4f06993a6",
+            "c56fe8c7c951d919d3d060a32d7da551ff095d0a"
+          ],
+          "date": "2026-12-29T09:43:20+08:00",
+          "author": "Morii9961",
+          "subject": "Merge commit 'c56fe8c7c951d919d3d060a32d7da551ff095d0a' into cx/p4-city-loops",
+          "shortstat": null
+        },
+        {
+          "hash": "4ed639cd3c26b1140bff6556faa065228cb24e83",
+          "parents": [
+            "7da5225cb27ed0f0c358ec2fbbdb786b4041aa16"
+          ],
+          "date": "2026-12-29T09:56:35+08:00",
+          "author": "Morii9961",
+          "subject": "fix(motion): move Osaka loop cuts off platforms and recover mapped face spans",
+          "shortstat": {
+            "files": 3,
+            "insertions": 590,
+            "deletions": 422
+          }
+        },
+        {
+          "hash": "001775523781d98dd0ec5824465633bd6ad9987a",
+          "parents": [
+            "4ed639cd3c26b1140bff6556faa065228cb24e83"
+          ],
+          "date": "2026-12-29T09:56:35+08:00",
+          "author": "Morii9961",
+          "subject": "fix(runtime): preserve both visits to a repeated corridor anchor",
+          "shortstat": {
+            "files": 2,
+            "insertions": 15,
+            "deletions": 8
+          }
+        },
+        {
+          "hash": "2a07e88721fe90de810750a3082c63cbf889d319",
+          "parents": [
+            "001775523781d98dd0ec5824465633bd6ad9987a"
+          ],
+          "date": "2026-12-29T09:56:35+08:00",
+          "author": "Morii9961",
+          "subject": "test(city): verify registered Osaka loop inventory and exact pack grids",
+          "shortstat": {
+            "files": 3,
+            "insertions": 40,
+            "deletions": 7
+          }
+        },
+        {
+          "hash": "a53d83ab1c71f1b3cadd8efa1b12cfbe69e4d8ba",
+          "parents": [
+            "2a07e88721fe90de810750a3082c63cbf889d319"
+          ],
+          "date": "2026-12-29T09:57:45+08:00",
+          "author": "Morii9961",
+          "subject": "docs(dispatch): record Osaka loop diagnosis and real-pack regression evidence",
+          "shortstat": {
+            "files": 1,
+            "insertions": 48,
+            "deletions": 0
+          }
+        },
+        {
+          "hash": "8aaf10c4a4426685ac3fe76588f454d7334aa0ce",
+          "parents": [
+            "a53d83ab1c71f1b3cadd8efa1b12cfbe69e4d8ba"
+          ],
+          "date": "2026-12-29T14:47:03+08:00",
+          "author": "Morii9961",
+          "subject": "style(runtime): format Osaka loop alignment and extraction job",
+          "shortstat": {
+            "files": 2,
+            "insertions": 376,
+            "deletions": 12
+          }
+        }
+      ],
       "signals": [],
       "milestones": [
         {
@@ -42994,16 +43271,23 @@ h1 { font-size: clamp(32px, 3.8vw, 59px); line-height: 1.12; letter-spacing: .06
         }
       ],
       "shortstat": {
-        "files": 0,
-        "insertions": 0,
-        "deletions": 0
+        "files": 32,
+        "insertions": 8528,
+        "deletions": 469
       },
-      "touched": [],
+      "touched": [
+        "city-3d-core",
+        "world-3d-motion",
+        "world-3d-runtime"
+      ],
       "packages": [],
       "owned": [
         "`packages/city-3d-compiler/**`",
         "`packages/city-3d-core/src/**`",
-        "`packages/world-3d-motion/**`"
+        "`packages/world-3d-motion/**`",
+        "`packages/city-3d-core/tests/**`",
+        "`packages/world-3d-runtime/{src,tests}/**（仅站点判定与全环回归）`",
+        "`packages/world-3d-runtime/{rail-alignments,scripts/jobs}/osaka-loop-line.json`"
       ],
       "phase0Details": [],
       "readOnly": [],
@@ -43013,7 +43297,7 @@ h1 { font-size: clamp(32px, 3.8vw, 59px); line-height: 1.12; letter-spacing: .06
           "path": "docs/dispatch/phase-4/board.json"
         },
         {
-          "text": "先查大阪站误判为天王寺，再处理登记数量。横滨水面待验，山手线未编。",
+          "text": "大阪全环站点与闭环修复已合入。网页入口、内环大正开门侧待核。横滨水面在独立分支验收。山手全环未编。",
           "path": "docs/dispatch/phase-4/board.json"
         }
       ],
@@ -66810,6 +67094,272 @@ h1 { font-size: clamp(32px, 3.8vw, 59px); line-height: 1.12; letter-spacing: .06
         "world-3d-runtime"
       ],
       "validation": null
+    },
+    {
+      "hash": "7d1e199f79353231228d6772b0f184ff5598def9",
+      "label": "docs(status): 刷新样票合入后的指令盘",
+      "phase": "P4",
+      "unitId": "P4-Coord",
+      "date": "2026-12-28T22:00:46+08:00",
+      "workspaces": [
+        "api",
+        "web",
+        "city-3d-compiler",
+        "city-3d-core",
+        "contracts",
+        "data-japan",
+        "data-kansai",
+        "data-pipeline",
+        "data-stations",
+        "data-tokyo-3d",
+        "domain-core",
+        "fare-engine",
+        "journey-store",
+        "local-db",
+        "rail-3d-assets",
+        "rail-3d-core",
+        "rail-3d-pipeline",
+        "rail-3d-scene",
+        "rolling-stock",
+        "route-engine",
+        "station-3d",
+        "sync-client",
+        "ticket-museum",
+        "ui-kit",
+        "world-3d-assets",
+        "world-3d-motion",
+        "world-3d-renderer",
+        "world-3d-runtime"
+      ],
+      "validation": null
+    },
+    {
+      "hash": "c56fe8c7c951d919d3d060a32d7da551ff095d0a",
+      "label": "docs(phase-4): 并行派发大阪站误判修复和 N700S 原车返修",
+      "phase": "P4",
+      "unitId": "P4-Coord",
+      "date": "2026-12-29T09:42:29+08:00",
+      "workspaces": [
+        "api",
+        "web",
+        "city-3d-compiler",
+        "city-3d-core",
+        "contracts",
+        "data-japan",
+        "data-kansai",
+        "data-pipeline",
+        "data-stations",
+        "data-tokyo-3d",
+        "domain-core",
+        "fare-engine",
+        "journey-store",
+        "local-db",
+        "rail-3d-assets",
+        "rail-3d-core",
+        "rail-3d-pipeline",
+        "rail-3d-scene",
+        "rolling-stock",
+        "route-engine",
+        "station-3d",
+        "sync-client",
+        "ticket-museum",
+        "ui-kit",
+        "world-3d-assets",
+        "world-3d-motion",
+        "world-3d-renderer",
+        "world-3d-runtime"
+      ],
+      "validation": null
+    },
+    {
+      "hash": "0420effdb9acaa4c9ea98dfc3541f55a9aadfd4d",
+      "label": "docs(phase-4): 交接 Gemini 独立临时主控并登记两条 Codex 施工线",
+      "phase": "P4",
+      "unitId": "P4-Coord",
+      "date": "2026-12-29T09:47:50+08:00",
+      "workspaces": [
+        "api",
+        "web",
+        "city-3d-compiler",
+        "city-3d-core",
+        "contracts",
+        "data-japan",
+        "data-kansai",
+        "data-pipeline",
+        "data-stations",
+        "data-tokyo-3d",
+        "domain-core",
+        "fare-engine",
+        "journey-store",
+        "local-db",
+        "rail-3d-assets",
+        "rail-3d-core",
+        "rail-3d-pipeline",
+        "rail-3d-scene",
+        "rolling-stock",
+        "route-engine",
+        "station-3d",
+        "sync-client",
+        "ticket-museum",
+        "ui-kit",
+        "world-3d-assets",
+        "world-3d-motion",
+        "world-3d-renderer",
+        "world-3d-runtime"
+      ],
+      "validation": null
+    },
+    {
+      "hash": "added613d9529ac79a51cdb43bd6486c3c0d0841",
+      "label": "docs(phase-4): 改为两条施工线滚动派单并准备横滨验收",
+      "phase": "P4",
+      "unitId": "P4-Coord",
+      "date": "2026-12-29T09:55:25+08:00",
+      "workspaces": [
+        "api",
+        "web",
+        "city-3d-compiler",
+        "city-3d-core",
+        "contracts",
+        "data-japan",
+        "data-kansai",
+        "data-pipeline",
+        "data-stations",
+        "data-tokyo-3d",
+        "domain-core",
+        "fare-engine",
+        "journey-store",
+        "local-db",
+        "rail-3d-assets",
+        "rail-3d-core",
+        "rail-3d-pipeline",
+        "rail-3d-scene",
+        "rolling-stock",
+        "route-engine",
+        "station-3d",
+        "sync-client",
+        "ticket-museum",
+        "ui-kit",
+        "world-3d-assets",
+        "world-3d-motion",
+        "world-3d-renderer",
+        "world-3d-runtime"
+      ],
+      "validation": null
+    },
+    {
+      "hash": "2fc6d7307f7a99bce2d51db8f11d53ca286b6e05",
+      "label": "大阪环状线站点判定与双向闭环修复",
+      "phase": "P4",
+      "unitId": "P4-S6-I",
+      "date": "2026-12-29T10:00:05+08:00",
+      "workspaces": [
+        "api",
+        "web",
+        "city-3d-compiler",
+        "city-3d-core",
+        "contracts",
+        "data-japan",
+        "data-kansai",
+        "data-pipeline",
+        "data-stations",
+        "data-tokyo-3d",
+        "domain-core",
+        "fare-engine",
+        "journey-store",
+        "local-db",
+        "rail-3d-assets",
+        "rail-3d-core",
+        "rail-3d-pipeline",
+        "rail-3d-scene",
+        "rolling-stock",
+        "route-engine",
+        "station-3d",
+        "sync-client",
+        "ticket-museum",
+        "ui-kit",
+        "world-3d-assets",
+        "world-3d-motion",
+        "world-3d-renderer",
+        "world-3d-runtime"
+      ],
+      "validation": null
+    },
+    {
+      "hash": "4308654798142a1ae1322440078b38ab8b52cd78",
+      "label": "大阪全环线形与提取配置格式补正",
+      "phase": "P4",
+      "unitId": "P4-S6-I",
+      "date": "2026-12-29T14:47:45+08:00",
+      "workspaces": [
+        "api",
+        "web",
+        "city-3d-compiler",
+        "city-3d-core",
+        "contracts",
+        "data-japan",
+        "data-kansai",
+        "data-pipeline",
+        "data-stations",
+        "data-tokyo-3d",
+        "domain-core",
+        "fare-engine",
+        "journey-store",
+        "local-db",
+        "rail-3d-assets",
+        "rail-3d-core",
+        "rail-3d-pipeline",
+        "rail-3d-scene",
+        "rolling-stock",
+        "route-engine",
+        "station-3d",
+        "sync-client",
+        "ticket-museum",
+        "ui-kit",
+        "world-3d-assets",
+        "world-3d-motion",
+        "world-3d-renderer",
+        "world-3d-runtime"
+      ],
+      "validation": null
+    },
+    {
+      "hash": "bd0e1673f311935395235476754987663413297c",
+      "label": "docs(phase-4): 登记大阪环状线双向复核及横滨续工",
+      "phase": "P4",
+      "unitId": "P4-Coord",
+      "date": "2026-12-29T14:49:35+08:00",
+      "workspaces": [
+        "api",
+        "web",
+        "city-3d-compiler",
+        "city-3d-core",
+        "contracts",
+        "data-japan",
+        "data-kansai",
+        "data-pipeline",
+        "data-stations",
+        "data-tokyo-3d",
+        "domain-core",
+        "fare-engine",
+        "journey-store",
+        "local-db",
+        "rail-3d-assets",
+        "rail-3d-core",
+        "rail-3d-pipeline",
+        "rail-3d-scene",
+        "rolling-stock",
+        "route-engine",
+        "station-3d",
+        "sync-client",
+        "ticket-museum",
+        "ui-kit",
+        "world-3d-assets",
+        "world-3d-motion",
+        "world-3d-renderer",
+        "world-3d-runtime"
+      ],
+      "validation": null
     }
   ],
   "matrix": [
@@ -66990,9 +67540,9 @@ h1 { font-size: clamp(32px, 3.8vw, 59px); line-height: 1.12; letter-spacing: .06
     }
   ],
   "kpis": {
-    "commits": 1706,
-    "merges": 203,
-    "relays": 29,
+    "commits": 1721,
+    "merges": 205,
+    "relays": 28,
     "parallelMean": 3,
     "parallelPeak": 4
   }
