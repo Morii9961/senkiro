@@ -70,6 +70,12 @@
       "accessed": "2026-12-26"
     },
     {
+      "title": "Travel Watch, production J1 rollout, front and lamp housings (012, 016)",
+      "url": "https://travel.watch.impress.co.jp/docs/news/1237392.html",
+      "license": "visual reference only",
+      "accessed": "2026-12-29"
+    },
+    {
       "title": "JR West, Nozomi 11 timetable and reservation exception",
       "url": "https://timetable.jr-odekake.net/train-timetable/3431?date=20261226",
       "license": "facts only",
@@ -78,7 +84,9 @@
   ],
   "estimated": [
     "Bogie spacing 17.50 m per production 0 series technical account. Lead rear bogie centre estimated 3.75 m from the coupling plane. Absolute offsets unverified.",
-    "Nominal floor 1.30 m, stripe heights estimated from Nagoya 008. Door widths from production account, both Car 11 leaves 1.01 m due to shared leaf width limit (only rear confirmed wide). LED case approx. 0.81 x 0.24 m.",
+    "Window returns, shoulder ridge and apron break estimated from J27 approach and overhead views. Lamp shells and stepped cups estimated from J1. Lens reflectance and paint gloss are visual approximations.",
+    "Car 1 deck door glazing, ordinary seat cloth folds, rack bay lengths and the floor bridge are approximate. Bogie cover cutouts and production console geometry unverified.",
+    "Nominal floor 1.30 m, stripe heights estimated from Nagoya 008. Door widths from production account, Car 11 front 0.71 m and rear 1.01 m. LED case approx. 0.81 x 0.24 m.",
     "Cubic section loft X=5.40..13.675 m. J35 at 1280px: 1149px from nose to bellows / 27.35 m, cab glazing starts about 4 m behind the nose, lamps about 1.6 m. Shoulder shape and colour matched by eye to J27. No factory surface data.",
     "Pantograph contact height 5.00 m and acoustic noise barrier dimensions (5.80 m x 0.56 m): scaled from Wikimedia N700S pantograph photo and J2/J48 overhead views.",
     "Driving cab console layout: modelled from Mynavi 2018-03-10 photos (014-018) of the 9000-series confirmation test train; production J-formation differences unverified.",
@@ -101,7 +109,7 @@
       "metallic": 0.03,
       "roughness": 0.22,
       "clearcoat": 0.94,
-      "clearcoatRoughness": 0.055
+      "clearcoatRoughness": 0.085
     },
     "paint_blue": {
       "paint": true,
@@ -109,7 +117,7 @@
       "metallic": 0.05,
       "roughness": 0.24,
       "clearcoat": 0.94,
-      "clearcoatRoughness": 0.055
+      "clearcoatRoughness": 0.085
     },
     "skirt_grey": {
       "color": "858a8e",
@@ -151,16 +159,26 @@
       "metallic": 0.0,
       "roughness": 0.28
     },
+    "lamp_mirror": {
+      "color": "eff3fa",
+      "metallic": 0.99,
+      "roughness": 0.075
+    },
+    "reflector": {
+      "color": "e5ebf0",
+      "metallic": 0.64,
+      "roughness": 0.24
+    },
     "lamp_dish": {
-      "color": "1a1e24",
+      "color": "434852",
       "metallic": 0.35,
       "roughness": 0.25
     },
     "lamp_glass": {
-      "color": "d8e2e8",
+      "color": "757f8c",
       "metallic": 0.0,
       "roughness": 0.04,
-      "alpha": 0.14
+      "alpha": 0.08
     },
     "lens_dark": {
       "color": "14181e",
@@ -176,7 +194,7 @@
       "texture": true
     },
     "tail": {
-      "color": "6b2026",
+      "color": "49282b",
       "metallic": 0.12,
       "roughness": 0.16
     },
@@ -261,7 +279,7 @@
       "roughness": 0.32
     },
     "lamp": {
-      "color": "fffaf0",
+      "color": "fff1d8",
       "metallic": 0.0,
       "roughness": 0.25,
       "emission": 5.5
@@ -350,14 +368,20 @@
       "metallic": 0.14,
       "roughness": 0.4
     },
+    "vestibule_glass": {
+      "color": "96a29d",
+      "metallic": 0.0,
+      "roughness": 0.38,
+      "alpha": 0.32
+    },
     "side_glass": {
-      "color": "132433",
+      "color": "2f414d",
       "metallic": 0.18,
       "roughness": 0.09,
       "alpha": 0.88
     },
     "cab_glass": {
-      "color": "163746",
+      "color": "335761",
       "metallic": 0.22,
       "roughness": 0.07,
       "alpha": 0.7

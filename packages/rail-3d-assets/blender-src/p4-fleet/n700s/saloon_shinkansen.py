@@ -9,6 +9,23 @@ import kit
 from kit import BOTH, SIDES, UP, Batch, V, rounded
 
 
+def linen(m, x, y, z, d, width):
+    """Thin cloth over the rolled seat top, in the backrest's tilted frame."""
+    previous = None
+    for a, b, taper, fold in [(-.063,.27,1,0), (-.063,.314,1,0), (-.045,.341,1,0),
+                              (.021,.347,1,0), (.051,.338,1,.25), (.063,.309,1,.7),
+                              (.064,.250,.99,1), (.066,.181,.96,.75), (.069,.095,.92,.45)]:
+        row = []
+        for i in range(-5, 6):
+            t = i / 5
+            u = a + fold * (.012 + .009*cos(2*pi*t+4*b) + .004*sin(3*pi*t))
+            v = b - .013*fold*(1-t*t)
+            row.append((x + d*(u*cos(.20)-v*sin(.20)), y + u*sin(.20)+v*cos(.20), z+t*width*taper/2))
+        if previous:
+            m.strip("headrest", previous[::d], row[::d])
+        previous = row
+
+
 def build_ordinary_seat_unit(m, x, z_center, count, facing, floor_y=1.30):
     """Build a 2-seat (D/E) or 3-seat (A/B/C) N700S ordinary reclining bench unit.
 
@@ -34,8 +51,7 @@ def build_ordinary_seat_unit(m, x, z_center, count, facing, floor_y=1.30):
         # Sculpted grey shell on back of seat + fold-down tray table + pocket
         m.box("seat_shell", x - d * 0.235, floor_y + 0.75, zc, 0.028, 0.62, sw - 0.030, 0.012, 2, tilt=d * 0.20)
         m.box("ivory", x - d * 0.252, floor_y + 0.78, zc, 0.014, 0.26, sw - 0.070, 0.006, 2, tilt=d * 0.20)
-        # White draped linen headrest cover (signature Shinkansen look!)
-        m.box("headrest", x - d * 0.165, floor_y + 1.00, zc, 0.132, 0.25, sw - 0.075, 0.022, 2, tilt=d * 0.20)
+        linen(m, x - d*.18, floor_y + .77, zc, d, sw*.63)
         z_cur += sw + 0.032
 
     # Armrests (outer, center dividers, aisle side)
@@ -95,28 +111,46 @@ def build_green_seat_unit(m, x, z_center, facing, floor_y=1.30):
         m.box("wood_green", x + d * 0.05, floor_y + 0.635, z_center + az, 0.44, 0.032, aw + 0.006, 0.012, 2)
 
 
-def build_luggage_racks(m, x0, x1, is_green, floor_y=1.30):
+def build_luggage_racks(m, x0, x1, is_green, windows, floor_y=1.30):
     """Cantilevered N700S overhead luggage racks with curved underside housing, brushed lip, and reading lights."""
     rack_mat = "rack_green" if is_green else "ivory"
     lip_mat = "champagne" if is_green else "alloy"
     y_rack = floor_y + 1.66  # 2.96 m above rail (clear headroom 1.66 m above seats, aisle wide open!)
     for s in BOTH:
-        # Smooth cantilevered shelf from inner side wall (|Z|=1.56) inward to |Z|=1.04
-        m.box(rack_mat, (x0 + x1) / 2.0, y_rack, s * 1.32, x1 - x0, 0.055, 0.50, 0.022, 3)
-        # Sculpted front lip rail facing aisle
-        m.box(lip_mat, (x0 + x1) / 2.0, y_rack + 0.015, s * 1.06, x1 - x0, 0.038, 0.038, 0.014, 3)
-        # Curved cove molding along underside where rack meets wall
-        m.box(rack_mat, (x0 + x1) / 2.0, y_rack - 0.055, s * 1.48, x1 - x0, 0.075, 0.16, 0.025, 3)
+        # Rolled shelf nose and a curved soffit split into bays at the seat pitch.
+        pitch = 1.16 if is_green else 1.04
+        count = max(1, round((x1-x0)/pitch))
+        section = [(.035,1.56), (.035,1.11), (.028,1.065), (.010,1.044), (-.015,1.048),
+                   (-.037,1.09), (-.041,1.27), (-.058,1.44), (-.088,1.51), (-.15,1.56)]
+        for i in range(count):
+            a = x0 + (x1-x0)*i/count
+            b = x0 + (x1-x0)*(i+1)/count
+            m.prism(rack_mat, [(y_rack+dy, s*z) for dy,z in section[::-s]], a+.002, b-.002)
+        m.rod(lip_mat, (x0,y_rack,s*1.042), (x1,y_rack,s*1.042), .012, 12)
         # Indirect upward cove light strip tucked along top inner edge of rack (Signature N700S lighting!)
         lamp_mat = "lamp_green" if is_green else "lamp"
         m.box(lamp_mat, (x0 + x1) / 2.0, y_rack + 0.045, s * 1.18, x1 - x0 - 0.10, 0.018, 0.06, 0.004)
+        # The lining rises from each window into a separate arched bay.
+        for pane in windows:
+            x = pane["x"]
+            half = pane["w"]*.5 + .06
+            if not x0 < x < x1:
+                continue
+            arch, top = [], []
+            for i in range(-10, 11):
+                t = i/10
+                spread = 1-t*t
+                arch.append((x+half*t, 2.72+.115*spread, s*1.575))
+                top.append((x+half*t, y_rack-.06-.075*t*t, s*(1.565-.15*spread)))
+            m.strip(rack_mat, arch[::-s], top[::-s])
+            if is_green:
+                m.tube(lamp_mat, top[2:-2], .018, 8)
+            m.tube(rack_mat, arch, .010, 8)
         # Downward recessed reading spots spaced every ~1.04 m (ordinary) or 1.16 m (green)
-        pitch = 1.16 if is_green else 1.04
-        n_spots = max(1, int((x1 - x0) / pitch))
-        for i in range(n_spots):
-            sx = x0 + 0.52 + i * pitch
+        for i in range(count):
+            sx = x0 + (i+.5)*(x1-x0)/count
             if sx < x1 - 0.30:
-                m.rod(lamp_mat, (sx, y_rack - 0.029, s * 1.24), (sx, y_rack - 0.033, s * 1.24), 0.016, 10)
+                m.rod(lamp_mat, (sx, y_rack - 0.041, s * 1.24), (sx, y_rack - 0.045, s * 1.24), 0.016, 10)
 
 
 def build_ceiling(m, x0, x1, is_green, floor_y=1.30):
@@ -165,11 +199,19 @@ def build_bulkhead_with_led(m, lcd_batch, x, dir_in, is_green, material, floor_y
     leaf = Batch()
     # Window and return on the recessed gangway slider.
     cx, cz = x - dir_in * .065, .86
-    for side in BOTH:
-        leaf.box(wall_mat, cx, 2.24, cz + side*.265, .039, 1.84, .30, .012)
-    for y, h in ((1.62,.60), (3.035,.25)):
-        leaf.box(wall_mat, cx, y, cz, .039, h, .25, .012)
-    leaf.box("cab_glass", cx, 2.415, cz, .009, 1.00, .235)
+    def loop(dx, y, h, w, radius):
+        return [(cx+dx, y+dy, cz+dz) for dy,dz in kit.outline(h, w, radius)]
+
+    front = loop(.020, 2.24, 1.84, .83, .012)
+    back = loop(-.020, 2.24, 1.84, .83, .012)
+    leaf.join(wall_mat, back, front)
+    for side, edge in ((1, front), (-1, back)):
+        rim = loop(.020*side, 2.415, 1.03, .26, .071)
+        reveal = loop(.021*side, 2.415, 1.00, .23, .056)
+        leaf.join(wall_mat, edge[::side], rim[::side])
+        leaf.join("graphite", rim[::side], reveal[::side])
+        leaf.join("graphite", reveal[::side], loop(0, 2.415, 1.00, .23, .056)[::side])
+    leaf.face("vestibule_glass", loop(0, 2.415, 1.00, .23, .056))
     leaf.emit("gangway_door_" + ("rear" if dir_in > 0 else "front"), (cx,2.24,cz), slideZ=-cz)
     right_v = (0, 0, -dir_in)
     lcd_batch.panel(material, (fx + dir_in * 0.015, ly, 0.0), right_v, UP, 1.12, 0.175)
@@ -250,6 +292,11 @@ def build(car):
         fl.box(aisle_mat, (cab_x0 + cab_x1) / 2.0, floor_y + 0.002, 0.0, cab_x1 - cab_x0, 0.008, 0.74)
         for s in BOTH:
             fl.box(side_mat, (cab_x0 + cab_x1) / 2.0, floor_y + 0.002, s * 0.96, cab_x1 - cab_x0, 0.008, 1.18)
+        # Half of the 500 mm gangway bridge, flush with this car's deck.
+        for d, end in ((-1, body_rear), (1, body_front)):
+            if d < 0 or not car.get("nose"):
+                fl.box("deck_floor", end+d*.125, floor_y-.024, 0, .25, .048, .94)
+                fl.box("inox", end+d*.22, floor_y+.001, 0, .055, .002, .93)
         fl.emit("saloon_floor")
 
         # --- 2. Vaulted indirect-lit ceiling & cantilevered luggage racks ---
@@ -263,7 +310,8 @@ def build(car):
         ceil.emit("saloon_ceiling")
 
         racks = Batch()
-        build_luggage_racks(racks, cab_x0 + 0.12, cab_x1 - 0.12, is_green, floor_y)
+        windows = [p for bay in car["sides"]["L"] for p in bay["panes"]]
+        build_luggage_racks(racks, cab_x0 + .12, cab_x1 - .12, is_green, windows, floor_y)
         racks.emit("luggage_racks")
 
         # --- 3. Passenger Seats (2+3 Ordinary, 2+2 Green, or Car 11 Barrier-Free) ---
