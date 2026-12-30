@@ -363,16 +363,16 @@ def _asymmetric_windscreen_and_door(loft, fit):
 def _curved_lamps(loft, chin, glass):
     """Signature Tokyo Metro 17000 tilted oval retro-modern lamp housings:
     - Positioned at the lower corners of the brown U-frame (|z|=1.145 m, Y=1.745 m)
-    - Tilted ~36 deg (outer-upper to inner-lower)
-    - Bright thin silver trim ring around deep matte-black housing
-    - Outboard large round LED headlamp (r=0.064 m) + inboard smaller round LED headlamp (r=0.048 m)
+    - Tilted ~49 deg (outer-upper to inner-lower) matching straight-front and 4a/4b ratios
+    - Bright thin silver trim ring around deep matte-black curved-floor housing (zero skin bleed)
+    - Outboard large round LED headlamp (r=0.062 m) + inboard smaller round LED headlamp (r=0.047 m)
     - Curved red crescent tail-lamp LED arc hugging the lower rim of the oval housing.
     """
     lights = {}
     zc, yc = 1.145, 1.745
-    tilt = 0.62  # ~35.5 deg: outer-upper to inner-lower
+    tilt = 0.86  # ~49.3 deg: steeper outer-upper to inner-lower matching real 4a/4b proportion
     ct, st = cos(tilt), sin(tilt)
-    rx, ry = 0.205, 0.145  # oval semi-axes (0.41 m x 0.29 m)
+    rx, ry = 0.192, 0.150  # oval semi-axes (0.384 m x 0.300 m, ~1.28:1 aspect)
 
     def oval_pts(scale_a=1.0, scale_b=1.0, n=36):
         pts = []
@@ -387,36 +387,38 @@ def _curved_lamps(loft, chin, glass):
         return pts
 
     outer_zy = oval_pts(1.00, 1.00)
-    inner_zy = oval_pts(0.88, 0.86)
+    inner_zy = oval_pts(0.88, 0.87)
+    mid_zy = oval_pts(0.46, 0.46)
     trim_zy = oval_pts(1.035, 1.04)
 
     for s, side in SIDES:
-        # Deep black flush oval bezel + recessed bowl + bright silver outer ring
-        r_back = [_loft_pt(loft, s * z, y, 0.0005) for z, y in outer_zy]
-        r_front = [_loft_pt(loft, s * z, y, 0.011) for z, y in outer_zy]
-        r_in = [_loft_pt(loft, s * z, y, 0.004) for z, y in inner_zy]
+        # Deep black flush oval bezel + Loft-conforming curved bowl floor (prevents convex skin bleed)
+        r_back = [_loft_pt(loft, s * z, y, 0.001) for z, y in outer_zy]
+        r_front = [_loft_pt(loft, s * z, y, 0.0145) for z, y in outer_zy]
+        r_in = [_loft_pt(loft, s * z, y, 0.0085) for z, y in inner_zy]
+        r_mid = [_loft_pt(loft, s * z, y, 0.0092) for z, y in mid_zy]
         chin.join("lamp_case", r_back if s > 0 else r_back[::-1], r_front if s > 0 else r_front[::-1])
         chin.join("lamp_case", r_front if s > 0 else r_front[::-1], r_in if s > 0 else r_in[::-1])
-        chin.face("lamp_case", r_in if s > 0 else r_in[::-1])
-        tr = [_loft_pt(loft, s * z, y, 0.009) for z, y in trim_zy]
+        chin.join("lamp_case", r_in if s > 0 else r_in[::-1], r_mid if s > 0 else r_mid[::-1])
+        chin.face("lamp_case", r_mid if s > 0 else r_mid[::-1])
+        tr = [_loft_pt(loft, s * z, y, 0.0125) for z, y in trim_zy]
         chin.tube("inox", tr + [tr[0]], 0.006, 8)
 
-        # Twin round white LED headlamps (outboard larger, inboard slightly smaller)
+        # Twin round white LED headlamps (outboard larger upper, inboard slightly smaller lower)
         head_b = Batch()
-        # Local coordinates along oval major axis: (+0.072, +0.024) outer-up, (-0.078, +0.012) inner-down
         pods = [
-            (0.072, 0.026, 0.064, 0.25),
-            (-0.074, 0.010, 0.048, 0.75),
+            (0.056, 0.032, 0.062, 0.25),
+            (-0.054, -0.012, 0.047, 0.75),
         ]
         for lx, ly, rad, uv_u in pods:
             pz = zc + lx * ct - ly * st
             py = yc + lx * st + ly * ct
             u, v = _loft_uv_from_zy(loft, s * pz, py)
             nrm = loft.normal(u, v, s)
-            c = loft.point(u, v, s) + nrm * 0.005
+            c = loft.point(u, v, s) + nrm * 0.010
             axis = tuple(nrm)
             # Chrome outer reflector bezel + recessed bright dish
-            chin.lathe("inox", c, axis, [(0, rad), (0.007, rad), (0.0085, rad - 0.006), (0.003, rad - 0.010)], 28)
+            chin.lathe("inox", c, axis, [(0, rad), (0.0065, rad), (0.008, rad - 0.006), (0.0025, rad - 0.010)], 28)
             chin.lathe("lamp_reflector", c + nrm * 0.002, axis, [(0, rad - 0.009), (0.002, rad - 0.009)], 26)
             # Glowing circular outer LED ring + central bright projector core
             start_f = len(head_b.faces)
@@ -424,7 +426,7 @@ def _curved_lamps(loft, chin, glass):
                 "head",
                 c + nrm * 0.0045,
                 axis,
-                [(0, rad * 0.72), (0.003, rad * 0.68), (0.0055, rad * 0.42), (0.0065, 0.002)],
+                [(0, rad * 0.72), (0.003, rad * 0.68), (0.005, rad * 0.42), (0.006, 0.002)],
                 24,
             )
             for fi in range(start_f, len(head_b.faces)):
@@ -436,17 +438,17 @@ def _curved_lamps(loft, chin, glass):
         n_arc = 18
         arc_out, arc_in = [], []
         for i in range(n_arc + 1):
-            # Lower arc in local oval angle: from -158 deg to -22 deg
-            th = (-158.0 + 136.0 * i / n_arc) * pi / 180.0
-            for a_s, b_s, dst in ((0.82, 0.80, arc_out), (0.66, 0.56, arc_in)):
+            # Lower-inner crescent arc in local oval angle
+            th = (-162.0 + 136.0 * i / n_arc) * pi / 180.0
+            for a_s, b_s, dst in ((0.83, 0.81, arc_out), (0.66, 0.56, arc_in)):
                 lx, ly = rx * a_s * cos(th), ry * b_s * sin(th)
                 pz = zc + lx * ct - ly * st
                 py = yc + lx * st + ly * ct
-                dst.append(_loft_pt(loft, s * pz, py, 0.0095))
+                dst.append(_loft_pt(loft, s * pz, py, 0.0132))
         tail_b.strip("tail", arc_out if s > 0 else arc_in, arc_in if s > 0 else arc_out)
 
         # Flush clear smoked lens cover over the oval bezel
-        cov = [_loft_pt(loft, s * z, y, 0.0135) for z, y in oval_pts(0.96, 0.95)]
+        cov = [_loft_pt(loft, s * z, y, 0.0185) for z, y in oval_pts(0.96, 0.95)]
         glass.face("lamp_cover", cov if s > 0 else cov[::-1])
         lights[s] = {"head": head_b, "tail": tail_b}
 

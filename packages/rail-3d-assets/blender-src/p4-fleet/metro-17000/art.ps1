@@ -90,9 +90,9 @@ foreach($v in @('pad','44484e','4e5259','3a3e44'),@('pad_dark','30343a','3a3e44'
     Save-Art $v[0]
 }
 
-# Speckled light-grey saloon floor + yellow tactile door threshold
-New-Canvas 512 512 '8a8d91'
-foreach($i in 0..6000){Add-Block $rng.Next(0,512) $rng.Next(0,512) 2 2 @('94979b','7e8186','9da0a4','74777c')[$i%4]}
+# Speckled dark-slate saloon floor (matching inside.jpg) + yellow tactile door threshold
+New-Canvas 512 512 '54585e'
+foreach($i in 0..6000){Add-Block $rng.Next(0,512) $rng.Next(0,512) 2 2 @('5e6268','4a4e54','666a70','42464c')[$i%4]}
 Save-Art 'floor'
 
 New-Canvas 512 512 'e4b818'
@@ -137,6 +137,12 @@ Write-Centered '17005' 0 202 504 128 'f6f7f5'
 Write-Centered '17105' 512 16 512 92 '34383e'
 # [512,128,512,128]: Side car number "17305"
 Write-Centered '17305' 512 144 512 92 '34383e'
+# [512,256,512,128]: Side car number "17205"
+Write-Centered '17205' 512 272 512 92 '34383e'
+# [512,384,512,128]: Side car number "17905"
+Write-Centered '17905' 512 400 512 92 '34383e'
+# [512,512,512,128]: Side car number "17005"
+Write-Centered '17005' 512 528 512 92 '34383e'
 # [1024,0,256,128]: Car number badge "1"
 Add-Round 1044 16 216 96 14 'f2f4f5'
 Write-Centered '1' 1044 22 216 84 '262a30'

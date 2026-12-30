@@ -102,9 +102,7 @@
           },
           "seconds": null,
           "source": ["front-17101", "front-17105"],
-          "text": [
-            { "s": "81S", "font": "en", "box": [4, 4, 40, 24], "ink": "W" }
-          ]
+          "text": [{ "s": "81S", "font": "en", "box": [4, 4, 40, 24], "ink": "W" }]
         }
       }
     },
@@ -128,9 +126,7 @@
           },
           "seconds": null,
           "source": ["front-17101", "side-led"],
-          "zones": [
-            { "rect": [0, 0, 44, 32], "color": "1e5cb8" }
-          ],
+          "zones": [{ "rect": [0, 0, 44, 32], "color": "1e5cb8" }],
           "text": [
             { "s": "各駅", "font": "jp", "box": [3, 1, 38, 12], "ink": "W" },
             { "s": "停車", "font": "jp", "box": [3, 12, 38, 11], "ink": "W" },
@@ -162,9 +158,7 @@
           },
           "seconds": null,
           "source": ["side-led"],
-          "zones": [
-            { "rect": [0, 0, 44, 32], "color": "1e5cb8" }
-          ],
+          "zones": [{ "rect": [0, 0, 44, 32], "color": "1e5cb8" }],
           "text": [
             { "s": "各駅", "font": "jp", "box": [3, 1, 38, 12], "ink": "W" },
             { "s": "停車", "font": "jp", "box": [3, 12, 38, 11], "ink": "W" },
@@ -204,16 +198,52 @@
             { "t": "rect", "box": [0, 0, 1280, 88], "color": "e6e7e2" },
             { "t": "rect", "box": [0, 88, 1280, 10], "color": "e4b41c" },
             { "t": "round", "box": [24, 16, 170, 56], "radius": 10, "color": "1e5cb8" },
-            { "t": "text", "s": "各駅停車", "font": "jp", "box": [32, 22, 154, 44], "color": "ffffff" },
-            { "t": "text", "s": "新木場 ゆき  Local for Shin-kiba", "font": "jp", "box": [216, 26, 760, 40], "color": "202428" },
-            { "t": "text", "s": "12:03", "font": "en", "box": [1110, 26, 140, 40], "color": "4a5058" },
-            { "t": "text", "s": "まもなく  Soon", "font": "jp", "box": [48, 142, 310, 42], "color": "3c4248" },
+            {
+              "t": "text",
+              "s": "各駅停車",
+              "font": "jp",
+              "box": [32, 22, 154, 44],
+              "color": "ffffff"
+            },
+            {
+              "t": "text",
+              "s": "新木場 ゆき  Local for Shin-kiba",
+              "font": "jp",
+              "box": [216, 26, 760, 40],
+              "color": "202428"
+            },
+            {
+              "t": "text",
+              "s": "12:03",
+              "font": "en",
+              "box": [1110, 26, 140, 40],
+              "color": "4a5058"
+            },
+            {
+              "t": "text",
+              "s": "まもなく  Soon",
+              "font": "jp",
+              "box": [48, 142, 310, 42],
+              "color": "3c4248"
+            },
             { "t": "symbol", "top": "Y", "bottom": "21", "box": [380, 126, 84], "ring": "e4b41c" },
-            { "t": "text", "s": "月島  Tsukishima", "font": "jp", "box": [488, 128, 720, 78], "color": "181c20" },
+            {
+              "t": "text",
+              "s": "月島  Tsukishima",
+              "font": "jp",
+              "box": [488, 128, 720, 78],
+              "color": "181c20"
+            },
             { "t": "rect", "box": [64, 248, 1152, 4], "color": "d4d6d0" },
             { "t": "rect", "box": [96, 360, 1088, 160], "color": "e8eaec" },
             { "t": "rect", "box": [128, 396, 1024, 88], "color": "ffffff" },
-            { "t": "text", "s": "ホーム案内  Platform Map  (10両 / 10 Cars)", "font": "jp", "box": [140, 300, 960, 38], "color": "3c4248" },
+            {
+              "t": "text",
+              "s": "ホーム案内  Platform Map  (10両 / 10 Cars)",
+              "font": "jp",
+              "box": [140, 300, 960, 38],
+              "color": "3c4248"
+            },
             { "t": "rect", "box": [156, 424, 88, 34], "color": "c85a28" },
             { "t": "rect", "box": [254, 424, 88, 34], "color": "e4b41c" },
             { "t": "rect", "box": [352, 424, 88, 34], "color": "d8dce0" },
