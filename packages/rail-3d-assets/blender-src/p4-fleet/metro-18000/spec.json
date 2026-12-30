@@ -491,10 +491,10 @@
         "node": "sign_dest_side_",
         "material": "side_led",
         "y": 3.16,
-        "z": 1.4785,
+        "z": 1.4780,
         "w": 0.720,
         "h": 0.144,
-        "case": [0.76, 0.18, 1.4765],
+        "case": [0.76, 0.18, 1.4750],
         "x": { "L": [4.74], "R": [4.74] }
       }
     ],
@@ -618,9 +618,9 @@
         { "side": "R", "x": 4.74, "seats": 7 },
         { "side": "L", "x": -8.72, "seats": 3, "screens": "front", "back": "moquette_priority", "pad": "pad_priority" },
         { "side": "R", "x": -8.72, "seats": 3, "screens": "front", "back": "moquette_priority", "pad": "pad_priority" },
-        { "side": "L", "x": 8.72, "seats": 3, "screens": "rear", "back": "moquette_priority", "pad": "pad_priority" },
-        { "side": "R", "x": 8.72, "seats": 3, "screens": "rear", "back": "moquette_priority", "pad": "pad_priority" }
-      ]
+        { "side": "L", "x": 8.72, "seats": 3, "screens": "rear", "back": "moquette_priority", "pad": "pad_priority" }
+      ],
+      "freeSpaces": [{ "side": "R", "from": 8.00, "to": 9.55, "callX": 9.15 }]
     },
     "sides": {
       "L": [
@@ -914,7 +914,7 @@
       "decals": [
         { "x": -6.08, "y": 2.74, "z": 1.4758, "w": 0.38, "h": 0.08, "rect": [0, 0, 480, 100], "material": "decals" },
         { "x": -8.04, "y": 2.74, "z": 1.4758, "w": 0.16, "h": 0.16, "rect": [512, 0, 100, 100], "material": "decals" },
-        { "x": -8.78, "y": 3.38, "z": 1.4758, "w": 1.85, "h": 0.15, "rect": [1024, 1024, 1024, 512], "material": "decals" }
+        { "x": -8.92, "y": 3.38, "z": 1.4758, "w": 1.85, "h": 0.15, "rect": [1024, 1024, 1024, 512], "material": "decals" }
       ],
       "audit": {
         "length": 20.005,
@@ -922,8 +922,8 @@
         "glazing": [[-8.92, 2.38], [-4.28, 2.38], [0.46, 2.38], [5.20, 2.38]]
       }
     },
-    "mid": {
-      "file": "mid.glb",
+    "mid-panto": {
+      "file": "mid-panto.glb",
       "number": "18201",
       "position": 2,
       "pantograph": {
@@ -939,13 +939,81 @@
       "decals": [
         { "x": -6.08, "y": 2.74, "z": 1.4758, "w": 0.38, "h": 0.08, "rect": [0, 100, 480, 100], "material": "decals" },
         { "x": -8.04, "y": 2.74, "z": 1.4758, "w": 0.16, "h": 0.16, "rect": [512, 100, 100, 100], "material": "decals" },
-        { "x": -8.78, "y": 3.38, "z": 1.4758, "w": 1.85, "h": 0.15, "rect": [1024, 1024, 1024, 512], "material": "decals" }
+        { "x": 8.92, "y": 3.38, "z": 1.4758, "w": 1.85, "h": 0.15, "rect": [1024, 1024, 1024, 512], "material": "decals" }
       ],
       "audit": {
         "length": 19.5,
         "contactHeight": 4.92,
         "clear": [[[-9.6, 1.16, -0.32], [9.6, 2.75, 0.32]]],
         "glazing": [[-8.92, 2.38], [-4.28, 2.38], [0.46, 2.38], [5.20, 2.38], [8.92, 2.38]]
+      }
+    },
+    "mid": {
+      "file": "mid.glb",
+      "number": "18301",
+      "position": 3,
+      "bogies": {
+        "centers": [-6.9, 6.9],
+        "motors": false
+      },
+      "decals": [
+        { "x": -6.08, "y": 2.74, "z": 1.4758, "w": 0.38, "h": 0.08, "rect": [0, 200, 480, 100], "material": "decals" },
+        { "x": -8.04, "y": 2.74, "z": 1.4758, "w": 0.16, "h": 0.16, "rect": [512, 200, 100, 100], "material": "decals" },
+        { "x": 8.92, "y": 3.38, "z": 1.4758, "w": 1.85, "h": 0.15, "rect": [1024, 1024, 1024, 512], "material": "decals" }
+      ],
+      "audit": {
+        "length": 19.5,
+        "clear": [[[-9.6, 1.16, -0.32], [9.6, 2.75, 0.32]]],
+        "glazing": [[-8.92, 2.38], [-4.28, 2.38], [0.46, 2.38], [5.20, 2.38], [8.92, 2.38]]
+      }
+    },
+    "mid-panto-weakac": {
+      "file": "mid-panto-weakac.glb",
+      "number": "18901",
+      "position": 9,
+      "pantograph": {
+        "type": "single",
+        "node": "pantograph_main",
+        "head": -7.20,
+        "contact": 4.92,
+        "pivot": -6.58,
+        "knee": [-7.95, 4.35],
+        "base": [-8.02, -6.38],
+        "frame": 3.79
+      },
+      "decals": [
+        { "x": -6.08, "y": 2.74, "z": 1.4758, "w": 0.38, "h": 0.08, "rect": [0, 800, 480, 100], "material": "decals" },
+        { "x": -8.04, "y": 2.74, "z": 1.4758, "w": 0.16, "h": 0.16, "rect": [512, 800, 100, 100], "material": "decals" },
+        { "x": 8.92, "y": 3.38, "z": 1.4758, "w": 1.85, "h": 0.15, "rect": [1024, 1024, 1024, 512], "material": "decals" },
+        { "x": -4.74, "y": 3.16, "z": 1.4758, "w": 0.42, "h": 0.14, "rect": [640, 320, 384, 128], "material": "decals" },
+        { "x": 0.0, "y": 3.16, "z": 1.4758, "w": 0.42, "h": 0.14, "rect": [640, 320, 384, 128], "material": "decals" }
+      ],
+      "audit": {
+        "length": 19.5,
+        "contactHeight": 4.92,
+        "clear": [[[-9.6, 1.16, -0.32], [9.6, 2.75, 0.32]]],
+        "glazing": [[-8.92, 2.38], [-4.28, 2.38], [0.46, 2.38], [5.20, 2.38], [8.92, 2.38]]
+      }
+    },
+    "lead-rear": {
+      "file": "lead-rear.glb",
+      "number": "18001",
+      "position": 10,
+      "group": "leadCar",
+      "nose": {
+        "decals": [
+          { "z": 0.35, "y": 1.67, "w": 0.38, "h": 0.106, "rect": [640, 160, 512, 140], "lift": 0.0056 }
+        ]
+      },
+      "decals": [
+        { "x": -6.08, "y": 2.74, "z": 1.4758, "w": 0.38, "h": 0.08, "rect": [0, 900, 480, 100], "material": "decals" },
+        { "x": -8.04, "y": 2.74, "z": 1.4758, "w": 0.16, "h": 0.16, "rect": [512, 900, 100, 100], "material": "decals" },
+        { "x": -8.92, "y": 3.38, "z": 1.4758, "w": 1.85, "h": 0.15, "rect": [1024, 1024, 1024, 512], "material": "decals" }
+      ],
+      "audit": {
+        "length": 20.005,
+        "clear": [[[-9.6, 1.16, -0.32], [8.2, 2.75, 0.32]]],
+        "glazing": [[-8.92, 2.38], [-4.28, 2.38], [0.46, 2.38], [5.20, 2.38]]
       }
     }
   }
