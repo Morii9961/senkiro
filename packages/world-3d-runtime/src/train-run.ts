@@ -86,7 +86,7 @@ export class TrainRun {
   }
 
   #start(fromStop: number): TrainRunController {
-    const stops = this.stops.slice(fromStop).map((s) => ({
+    const stops = this.stops.slice(this.#track.closed ? 0 : fromStop).map((s) => ({
       stationId: s.anchorId,
       stopChainageM: s.headChainageM,
       dwellS: DWELL_S,
@@ -94,7 +94,7 @@ export class TrainRun {
     return new TrainRunController({
       track: this.#track,
       stops,
-      startChainageM: stops[0]?.stopChainageM ?? 0,
+      startChainageM: this.stops[fromStop]?.headChainageM ?? 0,
     });
   }
 
@@ -193,7 +193,7 @@ export class TrainRun {
   framesAhead(metres: readonly number[]): THREE.Matrix4[] {
     const from = this.#controller.motion.headChainageM;
     return metres
-      .filter((d) => from + d < this.#track.lengthM)
+      .filter((d) => this.#track.closed || from + d < this.#track.lengthM)
       .map((d) => {
         const p = this.#track.sample(from + d);
         return new THREE.Matrix4()
