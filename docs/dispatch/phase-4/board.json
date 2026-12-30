@@ -5,7 +5,7 @@
   "integration_branch": "integration/phase-4",
   "integration_worktree": "E:/SENKIRO/worktrees/integration-phase-4",
   "fork": "38ba910",
-  "updated_at": "2026-12-29T09:42:00+08:00",
+  "updated_at": "2026-12-29T14:48:00+08:00",
   "units": [
     {
       "id": "P4-W0-S1",
@@ -1163,8 +1163,10 @@
       ],
       "status": "in_progress",
       "lane": "codex",
-      "note": "复现大阪站误判为天王寺，查明首处偏差后最小修复，补全环和邻线回归。横滨、东京不在本次范围。",
-      "launch": "8b2f3a6"
+      "note": "大阪全环站点与闭环修复已合入。网页入口、内环大正开门侧待核。横滨水面在独立分支验收。山手全环未编。",
+      "launch": "8b2f3a6",
+      "head": "8aaf10c",
+      "merge": "4308654"
     },
     {
       "id": "P4-S9",

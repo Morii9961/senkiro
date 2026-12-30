@@ -386,7 +386,8 @@ export function synthesizeCorridorAlignment(
 
   // Sample centreline every ~10 m in JPRCS easting/northing, recording anchor chainages.
   const center: { readonly e: number; readonly n: number; readonly s: number }[] = [];
-  const anchorChainage = new Map<string, number>();
+  // A loop visits its first anchor again at a different chainage.
+  const anchorChainage: number[] = [];
   let accumS = 0;
   for (let i = 0; i < rawNodes.length - 1; i += 1) {
     const a = rawNodes[i] as { easting: number; northing: number };
@@ -394,7 +395,7 @@ export function synthesizeCorridorAlignment(
     const segLen = Math.hypot(b.easting - a.easting, b.northing - a.northing);
     const steps = Math.max(1, Math.round(segLen / SYNTH_STEP_M));
     if (i > 0 && i <= anchorPts.length) {
-      anchorChainage.set((anchorPts[i - 1] as (typeof anchorPts)[number]).anchorId, accumS);
+      anchorChainage.push(accumS);
     }
     for (let k = i === 0 ? 0 : 1; k <= steps; k += 1) {
       const t = k / steps;
@@ -441,7 +442,7 @@ export function synthesizeCorridorAlignment(
   const forwardStops: AlignmentStop[] = anchorPts.map((a, idx) => ({
     anchorId: a.anchorId,
     osmNodeId: 1000 + idx,
-    chainageM: anchorChainage.get(a.anchorId) ?? 0,
+    chainageM: anchorChainage[idx] ?? 0,
     anchorDistanceM: 0,
     trackRef: spec.trackRefs?.forward ?? '1',
     stationCode: spec.stationCodes?.[a.anchorId] ?? null,
@@ -449,7 +450,7 @@ export function synthesizeCorridorAlignment(
   const reverseStops: AlignmentStop[] = [...anchorPts].reverse().map((a, idx) => ({
     anchorId: a.anchorId,
     osmNodeId: 2000 + idx,
-    chainageM: Math.max(0, totalLengthM - (anchorChainage.get(a.anchorId) ?? 0)),
+    chainageM: Math.max(0, totalLengthM - (anchorChainage.at(-1 - idx) ?? 0)),
     anchorDistanceM: 0,
     trackRef: spec.trackRefs?.reverse ?? '2',
     stationCode: spec.stationCodes?.[a.anchorId] ?? null,
@@ -505,8 +506,8 @@ export function synthesizeCorridorAlignment(
     return { e: c.e, n: c.n, re: dn / len, rn: -de / len };
   };
 
-  const platforms: AlignmentPlatform[] = anchorPts.map((a, idx) => {
-    const midS = anchorChainage.get(a.anchorId) ?? SYNTH_TAIL_M;
+  const platforms: AlignmentPlatform[] = anchorPts.map((_, idx) => {
+    const midS = anchorChainage[idx] ?? SYNTH_TAIL_M;
     const fromM = Math.max(12, midS - platformLengthM / 2);
     const toM = Math.min(totalLengthM - 12, midS + platformLengthM / 2);
     const revFromM = Math.max(12, totalLengthM - toM);

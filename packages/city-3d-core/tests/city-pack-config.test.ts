@@ -36,7 +36,7 @@ function rawPack(file: string): Record<string, unknown> {
  * chords, with corners no train could take, so they stay unregistered until they are compiled and
  * have a real alignment.
  */
-const PLANNED_PACKS = ['tokyo-yamanote-loop', 'osaka-loop-line'] as const;
+const PLANNED_PACKS = ['tokyo-yamanote-loop'] as const;
 
 function packOf(cityId: string): CityPackConfig {
   return PLANNED_PACKS.some((id) => id === cityId)
@@ -55,6 +55,7 @@ describe('built-in city packs', () => {
       'yokohama-minatomirai',
       'nagoya-meieki-sakae',
       'osaka-namba',
+      'osaka-loop-line',
     ]);
     expect(new Set(ids).size).toBe(ids.length);
     const files = readdirSync(join(SRC_DIR, 'city-packs')).sort();
@@ -65,6 +66,13 @@ describe('built-in city packs', () => {
     expect(packOf(cityId).cityId).toBe(cityId);
     expect(builtinCityPacks().map((p) => p.cityId)).not.toContain(cityId);
     expect(() => getBuiltinCityPack(cityId)).toThrow(/No built-in city pack/);
+  });
+
+  it('registers the full loop separately from the existing Umeda corridor', () => {
+    const loop = getBuiltinCityPack('osaka-loop-line');
+    expect(loop.railCorridors[0]?.corridorId).toBe('jr-osaka-loop');
+    expect(loop.stationHeroAnchors).toHaveLength(19);
+    expect(getBuiltinCityPack('osaka-umeda-loop').stationHeroAnchors).toHaveLength(3);
   });
 
   // Hash of the parsed JSON, so checkout line endings do not matter.
@@ -390,12 +398,27 @@ describe('city frame and tile grid', () => {
   });
 
   it('covers each bbox with whole 256 m tiles containing every anchor', () => {
+    // Whole bounding rectangles, not the smaller corridor tile selection in a compiled pack.
+    const grids: Record<string, readonly [number, number]> = {
+      'tokyo-yamanote-west': [10, 21],
+      'osaka-umeda-loop': [14, 10],
+      'sapporo-chuo': [8, 10],
+      'kyoto-station-shijo': [11, 15],
+      'yokohama-minatomirai': [13, 14],
+      'nagoya-meieki-sakae': [16, 8],
+      'osaka-namba': [10, 8],
+      'osaka-loop-line': [35, 34],
+    };
     for (const pack of builtinCityPacks()) {
       const frame = createCityFrame(pack);
       const tiles = frame.coveringTiles();
       const keys = new Set(tiles.map((t) => `${t.tx}_${t.ty}`));
       expect(tiles.length).toBeGreaterThan(20);
-      expect(tiles.length).toBeLessThan(1_000);
+      const width = new Set(tiles.map((t) => t.tx)).size;
+      const height = new Set(tiles.map((t) => t.ty)).size;
+      expect([width, height], pack.cityId).toEqual(grids[pack.cityId]);
+      expect(tiles.length).toBe(width * height);
+      expect(keys.size).toBe(tiles.length);
       for (const anchor of pack.stationHeroAnchors) {
         const p = frame.lonLatToJprcs(anchor.lonLat[0], anchor.lonLat[1]);
         const t = tileIndexForJprcs(p.easting, p.northing, CITY_TILE_SIZE_M);
