@@ -414,7 +414,7 @@ describe('multi-operator boards, name signs & guide signs wiring', () => {
   });
 });
 
-describe('city-agnostic corridor synthesis across all 7 built-in city packs', () => {
+describe('city-agnostic corridor synthesis across all built-in city packs', () => {
   it.each(builtinCityPacks().map((c) => [c.cityId, c] as const))(
     'synthesizes a valid RailAlignment and platform runs for %s',
     (_cityId, config) => {
@@ -434,7 +434,13 @@ describe('city-agnostic corridor synthesis across all 7 built-in city packs', ()
         ]),
       );
       const runs = planPlatforms(alignment, tracks, origin);
-      expect(runs.length).toBe(config.railCorridors[0]?.anchorSequence.length);
+      const sequence = config.railCorridors[0]?.anchorSequence ?? [];
+      expect(runs.length).toBe(sequence.length);
+      for (const [i, track] of alignment.tracks.entries()) {
+        expect(track.stops.map((s) => s.anchorId)).toEqual(i ? [...sequence].reverse() : sequence);
+        const marks = track.stops.map((s) => s.chainageM);
+        expect(marks).toEqual([...new Set(marks)].sort((a, b) => a - b));
+      }
     },
   );
 });

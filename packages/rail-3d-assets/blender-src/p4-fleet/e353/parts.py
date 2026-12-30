@@ -30,102 +30,214 @@ def _side_w(y):
     """Body half-width matching spec.json width=2.920 m and taper."""
     taper = [(0.80, 0.068), (1.13, 0.020), (1.50, 0.0), (3.17, 0.0), (3.46, 0.036)]
     if y < 0.80:
-        return 1.460 - 0.068 - (0.80 - y) * 0.24
+        # Smooth inward lower skirt tumblehome matching front_s107/s116 (zero bell-bottom flare)
+        return 1.460 - 0.068 - (0.80 - y) * 0.30
     return 1.460 - _interp_pts(taper, y)
 
 
 def _nose_x_center(y):
-    """Center-line X profile of the sculpted E353 front face (21.430 m body -> max X = 10.715 m)."""
+    """Center-line X(Y) wedge profile measured on RailFile S102 rf_car12_tc_e352-2 (53.29 px/m).
+    Lower white skirt juts forward to 10.750 m at y=0.20 m; above floor y>1.13 m max X is exact
+    10.7150 m (21.4300 m body length) and sweeps smoothly back to windscreen base 10.480 m at y=3.18 m.
+    """
     prof = [
-        (0.24, 10.48),
-        (0.36, 10.55),
-        (0.58, 10.625),
-        (0.79, 10.660),
-        (0.825, 10.666),
-        (0.96, 10.680),
-        (1.48, 10.707),
-        (1.95, 10.715),
-        (2.42, 10.682),
-        (2.86, 10.585),
-        (3.08, 10.485),
-        (3.17, 10.420),
-        (3.46, 10.180),
+        (0.20, 10.750),
+        (0.34, 10.736),
+        (0.58, 10.720),
+        (0.80, 10.718),
+        (0.85, 10.720),
+        (0.90, 10.720),
+        (1.13, 10.715),
+        (1.30, 10.706),
+        (1.68, 10.678),
+        (2.06, 10.642),
+        (2.43, 10.596),
+        (2.81, 10.542),
+        (3.00, 10.512),
+        (3.18, 10.480),
+        (3.32, 10.355),
+        (3.46, 10.220),
     ]
     return _interp_pts(prof, y)
 
 
 def _mask_half_z(y):
-    """Half-width Z of the narrow metallic-grey central nose mask (front_s107.jpg)."""
+    """Half-width Z of the wide charcoal-metallic central shield (42-56% of body width on front_s116/s107)."""
     pts = [
-        (0.24, 0.44),
-        (0.79, 0.46),
-        (0.96, 0.48),
-        (1.48, 0.53),
-        (1.95, 0.56),
-        (2.42, 0.56),
-        (2.86, 0.54),
-        (3.08, 0.52),
-        (3.46, 0.50),
+        (0.20, 0.56),
+        (0.34, 0.57),
+        (0.58, 0.59),
+        (0.85, 0.61),
+        (1.13, 0.64),
+        (1.68, 0.70),
+        (2.06, 0.74),
+        (2.43, 0.78),
+        (2.81, 0.81),
+        (3.00, 0.82),
+        (3.18, 0.82),
+        (3.46, 0.78),
     ]
     return _interp_pts(pts, y)
 
 
 def _lamp_outer_z(y):
-    """Outer edge Z of the recessed matte-black vertical lamp channel flanking the narrow mask."""
+    """Outer edge Z of the recessed matte-black vertical lamp channel flanking the central shield."""
     pts = [
-        (0.24, 0.60),
-        (0.79, 0.62),
-        (0.96, 0.65),
-        (1.48, 0.72),
-        (1.95, 0.76),
-        (2.42, 0.77),
-        (2.86, 0.76),
-        (3.08, 0.74),
-        (3.46, 0.72),
+        (0.20, 0.64),
+        (0.34, 0.66),
+        (0.58, 0.69),
+        (0.85, 0.74),
+        (1.13, 0.80),
+        (1.68, 0.91),
+        (2.06, 0.98),
+        (2.43, 1.03),
+        (2.81, 1.05),
+        (3.00, 1.05),
+        (3.18, 1.03),
+        (3.30, 1.18),
+        (3.46, 1.424),
     ]
     return _interp_pts(pts, y)
 
 
 def _violet_back_z(y):
-    """Outer edge Z of the continuous C-curved Azusa Violet band meeting Alpin White cheek & cant-rail."""
+    """Outer edge Z of the continuous diagonal Azusa Violet band meeting Alpin White cheek & cant-rail."""
     ws = _side_w(y)
-    zl = _lamp_outer_z(y)
     pts = [
-        (0.24, zl + 0.12),
-        (0.36, zl + 0.13),
-        (0.58, zl + 0.15),
-        (0.79, zl + 0.16),
-        (0.96, zl + 0.17),
-        (1.48, zl + 0.19),
-        (1.95, zl + 0.22),
-        (2.42, zl + 0.28),
-        (2.66, zl + 0.35),
-        (2.86, zl + 0.43),
-        (2.98, zl + 0.52),
-        (3.08, zl + 0.62),
-        (3.17, ws),
-        (3.46, ws),
+        (0.20, 0.73),
+        (0.34, 0.77),
+        (0.58, 0.83),
+        (0.85, 0.91),
+        (1.13, 0.99),
+        (1.68, 1.12),
+        (2.06, 1.20),
+        (2.43, 1.26),
+        (2.81, 1.33),
+        (2.98, 1.39),
+        (3.10, 1.435),
+        (3.17, 1.460),
+        (3.46, 1.424),
     ]
     return min(ws, _interp_pts(pts, y))
 
 
+def _mask_edge_x(y):
+    """X coordinate along the outer crease of the central dark metallic panel."""
+    pts = [
+        (0.20, 10.710),
+        (0.34, 10.692),
+        (0.58, 10.665),
+        (0.85, 10.640),
+        (1.13, 10.610),
+        (1.68, 10.540),
+        (2.06, 10.470),
+        (2.43, 10.390),
+        (2.81, 10.300),
+        (3.00, 10.240),
+        (3.18, 10.180),
+        (3.46, 9.950),
+    ]
+    return _interp_pts(pts, y)
+
+
+def _lamp_outer_x(y):
+    """X coordinate along the outer rim of the recessed lamp trough (front edge of Azusa Violet band)."""
+    pts = [
+        (0.20, 10.692),
+        (0.34, 10.672),
+        (0.58, 10.638),
+        (0.85, 10.600),
+        (1.13, 10.540),
+        (1.68, 10.380),
+        (2.06, 10.240),
+        (2.43, 10.060),
+        (2.81, 9.850),
+        (3.00, 9.720),
+        (3.18, 9.550),
+        (3.30, 9.250),
+        (3.46, 8.780),
+    ]
+    return _interp_pts(pts, y)
+
+
+def _violet_back_x(y):
+    """X coordinate along the rear edge of the diagonal Azusa Violet band (measured on rf_car12_tc_e352-2)."""
+    pts = [
+        (0.20, 10.675),
+        (0.34, 10.655),
+        (0.58, 10.618),
+        (0.85, 10.560),
+        (1.13, 10.450),
+        (1.68, 10.220),
+        (2.06, 10.030),
+        (2.43, 9.800),
+        (2.81, 9.500),
+        (2.98, 9.300),
+        (3.10, 9.050),
+        (3.17, 8.650),
+        (3.46, 8.650),
+    ]
+    return _interp_pts(pts, y)
+
+
+def _skirt_back_x(y):
+    """Rear edge X of the sculpted nose cheek/skirt: straight at x=8.65 above y=0.80, curving forward
+    below y=0.80 to match the teardrop white lower skirt silhouette on rf_car12_tc_e352-2."""
+    if y >= 0.80:
+        return 8.650
+    pts = [
+        (0.20, 10.180),
+        (0.26, 9.830),
+        (0.34, 9.540),
+        (0.48, 9.300),
+        (0.64, 9.100),
+        (0.76, 8.980),
+        (0.80, 8.950),
+    ]
+    return _interp_pts(pts, y)
+
+
+def _cheek_bezier(y, t):
+    """Evaluate smooth G1-tangent white cheek point (x, z) from violet rear edge (t=0) to side wall (t=1)."""
+    xv, zv = _violet_back_x(y), _violet_back_z(y)
+    xb, ws = _skirt_back_x(y), _side_w(y)
+    if ws - zv < 1e-4 or xv - xb < 1e-4:
+        return _lerp(xv, xb, t), _lerp(zv, ws, t)
+    p0x, p0z = xv, zv
+    p3x, p3z = xb, ws
+    # Below y=0.80 keep lower skirt curving smoothly inward toward the front chin without flaring out
+    z_pull = 0.56 if y >= 0.80 else _lerp(0.32, 0.56, max(0.0, (y - 0.20) / 0.60))
+    p1x, p1z = xv - 0.34 * (xv - xb), zv + z_pull * (ws - zv)
+    p2x, p2z = xb + 0.54 * (xv - xb), ws
+    u = 1.0 - t
+    x = u * u * u * p0x + 3 * u * u * t * p1x + 3 * u * t * t * p2x + t * t * t * p3x
+    z = u * u * u * p0z + 3 * u * u * t * p1z + 3 * u * t * t * p2z + t * t * t * p3z
+    return x, z
+
+
 def _surface_x_at_z(y, z_abs):
-    """Evaluate outer nose skin X at height y and |z| (smooth narrow mask + curved cheeks to x=8.65)."""
+    """Evaluate outer nose skin X at height y and |z| across shield, lamp trough, violet ribbon and cheek."""
     xc = _nose_x_center(y)
     zm = _mask_half_z(y)
     zl = _lamp_outer_z(y)
+    zv = _violet_back_z(y)
     ws = _side_w(y)
-    xm = xc - 0.06
-    xl = xc - 0.14
+    xm = _mask_edge_x(y)
+    xl = _lamp_outer_x(y)
+    xv = _violet_back_x(y)
     z = max(0.0, min(ws, z_abs))
     if z <= zm:
-        t = z / max(1e-6, zm)
-        return _lerp(xm, xc, cos(t * pi / 2))
+        u = z / max(1e-6, zm)
+        return xc - (xc - xm) * (u ** 1.85)
     if z <= zl:
         t = (z - zm) / max(1e-6, zl - zm)
         return _lerp(xm, xl, t)
-    t = (z - zl) / max(1e-6, ws - zl)
-    return _lerp(xl, 8.65, 1.0 - cos(t * pi / 2))
+    if z <= zv:
+        t = (z - zl) / max(1e-6, zv - zl)
+        return _lerp(xl, xv, t)
+    t = (z - zv) / max(1e-6, ws - zv)
+    xb = _skirt_back_x(y)
+    return _lerp(xv, xb, 1.0 - cos(t * pi / 2))
 
 
 def _bullet_cap(m, x_edge, direction, y_mid, z_out, band_h=0.87, stripe_h=0.044, cap_len=0.26):
@@ -218,17 +330,19 @@ def _side_trim(car):
 
 
 def _nose_surface(m, glass):
-    """Build E353 narrow metallic-grey mask, recessed black lamp channels, C-curved Azusa Violet band,
-    Alpin White sculpted cheeks, white lower skirt + chin apron and crisp horizontal black dividing seam."""
+    """Build E353 sloped wedge nose: wide dark charcoal-metallic central shield, recessed matte-black
+    lamp channels, continuous diagonal Azusa Violet ribbon, G1-tangent Alpin White sculpted cheeks,
+    forward-jutting teardrop white lower skirt + chin apron and crisp horizontal black dividing seam."""
     ys = [
-        0.24, 0.30, 0.36, 0.48, 0.60, 0.72, 0.79, 0.810, 0.88, 0.96,
-        1.10, 1.28, 1.48, 1.72, 1.95, 2.18, 2.42, 2.66, 2.86, 2.98, 3.08,
+        0.20, 0.26, 0.34, 0.46, 0.58, 0.70, 0.80, 0.830, 0.848, 0.90,
+        1.02, 1.13, 1.30, 1.50, 1.68, 1.88, 2.06, 2.25, 2.43, 2.62,
+        2.81, 2.95, 3.05, 3.17,
     ]
-    recess = 0.048
-    n_mask = 10
+    recess = 0.052
+    n_mask = 12
     n_chan = 4
     n_viol = 6
-    n_wht = 10
+    n_wht = 12
 
     def emit_strip_grid(rows, mat, s, skip_fn=None):
         for j in range(len(rows) - 1):
@@ -242,30 +356,33 @@ def _nose_surface(m, glass):
     for s in BOTH:
         mask_rows = []
         chan_floor_rows = []
+        chan_flush_rows = []
         chan_in_outer, chan_in_inner = [], []
         chan_out_outer, chan_out_inner = [], []
         viol_rows = []
         white_rows = []
 
         for y in ys:
-            ws = _side_w(y)
             zm = _mask_half_z(y)
             zl = _lamp_outer_z(y)
             zv = _violet_back_z(y)
 
-            # Zone A: narrow metallic-grey central mask (z: 0 -> zm, ordered outside->inside for +Z CCW outward normals)
+            # Zone A: wide dark charcoal-metallic central shield (z: zm -> 0)
             mr = []
             for i in range(n_mask + 1):
                 z = _lerp(zm, 0.0, i / n_mask)
                 mr.append((_surface_x_at_z(y, z), y, s * z))
             mask_rows.append(mr)
 
-            # Zone B: recessed matte-black vertical lamp channel (z: zl -> zm, stepped back -0.048 m)
-            cf = []
+            # Zone B: recessed matte-black vertical lamp channel (z: zl -> zm, stepped back -0.052 m)
+            cf, cfl = [], []
             for i in range(n_chan + 1):
                 z = _lerp(zl, zm, i / n_chan)
-                cf.append((_surface_x_at_z(y, z) - recess, y, s * z))
+                x0 = _surface_x_at_z(y, z)
+                cf.append((x0 - recess, y, s * z))
+                cfl.append((x0, y, s * z))
             chan_floor_rows.append(cf)
+            chan_flush_rows.append(cfl)
             xm = _surface_x_at_z(y, zm)
             xl = _surface_x_at_z(y, zl)
             chan_in_outer.append((xm, y, s * zm))
@@ -273,145 +390,191 @@ def _nose_surface(m, glass):
             chan_out_outer.append((xl, y, s * zl))
             chan_out_inner.append((xl - recess, y, s * zl))
 
-            # Zone C: continuous C-curved Azusa Violet ribbon (z: zv -> zl)
+            # Zone C: continuous diagonal Azusa Violet ribbon (z: zv -> zl)
             vr = []
             for i in range(n_viol + 1):
                 z = _lerp(zv, zl, i / n_viol)
                 vr.append((_surface_x_at_z(y, z), y, s * z))
             viol_rows.append(vr)
 
-            # Zone D: sculpted Alpin White cheek / lower skirt (z: ws -> zv)
+            # Zone D: sculpted G1-tangent Alpin White cheek / teardrop lower skirt (t: 1 -> 0 so outside->inside)
             wr = []
             for i in range(n_wht + 1):
-                z = _lerp(ws, zv, i / n_wht)
-                wr.append((_surface_x_at_z(y, z), y, s * z))
+                t = 1.0 - i / n_wht
+                cx, cz = _cheek_bezier(y, t)
+                wr.append((cx, y, s * cz))
             white_rows.append(wr)
 
-        # Lower white chin apron (y = 0.24..0.36) wraps completely across beneath coupler pocket
+        # Emit panels row by row
         for j in range(len(ys) - 1):
             y0, y1 = ys[j], ys[j + 1]
-            is_chin = y1 <= 0.365
-            is_seam = 0.785 <= y0 and y1 <= 0.815
-            is_open_coupler = (y0 >= 0.355 and y1 <= 0.885)
+            is_chin = y1 <= 0.345
+            is_seam = 0.825 <= y0 and y1 <= 0.852
+            is_open_coupler = (y0 >= 0.335 and y1 <= 0.905)
 
-            # Zone A (mask_paint / chin alpin_white / open coupler recess)
+            # Zone A & B (central shield + lamp trough / lower white chin + coupler flanking skirt)
             if is_chin:
                 emit_strip_grid([mask_rows[j], mask_rows[j + 1]], "alpin_white", s)
-                emit_strip_grid([chan_floor_rows[j], chan_floor_rows[j + 1]], "alpin_white", s)
-                # Flush chin bridge closing step across lamp channel width on lower apron
-                for i in range(n_chan):
-                    z0 = _lerp(_lamp_outer_z(y0), _mask_half_z(y0), i / n_chan)
-                    z1 = _lerp(_lamp_outer_z(y0), _mask_half_z(y0), (i + 1) / n_chan)
-                    z2 = _lerp(_lamp_outer_z(y1), _mask_half_z(y1), (i + 1) / n_chan)
-                    z3 = _lerp(_lamp_outer_z(y1), _mask_half_z(y1), i / n_chan)
-                    q = [(_surface_x_at_z(y0, z0), y0, s * z0), (_surface_x_at_z(y0, z1), y0, s * z1),
-                         (_surface_x_at_z(y1, z2), y1, s * z2), (_surface_x_at_z(y1, z3), y1, s * z3)]
-                    m.face("alpin_white", q if s > 0 else q[::-1])
+                emit_strip_grid([chan_flush_rows[j], chan_flush_rows[j + 1]], "alpin_white", s)
             elif not is_open_coupler:
                 emit_strip_grid([mask_rows[j], mask_rows[j + 1]], "mask_paint", s)
                 emit_strip_grid([chan_floor_rows[j], chan_floor_rows[j + 1]], "frit", s)
-                # Sidewalls stepping down from mask & violet rim into recessed black trough (facing into trough)
                 q_in = [chan_in_inner[j], chan_in_outer[j], chan_in_outer[j + 1], chan_in_inner[j + 1]]
                 m.face("frit", q_in if s > 0 else q_in[::-1])
                 q_out = [chan_out_outer[j], chan_out_inner[j], chan_out_inner[j + 1], chan_out_outer[j + 1]]
                 m.face("frit", q_out if s > 0 else q_out[::-1])
             else:
-                # Beside coupler pit (y = 0.36..0.88), close white lower skirt inward to coupler edge |z| = 0.46
-                for i in range(n_chan):
-                    z0 = _lerp(_lamp_outer_z(y0), _mask_half_z(y0), i / n_chan)
-                    z1 = _lerp(_lamp_outer_z(y0), _mask_half_z(y0), (i + 1) / n_chan)
-                    z2 = _lerp(_lamp_outer_z(y1), _mask_half_z(y1), (i + 1) / n_chan)
-                    z3 = _lerp(_lamp_outer_z(y1), _mask_half_z(y1), i / n_chan)
-                    q = [(_surface_x_at_z(y0, z0), y0, s * z0), (_surface_x_at_z(y0, z1), y0, s * z1),
-                         (_surface_x_at_z(y1, z2), y1, s * z2), (_surface_x_at_z(y1, z3), y1, s * z3)]
-                    m.face("band_black" if is_seam else "alpin_white", q if s > 0 else q[::-1])
+                # Beside coupler pit (y = 0.34..0.90), flush white lower skirt wings & horizontal black seam
+                emit_strip_grid([chan_flush_rows[j], chan_flush_rows[j + 1]],
+                                "band_black" if is_seam else "alpin_white", s)
 
-            # Zone C (continuous C-curved Azusa Violet ribbon uninterrupted down to chin; crisp black seam on white cheek only)
+            # Zone C & D (continuous Azusa Violet band down to chin; crisp black seam on white cheek only)
             if is_seam:
                 emit_strip_grid([viol_rows[j], viol_rows[j + 1]], "azusa_violet", s)
                 emit_strip_grid([white_rows[j], white_rows[j + 1]], "band_black", s)
             elif is_chin:
-                # White lower chin skirt continues across outer corner under violet tip
                 emit_strip_grid([viol_rows[j], viol_rows[j + 1]], "alpin_white", s)
                 emit_strip_grid([white_rows[j], white_rows[j + 1]], "alpin_white", s)
             else:
                 emit_strip_grid([viol_rows[j], viol_rows[j + 1]], "azusa_violet", s)
-                emit_strip_grid([white_rows[j], white_rows[j + 1]], "alpin_white", s)
+                # At the y=0.80 step where the cheek connects x=8.65..8.95, keep smooth white cheek continuity
+                if y0 == 0.70 and y1 == 0.80:
+                    # Top of lower teardrop skirt ends at x=8.95; upper cheek starts at x=8.65 at y=0.80.
+                    # Build a clean upper-edge row at y=0.80 ending at x=8.95 so the lower skirt connects cleanly!
+                    top_sk = []
+                    xv8, zv8 = _violet_back_x(0.80), _violet_back_z(0.80)
+                    ws8 = _side_w(0.80)
+                    for i in range(n_wht + 1):
+                        t = 1.0 - i / n_wht
+                        p0x, p0z = xv8, zv8
+                        p3x, p3z = 8.950, ws8
+                        p1x, p1z = xv8 - 0.34 * (xv8 - 8.950), zv8 + 0.56 * (ws8 - zv8)
+                        p2x, p2z = 8.950 + 0.54 * (xv8 - 8.950), ws8
+                        u = 1.0 - t
+                        cx = u * u * u * p0x + 3 * u * u * t * p1x + 3 * u * t * t * p2x + t * t * t * p3x
+                        cz = u * u * u * p0z + 3 * u * u * t * p1z + 3 * u * t * t * p2z + t * t * t * p3z
+                        top_sk.append((cx, 0.80, s * cz))
+                    emit_strip_grid([white_rows[j], top_sk], "alpin_white", s)
+                    # Seal the tiny horizontal bottom soffit between x=8.65 and x=8.95 at y=0.80
+                    q_sof = [(8.650, 0.80, s * ws8), (8.950, 0.80, s * ws8),
+                             (8.950, 0.80, s * (ws8 - 0.14)), (8.650, 0.80, s * (ws8 - 0.14))]
+                    m.face("under_dark", q_sof if s > 0 else q_sof[::-1])
+                else:
+                    emit_strip_grid([white_rows[j], white_rows[j + 1]], "alpin_white", s)
 
-        # Crisp dark horizontal sill lip right above the recessed coupler pocket (y = 0.88)
-        lip_pts = [(p[0] + 0.002, 0.88, p[2]) for p in mask_rows[8]]
+        # Crisp dark horizontal sill lip right above the recessed coupler pocket (y = 0.90)
+        idx_lip = ys.index(0.90)
+        lip_pts = [(p[0] + 0.002, 0.90, p[2]) for p in mask_rows[idx_lip]]
         m.tube("frit", lip_pts, 0.006, 6)
+        # Close bottom floor of recessed lamp trough at y=0.90
+        q_tbot = [chan_floor_rows[idx_lip][0], chan_floor_rows[idx_lip][-1],
+                  chan_flush_rows[idx_lip][-1], chan_flush_rows[idx_lip][0]]
+        m.face("frit", q_tbot if s > 0 else q_tbot[::-1])
 
-        # Smooth upper shoulder wrap (y = 3.08 -> 3.17 -> 3.46) blending Azusa Violet seamlessly into the cant-rail
-        u_ys = [3.08, 3.17, 3.26, 3.36, 3.46]
-        u_viol, u_white, u_chan = [], [], []
+        # Smooth upper shoulder wrap (y = 3.17 -> 3.46) blending Azusa Violet seamlessly into cant-rail (x=8.65)
+        # Taper front shoulder cleanly inward along the dome curve so front view has a rounded shoulder (no sharp corner)
+        u_ys = [3.17, 3.24, 3.31, 3.38, 3.46]
+        u_viol = []
         for y in u_ys:
+            frac = (y - 3.17) / (3.46 - 3.17)
             ws = _side_w(y)
-            zl = _lamp_outer_z(y)
-            zv = _violet_back_z(y)
-            zm = _mask_half_z(y)
-            u_viol.append([(_surface_x_at_z(y, _lerp(zv, zl, i / n_viol)), y, s * _lerp(zv, zl, i / n_viol)) for i in range(n_viol + 1)])
-            u_white.append([(_surface_x_at_z(y, _lerp(ws, zv, i / n_wht)), y, s * _lerp(ws, zv, i / n_wht)) for i in range(n_wht + 1)])
-            u_chan.append([(_surface_x_at_z(y, _lerp(zl, zm, i / n_chan)) - recess * 0.4, y, s * _lerp(zl, zm, i / n_chan)) for i in range(n_chan + 1)])
+            zl = _lerp(_lamp_outer_z(3.17), ws, frac ** 1.15)
+            xl = _lerp(_lamp_outer_x(3.17), 8.650, frac ** 0.85)
+            row_v = []
+            for i in range(n_viol + 1):
+                t = 1.0 - i / n_viol
+                u = 1.0 - t
+                p0x, p0z = xl, zl
+                p3x, p3z = 8.650, ws
+                p1x, p1z = xl - 0.30 * (xl - 8.650), zl + 0.45 * (ws - zl)
+                p2x, p2z = 8.650 + 0.50 * (xl - 8.650), ws
+                cx = u * u * u * p0x + 3 * u * u * t * p1x + 3 * u * t * t * p2x + t * t * t * p3x
+                cz = u * u * u * p0z + 3 * u * u * t * p1z + 3 * u * t * t * p2z + t * t * t * p3z
+                row_v.append((cx, y, s * cz))
+            u_viol.append(row_v)
         emit_strip_grid(u_viol, "azusa_violet", s)
-        emit_strip_grid([u_white[0], u_white[1]], "alpin_white", s)
-        emit_strip_grid([u_chan[0], u_chan[1]], "frit", s)
 
-        # Seal white lower skirt underside (y = 0.24) and lower rear edge at x = 8.65
-        sk_bot = white_rows[0] + viol_rows[0][1:] + chan_floor_rows[0][1:] + mask_rows[0][1:]
-        sk_in = [(p[0] - 0.14, 0.24, p[2] * 0.88) for p in sk_bot]
+        # Seal white lower skirt underside (y = 0.20) and curved lower rear teardrop rim (y = 0.20..0.80)
+        sk_bot = white_rows[0] + viol_rows[0][1:] + chan_flush_rows[0][1:] + mask_rows[0][1:]
+        sk_in = [(p[0] - 0.14, 0.20, p[2] * 0.88) for p in sk_bot]
         m.strip("under_dark", sk_in if s > 0 else sk_bot, sk_bot if s > 0 else sk_in)
-        rear_edge = [(8.65, y, s * _side_w(y)) for y in ys[:9]]
-        rear_in = [(8.65, y, s * (_side_w(y) - 0.12)) for y in ys[:9]]
-        m.strip("alpin_white", rear_edge if s > 0 else rear_in, rear_in if s > 0 else rear_edge)
+        rear_sk = [white_rows[j][0] for j in range(ys.index(0.80))]
+        rear_sk.append((8.950, 0.80, s * _side_w(0.80)))
+        rear_sk_in = [(p[0], p[1], s * (abs(p[2]) - 0.12)) for p in rear_sk]
+        m.strip("alpin_white", rear_sk if s > 0 else rear_sk_in, rear_sk_in if s > 0 else rear_sk)
 
 
 def _lamp_clusters(m):
     """Signature E353 vertical 5-unit LED headlamps & 3-panel red tail brow recessed inside the black channels."""
     head_l, head_r = Batch(), Batch()
     tail_l, tail_r = Batch(), Batch()
-    recess = 0.048
+    recess = 0.052
     for s, hb, tb in ((-1, head_l, tail_l), (1, head_r, tail_r)):
-        # 5 vertically stacked LED headlamp pods inside the recessed black trough (top 3 lit white, bottom 2 dark)
-        y0, y1 = 1.48, 2.70
+        # 5 vertically stacked LED headlamp pods following the slanted trough floor (top 3 lit white, bottom 2 dark)
+        y0, y1 = 1.60, 2.80
         n_units = 5
-        unit_h = (y1 - y0 - 0.12) / n_units
+        pitch = (y1 - y0) / n_units
+        unit_h = pitch * 0.82
         for u in range(n_units):
-            yc = y1 - 0.03 - (u + 0.5) * (unit_h + 0.024)
+            yc = y1 - (u + 0.5) * pitch
             zm = _mask_half_z(yc)
             zl = _lamp_outer_z(yc)
-            zc = (zm + zl) / 2.0
-            xc = _surface_x_at_z(yc, zc) - recess + 0.014
+            zc = _lerp(zm, zl, 0.48)
+            dz = max(0.030, (zl - zm) * 0.28)
+            dy = unit_h * 0.45
+            p_in = V((_surface_x_at_z(yc, zc - dz) - recess, yc, s * (zc - dz)))
+            p_out = V((_surface_x_at_z(yc, zc + dz) - recess, yc, s * (zc + dz)))
+            p_lo = V((_surface_x_at_z(yc - dy, _lerp(_mask_half_z(yc - dy), _lamp_outer_z(yc - dy), 0.48)) - recess,
+                      yc - dy, s * _lerp(_mask_half_z(yc - dy), _lamp_outer_z(yc - dy), 0.48)))
+            p_hi = V((_surface_x_at_z(yc + dy, _lerp(_mask_half_z(yc + dy), _lamp_outer_z(yc + dy), 0.48)) - recess,
+                      yc + dy, s * _lerp(_mask_half_z(yc + dy), _lamp_outer_z(yc + dy), 0.48)))
+            u_dir = (p_out - p_in).normalized() if s > 0 else (p_in - p_out).normalized()
+            v_dir = (p_hi - p_lo).normalized()
+            # Ensure normal points forward (+X)
+            norm = v_dir.cross(u_dir).normalized()
+            if norm.x < 0:
+                norm = -norm
+            # Re-orthogonalize u_dir
+            u_dir = norm.cross(v_dir).normalized()
+            center = V((_surface_x_at_z(yc, zc) - recess, yc, s * zc)) + norm * 0.015
             target_b = hb if u < 3 else m
             mat = "head" if u < 3 else "lens_dark"
-            p_in = _surface_x_at_z(yc, zc - 0.032)
-            p_out = _surface_x_at_z(yc, zc + 0.032)
-            ang = atan2(p_in - p_out, 0.064)
-            norm = V((cos(ang), 0.0, s * sin(ang))).normalized()
-            right = V((-s * sin(ang), 0.0, cos(ang))).normalized()
-            up_v = V((0.0, 1.0, 0.0))
-            target_b.panel(mat, V((xc, yc, s * zc)) + norm * 0.002, right, up_v, 0.064, unit_h * 0.86)
-            m.box("frit", xc - 0.004, yc - unit_h * 0.50, s * zc, 0.014, 0.009, 0.082, 0.002)
+            w_pan = min(0.088, (zl - zm) * 0.42)
+            target_b.panel(mat, center, u_dir, v_dir, w_pan, unit_h)
+            # Subtle dark horizontal divider bar between LED pods
+            div_c = V((_surface_x_at_z(yc - pitch * 0.5, zc) - recess + 0.010, yc - pitch * 0.5, s * zc))
+            m.box("frit", div_c.x, div_c.y, div_c.z, 0.016, 0.010, w_pan * 1.15, 0.002)
 
-        # 3 rectangular red LED tail-lamp modules tucked strictly inside the upper recessed black trough
-        brow_pts = [
-            (0.555, 2.915),
-            (0.615, 2.892),
-            (0.675, 2.868),
-            (0.735, 2.842),
-        ]
+        # 3 rectangular red LED tail-lamp modules tucked cleanly inside the upper recessed black trough brow
+        y_in_b, y_out_b = 3.045, 2.950
+        zm_b = _mask_half_z(3.00) + 0.016
+        zl_b = _lamp_outer_z(3.00) - 0.014
+        brow_spine = []
         for k in range(3):
-            za, ya = brow_pts[k]
-            zb, yb = brow_pts[k + 1]
-            zc, yc = (za + zb) / 2, (ya + yb) / 2
-            xc = _surface_x_at_z(yc, zc) - recess + 0.014
-            xa = _surface_x_at_z(ya, za) - recess + 0.014
-            xb = _surface_x_at_z(yb, zb) - recess + 0.014
-            u_vec = V((xb - xa, yb - ya, s * (zb - za)))
-            w_pan = u_vec.length * 0.82
+            ta, tb_k = k / 3.0, (k + 1) / 3.0
+            za, ya = _lerp(zm_b, zl_b, ta), _lerp(y_in_b, y_out_b, ta)
+            zb, yb = _lerp(zm_b, zl_b, tb_k), _lerp(y_in_b, y_out_b, tb_k)
+            zc, yc = (za + zb) / 2.0, (ya + yb) / 2.0
+            pa = V((_surface_x_at_z(ya, za) - recess, ya, s * za))
+            pb = V((_surface_x_at_z(yb, zb) - recess, yb, s * zb))
+            u_vec = pb - pa
+            w_pan = u_vec.length * 0.84
             u_dir = u_vec.normalized()
-            v_dir = V((-0.18, 0.98, 0.0)).normalized()
-            tb.panel("tail", V((xc, yc, s * zc)), u_dir, v_dir, w_pan, 0.044)
+            p_lo = V((_surface_x_at_z(yc - 0.03, zc) - recess, yc - 0.03, s * zc))
+            p_hi = V((_surface_x_at_z(yc + 0.03, zc) - recess, yc + 0.03, s * zc))
+            v_dir = (p_hi - p_lo).normalized()
+            norm = v_dir.cross(u_dir).normalized()
+            if norm.x < 0:
+                norm = -norm
+            # Adjust u_dir sign so panel face points strictly outward (+X)
+            if u_dir.cross(v_dir).dot(norm) < 0:
+                u_dir = -u_dir
+            center = V((_surface_x_at_z(yc, zc) - recess, yc, s * zc)) + norm * 0.016
+            tb.panel("tail", center, u_dir, v_dir, w_pan, 0.044)
+            # Subtle chrome reflector trim above/below the 3-segment brow (matching front_s107/s116 & rf_car12)
+            m.panel("alloy", center + v_dir * 0.028, u_dir, v_dir, w_pan * 1.04, 0.008)
+            m.panel("alloy", center - v_dir * 0.028, u_dir, v_dir, w_pan * 1.04, 0.008)
+            brow_spine.append(center)
 
     head_l.emit("light_head_L")
     head_r.emit("light_head_R")
@@ -419,19 +582,38 @@ def _lamp_clusters(m):
     tail_r.emit("light_tail_R")
 
 
+def _ws_point(u_z, v_y):
+    """Evaluate point (x, y, z) on the curved, 50-deg-raked E353 front windscreen.
+    u_z in [-1, 1] across width, v_y in [0, 1] from bottom (y=3.18) to top dome brow (y=3.72)."""
+    z_bot = u_z * 0.85
+    z_top = u_z * 0.78
+    x_bot = _surface_x_at_z(3.18, abs(z_bot))
+    # Top edge matches dome front ring (stations[-1]: x=9.86, cy=3.72, hw=0.78, ds=0.30, y_eave=3.17) identically!
+    t = abs(u_z)
+    x_top = 9.860 - 0.30 * (t ** 1.85)
+    y_top = 3.720 - (3.720 - 3.300) * (t ** 2.10)
+    # Slight convex forward bulge along windscreen height (smoothly curving into dome brow)
+    bulge = 0.048 * sin(v_y * pi) * (1.0 - 0.35 * (u_z * u_z))
+    x = _lerp(x_bot, x_top, v_y) + bulge
+    y = _lerp(3.180, y_top, v_y)
+    z = _lerp(z_bot, z_top, v_y)
+    return (x, y, z)
+
+
 def _cab_dome_and_windscreen(m, glass):
-    """High-cab domed dark metallic grey roof fairing (crest 4.045 m), curved windscreen, side windows and wipers."""
-    # Roof dome loft runs smoothly from main roof x=5.40 (y=3.54) up to crest 4.045 m at x=8.1, then slopes down to brow x=10.02 (y=3.70)
+    """High-cab domed dark gunmetal roof fairing (crest 4.045 m), 50-deg-raked curved windscreen,
+    flush wrap-around dark cab side windows and surface-hugging wipers."""
+    # Roof dome loft measured directly on rf_car12_tc_e352-2 (crest 4.045 m at x=8.25, meeting windscreen top at x=9.86, y=3.72)
     stations = [
-        (5.40, 3.540, 1.38, 0.04),
-        (6.00, 3.660, 1.39, 0.06),
-        (6.65, 3.840, 1.40, 0.08),
-        (7.30, 3.980, 1.39, 0.10),
-        (8.05, 4.045, 1.38, 0.12),
-        (8.75, 4.020, 1.36, 0.14),
-        (9.35, 3.940, 1.24, 0.15),
-        (9.88, 3.760, 1.04, 0.14),
-        (10.06, 3.670, 0.88, 0.12),
+        (5.40, 3.540, 1.424, 0.03),
+        (6.10, 3.690, 1.422, 0.05),
+        (6.80, 3.870, 1.415, 0.08),
+        (7.50, 3.995, 1.400, 0.11),
+        (8.25, 4.045, 1.385, 0.14),
+        (8.85, 4.025, 1.330, 0.19),
+        (9.30, 3.950, 1.180, 0.25),
+        (9.62, 3.845, 0.980, 0.28),
+        (9.86, 3.720, 0.780, 0.30),
     ]
     n_arc = 14
     rings = []
@@ -440,80 +622,117 @@ def _cab_dome_and_windscreen(m, glass):
         for i in range(-n_arc, n_arc + 1):
             t = i / n_arc
             z = t * hw
-            # Arch drops smoothly to side eave
-            y_eave = 3.455 if x <= 8.65 else _lerp(3.455, 3.12, min(1.0, (x - 8.65) / 1.41))
-            # Higher cab side belt from x=7.3..9.35
-            h_drop = (crown_y - y_eave) * (abs(t) ** 2.15)
-            ring.append((x - drop_side * (t * t), crown_y - h_drop, z))
+            y_eave = 3.455 if x <= 8.65 else _lerp(3.455, 3.300, min(1.0, (x - 8.65) / 1.21))
+            h_drop = (crown_y - y_eave) * (abs(t) ** 2.10)
+            ring.append((x - drop_side * (abs(t) ** 1.85), crown_y - h_drop, z))
         rings.append(ring)
     for a, b in zip(rings, rings[1:]):
         m.strip("cab_grey", a, b)
 
-    # Side fairing walls closing dome cleanly down to violet eave (x=5.40..8.65) and cab cheek (8.65..10.06)
+    # Side fairing closure & flush dark wrap-around cab side windows matching rf_car12_tc_e352-2 / car4_kuha353
     for s in BOTH:
         idx = -1 if s > 0 else 0
         top_edge = [r[idx] for r in rings]
         bot_edge = []
         for p in top_edge:
             xx = p[0]
-            yy = 3.455 if xx <= 8.65 else _lerp(3.455, 3.12, min(1.0, (xx - 8.65) / 1.41))
-            zz = s * (_side_w(yy) if xx <= 8.65 else abs(p[2]))
+            if xx <= 8.65:
+                yy = 3.455
+                zz = s * _side_w(3.46)
+            else:
+                # Track the rounded upper violet shoulder smoothly forward to lamp outer top (9.55, 3.17, 1.03)
+                frac = min(1.0, (xx - 8.65) / 0.90)
+                yy = _lerp(3.455, 3.17, frac)
+                zz = s * _lerp(_side_w(3.46), _lamp_outer_z(3.17), frac ** 0.85)
             bot_edge.append((xx, yy, zz))
         m.strip("cab_grey", top_edge if s < 0 else bot_edge, bot_edge if s < 0 else top_edge)
-        # Flush curved cab side window lying directly on the lofted dome skin (zero protrusion!)
-        wf = [(8.72, 3.44, s * 1.345), (9.20, 3.40, s * 1.205), (9.20, 3.63, s * 0.960), (8.72, 3.66, s * 1.105)]
-        wg = [(8.75, 3.465, s * 1.325), (9.17, 3.425, s * 1.190), (9.17, 3.605, s * 0.985), (8.75, 3.635, s * 1.125)]
-        m.face("frit", wf if s > 0 else wf[::-1])
-        m.face("lens_dark", [(x, y, z + s * 0.006) for x, y, z in (wg if s > 0 else wg[::-1])])
-        # Seal lower wedge between curved windscreen A-pillar edge and dome side wall (aligned to outer lamp rim)
-        w_edge_bot = (_surface_x_at_z(3.08, 0.74), 3.10, s * 0.74)
-        w_edge_top = (9.860, 3.68, s * 0.68)
-        side_ring_935 = rings[6][-1 if s > 0 else 0]
-        side_ring_988 = rings[7][-1 if s > 0 else 0]
-        m.face("cab_grey", [side_ring_935, (9.88, 3.16, s * 1.00), w_edge_bot, w_edge_top, side_ring_988] if s > 0
-               else [side_ring_988, w_edge_top, w_edge_bot, (9.88, 3.16, s * 1.00), side_ring_935])
-        # Seal horizontal shoulder strip between violet top (y=3.46) and dome eave
-        m.face("cab_grey", [side_ring_935, (9.35, 3.24, s * 1.18), (9.88, 3.12, s * 1.00), side_ring_988] if s > 0
-               else [side_ring_988, (9.88, 3.12, s * 1.00), (9.35, 3.24, s * 1.18), side_ring_935])
 
-    # Curved front windscreen glass spanning between mask/lamp top (y=3.08) and dome brow (y=3.68)
-    ws_n = 16
-    w_bot, w_top = [], []
-    for i in range(-ws_n, ws_n + 1):
-        t = i / ws_n
-        z_b = t * 0.74
-        z_t = t * 0.68
-        x_b = _surface_x_at_z(3.08, abs(z_b))
-        x_t = 10.060 - 0.20 * (t * t)
-        w_bot.append((x_b, 3.10, z_b))
-        w_top.append((x_t, 3.68, z_t))
-    # Rubber bezel around windscreen (top, bottom, and both A-pillars)
-    m.strip("frit", w_bot, [(p[0] - 0.03, p[1] + 0.06, p[2]) for p in w_bot])
-    m.strip("frit", [(p[0] + 0.04, p[1] - 0.06, p[2]) for p in w_top], w_top)
-    m.tube("frit", [w_bot[0], w_top[0]], 0.042, 8)
-    m.tube("frit", [w_bot[-1], w_top[-1]], 0.042, 8)
-    glass.strip("cab_glass", w_bot, w_top)
+        # Flush curved cab side window band on dome stations x=8.25..9.62 (rings 4..7, upper-side arc)
+        def dome_pt(st_idx, frac_t):
+            x, cy, hw, ds = stations[st_idx]
+            y_eave = 3.455 if x <= 8.65 else _lerp(3.455, 3.300, min(1.0, (x - 8.65) / 1.21))
+            t = frac_t
+            return (x - ds * (t ** 1.85), cy - (cy - y_eave) * (t ** 2.10), s * t * hw)
 
-    # Outer glossy transition apron bridging mask top (y=3.08) to windscreen bottom & corners
-    for s in BOTH:
-        pts_m = [(_surface_x_at_z(3.08, abs(p[2])), 3.07, p[2]) for p in w_bot if (p[2] >= 0) == (s > 0)]
-        pts_w = [p for p in w_bot if (p[2] >= 0) == (s > 0)]
-        if s > 0:
-            m.strip("mask_paint", pts_m, pts_w)
-        else:
-            m.strip("mask_paint", pts_w, pts_m)
+        # Main cab side window (stations 4..6 -> x=8.25..9.30) + front quarter glass (stations 6..7 -> x=9.30..9.62)
+        for st_a, st_b in ((4, 5), (5, 6), (6, 7)):
+            p00 = dome_pt(st_a, 0.88)
+            p10 = dome_pt(st_b, 0.88)
+            p11 = dome_pt(st_b, 0.56)
+            p01 = dome_pt(st_a, 0.56)
+            # Offset +0.004 m outward in Z and +0.002 m in Y so strictly proud of dome skin with zero Z-fighting
+            off = lambda p, d: (p[0] + d * 0.4, p[1] + d * 0.4, p[2] + s * d)
+            q_frit = [off(p00, 0.003), off(p10, 0.003), off(p11, 0.003), off(p01, 0.003)]
+            m.face("frit", q_frit if s > 0 else q_frit[::-1])
+            g00 = dome_pt(st_a, 0.84)
+            g10 = dome_pt(st_b, 0.84)
+            g11 = dome_pt(st_b, 0.61)
+            g01 = dome_pt(st_a, 0.61)
+            q_gl = [off(g00, 0.006), off(g10, 0.006), off(g11, 0.006), off(g01, 0.006)]
+            m.face("lens_dark", q_gl if s > 0 else q_gl[::-1])
 
-    # Twin wipers with pivot cowls seated flush on curved windscreen
+        # Seal triangular/trapezoid A-pillar shoulder between windscreen side edge, dome front ring and lamp top
+        ws_side_pts = [_ws_point(s * 1.0, v / 4.0) for v in range(5)]
+        # Connect dome front outer edge (ring 7..8) & lamp outer rim (3.17, 1.03) cleanly to windscreen side
+        p_lamp_top = (_lamp_outer_x(3.18), 3.17, s * _lamp_outer_z(3.18))
+        p_dome_7 = rings[7][idx]
+        p_dome_8 = rings[8][idx]
+        q_ap1 = [p_lamp_top, ws_side_pts[0], ws_side_pts[2], p_dome_7]
+        m.face("frit", q_ap1 if s > 0 else q_ap1[::-1])
+        q_ap2 = [p_dome_7, ws_side_pts[2], ws_side_pts[4], p_dome_8]
+        m.face("cab_grey", q_ap2 if s > 0 else q_ap2[::-1])
+        # Seal small wedge between lamp trough top (zm..zl at y=3.17) and windscreen bottom outer corner
+        p_mask_top = (_surface_x_at_z(3.17, _mask_half_z(3.17)), 3.17, s * _mask_half_z(3.17))
+        q_tr = [p_lamp_top, p_mask_top, ws_side_pts[0]]
+        m.face("frit", q_tr if s > 0 else q_tr[::-1])
+
+    # Curved 50-deg-raked front windscreen glass (4 vertical spans x 32 horizontal spans, outward +X/+Y normals!)
+    ws_nu = 16
+    ws_nv = 4
+    ws_rows = [
+        [_ws_point(i / ws_nu, j / ws_nv) for i in range(-ws_nu, ws_nu + 1)]
+        for j in range(ws_nv + 1)
+    ]
+    # Note: pass upper row first, lower row second so strip() normals face OUTWARD (+X, +Y)!
+    for j in range(ws_nv):
+        glass.strip("cab_glass", ws_rows[j + 1], ws_rows[j])
+
+    # Dark rubber/frit windscreen surround frame (bottom cowl, top brow, and A-pillars)
+    bot_frit_hi = [_ws_point(i / ws_nu, 0.09) for i in range(-ws_nu, ws_nu + 1)]
+    top_frit_lo = [_ws_point(i / ws_nu, 0.90) for i in range(-ws_nu, ws_nu + 1)]
+    # Slight +0.003 m proud offset on frit strips
+    bump = lambda row: [(p[0] + 0.003, p[1] + 0.002, p[2]) for p in row]
+    m.strip("frit", bump(bot_frit_hi), bump(ws_rows[0]))
+    m.strip("frit", bump(ws_rows[-1]), bump(top_frit_lo))
+    m.tube("frit", [r[0] for r in ws_rows], 0.036, 8)
+    m.tube("frit", [r[-1] for r in ws_rows], 0.036, 8)
+
+    # Flush glossy header bridging top of central shield (y=3.17) seamlessly into windscreen bottom
+    mask_top_row = [(_surface_x_at_z(3.17, abs(p[2])), 3.165, p[2]) for p in ws_rows[0]]
+    m.strip("mask_paint", ws_rows[0], mask_top_row)
+    # Close brow seam identically between windscreen top row and dome front ring (rings[-1])
+    dome_front = []
+    x_d, cy_d, hw_d, ds_d = stations[-1]
+    for i in range(-ws_nu, ws_nu + 1):
+        t = i / ws_nu
+        dome_front.append((x_d - ds_d * (abs(t) ** 1.85), cy_d - (cy_d - 3.300) * (abs(t) ** 2.10), t * hw_d))
+    m.strip("cab_grey", dome_front, ws_rows[-1])
+
+    # Twin wipers seated strictly flush (+0.015 m outward) on the curved 50-deg-raked windscreen
+    def ws_off(uz, vy, d=0.016):
+        p = V(_ws_point(uz, vy))
+        return tuple(p + V((0.72, 0.69, 0.0)) * d)
+
     w1 = Batch()
-    w1.rod("frit", (10.44, 3.11, -0.45), (10.48, 3.13, -0.45), 0.022, 12)
-    w1.tube("rubber", [(10.47, 3.13, -0.45), (10.45, 3.19, -0.18), (10.42, 3.24, 0.20)], 0.010, 8)
-    w1.box("rubber", 10.42, 3.23, -0.02, 0.016, 0.022, 0.50, 0.004)
+    w1.rod("frit", _ws_point(-0.52, 0.02), ws_off(-0.52, 0.02, 0.026), 0.020, 12)
+    w1.tube("rubber", [ws_off(-0.52, 0.02), ws_off(-0.20, 0.14), ws_off(0.24, 0.22)], 0.009, 8)
+    w1.tube("rubber", [ws_off(-0.28, 0.20), ws_off(0.02, 0.22), ws_off(0.32, 0.20)], 0.012, 8)
     w1.emit("cab_wiper_left")
 
     w2 = Batch()
-    w2.rod("frit", (10.36, 3.11, 0.64), (10.40, 3.13, 0.64), 0.022, 12)
-    w2.tube("rubber", [(10.39, 3.13, 0.64), (10.22, 3.38, 0.57), (10.09, 3.60, 0.51)], 0.010, 8)
-    w2.box("rubber", 10.22, 3.38, 0.56, 0.016, 0.40, 0.020, 0.004, tilt=0.52)
+    w2.rod("frit", _ws_point(0.76, 0.02), ws_off(0.76, 0.02, 0.026), 0.020, 12)
+    w2.tube("rubber", [ws_off(0.76, 0.02), ws_off(0.68, 0.45), ws_off(0.58, 0.86)], 0.009, 8)
+    w2.tube("rubber", [ws_off(0.71, 0.18), ws_off(0.65, 0.52), ws_off(0.58, 0.84)], 0.012, 8)
     w2.emit("cab_wiper_right")
 
     # Small roof train-radio antenna behind the high cab dome
@@ -523,26 +742,26 @@ def _cab_dome_and_windscreen(m, glass):
 
 def _skirt_and_coupler(m):
     """Dark recessed coupler pocket, Shibata-style tight-lock coupler and lower snowplow wings."""
-    # Recessed dark back wall behind coupler (kept strictly inside white lower skirt + chin apron)
-    m.box("under_dark", 10.02, 0.62, 0.0, 0.16, 0.56, 0.94, 0.01)
-    # Recessed dark inner cheeks flanking coupler pit (tucked behind white lower skirt wings)
+    # Recessed dark back wall behind coupler (aligned to wider |z|<=0.59 shield opening and forward lower nose)
+    m.box("under_dark", 10.16, 0.62, 0.0, 0.16, 0.56, 1.18, 0.01)
+    # Recessed dark inner cheeks flanking coupler pit (tucked cleanly behind white lower skirt wings)
     for s in BOTH:
-        m.box("under_dark", 10.24, 0.62, s * 0.44, 0.46, 0.50, 0.06, 0.01)
-    # Floor shelf inside coupler recess (above white lower chin apron y=0.24..0.36)
-    m.box("under_dark", 10.24, 0.38, 0.0, 0.46, 0.04, 0.88, 0.01)
-    # Shibata tight-lock coupler with side horns & air hoses (sits below y=1.13 so audit.length ignores protrusion!)
-    m.box("cast", 10.24, 0.62, 0.0, 0.58, 0.16, 0.20, 0.02)
-    m.box("coupler", 10.54, 0.62, 0.0, 0.24, 0.22, 0.28, 0.03, 3)
-    m.box("coupler", 10.65, 0.62, -0.06, 0.09, 0.18, 0.11, 0.02, 2)
-    m.box("coupler", 10.65, 0.62, 0.06, 0.08, 0.14, 0.09, 0.02, 2)
-    m.box("rubber", 10.68, 0.62, 0.0, 0.04, 0.16, 0.20, 0.015)
+        m.box("under_dark", 10.42, 0.62, s * 0.56, 0.48, 0.54, 0.06, 0.01)
+    # Floor shelf inside coupler recess (above white lower chin apron y=0.20..0.34)
+    m.box("under_dark", 10.42, 0.36, 0.0, 0.50, 0.04, 1.14, 0.01)
+    # Shibata tight-lock coupler with side horns & air hoses (below y=1.13 so audit.length ignores protrusion)
+    m.box("cast", 10.36, 0.62, 0.0, 0.58, 0.16, 0.22, 0.02)
+    m.box("coupler", 10.66, 0.62, 0.0, 0.24, 0.22, 0.30, 0.03, 3)
+    m.box("coupler", 10.76, 0.62, -0.065, 0.09, 0.18, 0.11, 0.02, 2)
+    m.box("coupler", 10.76, 0.62, 0.065, 0.08, 0.14, 0.09, 0.02, 2)
+    m.box("rubber", 10.79, 0.62, 0.0, 0.04, 0.16, 0.22, 0.015)
     for s in BOTH:
-        m.tube("rubber", [(10.18, 0.56, s * 0.28), (10.34, 0.43, s * 0.30), (10.48, 0.45, s * 0.24)], 0.016, 8)
-    # Electric coupler box below main coupler (clears white lower chin apron y=0.36)
-    m.box("graphite", 10.48, 0.44, 0.0, 0.18, 0.09, 0.24, 0.015)
-    # Subtle snowplow blades behind lower skirt wings
+        m.tube("rubber", [(10.28, 0.56, s * 0.30), (10.44, 0.43, s * 0.32), (10.60, 0.45, s * 0.26)], 0.016, 8)
+    # Electric coupler box below main coupler (clears white lower chin apron y=0.34)
+    m.box("graphite", 10.58, 0.44, 0.0, 0.18, 0.09, 0.26, 0.015)
+    # Subtle snowplow blades tucked inside teardrop lower skirt wings
     for s in BOTH:
-        m.box("cast", 9.62, 0.30, s * 0.78, 0.28, 0.22, 0.36, 0.015, tilt=-0.25)
+        m.box("cast", 9.85, 0.28, s * 0.72, 0.28, 0.20, 0.34, 0.015, tilt=-0.25)
 
 
 def _nose(car):
@@ -565,7 +784,7 @@ def _high_cab_interior():
         # Elevated cab floor slab & interior walls kept strictly inside nose/dome envelope (no protruding ears!)
         cab.box("under_dark", 8.75, fy - 0.05, 0.0, 1.70, 0.10, 1.76, 0.01)
         for s in BOTH:
-            cab.box("cab_wall", 8.55, fy + 0.50, s * 0.90, 1.30, 1.00, 0.05)
+            cab.box("cab_wall", 8.55, fy + 0.46, s * 0.86, 1.30, 0.90, 0.05)
         # Small recessed dome light tucked behind windscreen brow (lights console without appearing as a white bar in front view)
         cab.box("cove_light", 8.45, 3.74, 0.0, 0.18, 0.02, 0.28, 0.005)
         # Driving desk shell across cab front

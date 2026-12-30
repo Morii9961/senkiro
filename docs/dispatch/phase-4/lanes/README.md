@@ -6,7 +6,7 @@
 
 | 主控 | 负责 | 单号 | 集成分支与工作树 |
 |---|---|---|---|
-| **Codex**（P4-Coord，全权总控）<br>**通常一次一单。12 月 29 日本轮仅大阪站误判与 N700S 返修两单并行，均用 6.3 Astra 高档** | 规划、派单、复核、合并、登记、推送；N700S、大阪与山手线全环、横滨水面、实景接车、E5/H5、神户与函馆 | `P4-S5-C2`、`P4-S6-I`、`P4-S14`、`P4-S15`、`P4-S5-E1`、`P4-S6-H`、`P4-EXIT` | `integration/phase-4`<br>`E:\SENKIRO\worktrees\integration-phase-4` |
+| **Codex**（P4-Coord，全权总控）<br>**维持两条独立施工线，先交先审，空位即补。非调研单用 6.3 Astra 高档** | 规划、派单、复核、合并、登记、推送；N700S、大阪与山手线全环、横滨水面、实景接车、E5/H5、神户与函馆 | `P4-S5-C2`、`P4-S6-I`、`P4-S14`、`P4-S15`、`P4-S5-E1`、`P4-S6-H`、`P4-EXIT` | `integration/phase-4`<br>`E:\SENKIRO\worktrees\integration-phase-4` |
 | **Claude**（施工） | 车型图鉴、近铁 80000 与小田急 70000、车票规则、九张样票、实票资料、时刻表网页 | `P4-S8`、`P4-S5-E2`、`P4-S12-A/B/C`、`P4-S13` | `claude/p4-<短名>`，只在本机提交，交总控复核合并 |
 | **Gemini 临时主控** | 先返修 E353、Y500、阪神 1000，再做九款新车、性能实测、浏览器回归与交叉审片 | [本线队列和自主选单](gemini/HANDOFF.md) | `integration/phase-4-gemini`<br>`E:\SENKIRO\worktrees\integration-phase-4-gemini` |
 
@@ -101,7 +101,7 @@
 
 ## 8. 队列与续工
 
-12 月 29 日起，Gemini 依[临时主控手册](gemini/HANDOFF.md)自主派单、复核、续单，最多两个施工会话。Codex 本轮只开大阪与 N700S 两单。两条线夜间都不自动续跑。下方旧排期中关于 Codex 和 Gemini 的安排由本段及各自最新派单取代。
+12 月 29 日起，Gemini 依[临时主控手册](gemini/HANDOFF.md)自主派单、复核、续单，最多两个施工会话。Codex 按[滚动队列](codex/INBOX.md)保持两条长线施工并行。两条线夜间都不自动续跑。下方旧排期中关于 Codex 和 Gemini 的安排由本段及各自最新派单取代。
 
 ### 原有排期
 

@@ -14,7 +14,7 @@
 
 ## 1. 复核范围与排除说明
 
-按 [HANDOFF.md](../phase-4/lanes/gemini/HANDOFF.md) §5 第 3 项与 `b67a34a8` 总线清单（[p4-fleet.ts](../../packages/rail-3d-assets/src/manifests/p4-fleet.ts)、[p4-fleet-d2.ts](../../packages/rail-3d-assets/src/manifests/p4-fleet-d2.ts)、[p4-fleet-e233-3000.ts](../../packages/rail-3d-assets/src/manifests/p4-fleet-e233-3000.ts)、[p4-fleet-lod.ts](../../packages/rail-3d-assets/src/manifests/p4-fleet-lod.ts)），逐一核对**尚未通过 Morii 终审且当前无人正在返修的 6 款跨线已合入车型**：
+按 [HANDOFF.md](../phase-4/lanes/gemini/HANDOFF.md) §5 第 3 项与 `b67a34a8` 总线清单（[p4-fleet.ts](../../../packages/rail-3d-assets/src/manifests/p4-fleet.ts)、[p4-fleet-d2.ts](../../../packages/rail-3d-assets/src/manifests/p4-fleet-d2.ts)、[p4-fleet-e233-3000.ts](../../../packages/rail-3d-assets/src/manifests/p4-fleet-e233-3000.ts)、[p4-fleet-lod.ts](../../../packages/rail-3d-assets/src/manifests/p4-fleet-lod.ts)），逐一核对**尚未通过 Morii 终审且当前无人正在返修的 6 款跨线已合入车型**：
 
 | # | 车系 (`series`) | 清单原包版本 | LOD 版本 (`sourceVersion`) | 已有 / 补渲审片图来源 | 并排对比图 |
 |---:|---|---|---|---|---|
