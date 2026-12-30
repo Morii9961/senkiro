@@ -700,6 +700,12 @@ def _build_side_extras(car):
 
 def build(car):
     """Hook called by common/build.py to emit 281 bespoke nose, WAU703 HVAC, WPS27D panto, saloon LEDs & fittings."""
+    import bpy
+
+    for obj in list(bpy.data.objects):
+        if obj.type == "MESH" and len(obj.data.polygons) == 0:
+            bpy.data.objects.remove(obj, do_unlink=True)
+
     with kit.plain():
         _build_wau703_hvac(car)
         _build_wps27d_panto(car)
