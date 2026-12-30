@@ -115,6 +115,10 @@ export class TrainRun {
     }
     this.#controller = this.#start(i);
     this.#resetDwell();
+    // A jump skips the departure, including closing the doors at the previous station.
+    this.#doors.command('L', 'close', this.#doorClockS);
+    this.#doors.command('R', 'close', this.#doorClockS);
+    this.#doorClockS += this.#doors.closeDurationS;
     this.kinematics.resetDynamics();
     this.kinematics.update(this.#controller.motion, 0);
     return true;
@@ -181,12 +185,15 @@ export class TrainRun {
     };
   }
 
-  /** Side the doors open on where the train stands now; `null` on the way. */
-  get platformSide(): DoorSide | null {
+  get currentStop(): StationStopPlan | null {
     const { phase, currentStationId } = this.#controller.telemetry();
     return phase === 'dwell'
-      ? (this.stops.find((s) => s.anchorId === currentStationId)?.doorSide ?? null)
+      ? (this.stops.find((s) => s.anchorId === currentStationId) ?? null)
       : null;
+  }
+
+  get platformSide(): DoorSide | null {
+    return this.currentStop?.doorSide ?? null;
   }
 
   /** Level car frames (X ahead, Z right) this many metres in front of the head of the train. */

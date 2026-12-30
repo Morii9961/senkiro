@@ -28,6 +28,7 @@ import {
   trackParts,
 } from './glb-kit.ts';
 import { applyLedDots } from './led-surface.ts';
+import type { StationStopPlan } from './platform-plan.ts';
 import type { FleetPackRef } from './rail-alignment.ts';
 import { DETAIL_LAYER } from './reflection-buffers.ts';
 import { TrainDisplays } from './train-displays.ts';
@@ -165,6 +166,7 @@ export class TrainLayer {
   readonly screens: FleetScreens | null;
   /** Middle of one door pane at each of the four doors, where a passenger looks out. */
   readonly doorPaneCentersX: readonly number[];
+  readonly boardingCentersX: readonly number[];
   /** A wide cone with no visible rim: a narrow one draws arcs on every wall beside the track. */
   readonly headlight = new THREE.SpotLight(0xfff1dc, 0, 190, 0.36, 1, 1.4);
   readonly #registry: GpuResourceRegistry;
@@ -237,6 +239,13 @@ export class TrainLayer {
     const foundDoors = [1, 2, 3, 4]
       .map((n) => rests.find((r) => r.name === `door_L${n}_b`)?.x0)
       .filter((x): x is number => x !== undefined);
+    // Boarding marks belong at the meeting edges of the leaves, not the camera pane.
+    this.boardingCentersX =
+      spec?.series === 'jr-west-323'
+        ? rests
+            .filter((r) => r.name.startsWith('door_L') && r.name.endsWith('_b'))
+            .map((r) => r.x0 - r.strokeX / 2)
+        : [...foundDoors];
     // The views from the doors need four of them: a car with three lists its last one twice.
     while (foundDoors.length > 0 && foundDoors.length < 4) {
       foundDoors.push(foundDoors[foundDoors.length - 1] as number);
@@ -733,7 +742,13 @@ export class TrainLayer {
   }
 
   /** Door offset of one leaf, metres from closed. */
-  leafOffset(index: number, name: DoorLeafName, clockS: number): number {
+  leafOffset(
+    index: number,
+    name: DoorLeafName,
+    clockS: number,
+    stop?: StationStopPlan | null,
+    middleM = 0,
+  ): number {
     const car = this.cars[index] as Car;
     const rest = car.rests.find((r) => r.name === name);
     if (!rest) {
@@ -741,12 +756,26 @@ export class TrainLayer {
     }
     const local = name.charAt(5) as DoorSide;
     const travel: DoorSide = car.flipped ? (local === 'L' ? 'R' : 'L') : local;
+    if (stop && this.#set.spec?.series === 'jr-west-323') {
+      // Both leaves stay shut if any of the 1.30 m opening lies beyond the surveyed face.
+      const x = rest.x0 - rest.strokeX / 2;
+      const at = middleM + (car.flipped ? -x : x);
+      const half = Math.abs(rest.strokeX);
+      if (
+        travel !== stop.doorSide ||
+        at - half < stop.platformFromM ||
+        at + half > stop.platformToM
+      ) {
+        return 0;
+      }
+    }
     return rest.strokeX * this.doors.progress(travel, clockS);
   }
 
   update(input: {
     readonly poses: readonly CarPose[];
     readonly doorClockS: number;
+    readonly stop?: StationStopPlan | null;
     readonly eye: THREE.Vector3;
     readonly sunDirection: THREE.Vector3;
     readonly dt: number;
@@ -777,8 +806,9 @@ export class TrainLayer {
       }
       car.group.matrixWorldNeedsUpdate = true;
       car.inverse.value.copy(car.group.matrix).invert();
+      const middleM = (pose.frontBogieChainageM + pose.rearBogieChainageM) / 2;
       DOOR_LEAF_NAMES.forEach((name, k) => {
-        car.doorDx.value[k + 1] = this.leafOffset(i, name, input.doorClockS);
+        car.doorDx.value[k + 1] = this.leafOffset(i, name, input.doorClockS, input.stop, middleM);
       });
       const e = pose.matrix.elements;
       const d = Math.hypot(e[12] - eye.x, e[13] - eye.y, e[14] - eye.z);

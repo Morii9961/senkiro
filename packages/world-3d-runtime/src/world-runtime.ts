@@ -939,6 +939,7 @@ export class WorldRuntime {
     train?.update({
       poses,
       doorClockS: run.doorClockS,
+      stop: run.currentStop,
       eye,
       sunDirection: this.#sunDirection,
       dt,

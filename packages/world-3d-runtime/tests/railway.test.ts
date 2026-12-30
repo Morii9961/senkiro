@@ -142,6 +142,14 @@ describe('mapped Osaka loop', () => {
     expect(run.jumpTo(stops.at(-1)?.anchorId ?? '')).toBe(true);
     expect(run.telemetry().nextStationId).toBe(stops[0]?.anchorId);
     expect(run.framesAhead([1200])).toHaveLength(1);
+    const hop = {
+      fromAnchorId: stops.at(-1)?.anchorId ?? '',
+      toAnchorId: stops[0]?.anchorId ?? '',
+      rides: 1,
+    };
+    const spans = placeRiddenSegments(loop, [hop], rails);
+    expect(spans.map((s) => s.trackId)).toEqual([t.trackId]);
+    expect(spans[0]?.toM).toBeGreaterThan(track.lengthM);
   });
 
   it.each(loop.tracks)('$trackId closes and gives each of the 19 stations its own stop', (t) => {

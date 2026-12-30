@@ -21,6 +21,7 @@ export interface RiddenSpan {
 export function placeRiddenSegments(
   alignment: RailAlignment,
   segments: readonly RiddenSegment[],
+  tracks?: ReadonlyMap<string, SmoothTrack>,
 ): RiddenSpan[] {
   const spans: RiddenSpan[] = [];
   for (const seg of segments) {
@@ -30,7 +31,19 @@ export function placeRiddenSegments(
     for (const track of alignment.tracks) {
       const from = track.stops.find((s) => s.anchorId === seg.fromAnchorId);
       const to = track.stops.find((s) => s.anchorId === seg.toAnchorId);
-      if (from && to && from.chainageM < to.chainageM) {
+      const rail = tracks?.get(track.trackId);
+      if (rail?.closed && from && to) {
+        // A saved hop across the cut must not light the other eighteen stops.
+        const next = track.stops[(track.stops.indexOf(from) + 1) % track.stops.length];
+        if (next === to) {
+          spans.push({
+            trackId: track.trackId,
+            fromM: from.chainageM,
+            toM: to.chainageM + (to.chainageM < from.chainageM ? rail.lengthM : 0),
+            rides: seg.rides,
+          });
+        }
+      } else if (from && to && from.chainageM < to.chainageM) {
         spans.push({
           trackId: track.trackId,
           fromM: from.chainageM,

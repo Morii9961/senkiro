@@ -135,6 +135,7 @@ export interface FleetSpec {
 }
 
 const SPECS: Readonly<Record<string, () => Promise<{ default: unknown }>>> = {
+  'jr-west-323': () => import('./fleet/jr-west-323.json'),
   'hankyu-9300': () => import('./fleet/hankyu-9300.json'),
   'jr-east-e233-0': () => import('./fleet/jr-east-e233-0.json'),
   'jr-east-e235-1000': () => import('./fleet/jr-east-e235-1000.json'),
