@@ -498,3 +498,71 @@
 | `pnpm build` | 0 | 0 | 28/28 包构建通过（`19.87s`） |
 
 - **未核实 / 未运行项**：浏览器运行时实机加载 `jr-central-315` `2026.12.29-1` 原车与 LOD 包、真机帧率与显存实测、`side_led` 运行时车号动态替换、`apps/web` 接线与译文表登记（本单严禁修改 `apps/web` 与 `fleet-estimates.ts`）。
+
+## 8. 东京地铁 17000 系（有乐町线・副都心线，17105F 编成，10 辆）
+
+- **Status**: `READY_FOR_MERGE`
+- **Branch**: `gm/p4-d1-metro-17000`
+- **Source Commit (`builtFrom.commit`)**: `0829b28c5bb7779bd7a2e39ddf49603bbb8407f2`（里程碑 1 提交 `90ee8cce`，合并同步 `integration/phase-4-gemini` `69a24d5e`）
+- **Pack Version**: 原车 `2026.12.29-1` / 分级 `2026.12.29-1`
+- **Series ID**: `tokyo-metro-17000`（与 `packages/rolling-stock/src/seat-layout/data/tokyo-metro-17000.ts` `metro-17000-10car` 严格一致）
+- **Model Used**: Gemini
+
+### 8.1 Owned Paths Check（`tokyo-metro-17000`）
+
+改动全部严格限定在派单写区内：
+
+- `packages/rail-3d-assets/blender-src/p4-fleet/metro-17000/{art.ps1,displays.json,parts.py,shots.json,spec.json}`
+- `packages/rail-3d-assets/src/manifests/p4-fleet-d1.ts`（追加 `tokyo-metro-17000` 段，保留既有 `jr-west-323` 与 `yokohama-y500` 段未动）
+- `packages/rail-3d-assets/src/manifests/p4-fleet-lod.ts`（仅经 `tools/fleet-lod/build.ts --series tokyo-metro-17000 --version 2026.12.29-1` 追加 `tokyo-metro-17000` 段）
+- `docs/dispatch/reports/p4-fleet-batch-3-d1.md`（追加本章节）
+- **未改动**：`p4-fleet/common/` 已有文件、`tools/fleet-lod/**`、`apps/web/src/features/vehicles/fleet-estimates.ts`、其他车系、契约、依赖与锁文件。
+- **未入库**：无 `.glb` / `.png` / `.jpg`、参考照片或本机用户目录路径进入 Git。
+
+### 8.2 仓外交付产物与实拍并排图
+
+- 原车包目录：`E:\Workteree\SENKIRO-packs\p4-fleet\tokyo-metro-17000\2026.12.29-1\`（5 节 GLB + `pack-index.json`）
+- LOD 包目录：`E:\Workteree\SENKIRO-packs\p4-fleet-lod\tokyo-metro-17000\2026.12.29-1\`（10 节 `mid`/`far` GLB + `pack-index.json`）
+- **终审 5 组左实右模并排图（40 采样）**：`E:\Workteree\SENKIRO-evidence\2026-12-29\p4-fleet-metro-17000\metro-17000-side-by-side.jpg`（2400×3238，1,269.9 KB；覆盖正面 `17101 vs 01-front`、四分之三 `17105F vs 02-quarter`、先头/中间正侧面 `17103/17303 vs 03-side/20-mid-side`、头/尾灯组 `49° 椭圆灯框 vs 77/78`、客室 `inside.jpg vs 08-saloon`）
+- 里程碑 1 车头定形并排图（20 采样，主控复核通过）：`E:\Workteree\SENKIRO-evidence\2026-12-29\p4-fleet-metro-17000\metro-17000-m1-sbs.jpg`
+- 40 采样全套 25 张终审图：`E:\Workteree\SENKIRO-evidence\2026-12-29\p4-fleet-metro-17000\plates-40\`（含 `01-front`、`02-quarter`、`03-side`、`07-cab`、`08-saloon`、`11-doors-open`、`20-mid-side`、`30-panto`、`31-panto-rear`、`32-lead-rear-quarter`、`60-consist`、`70-sign-front`、`71-sign-side`、`72-screens-door`、`75-78` 灯组）
+- 贴图与图板：`E:\Workteree\SENKIRO-evidence\2026-12-29\p4-fleet-metro-17000\{art\,frame-sheet.png}`
+
+### 8.3 10 辆编组映射（17105F，1 号车朝新木场 / 元町・中华街方向 `+X`）与 LOD 缩减
+
+| 号车 | 车号 | 车体 GLB | 车长 / 宽 / 最高点 (m) | `near` 三角面 / 字节 | `near` SHA-256 | `mid` 三角面 / 字节 | `far` 三角面 / 字节 | 说明 |
+|---:|---|---|---|---:|---|---:|---:|---|
+| 1 | `17105` | `lead.glb` | 20.005 / 2.800 / 4.022 | 473,296 / 21,274,988 | `828787212610f5e432f73b50b6d917ae134bf5fe604c8b507c1bfdb35bbb86ea` | 53,320 / 1,694,556 | 25,246 / 334,892 | Tc1 先头车、4 门、FS781 摇枕台车、复合曲面车头 |
+| 2 | `17205` | `mid-panto.glb` | 19.500 / 2.800 / 5.150 | 403,538 / 20,731,764 | `0642be466d1dc55a6ca248fb60e5be0053656b59e5dbd094225980bc43ecead3` | 46,687 / 1,278,928 | 20,835 / 224,900 | M1 动力车、`+X` 端 PT7174-B 单臂弓 + 避雷器 + 双接线盒 |
+| 3 | `17305` | `mid.glb` | 19.500 / 2.800 / 4.022 | 388,710 / 20,631,496 | `574f9259c7cfb162f74ce6a62d67c4093d31841d417598cc27c5924e3a1b2f59` | 44,364 / 1,258,748 | 20,268 / 219,756 | M2/T 无弓中间车（5、6、8 号车复用） |
+| 4 | `17405` | `mid-panto.glb`（复用） | 19.500 / 2.800 / 5.150 | — | 同 2 号车 | — | — | M1 动力车，复用 `mid-panto.glb` |
+| 5–6, 8 | `17505/17605/17805` | `mid.glb`（复用） | 19.500 / 2.800 / 4.022 | — | 同 3 号车 | — | — | 无弓中间车，复用 `mid.glb` |
+| 7, 9 | `17705/17905` | `mid-panto-rear.glb` | 19.500 / 2.800 / 5.150 | 403,538 / 20,731,812 | `d55a5a447e5ae69b50919cc7f599a8db281147b106ce447f5a716016e7927cd3` | 46,667 / 1,278,888 | 20,842 / 224,880 | M1 动力车、`-X` 端反向 PT7174-B 单臂弓（7 号车复用） |
+| 10 | `17005` | `lead-rear.glb` | 20.005 / 2.800 / 4.022 | 473,296 / 21,274,988 | `5b13a65ee315bfb3a60d7c54a6f83107e4e8ad2f9a0bc440c7d7ac7ed084dcca` | 53,320 / 1,694,556 | 25,246 / 334,896 | Tc2 尾端先头车（编组绕 Y 转 180°）、`17005` 车号贴花 |
+
+### 8.4 材质清漆核查与 40 采样实拍对照
+
+- **裸金属与清漆三分类合规**：车体保留无清漆拉丝/喷砂金属（`brushed`、`dull`，未写 `"steel": false`）；前脸涂装材质（`front_silver`、`front_brown`、`front_yellow`、`front_white`、`front_mask`）均标 `"paint": true`、clearcoat `0.90–0.94` / roughness `0.05–0.06` 且仅用于 `lead`/`lead-rear` 的 `cab_front_assembly`；侧面色带为无清漆 `stripe_*`。
+- **实拍 / 模型 / 结论对照**：
+  - **正面与四分之三（`01-front` / `02-quarter` / `32-lead-rear-quarter`）**：`Nose17000(Loft)` 复合曲面额顶与 ~19° 上风挡平滑过渡至车顶（车长精准 `20.0050 m`），暖茶 `#cb5c2a` + 细白 + 金黄 `#edb91c` U 型色带、非对称 3 片风挡与贯通门竖缝、单斜雨刷、凹腔柴田车钩与连续银色包覆下裙均与 `17101`/`17105F` 实拍高度一致。
+  - **49° 斜置椭圆复古灯组（`75-78`）**：按 M1 放行意见将椭圆灯眶倾角由 35.5° 调陡至 49.3°（长短轴比 1.28:1）并改为贴合 Loft 曲面的双环深黑底碗彻底消除底漆透色；外大内小双圆 LED 头灯与下缘弧形红尾灯切换清晰。
+  - **正侧面与开门（`03-side` / `20-mid-side` / `11-doors-open`）**：先头 4.82 m / 中间 4.87 m 4 门节距、门间双窗与端窗、门处断开的腰带、FS781 摇枕台车、居中 5.20 m 空调及全套开关门扫掠均无穿模。
+  - **客室、驾驶室、受电弓与屏幕（`08-saloon` / `07-cab` / `30-panto` / `71-sign-side` / `72-screens-door` / `60-consist`）**：亮金黄靠背 + 深炭灰坐垫 + 深石板灰地板 + 磨砂白隔板 + 深红三角吊环贴合 `inside.jpg`；驾驶室双屏与主控台清晰无遮挡；PT7174-B 单臂受电弓（接触高 `5.15 m`）配白避雷器与双灰接线盒贴合 `panto_17202.jpg`；`160×32` 侧面全彩 LED（`各駅停車 LOCAL | Y24 | 新木場 SHIN-KIBA`）与门顶双联 16:9 LCD（左原创礼仪页 + 右 `Y21 月島 Tsukishima`）锐利正向。
+  - **商业标识红线**：全车 25 张 40-spp 终审图及 5 组并排图复核确认零东京地铁心形「M」标、零第三方商业广告。
+
+### 8.5 验证命令、实际退出码与跳过数（`tokyo-metro-17000`）
+
+| 命令 | 退出码 | 跳过数 | 结果 |
+|---|---:|---:|---|
+| `pwsh -NoProfile -File metro-17000/art.ps1 -OutputDir <ev>\art`（及 `-FrameSheet`） | 0 | 0 | 全部贴图与图板生成 |
+| `common/build.py --series metro-17000`（Blender 5.3.1，5 车） | 0 | 0 | **5/5 构建导出成功** |
+| `common/audit.py --series metro-17000`（5 车） | 0 | 0 | **5/5 `AUDIT OK`**（宽 `2.7999–2.8000 m`，先头长 `20.0050 m` / 中间长 `19.5000 m`，每车 16 门扇扫掠、1 走道盒、7–8 玻璃射线、接触高 `5.150 m`） |
+| `common/review.py --samples 40 --scale 1`（全套 25 张） | 0 | 0 | 耗时 `159.4s`，原子取放 `E:\Workteree\.blender-render.lock`；合成 `metro-17000-side-by-side.jpg`（2400×3238） |
+| `common/pack.py --version 2026.12.29-1 --commit 0829b28c... --manifest .../p4-fleet-d1.ts` | 0 | 0 | 5 个原车 GLB 写入 `p4-fleet\tokyo-metro-17000\2026.12.29-1\` 并刷新 `p4-fleet-d1.ts` |
+| `node tools/fleet-lod/build.ts --series tokyo-metro-17000 --version 2026.12.29-1` | 0 | 0 | 10 个 LOD GLB 写入 `p4-fleet-lod\tokyo-metro-17000\2026.12.29-1\` 并刷新 `p4-fleet-lod.ts` |
+| `node tools/fleet-lod/build.ts --series tokyo-metro-17000 --version 2026.12.29-1 --check` | 0 | 0 | **5/5 `SAME`**（字节级复现一致） |
+| Khronos `gltf-validator@2.0.0-dev.3.10`（5 个打包原车 GLB） | 0 | 0 | **5/5 `errors=0 warnings=0 hints=0`** |
+| `npx vitest run --maxWorkers=2`（`packages/rail-3d-assets`，设 `SENKIRO_PACKS_DIR=E:\Workteree\SENKIRO-packs`） | 0 | **0** | **14/14 文件，542/542 用例全过，0 跳过**（含 `p4-fleet-spec.test.ts` 78、`p4-fleet-glb.test.ts` 139、`p4-fleet-lod.test.ts` 201） |
+| `pnpm check`（`biome check --error-on-warnings . && turbo run typecheck`） | 0 | 0 | 1,801 文件 Biome 0 错 0 警；28/28 包 typecheck 通过（`23.37s`） |
+
+- **未运行 / 未核实项**：`pnpm build`（本单按主控收官指令跑 `vitest` + `pnpm check`）、浏览器运行时实机加载本批 `2026.12.29-1` 原车与 LOD 包、真机帧率与显存实测、`apps/web` 端接线与 `fleet-estimates.ts` 译文登记（本单严禁修改 `apps/web`）。
