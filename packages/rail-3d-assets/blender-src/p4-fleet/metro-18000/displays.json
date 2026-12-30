@@ -113,9 +113,7 @@
           "content": { "run": "73S" },
           "seconds": null,
           "source": ["quarter-18007"],
-          "text": [
-            { "s": "73S", "font": "en", "box": [4, 6, 40, 20], "ink": "W" }
-          ]
+          "text": [{ "s": "73S", "font": "en", "box": [4, 6, 40, 20], "ink": "W" }]
         }
       }
     },
@@ -279,25 +277,79 @@
             { "t": "rect", "box": [0, 0, 1280, 194], "color": "221c34" },
             { "t": "round", "box": [32, 22, 152, 62], "radius": 8, "color": "c82228" },
             { "t": "text", "s": "急行", "font": "jp", "box": [50, 32, 116, 42], "color": "ffffff" },
-            { "t": "text", "s": "中央林間 ゆき", "font": "jp", "box": [206, 30, 340, 44], "color": "f4f6fc" },
-            { "t": "text", "s": "Car No.", "font": "enr", "box": [996, 38, 96, 26], "color": "c8c4dc" },
+            {
+              "t": "text",
+              "s": "中央林間 ゆき",
+              "font": "jp",
+              "box": [206, 30, 340, 44],
+              "color": "f4f6fc"
+            },
+            {
+              "t": "text",
+              "s": "Car No.",
+              "font": "enr",
+              "box": [996, 38, 96, 26],
+              "color": "c8c4dc"
+            },
             { "t": "round", "box": [1100, 22, 64, 58], "radius": 8, "color": "ffffff" },
             { "t": "text", "s": "1", "font": "en", "box": [1118, 28, 28, 44], "color": "1c1828" },
-            { "t": "text", "s": "号車", "font": "jp", "box": [1174, 36, 74, 30], "color": "f4f6fc" },
-            { "t": "text", "s": "ただいま", "font": "jp", "box": [36, 124, 134, 34], "color": "d6cef0" },
+            {
+              "t": "text",
+              "s": "号車",
+              "font": "jp",
+              "box": [1174, 36, 74, 30],
+              "color": "f4f6fc"
+            },
+            {
+              "t": "text",
+              "s": "ただいま",
+              "font": "jp",
+              "box": [36, 124, 134, 34],
+              "color": "d6cef0"
+            },
             { "t": "round", "box": [194, 96, 96, 86], "radius": 12, "color": "188848" },
             { "t": "round", "box": [202, 104, 80, 70], "radius": 8, "color": "ffffff" },
             { "t": "text", "s": "DT", "font": "en", "box": [214, 110, 56, 22], "color": "188848" },
             { "t": "text", "s": "01", "font": "en", "box": [218, 136, 48, 32], "color": "181c22" },
-            { "t": "text", "s": "渋谷", "font": "jp", "box": [316, 100, 160, 62], "color": "ffffff" },
-            { "t": "text", "s": "Shibuya", "font": "en", "box": [318, 164, 146, 24], "color": "d0c8ec" },
-            { "t": "text", "s": "次は 三軒茶屋", "font": "jpm", "box": [540, 128, 220, 34], "color": "c8f0d8" },
+            {
+              "t": "text",
+              "s": "渋谷",
+              "font": "jp",
+              "box": [316, 100, 160, 62],
+              "color": "ffffff"
+            },
+            {
+              "t": "text",
+              "s": "Shibuya",
+              "font": "en",
+              "box": [318, 164, 146, 24],
+              "color": "d0c8ec"
+            },
+            {
+              "t": "text",
+              "s": "次は 三軒茶屋",
+              "font": "jpm",
+              "box": [540, 128, 220, 34],
+              "color": "c8f0d8"
+            },
             { "t": "round", "box": [1096, 112, 152, 62], "radius": 10, "color": "f4f6f9" },
-            { "t": "text", "s": "20:33", "font": "en", "box": [1114, 124, 116, 38], "color": "161b22" },
+            {
+              "t": "text",
+              "s": "20:33",
+              "font": "en",
+              "box": [1114, 124, 116, 38],
+              "color": "161b22"
+            },
             { "t": "rect", "box": [0, 194, 1280, 12], "color": "6c48a8" },
             { "t": "rect", "box": [0, 206, 1280, 10], "color": "188848" },
             { "t": "round", "box": [38, 242, 290, 42], "radius": 20, "color": "188848" },
-            { "t": "text", "s": "東急田園都市線 直通", "font": "jp", "box": [58, 250, 250, 26], "color": "ffffff" },
+            {
+              "t": "text",
+              "s": "東急田園都市線 直通",
+              "font": "jp",
+              "box": [58, 250, 250, 26],
+              "color": "ffffff"
+            },
             { "t": "rect", "box": [126, 496, 1028, 36], "color": "188848" },
             { "t": "poly", "points": [214, 494, 246, 514, 214, 534, 228, 514], "color": "f2f8ff" },
             { "t": "disc", "at": [132, 514], "d": 48, "color": "ffffff" },
@@ -306,31 +358,115 @@
             { "t": "text", "s": "DT01", "font": "en", "box": [92, 550, 80, 24], "color": "4a2e82" },
             { "t": "disc", "at": [336, 514], "d": 36, "color": "ffffff" },
             { "t": "disc", "at": [336, 514], "d": 24, "color": "188848" },
-            { "t": "text", "s": "三軒茶屋", "font": "jp", "box": [266, 386, 140, 32], "color": "1c2632" },
-            { "t": "text", "s": "DT03", "font": "en", "box": [296, 550, 80, 22], "color": "4a586a" },
+            {
+              "t": "text",
+              "s": "三軒茶屋",
+              "font": "jp",
+              "box": [266, 386, 140, 32],
+              "color": "1c2632"
+            },
+            {
+              "t": "text",
+              "s": "DT03",
+              "font": "en",
+              "box": [296, 550, 80, 22],
+              "color": "4a586a"
+            },
             { "t": "disc", "at": [540, 514], "d": 36, "color": "ffffff" },
             { "t": "disc", "at": [540, 514], "d": 24, "color": "188848" },
-            { "t": "text", "s": "二子玉川", "font": "jp", "box": [470, 386, 140, 32], "color": "1c2632" },
-            { "t": "text", "s": "DT07", "font": "en", "box": [500, 550, 80, 22], "color": "4a586a" },
+            {
+              "t": "text",
+              "s": "二子玉川",
+              "font": "jp",
+              "box": [470, 386, 140, 32],
+              "color": "1c2632"
+            },
+            {
+              "t": "text",
+              "s": "DT07",
+              "font": "en",
+              "box": [500, 550, 80, 22],
+              "color": "4a586a"
+            },
             { "t": "disc", "at": [744, 514], "d": 36, "color": "ffffff" },
             { "t": "disc", "at": [744, 514], "d": 24, "color": "188848" },
-            { "t": "text", "s": "溝の口", "font": "jp", "box": [686, 386, 116, 32], "color": "1c2632" },
-            { "t": "text", "s": "DT10", "font": "en", "box": [704, 550, 80, 22], "color": "4a586a" },
+            {
+              "t": "text",
+              "s": "溝の口",
+              "font": "jp",
+              "box": [686, 386, 116, 32],
+              "color": "1c2632"
+            },
+            {
+              "t": "text",
+              "s": "DT10",
+              "font": "en",
+              "box": [704, 550, 80, 22],
+              "color": "4a586a"
+            },
             { "t": "disc", "at": [948, 514], "d": 36, "color": "ffffff" },
             { "t": "disc", "at": [948, 514], "d": 24, "color": "188848" },
-            { "t": "text", "s": "長津田", "font": "jp", "box": [890, 386, 116, 32], "color": "1c2632" },
-            { "t": "text", "s": "DT22", "font": "en", "box": [908, 550, 80, 22], "color": "4a586a" },
+            {
+              "t": "text",
+              "s": "長津田",
+              "font": "jp",
+              "box": [890, 386, 116, 32],
+              "color": "1c2632"
+            },
+            {
+              "t": "text",
+              "s": "DT22",
+              "font": "en",
+              "box": [908, 550, 80, 22],
+              "color": "4a586a"
+            },
             { "t": "disc", "at": [1152, 514], "d": 42, "color": "ffffff" },
             { "t": "disc", "at": [1152, 514], "d": 28, "color": "c82228" },
-            { "t": "text", "s": "中央林間", "font": "jp", "box": [1072, 344, 160, 36], "color": "c82228" },
-            { "t": "text", "s": "DT27", "font": "en", "box": [1112, 550, 80, 22], "color": "c82228" },
-            { "t": "text", "s": "のりかえ / Transfer:", "font": "jpm", "box": [42, 622, 220, 28], "color": "303448" },
+            {
+              "t": "text",
+              "s": "中央林間",
+              "font": "jp",
+              "box": [1072, 344, 160, 36],
+              "color": "c82228"
+            },
+            {
+              "t": "text",
+              "s": "DT27",
+              "font": "en",
+              "box": [1112, 550, 80, 22],
+              "color": "c82228"
+            },
+            {
+              "t": "text",
+              "s": "のりかえ / Transfer:",
+              "font": "jpm",
+              "box": [42, 622, 220, 28],
+              "color": "303448"
+            },
             { "t": "round", "box": [284, 616, 148, 38], "radius": 6, "color": "6c48a8" },
-            { "t": "text", "s": "半蔵門線", "font": "jp", "box": [306, 623, 104, 24], "color": "ffffff" },
+            {
+              "t": "text",
+              "s": "半蔵門線",
+              "font": "jp",
+              "box": [306, 623, 104, 24],
+              "color": "ffffff"
+            },
             { "t": "round", "box": [450, 616, 148, 38], "radius": 6, "color": "e68418" },
-            { "t": "text", "s": "銀座線", "font": "jp", "box": [472, 623, 104, 24], "color": "ffffff" },
+            {
+              "t": "text",
+              "s": "銀座線",
+              "font": "jp",
+              "box": [472, 623, 104, 24],
+              "color": "ffffff"
+            },
             { "t": "round", "box": [616, 616, 148, 38], "radius": 6, "color": "885630" },
-            { "t": "text", "s": "副都心線", "font": "jp", "box": [638, 623, 104, 24], "color": "ffffff" },
+            {
+              "t": "text",
+              "s": "副都心線",
+              "font": "jp",
+              "box": [638, 623, 104, 24],
+              "color": "ffffff"
+            },
             { "t": "round", "box": [782, 616, 134, 38], "radius": 6, "color": "489e3c" },
             { "t": "text", "s": "JR線", "font": "jp", "box": [808, 623, 82, 24], "color": "ffffff" }
           ]
