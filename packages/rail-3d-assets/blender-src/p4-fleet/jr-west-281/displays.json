@@ -1,7 +1,7 @@
 {
   "format": "senkiro-train-displays/1",
   "series": "jr-west-281",
-  "about": "Screen contents of the JR West 281 series (standard original livery, 6-car basic consist, Kansai Airport Limited Express Haruka). Default frames show real train 1005M Limited Express Haruka 5 (Kyoto 06:44 -> Kansai Airport 08:19). Real 281 series has no front destination/type display; exterior LED is the vertical car-number / seat-class indicator beside each passenger door. No JR logos, Haruka emblems, or Hello Kitty wrapping.",
+  "about": "Screen contents of the JR West 281 series (standard original livery, 6-car basic consist, Kansai Airport Limited Express Haruka). Default frames show real train 1005M Limited Express Haruka 5 (Kyoto 06:44 -> Shin-Osaka 07:14 -> Kansai Airport 08:19). Real 281 series has no front destination/type display; exterior LED is the vertical car-number / seat-class indicator beside passenger doors, and interior bulkhead carries a 3-color overhead LED board. No JR logos, Haruka emblems, or Hello Kitty wrapping.",
   "train": {
     "number": "1005M",
     "type": "特急",
@@ -35,6 +35,13 @@
       "licence": "CC BY-SA 4.0",
       "date": "2019-06-22",
       "shows": "Vertical orange-on-black LED car-number and seat-class indicator beside door: Car 3 showing '3 / 指定席' vertically, adjacent Car 2 showing '2 / Reserved' rotated 90 degrees."
+    },
+    "inside-ord": {
+      "url": "https://commons.wikimedia.org/wiki/File:JRW_series281_ordinarycar-inside.jpg",
+      "author": "Muyo",
+      "licence": "CC BY-SA 3.0",
+      "date": "2008-06-15",
+      "shows": "Ordinary car saloon showing the overhead bulkhead 3-color LED display housing centered above the car-end sliding door."
     }
   },
   "fonts": {
@@ -45,14 +52,16 @@
   "inks": {
     "O": "ff8c1a",
     "A": "ffb240",
+    "R": "ff3828",
+    "G": "38e058",
     "k": "off"
   },
   "notPhotographed": [
     "Front destination or type sign (real 281 series has no front display).",
     "Driving cab desk and gauges (no photograph found; cab interior honestly omitted).",
-    "Interior overhead LED text message (illegible in available saloon photos).",
+    "Legible close-up of the interior overhead bulkhead 3-color LED text (housing position photographed in inside-ord; 1005M Haruka 5 text synthesized from official timetable).",
     "Exterior vertical LED non-reserved and Green Car frames (only Reserved JP/EN frames photographed on Saha281-7-2019-6-22.jpg).",
-    "Dwell time and rotation interval of exterior vertical car-class LED."
+    "Dwell time and rotation interval of exterior vertical car-class LED and interior bulkhead LED."
   ],
   "screens": {
     "sideCarClass": {
@@ -100,6 +109,78 @@
             { "s": "R", "font": "enc", "box": [3, 43, 10, 5], "ink": "O" },
             { "s": "V", "font": "enc", "box": [3, 49, 10, 5], "ink": "O" },
             { "s": "E", "font": "enc", "box": [3, 55, 10, 5], "ink": "O" }
+          ]
+        }
+      }
+    },
+    "saloonLedRear": {
+      "nodes": ["saloon_lcd_end_rear"],
+      "material": "lcd_saloon_r",
+      "kind": "led",
+      "dots": [128, 32],
+      "dotPx": 8,
+      "margin": [2, 2],
+      "default": "haruka-5-saloon",
+      "rotation": ["haruka-5-saloon"],
+      "frames": {
+        "haruka-5-saloon": {
+          "content": {
+            "type": "特急",
+            "typeEn": "Limited Express",
+            "destination": "関西空港",
+            "destinationEn": "Kansai Airport",
+            "station": "新大阪",
+            "next": "大阪",
+            "time": "07:14"
+          },
+          "seconds": null,
+          "source": ["inside-ord", "timetable"],
+          "note": "Overhead car-end 3-color LED message board above bulkhead door; 1005M Haruka 5 text synthesized from JR West timetable.",
+          "zones": [],
+          "text": [
+            { "s": "特急", "box": [2, 3, 20, 12], "font": "jp", "ink": "R" },
+            { "s": "はるか5号", "box": [24, 3, 42, 12], "font": "jp", "ink": "A" },
+            { "s": "関西空港", "box": [68, 3, 34, 12], "font": "jp", "ink": "O" },
+            { "s": "07:14", "box": [103, 3, 23, 12], "font": "en", "ink": "G" },
+            { "s": "新大阪", "box": [4, 18, 30, 12], "font": "jp", "ink": "A" },
+            { "s": "次は", "box": [44, 19, 22, 11], "font": "jp", "ink": "G" },
+            { "s": "大阪", "box": [70, 18, 24, 12], "font": "jp", "ink": "O" }
+          ]
+        }
+      }
+    },
+    "saloonLedFront": {
+      "nodes": ["saloon_lcd_end_front"],
+      "material": "lcd_saloon_f",
+      "kind": "led",
+      "dots": [128, 32],
+      "dotPx": 8,
+      "margin": [2, 2],
+      "default": "haruka-5-saloon",
+      "rotation": ["haruka-5-saloon"],
+      "frames": {
+        "haruka-5-saloon": {
+          "content": {
+            "type": "特急",
+            "typeEn": "Limited Express",
+            "destination": "関西空港",
+            "destinationEn": "Kansai Airport",
+            "station": "新大阪",
+            "next": "大阪",
+            "time": "07:14"
+          },
+          "seconds": null,
+          "source": ["inside-ord", "timetable"],
+          "note": "Matching forward bulkhead 3-color LED message board.",
+          "zones": [],
+          "text": [
+            { "s": "特急", "box": [2, 3, 20, 12], "font": "jp", "ink": "R" },
+            { "s": "はるか5号", "box": [24, 3, 42, 12], "font": "jp", "ink": "A" },
+            { "s": "関西空港", "box": [68, 3, 34, 12], "font": "jp", "ink": "O" },
+            { "s": "07:14", "box": [103, 3, 23, 12], "font": "en", "ink": "G" },
+            { "s": "新大阪", "box": [4, 18, 30, 12], "font": "jp", "ink": "A" },
+            { "s": "次は", "box": [44, 19, 22, 11], "font": "jp", "ink": "G" },
+            { "s": "大阪", "box": [70, 18, 24, 12], "font": "jp", "ink": "O" }
           ]
         }
       }

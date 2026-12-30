@@ -8,9 +8,11 @@ $rng=[Random]::new(2811994)
 $paper='ffffff'
 Save-DefaultFrames
 
-# Dual-tone warm halogen headlamp texture: warm amber-gold inner/outer lamps (front_quarter_umeda.jpg & front_shinosaka_2012.jpg).
-New-Canvas 64 32 'ffc95c'
-Add-Block 32 0 32 32 'ffe28a'
+# Dual-tone warm halogen headlamp texture: hot gold-white cores with warm amber rim (front_shinosaka_2012.jpg & quarter_kuha281.jpg).
+New-Canvas 64 32 'ffde82'
+Add-Block 6 6 20 20 'fff6d2'
+Add-Block 32 0 32 32 'ffe89c'
+Add-Block 38 6 20 20 'fffbe2'
 Save-Art 'head'
 
 # Ordinary car seat fabric: warm grey-brown moquette (JRW_series281_ordinarycar-inside.jpg).
@@ -68,7 +70,7 @@ Save-Art 'labels'
 # Clipped decals atlas (2048x2048 transparent).
 # Pure geometric livery marks (3x3 and 1x3 Strato Blue rounded squares) + small vehicle numbers only.
 New-ClearCanvas 2048 2048
-# 3x3 Strato Blue rounded-square geometric pattern [0, 0, 512, 512] (Saha281-7 / Kuro280-1)
+# 3x3 Strato Blue rounded-square geometric pattern [0, 0, 512, 512] (Saha281-7 / Kuro280-1 / Moha281-7)
 for($row=0; $row -lt 3; $row++){
     for($col=0; $col -lt 3; $col++){
         Add-Round (18 + $col*164) (18 + $row*164) 144 144 22 '1f469c'

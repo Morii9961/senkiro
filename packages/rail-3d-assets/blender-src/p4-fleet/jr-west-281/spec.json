@@ -1,10 +1,10 @@
 {
   "series": "jr-west-281",
-  "title": "JR West 281 series (standard original livery, Kansai Airport Limited Express Haruka)",
-  "axes": "Metres. +Y up, +Z right, rail top Y=0, L is -Z. +X points towards the Kyoto end (car 1 Kuro 280).",
+  "title": "JR West 281 series (standard original livery, 6-car basic consist, Kansai Airport Limited Express Haruka)",
+  "axes": "Metres. +Y up, +Z right, rail top Y=0, L is -Z. +X points towards the Kyoto end (car 1 Kuro 280); lead-rear (car 6 Kuha 281) faces +X in its own GLB.",
   "provenance": {
     "official": "Gauge 1,067 mm, coupling length 20,740 mm (lead) / 20,000 mm (intermediate), body width 2,915 mm, roof height 3,550 mm, HVAC top 3,935 mm, folded pantograph 4,140 mm, floor height 1,160 mm, door width 1,010 mm, 6-car basic consist (2M4T, 248 seats: 30/48/42/48/48/32), Green Car 2+1 (pitch 1,160 mm) and Ordinary 2+2 (pitch 970 mm) follow JR West official Haruka seat map, Wikipedia (ja) and jrrollingstock.",
-    "measured": "Streamlined nose silhouette, 3-piece raked windscreen, 0.69 m flush gangway door seams, horizontal pill headlamp pods (z = +-0.76 m, y = 1.49 m), vertical lower red tail lamps (z = +-0.69 m, y = 0.76 m), Strato Blue belt & sweeping skirts, oval-window single sliding doors, vertical door-side LED and WAU703 arched roof HVAC units were measured on Wikimedia Commons original-livery photographs (JRW_281_Haruka_at_Kyoto_Station_2016-10-17.jpg, JRW_281_Haruka_at_Shin-Osaka_Station_2012-12-03.jpg, Kuro280-1-2017-6-17.jpg, Saha281-7-2019-6-22.jpg, JRW_series281_roof.jpg).",
+    "measured": "Streamlined nose silhouette, 3-piece raked windscreen, 0.69 m flush gangway door seams, horizontal pill headlamp pods (z = +-0.76 m, y = 1.49 m), vertical lower red tail lamps (z = +-0.68 m, y = 0.77 m), Strato Blue belt & sweeping skirts, oval-window single sliding doors, vertical door-side LED, WAU703 elliptical roof HVAC, Moha 281 WPS27D crossing pantograph + end window and Kuha 281 blanked baggage compartment were measured on Wikimedia Commons original-livery photographs (JRW_281_Haruka_at_Kyoto_Station_2016-10-17.jpg, JRW_281_Haruka_at_Shin-Osaka_Station_2012-12-03.jpg, Kuro280-1-2017-6-17.jpg, Kuha281-8-2017-12-30.jpg, Moha281-7-2019-6-22.jpg, Saha281-7-2019-6-22.jpg, JRW_series281_roof.jpg).",
     "colors": "Shining White (#eceff1), Cosmo Grey roof shoulder/brow (#435478) and Strato Blue lower belt/skirt (#1f469c) sampled from daylight original-livery photographs (JRW_serie281_Umeda-freight.JPG, Kuro280-1-2017-6-17.jpg) and adjusted for AgX linear rendering."
   },
   "sources": [
@@ -39,6 +39,18 @@
       "accessed": "2026-12-29"
     },
     {
+      "title": "Wikimedia Commons, File:Kuha281-8-2017-12-30.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Kuha281-8-2017-12-30.jpg",
+      "license": "CC BY-SA 4.0; observation only",
+      "accessed": "2026-12-29"
+    },
+    {
+      "title": "Wikimedia Commons, File:Moha281-7-2019-6-22.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Moha281-7-2019-6-22.jpg",
+      "license": "CC BY-SA 4.0; observation only",
+      "accessed": "2026-12-29"
+    },
+    {
       "title": "Wikimedia Commons, File:Saha281-7-2019-6-22.jpg",
       "url": "https://commons.wikimedia.org/wiki/File:Saha281-7-2019-6-22.jpg",
       "license": "CC BY-SA 4.0; observation only",
@@ -66,8 +78,8 @@
   "estimated": [
     "Driving cab interior: no cab photograph exists (fleet-d-gaps.md & HANDOFF.md §2); honestly unmodelled behind opaque dark windscreen backing.",
     "WDT55 / WTR239 bogie centres (+-6.90 m, 13.80 m span), wheelbase (2.10 m) and wheel diameter (0.86 m): no direct published source, inferred from contemporary JR West 1067 mm bolsterless limited-express bogies.",
-    "Underfloor equipment box layout approximated from side-elevation photographs (Kuro280-1-2017-6-17.jpg & Saha281-7-2019-6-22.jpg).",
-    "Streamlined nose loft depth and raked windscreen angles: solved from front/side photographs (+/- 20-30 mm).",
+    "Underfloor equipment box layout approximated from side-elevation photographs (Kuro280-1-2017-6-17.jpg, Moha281-7-2019-6-22.jpg, Saha281-7-2019-6-22.jpg).",
+    "Streamlined nose loft depth, raked windscreen angles and WPS27D raised contact height (5.10 m): solved from front/side photographs (+/- 20-30 mm).",
     "All commercial marks (JR West striped/roof logos, Haruka red-circle pagoda emblems, Hello Kitty wrapping) are strictly omitted; only pure geometric 3x3 / 1x3 Strato Blue squares are retained."
   ],
   "attributions": [
@@ -117,16 +129,32 @@
     "cab_glass": { "color": "101b24", "metallic": 0.20, "roughness": 0.05, "alpha": 0.62 },
     "glass_door": { "color": "c0ced2", "metallic": 0.05, "roughness": 0.08, "alpha": 0.34 },
     "lamp_cover": { "color": "8c969c", "metallic": 0.08, "roughness": 0.04, "alpha": 0.20 },
-    "lamp_case": { "color": "080a0d", "metallic": 0.08, "roughness": 0.55 },
+    "lamp_case": { "color": "06080a", "metallic": 0.04, "roughness": 0.70 },
     "lamp_ring": { "color": "383c42", "metallic": 0.65, "roughness": 0.32 },
     "head": {
       "texture": true,
       "color": "ffffff",
       "roughness": 0.14,
-      "emission": 14.0,
+      "emission": 26.0,
       "unlit": "484f56"
     },
-    "tail": { "color": "6c1016", "metallic": 0.15, "roughness": 0.14 },
+    "tail": { "color": "c40a14", "metallic": 0.0, "roughness": 0.34, "flatSpecular": true },
+    "lcd_saloon_r": {
+      "texture": true,
+      "color": "ffffff",
+      "metallic": 0.0,
+      "roughness": 0.42,
+      "emission": 2.2,
+      "flatSpecular": true
+    },
+    "lcd_saloon_f": {
+      "texture": true,
+      "color": "ffffff",
+      "metallic": 0.0,
+      "roughness": 0.42,
+      "emission": 2.2,
+      "flatSpecular": true
+    },
     "roof": { "color": "282b2f", "metallic": 0.25, "roughness": 0.62 },
     "hvac": { "color": "cfd3d6", "metallic": 0.26, "roughness": 0.38 },
     "walkway": { "color": "7a7f84", "metallic": 0.12, "roughness": 0.72 },
@@ -365,6 +393,9 @@
         { "x": 6.42, "y": 2.275, "z": 1.4715, "w": 0.27, "h": 0.84, "rect": [544, 0, 180, 512], "material": "decals" },
         { "x": -3.10, "y": 1.42, "z": 1.4715, "w": 0.44, "h": 0.10, "rect": [0, 560, 480, 110], "material": "decals" }
       ],
+      "saloonLeds": [
+        { "x": -6.08, "face": 1, "y": 3.33, "w": 0.76, "h": 0.14, "material": "lcd_saloon_r", "node": "saloon_lcd_end_rear" }
+      ],
       "sides": {
         "L": [
           { "from": -9.75, "to": -8.52, "finish": "main", "panes": [] },
@@ -456,6 +487,156 @@
         "glazing": [[-4.35, 2.48], [-2.37, 2.48], [-0.39, 2.48], [1.59, 2.48], [3.57, 2.48], [5.55, 2.48]]
       }
     },
+    "mid-pantograph": {
+      "file": "mid-pantograph.glb",
+      "number": "モハ281-7",
+      "position": 2,
+      "bogies": { "motors": true },
+      "doors": {
+        "x": [-8.35, 6.75],
+        "slide": [1, -1]
+      },
+      "sideSign": {
+        "x": { "L": [7.48], "R": [7.48] },
+        "y": 2.40,
+        "z": 1.4712,
+        "w": 0.15,
+        "h": 0.60,
+        "case": [0.19, 0.65, 1.4688],
+        "caseR": 0.014,
+        "material": "side_led",
+        "node": "sign_dest_side_"
+      },
+      "wau703": { "centers": [-4.15, 2.05] },
+      "wps27d": { "x": 7.35, "contact": 5.10, "fuseX": 8.95 },
+      "underfloor": {
+        "cabinets": {
+          "L": [
+            [-4.10, 1.65, 0.68, 1.26, 4, "louver", "service"],
+            [-1.30, 2.30, 0.70, 1.28, 4, "louver", "service"],
+            [1.65, 1.95, 0.68, 1.26, 3, "sealed", "service_tan"],
+            [4.05, 1.30, 0.62, 1.24, 2, "sealed", "service"]
+          ],
+          "R": [
+            [-4.10, 1.65, 0.68, 1.26, 4, "louver", "service"],
+            [-1.30, 2.30, 0.70, 1.28, 4, "louver", "service"],
+            [1.65, 1.95, 0.68, 1.26, 3, "sealed", "service_tan"],
+            [4.05, 1.30, 0.62, 1.24, 2, "sealed", "service"]
+          ]
+        },
+        "tanks": [
+          [0.10, 0.55, 0.56, 0.88, 0.15, false, "service"],
+          [0.10, 0.55, 0.56, -0.88, 0.15, false, "service"]
+        ],
+        "fittings": [{ "type": "cables", "x0": -5.4, "x1": 5.4, "z": -0.2, "count": 4 }]
+      },
+      "decals": [
+        { "x": -6.38, "y": 2.275, "z": 1.4715, "w": 0.78, "h": 0.84, "rect": [0, 0, 512, 512], "material": "decals" },
+        { "x": 5.35, "y": 2.275, "z": 1.4715, "w": 0.78, "h": 0.84, "rect": [0, 0, 512, 512], "material": "decals" },
+        { "x": 2.40, "y": 1.42, "z": 1.4715, "w": 0.44, "h": 0.10, "rect": [0, 688, 480, 110], "material": "decals" }
+      ],
+      "saloonLeds": [
+        { "x": -5.98, "face": 1, "y": 3.33, "w": 0.76, "h": 0.14, "material": "lcd_saloon_r", "node": "saloon_lcd_end_rear" },
+        { "x": 4.98, "face": -1, "y": 3.33, "w": 0.76, "h": 0.14, "material": "lcd_saloon_f", "node": "saloon_lcd_end_front" }
+      ],
+      "sides": {
+        "L": [
+          { "from": -9.75, "to": -8.92, "finish": "main", "panes": [] },
+          {
+            "from": -8.92,
+            "to": -7.78,
+            "finish": "main",
+            "panes": [{ "x": -8.35, "w": 1.016, "y": 2.092, "h": 1.895, "r": 0.04, "open": true, "trim": false }]
+          },
+          { "from": -7.78, "to": -5.80, "finish": "main", "panes": [] },
+          {
+            "from": -5.80,
+            "to": 4.82,
+            "finish": "band",
+            "panes": [
+              { "x": -4.81, "w": 1.94, "y": 2.275, "h": 0.85, "r": 0.010, "trim": false, "moulded": true, "flush": { "seal": 0.004, "recess": 0.001, "inner": "frit" }, "corner": "frit" },
+              { "x": -2.83, "w": 1.94, "y": 2.275, "h": 0.85, "r": 0.010, "trim": false, "moulded": true, "flush": { "seal": 0.004, "recess": 0.001, "inner": "frit" }, "corner": "frit" },
+              { "x": -0.85, "w": 1.94, "y": 2.275, "h": 0.85, "r": 0.010, "trim": false, "moulded": true, "flush": { "seal": 0.004, "recess": 0.001, "inner": "frit" }, "corner": "frit" },
+              { "x": 1.13, "w": 1.94, "y": 2.275, "h": 0.85, "r": 0.010, "trim": false, "moulded": true, "flush": { "seal": 0.004, "recess": 0.001, "inner": "frit" }, "corner": "frit" },
+              { "x": 3.11, "w": 1.94, "y": 2.275, "h": 0.85, "r": 0.010, "trim": false, "moulded": true, "flush": { "seal": 0.004, "recess": 0.001, "inner": "frit" }, "corner": "frit" },
+              { "x": 4.42, "w": 0.72, "y": 2.275, "h": 0.85, "r": 0.010, "trim": false, "moulded": true, "flush": { "seal": 0.004, "recess": 0.001, "inner": "frit" }, "corner": "frit" }
+            ]
+          },
+          { "from": 4.82, "to": 6.18, "finish": "main", "panes": [] },
+          {
+            "from": 6.18,
+            "to": 7.32,
+            "finish": "main",
+            "panes": [{ "x": 6.75, "w": 1.016, "y": 2.092, "h": 1.895, "r": 0.04, "open": true, "trim": false }]
+          },
+          {
+            "from": 7.32,
+            "to": 9.75,
+            "finish": "main",
+            "panes": [
+              { "x": 8.58, "w": 1.66, "y": 2.275, "h": 0.85, "r": 0.045, "trim": false, "moulded": true, "flush": { "seal": 0.010, "recess": 0.002, "inner": "frit" }, "corner": "frit" }
+            ]
+          }
+        ],
+        "R": "L"
+      },
+      "saloon": {
+        "kit": "reclining",
+        "floorY": 1.16,
+        "wallZ": 1.35,
+        "zone": [-6.00, 5.00],
+        "windowPitch": 1.98,
+        "wood": "wood",
+        "carpet": "floor",
+        "carpetUv": 0.65,
+        "blind": "panel",
+        "trimColour": "cove",
+        "seat": {
+          "w": 0.45,
+          "gap": 0.03,
+          "arm": 0.06,
+          "wallGap": 0.04,
+          "uv": 3.0,
+          "cloth": "seat_ord",
+          "plain": "seat_plain",
+          "wing": null,
+          "cover": "head_yellow",
+          "leather": false
+        },
+        "rows": [
+          { "x": -5.35, "dir": 1 },
+          { "x": -4.45, "dir": 1 },
+          { "x": -3.55, "dir": 1 },
+          { "x": -2.65, "dir": 1 },
+          { "x": -1.75, "dir": 1 },
+          { "x": -0.85, "dir": 1 },
+          { "x": 0.05, "dir": 1 },
+          { "x": 0.95, "dir": 1 },
+          { "x": 1.85, "dir": 1 },
+          { "x": 2.75, "dir": 1 },
+          { "x": 3.65, "dir": 1 },
+          { "x": 4.55, "dir": 1 }
+        ],
+        "partitions": [
+          { "x": -6.00, "half": 0.42, "top": 1.96, "face": 1, "wood": false, "plate": [1024, 192, 1024, 192] },
+          { "x": 5.00, "half": 0.42, "top": 1.96, "face": -1, "wood": false, "plate": [1024, 192, 1024, 192] }
+        ],
+        "decks": [
+          { "from": -9.65, "to": -6.05 },
+          { "from": 5.05, "to": 9.65 }
+        ],
+        "storage": [],
+        "blocks": [],
+        "twins": { "x": [], "w": 0.6, "h": 0.18, "top": 3.25, "lean": 0.0, "depth": 0.08, "material": "panel", "screen": [0.2, 0.1], "gap": 0.02, "materials": ["panel", "panel"] },
+        "endDoors": [-1, 1]
+      },
+      "audit": {
+        "length": 19.50,
+        "steel": false,
+        "clear": [[[-9.40, 1.20, -0.21], [9.40, 2.95, 0.21]]],
+        "glazing": [[-4.35, 2.48], [-2.37, 2.48], [-0.39, 2.48], [1.59, 2.48], [3.57, 2.48], [8.20, 2.48]]
+      }
+    },
     "mid": {
       "file": "mid.glb",
       "number": "サハ281-7",
@@ -485,6 +666,10 @@
         { "x": -6.38, "y": 2.275, "z": 1.4715, "w": 0.78, "h": 0.84, "rect": [0, 0, 512, 512], "material": "decals" },
         { "x": 6.38, "y": 2.275, "z": 1.4715, "w": 0.78, "h": 0.84, "rect": [0, 0, 512, 512], "material": "decals" },
         { "x": 3.55, "y": 1.42, "z": 1.4715, "w": 0.44, "h": 0.10, "rect": [0, 816, 480, 110], "material": "decals" }
+      ],
+      "saloonLeds": [
+        { "x": -6.03, "face": 1, "y": 3.33, "w": 0.76, "h": 0.14, "material": "lcd_saloon_r", "node": "saloon_lcd_end_rear" },
+        { "x": 6.03, "face": -1, "y": 3.33, "w": 0.76, "h": 0.14, "material": "lcd_saloon_f", "node": "saloon_lcd_end_front" }
       ],
       "sides": {
         "L": [
@@ -579,6 +764,281 @@
         "steel": false,
         "clear": [[[-9.40, 1.20, -0.21], [9.40, 2.95, 0.21]]],
         "glazing": [[-4.35, 2.48], [-2.37, 2.48], [-0.39, 2.48], [1.59, 2.48], [3.57, 2.48], [5.30, 2.48]]
+      }
+    },
+    "mid-wc": {
+      "file": "mid-wc.glb",
+      "number": "サハ281-107",
+      "position": 4,
+      "underfloor": {
+        "cabinets": {
+          "L": [
+            [-4.10, 1.85, 0.66, 1.26, 3, "louver", "service"],
+            [-1.35, 1.60, 0.64, 1.24, 2, "sealed", "service_tan"],
+            [1.45, 1.90, 0.64, 1.26, 3, "sealed", "service"],
+            [3.95, 1.35, 0.60, 1.24, 2, "sealed", "service_tan"]
+          ],
+          "R": [
+            [-4.10, 1.85, 0.66, 1.26, 3, "louver", "service"],
+            [-1.35, 1.60, 0.64, 1.24, 2, "sealed", "service_tan"],
+            [1.45, 1.90, 0.64, 1.26, 3, "sealed", "service"],
+            [3.95, 1.35, 0.60, 1.24, 2, "sealed", "service_tan"]
+          ]
+        },
+        "tanks": [
+          [-0.10, 0.50, 0.56, 0.90, 0.16, false, "service"],
+          [-0.10, 0.50, 0.56, -0.90, 0.16, false, "service"]
+        ],
+        "fittings": [{ "type": "cables", "x0": -5.4, "x1": 5.4, "z": -0.2, "count": 4 }]
+      },
+      "decals": [
+        { "x": -6.38, "y": 2.275, "z": 1.4715, "w": 0.78, "h": 0.84, "rect": [0, 0, 512, 512], "material": "decals" },
+        { "x": 6.38, "y": 2.275, "z": 1.4715, "w": 0.78, "h": 0.84, "rect": [0, 0, 512, 512], "material": "decals" },
+        { "x": 3.55, "y": 1.42, "z": 1.4715, "w": 0.44, "h": 0.10, "rect": [0, 944, 480, 110], "material": "decals" }
+      ],
+      "saloonLeds": [
+        { "x": -6.03, "face": 1, "y": 3.33, "w": 0.76, "h": 0.14, "material": "lcd_saloon_r", "node": "saloon_lcd_end_rear" },
+        { "x": 6.03, "face": -1, "y": 3.33, "w": 0.76, "h": 0.14, "material": "lcd_saloon_f", "node": "saloon_lcd_end_front" }
+      ],
+      "sides": {
+        "L": [
+          { "from": -9.75, "to": -8.92, "finish": "main", "panes": [] },
+          {
+            "from": -8.92,
+            "to": -7.78,
+            "finish": "main",
+            "panes": [{ "x": -8.35, "w": 1.016, "y": 2.092, "h": 1.895, "r": 0.04, "open": true, "trim": false }]
+          },
+          { "from": -7.78, "to": -5.80, "finish": "main", "panes": [] },
+          {
+            "from": -5.80,
+            "to": 5.80,
+            "finish": "band",
+            "panes": [
+              { "x": -4.81, "w": 1.94, "y": 2.275, "h": 0.85, "r": 0.010, "trim": false, "moulded": true, "flush": { "seal": 0.004, "recess": 0.001, "inner": "frit" }, "corner": "frit" },
+              { "x": -2.83, "w": 1.94, "y": 2.275, "h": 0.85, "r": 0.010, "trim": false, "moulded": true, "flush": { "seal": 0.004, "recess": 0.001, "inner": "frit" }, "corner": "frit" },
+              { "x": -0.85, "w": 1.94, "y": 2.275, "h": 0.85, "r": 0.010, "trim": false, "moulded": true, "flush": { "seal": 0.004, "recess": 0.001, "inner": "frit" }, "corner": "frit" },
+              { "x": 1.13, "w": 1.94, "y": 2.275, "h": 0.85, "r": 0.010, "trim": false, "moulded": true, "flush": { "seal": 0.004, "recess": 0.001, "inner": "frit" }, "corner": "frit" },
+              { "x": 3.11, "w": 1.94, "y": 2.275, "h": 0.85, "r": 0.010, "trim": false, "moulded": true, "flush": { "seal": 0.004, "recess": 0.001, "inner": "frit" }, "corner": "frit" },
+              { "x": 4.92, "w": 1.62, "y": 2.275, "h": 0.85, "r": 0.010, "trim": false, "moulded": true, "flush": { "seal": 0.004, "recess": 0.001, "inner": "frit" }, "corner": "frit" }
+            ]
+          },
+          { "from": 5.80, "to": 7.78, "finish": "main", "panes": [] },
+          {
+            "from": 7.78,
+            "to": 8.92,
+            "finish": "main",
+            "panes": [{ "x": 8.35, "w": 1.016, "y": 2.092, "h": 1.895, "r": 0.04, "open": true, "trim": false }]
+          },
+          { "from": 8.92, "to": 9.75, "finish": "main", "panes": [] }
+        ],
+        "R": "L"
+      },
+      "saloon": {
+        "kit": "reclining",
+        "floorY": 1.16,
+        "wallZ": 1.35,
+        "zone": [-6.05, 6.05],
+        "windowPitch": 1.98,
+        "wood": "wood",
+        "carpet": "floor",
+        "carpetUv": 0.65,
+        "blind": "panel",
+        "trimColour": "cove",
+        "seat": {
+          "w": 0.45,
+          "gap": 0.03,
+          "arm": 0.06,
+          "wallGap": 0.04,
+          "uv": 3.0,
+          "cloth": "seat_ord",
+          "plain": "seat_plain",
+          "wing": null,
+          "cover": "head_yellow",
+          "leather": false
+        },
+        "rows": [
+          { "x": -5.33, "dir": 1 },
+          { "x": -4.36, "dir": 1 },
+          { "x": -3.39, "dir": 1 },
+          { "x": -2.42, "dir": 1 },
+          { "x": -1.45, "dir": 1 },
+          { "x": -0.48, "dir": 1 },
+          { "x": 0.49, "dir": 1 },
+          { "x": 1.46, "dir": 1 },
+          { "x": 2.43, "dir": 1 },
+          { "x": 3.40, "dir": 1 },
+          { "x": 4.37, "dir": 1 },
+          { "x": 5.34, "dir": 1 }
+        ],
+        "partitions": [
+          { "x": -6.05, "half": 0.42, "top": 1.96, "face": 1, "wood": false, "plate": [1024, 576, 1024, 192] },
+          { "x": 6.05, "half": 0.42, "top": 1.96, "face": -1, "wood": false, "plate": [1024, 576, 1024, 192] }
+        ],
+        "decks": [
+          { "from": -9.65, "to": -6.10 },
+          { "from": 6.10, "to": 9.65 }
+        ],
+        "storage": [],
+        "blocks": [
+          { "side": "L", "from": -9.55, "to": -8.98, "kind": "toilet" },
+          { "side": "R", "from": -9.55, "to": -8.98, "kind": "basin" }
+        ],
+        "twins": { "x": [], "w": 0.6, "h": 0.18, "top": 3.25, "lean": 0.0, "depth": 0.08, "material": "panel", "screen": [0.2, 0.1], "gap": 0.02, "materials": ["panel", "panel"] },
+        "endDoors": [-1, 1]
+      },
+      "audit": {
+        "length": 19.50,
+        "steel": false,
+        "clear": [[[-9.40, 1.20, -0.21], [9.40, 2.95, 0.21]]],
+        "glazing": [[-4.35, 2.48], [-2.37, 2.48], [-0.39, 2.48], [1.59, 2.48], [3.57, 2.48], [5.30, 2.48]]
+      }
+    },
+    "lead-rear": {
+      "file": "lead-rear.glb",
+      "number": "クハ281-8",
+      "position": 6,
+      "couplingLength": 20.74,
+      "body": { "rear": -9.75, "front": 8.20 },
+      "nose": { "roofEnd": 7.40 },
+      "baggageWallX": 1.85,
+      "crewDoor": {
+        "type": "painted",
+        "x": 7.42,
+        "w": 0.56,
+        "y0": 1.08,
+        "y1": 3.04,
+        "rails": [1.32, 2.30],
+        "railX": 0.045,
+        "railOut": 0.032,
+        "handle": [-0.18, 1.72],
+        "sill": "strato_blue",
+        "steps": []
+      },
+      "doors": {
+        "x": [-7.95],
+        "slide": [1]
+      },
+      "sideSign": {
+        "x": { "L": [-8.72], "R": [-8.72] },
+        "y": 2.40,
+        "z": 1.4712,
+        "w": 0.15,
+        "h": 0.60,
+        "case": [0.19, 0.65, 1.4688],
+        "caseR": 0.014,
+        "material": "side_led",
+        "node": "sign_dest_side_"
+      },
+      "wau703": { "centers": [-2.80, 3.30] },
+      "roof": {
+        "ribs": { "from": -9.55, "to": 7.35, "half": 0.88, "count": 21, "w": 0.032, "h": 0.012 },
+        "strips": [{ "from": -9.55, "to": 7.35, "z": 0.98, "w": 0.18, "material": "walkway" }],
+        "fittings": [
+          { "type": "antennaMast", "x": [6.55], "z": 0.0, "r": 0.042, "h": 0.28, "plate": 0.12, "lift": 0.0, "k": "cast" }
+        ]
+      },
+      "underfloor": {
+        "cabinets": {
+          "L": [
+            [-3.95, 1.50, 0.62, 1.24, 2, "sealed", "service_tan"],
+            [-1.30, 1.90, 0.64, 1.26, 3, "sealed", "service"],
+            [1.45, 1.60, 0.64, 1.26, 2, "sealed", "service_tan"],
+            [3.80, 1.25, 0.58, 1.24, 2, "sealed", "service"]
+          ],
+          "R": [
+            [-3.95, 1.50, 0.62, 1.24, 2, "sealed", "service_tan"],
+            [-1.30, 1.90, 0.64, 1.26, 3, "sealed", "service"],
+            [1.45, 1.60, 0.64, 1.26, 2, "sealed", "service_tan"],
+            [3.80, 1.25, 0.58, 1.24, 2, "sealed", "service"]
+          ]
+        },
+        "tanks": [
+          [2.45, 3.10, 0.56, 0.88, 0.15, false, "service"],
+          [2.45, 3.10, 0.56, -0.88, 0.15, false, "service"]
+        ],
+        "fittings": [{ "type": "cables", "x0": -5.4, "x1": 5.4, "z": -0.2, "count": 4 }]
+      },
+      "decals": [
+        { "x": -6.38, "y": 2.275, "z": 1.4715, "w": 0.78, "h": 0.84, "rect": [0, 0, 512, 512], "material": "decals" },
+        { "x": 1.20, "y": 1.42, "z": 1.4715, "w": 0.44, "h": 0.10, "rect": [0, 1200, 480, 110], "material": "decals" }
+      ],
+      "saloonLeds": [
+        { "x": -6.08, "face": 1, "y": 3.33, "w": 0.76, "h": 0.14, "material": "lcd_saloon_r", "node": "saloon_lcd_end_rear" },
+        { "x": 1.81, "face": -1, "y": 3.33, "w": 0.76, "h": 0.14, "material": "lcd_saloon_f", "node": "saloon_lcd_end_front" }
+      ],
+      "sides": {
+        "L": [
+          { "from": -9.75, "to": -8.52, "finish": "main", "panes": [] },
+          {
+            "from": -8.52,
+            "to": -7.38,
+            "finish": "main",
+            "panes": [{ "x": -7.95, "w": 1.016, "y": 2.092, "h": 1.895, "r": 0.04, "open": true, "trim": false }]
+          },
+          { "from": -7.38, "to": -5.80, "finish": "main", "panes": [] },
+          {
+            "from": -5.80,
+            "to": 1.95,
+            "finish": "band",
+            "panes": [
+              { "x": -4.81, "w": 1.94, "y": 2.275, "h": 0.85, "r": 0.010, "trim": false, "moulded": true, "flush": { "seal": 0.004, "recess": 0.001, "inner": "frit" }, "corner": "frit" },
+              { "x": -2.83, "w": 1.94, "y": 2.275, "h": 0.85, "r": 0.010, "trim": false, "moulded": true, "flush": { "seal": 0.004, "recess": 0.001, "inner": "frit" }, "corner": "frit" },
+              { "x": -0.85, "w": 1.94, "y": 2.275, "h": 0.85, "r": 0.010, "trim": false, "moulded": true, "flush": { "seal": 0.004, "recess": 0.001, "inner": "frit" }, "corner": "frit" },
+              { "x": 1.05, "w": 1.72, "y": 2.275, "h": 0.85, "r": 0.010, "trim": false, "moulded": true, "flush": { "seal": 0.004, "recess": 0.001, "inner": "frit" }, "corner": "frit" }
+            ]
+          },
+          { "from": 1.95, "to": 8.20, "finish": "main", "panes": [] }
+        ],
+        "R": "L"
+      },
+      "saloon": {
+        "kit": "reclining",
+        "floorY": 1.16,
+        "wallZ": 1.35,
+        "zone": [-6.10, 1.85],
+        "windowPitch": 1.98,
+        "wood": "wood",
+        "carpet": "floor",
+        "carpetUv": 0.65,
+        "blind": "panel",
+        "trimColour": "cove",
+        "seat": {
+          "w": 0.45,
+          "gap": 0.03,
+          "arm": 0.06,
+          "wallGap": 0.04,
+          "uv": 3.0,
+          "cloth": "seat_ord",
+          "plain": "seat_plain",
+          "wing": null,
+          "cover": "head_yellow",
+          "leather": false
+        },
+        "rows": [
+          { "x": -5.35, "dir": 1 },
+          { "x": -4.38, "dir": 1 },
+          { "x": -3.41, "dir": 1 },
+          { "x": -2.44, "dir": 1 },
+          { "x": -1.47, "dir": 1 },
+          { "x": -0.50, "dir": 1 },
+          { "x": 0.47, "dir": 1 },
+          { "x": 1.44, "dir": 1 }
+        ],
+        "partitions": [
+          { "x": -6.10, "half": 0.42, "top": 1.96, "face": 1, "wood": false, "plate": [1024, 960, 1024, 192] }
+        ],
+        "decks": [{ "from": -9.65, "to": -6.15 }],
+        "storage": [],
+        "blocks": [],
+        "twins": { "x": [], "w": 0.6, "h": 0.18, "top": 3.25, "lean": 0.0, "depth": 0.08, "material": "panel", "screen": [0.2, 0.1], "gap": 0.02, "materials": ["panel", "panel"] },
+        "endDoors": [-1]
+      },
+      "audit": {
+        "length": 20.4220,
+        "steel": false,
+        "clear": [[[-9.40, 1.20, -0.21], [1.60, 2.95, 0.21]]],
+        "glazing": [[-4.35, 2.48], [-2.37, 2.48], [-0.39, 2.48], [1.45, 2.48]]
       }
     }
   }
