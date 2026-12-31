@@ -1,9 +1,9 @@
 {
   "snapshot": {
-    "hash": "85533c96e5de8943e50cfb18781f3f911f3606ed",
-    "date": "2026-12-30T10:32:19+08:00",
-    "at": "2026-12-17T21:29:56+08:00",
-    "summary": "Phase 3.5 第二轮 15 单已合入集成线，E1、E3、E4、E7、E10 已修复。余 7 个 E 项，另列 WebKit 图库风险与发布前验收。main 仍为 a489c20。",
+    "hash": "184672635b6f482efaafdb7e6b747eaafea21647",
+    "date": "2026-12-31T23:42:37+08:00",
+    "at": "2026-12-31T23:42:13+08:00",
+    "summary": "第四阶段共 56 单，已合入 45 单。Gemini 七款新车和两款返修已合入，东急 2020 与函馆 9600 仅收录初稿。大阪 323 系已接入，N700S 候选已合入，外观待终审。已停止派单。主分支仍为 a489c20。",
     "path": "docs/status/project-status.json"
   },
   "phases": [
@@ -57,8 +57,9 @@
     }
   ],
   "phaseFour": {
-    "updatedAt": "2026-12-30T10:31:00+08:00",
-    "branch": "integration/phase-4"
+    "updatedAt": "2026-12-31T23:40:32+08:00",
+    "branch": "integration/phase-4",
+    "paused": true
   },
   "environment": "Blender 5.3.1 已装好并核对（E:\\Program Files\\Blender Foundation\\Blender 5.3）",
   "units": [
@@ -29830,14 +29831,126 @@
             "insertions": 22,
             "deletions": 13
           }
+        },
+        {
+          "hash": "1d42aef3c2dc3f247aff9f13e8b973819c2fcddc",
+          "parents": [
+            "85533c96e5de8943e50cfb18781f3f911f3606ed"
+          ],
+          "date": "2026-12-30T10:38:18+08:00",
+          "author": "Morii9961",
+          "subject": "docs(status): 同步大阪 323 系接入与 N700S 返修进度",
+          "shortstat": {
+            "files": 2,
+            "insertions": 250,
+            "deletions": 34
+          }
+        },
+        {
+          "hash": "56601174a412c026fa0ce5d0c76d7ea894668dd9",
+          "parents": [
+            "1d42aef3c2dc3f247aff9f13e8b973819c2fcddc"
+          ],
+          "date": "2026-12-30T17:05:19+08:00",
+          "author": "Morii9961",
+          "subject": "docs(phase-4): 登记大阪实景初审和 N700S 车门检查问题",
+          "shortstat": {
+            "files": 1,
+            "insertions": 6,
+            "deletions": 0
+          }
+        },
+        {
+          "hash": "4107cb3d2ca1c8f0996203a6b482620fd2b19559",
+          "parents": [
+            "b6129fbf0c61e71758a94e894716d21e1071ce81"
+          ],
+          "date": "2026-12-31T13:39:39+08:00",
+          "author": "Morii9961",
+          "subject": "chore(web): 重新生成新车资料所需的网页字体子集",
+          "shortstat": {
+            "files": 11,
+            "insertions": 66,
+            "deletions": 66
+          }
+        },
+        {
+          "hash": "21aea52ea099ea73fc338231bb1247ee027b3333",
+          "parents": [
+            "4107cb3d2ca1c8f0996203a6b482620fd2b19559"
+          ],
+          "date": "2026-12-31T13:41:29+08:00",
+          "author": "Morii9961",
+          "subject": "docs(phase-4): 登记 Gemini 三组合入、初稿边界和停止补位安排",
+          "shortstat": {
+            "files": 6,
+            "insertions": 38,
+            "deletions": 14
+          }
+        },
+        {
+          "hash": "392e62c6420968200450548a59a17297757b7902",
+          "parents": [
+            "c4318327099928d78bd2f565e7d8441ae33d8ac7"
+          ],
+          "date": "2026-12-31T13:46:53+08:00",
+          "author": "Morii9961",
+          "subject": "docs(status): 将项目看板切到第四阶段并登记函馆复验与暂停补位",
+          "shortstat": {
+            "files": 8,
+            "insertions": 144,
+            "deletions": 68
+          }
+        },
+        {
+          "hash": "f74225070fa9ac829ab9fff4b80ba560abb06933",
+          "parents": [
+            "f5419059a17a3e6df2795fd49ba9a9da737af732"
+          ],
+          "date": "2026-12-31T23:33:16+08:00",
+          "author": "Morii9961",
+          "subject": "docs(phase-4): 登记大阪 323 系合入和站厅换向复核",
+          "shortstat": {
+            "files": 4,
+            "insertions": 13,
+            "deletions": 7
+          }
+        },
+        {
+          "hash": "78dccc16d97899222e5e1db5bf7ce60b2c639296",
+          "parents": [
+            "f74225070fa9ac829ab9fff4b80ba560abb06933"
+          ],
+          "date": "2026-12-31T23:36:56+08:00",
+          "author": "Morii9961",
+          "subject": "docs(status): 区分暂停派单、未完成和待验收状态",
+          "shortstat": {
+            "files": 6,
+            "insertions": 36,
+            "deletions": 21
+          }
+        },
+        {
+          "hash": "184672635b6f482efaafdb7e6b747eaafea21647",
+          "parents": [
+            "779ee9be69e86320ebed097a8661f3877a64e5c9"
+          ],
+          "date": "2026-12-31T23:42:37+08:00",
+          "author": "Morii9961",
+          "subject": "docs(phase-4): 登记 N700S 候选并同步停工后的项目看板与指令盘来源",
+          "shortstat": {
+            "files": 7,
+            "insertions": 35,
+            "deletions": 31
+          }
         }
       ],
       "signals": [],
       "milestones": [],
       "shortstat": {
-        "files": 664,
-        "insertions": 98889,
-        "deletions": 29111
+        "files": 709,
+        "insertions": 99477,
+        "deletions": 29352
       },
       "touched": [],
       "packages": [],
@@ -30046,6 +30159,7 @@
       ],
       "p4Dispatch": {
         "role": "W0-S1",
+        "status": "merged",
         "lane": "Claude",
         "executor": "Claude Opus 5.6 · XHigh"
       }
@@ -30268,6 +30382,7 @@
       ],
       "p4Dispatch": {
         "role": "W0-R1",
+        "status": "merged",
         "lane": "Claude",
         "executor": "Claude Sonnet 5.6 · High"
       }
@@ -30426,6 +30541,7 @@
       ],
       "p4Dispatch": {
         "role": "W0-R2",
+        "status": "merged",
         "lane": "Claude",
         "executor": "Claude Sonnet 5.6 · High"
       }
@@ -30584,6 +30700,7 @@
       ],
       "p4Dispatch": {
         "role": "W0-R3",
+        "status": "merged",
         "lane": "Claude",
         "executor": "Claude Sonnet 5.6 · High"
       }
@@ -31096,6 +31213,7 @@
       ],
       "p4Dispatch": {
         "role": "W0-R4",
+        "status": "merged",
         "lane": "Claude",
         "executor": "Claude Sonnet 5.6 · High"
       }
@@ -31427,6 +31545,7 @@
       ],
       "p4Dispatch": {
         "role": "W0-R5",
+        "status": "merged",
         "lane": "Claude",
         "executor": "Claude Sonnet 5.6 · High"
       }
@@ -31609,6 +31728,7 @@
       ],
       "p4Dispatch": {
         "role": "W0-R6",
+        "status": "merged",
         "lane": "Claude",
         "executor": "Claude Sonnet 5.6 · High"
       }
@@ -31790,6 +31910,7 @@
       ],
       "p4Dispatch": {
         "role": "S1",
+        "status": "merged",
         "lane": "Claude",
         "executor": "Claude Opus 5.6 · High"
       }
@@ -32026,6 +32147,7 @@
       ],
       "p4Dispatch": {
         "role": "S2",
+        "status": "merged",
         "lane": "Claude",
         "executor": "Claude Opus 5.6 · XHigh"
       }
@@ -32251,6 +32373,7 @@
       ],
       "p4Dispatch": {
         "role": "S3",
+        "status": "merged",
         "lane": "Claude",
         "executor": "Claude Opus 5.6 · XHigh"
       }
@@ -32565,6 +32688,7 @@
       ],
       "p4Dispatch": {
         "role": "S5-A",
+        "status": "merged",
         "lane": "Claude",
         "executor": "Claude Opus 5.6 · High"
       }
@@ -33122,6 +33246,7 @@
       ],
       "p4Dispatch": {
         "role": "S5-A-R1",
+        "status": "merged",
         "lane": "Claude",
         "executor": "Claude Opus 5.6 + Gemini 4 Neon · High"
       }
@@ -33284,6 +33409,7 @@
       ],
       "p4Dispatch": {
         "role": "S5-B",
+        "status": "merged",
         "lane": "Claude",
         "executor": "Claude Opus 5.6 · High"
       }
@@ -33449,6 +33575,7 @@
       ],
       "p4Dispatch": {
         "role": "S6-A",
+        "status": "merged",
         "lane": "Claude",
         "executor": "Claude Opus 5.6 · XHigh"
       }
@@ -33622,6 +33749,7 @@
       ],
       "p4Dispatch": {
         "role": "S6-C",
+        "status": "merged",
         "lane": "Claude",
         "executor": "Claude Opus 5.6 · High"
       }
@@ -33929,6 +34057,7 @@
       ],
       "p4Dispatch": {
         "role": "S6-B1",
+        "status": "merged",
         "lane": "Claude",
         "executor": "Claude Opus 5.6 + Gemini 4 Neon · High"
       }
@@ -34825,6 +34954,7 @@
       ],
       "p4Dispatch": {
         "role": "S6-B",
+        "status": "merged",
         "lane": "Claude",
         "executor": "Gemini 4 Neon + Claude Opus 5.6 · XHigh"
       }
@@ -35042,6 +35172,7 @@
       ],
       "p4Dispatch": {
         "role": "S6-D1",
+        "status": "merged",
         "lane": "Claude",
         "executor": "Claude Opus 5.6 · High"
       }
@@ -35230,6 +35361,7 @@
       ],
       "p4Dispatch": {
         "role": "S6-D2",
+        "status": "merged",
         "lane": "Claude",
         "executor": "Claude Opus 5.6 · High"
       }
@@ -35454,6 +35586,7 @@
       ],
       "p4Dispatch": {
         "role": "S6-D3",
+        "status": "merged",
         "lane": "Claude",
         "executor": "Claude Opus 5.6 · XHigh"
       }
@@ -35942,6 +36075,7 @@
       ],
       "p4Dispatch": {
         "role": "S6-F",
+        "status": "merged",
         "lane": "Claude",
         "executor": "Claude Opus 5.6 + Gemini 4 Neon · High"
       }
@@ -36249,6 +36383,7 @@
       ],
       "p4Dispatch": {
         "role": "S6-E",
+        "status": "merged",
         "lane": "Claude",
         "executor": "Claude Opus 5.6 + Gemini 4 Neon · High"
       }
@@ -36715,6 +36850,7 @@
       ],
       "p4Dispatch": {
         "role": "S5-C",
+        "status": "merged",
         "lane": "Claude",
         "executor": "Claude Opus 5.6 + Gemini 4 Neon · XHigh"
       }
@@ -37028,6 +37164,7 @@
       ],
       "p4Dispatch": {
         "role": "S5-R3",
+        "status": "merged",
         "lane": "Claude",
         "executor": "Claude Opus 5.6 · High"
       }
@@ -37349,6 +37486,7 @@
       ],
       "p4Dispatch": {
         "role": "S4",
+        "status": "merged",
         "lane": "Claude",
         "executor": "Claude Opus 5.6 · High"
       }
@@ -37395,6 +37533,21 @@
           "subject": "Merge cx/p4-n700s: sixteen-car N700S pack (P4-S5-C2, not yet accepted)",
           "kind": "unit",
           "label": "N700S 十六辆，未终审",
+          "packages": [
+            "rail-3d-assets"
+          ]
+        },
+        {
+          "hash": "779ee9be69e86320ebed097a8661f3877a64e5c9",
+          "parents": [
+            "78dccc16d97899222e5e1db5bf7ce60b2c639296",
+            "3250067cc780824a61a495e12b8cc4a84d15e493"
+          ],
+          "date": "2026-12-31T23:40:02+08:00",
+          "author": "Morii9961",
+          "subject": "merge(phase-4): N700S 十六辆候选车及分级，外观待终审",
+          "kind": "unit",
+          "label": "N700S 十六辆候选与分级",
           "packages": [
             "rail-3d-assets"
           ]
@@ -37587,6 +37740,95 @@
             "insertions": 978,
             "deletions": 0
           }
+        },
+        {
+          "hash": "f49559c51a2f6640f1d6634c8e41132a68796a7d",
+          "parents": [
+            "8704d28fa7aa9bcac02df1cff7a7b6893485295c",
+            "ce89dcdebb9d0ba84df787a378c42fd5f591956b"
+          ],
+          "date": "2026-12-28T14:31:26+08:00",
+          "author": "Morii9961",
+          "subject": "Merge commit 'ce89dcde' into cx/p4-n700s",
+          "shortstat": null
+        },
+        {
+          "hash": "c6bde956b5469adf5c5b777d54e5671313a45346",
+          "parents": [
+            "f49559c51a2f6640f1d6634c8e41132a68796a7d"
+          ],
+          "date": "2026-12-28T14:49:57+08:00",
+          "author": "Morii9961",
+          "subject": "feat(rail-3d-assets): 登记 N700S 整列分级并记录外观复核差异",
+          "shortstat": {
+            "files": 2,
+            "insertions": 586,
+            "deletions": 1
+          }
+        },
+        {
+          "hash": "6ad75404df48582c02248b5544c610207b3ddb39",
+          "parents": [
+            "c6bde956b5469adf5c5b777d54e5671313a45346",
+            "c56fe8c7c951d919d3d060a32d7da551ff095d0a"
+          ],
+          "date": "2026-12-29T09:43:40+08:00",
+          "author": "Morii9961",
+          "subject": "Merge commit 'c56fe8c7c951d919d3d060a32d7da551ff095d0a' into cx/p4-n700s",
+          "shortstat": null
+        },
+        {
+          "hash": "b3d3e16c5b1a3207618d00804e15ad3f1a3a9a97",
+          "parents": [
+            "6ad75404df48582c02248b5544c610207b3ddb39"
+          ],
+          "date": "2026-12-30T10:30:23+08:00",
+          "author": "Morii9961",
+          "subject": "fix(n700s): 调整量产车肩、灯杯和客室并记录分轮审片",
+          "shortstat": {
+            "files": 4,
+            "insertions": 217,
+            "deletions": 66
+          }
+        },
+        {
+          "hash": "8dc35a79ce7d8002c4a03010f9ebe54c42025f96",
+          "parents": [
+            "b3d3e16c5b1a3207618d00804e15ad3f1a3a9a97",
+            "efe77a856d975ed22cc76febcbb071e28e9daa60"
+          ],
+          "date": "2026-12-30T10:30:41+08:00",
+          "author": "Morii9961",
+          "subject": "Merge commit 'efe77a856d975ed22cc76febcbb071e28e9daa60' into cx/p4-n700s",
+          "shortstat": null
+        },
+        {
+          "hash": "2621027a33457031fef5fbc472120627709d9732",
+          "parents": [
+            "8dc35a79ce7d8002c4a03010f9ebe54c42025f96"
+          ],
+          "date": "2026-12-30T17:06:45+08:00",
+          "author": "Morii9961",
+          "subject": "fix(n700s): 修整灯腔与裙线并让窗间衬板避开滑门",
+          "shortstat": {
+            "files": 4,
+            "insertions": 105,
+            "deletions": 58
+          }
+        },
+        {
+          "hash": "3250067cc780824a61a495e12b8cc4a84d15e493",
+          "parents": [
+            "2621027a33457031fef5fbc472120627709d9732"
+          ],
+          "date": "2026-12-31T23:39:18+08:00",
+          "author": "Morii9961",
+          "subject": "feat(n700s): 登记 2026.12.31-1 整列候选和分级并记录复验结果",
+          "shortstat": {
+            "files": 3,
+            "insertions": 330,
+            "deletions": 268
+          }
         }
       ],
       "signals": [],
@@ -37623,9 +37865,9 @@
         }
       ],
       "shortstat": {
-        "files": 48,
-        "insertions": 10463,
-        "deletions": 1635
+        "files": 61,
+        "insertions": 11701,
+        "deletions": 2028
       },
       "touched": [
         "rail-3d-assets"
@@ -37644,7 +37886,7 @@
           "path": "docs/dispatch/phase-4/board.json"
         },
         {
-          "text": "量产车车肩、灰裙、灯杯和客室返修中。灯杯已查几何遮挡，待实拍对照和整列分级，未换包。",
+          "text": "16 辆原车和 32 件分级模型已合入候选。尾灯偏弱，量产驾驶室和转向架细节未核实。外观待终审。",
           "path": "docs/dispatch/phase-4/board.json"
         }
       ],
@@ -37665,6 +37907,7 @@
       ],
       "p4Dispatch": {
         "role": "S5-C2",
+        "status": "review",
         "lane": "Codex",
         "executor": "Codex GPT-6.3 Astra · High"
       }
@@ -38103,6 +38346,7 @@
       ],
       "p4Dispatch": {
         "role": "S5-C3",
+        "status": "merged",
         "lane": "Claude",
         "executor": "Gemini 4 Neon + Claude Opus 5.6 · High"
       }
@@ -38374,6 +38618,7 @@
       ],
       "p4Dispatch": {
         "role": "S7",
+        "status": "merged",
         "lane": "Claude",
         "executor": "Claude Opus 5.6 + Gemini 4 Neon · High"
       }
@@ -38608,6 +38853,7 @@
       ],
       "p4Dispatch": {
         "role": "S6-G1",
+        "status": "merged",
         "lane": "Claude",
         "executor": "Claude Opus 5.6 · High"
       }
@@ -38771,6 +39017,7 @@
       ],
       "p4Dispatch": {
         "role": "S6-G2",
+        "status": "merged",
         "lane": "Claude",
         "executor": "Claude Opus 5.6 · High"
       }
@@ -39002,6 +39249,7 @@
       ],
       "p4Dispatch": {
         "role": "S6-G3",
+        "status": "merged",
         "lane": "Claude",
         "executor": "Claude Opus 5.6 · High"
       }
@@ -39263,6 +39511,7 @@
       ],
       "p4Dispatch": {
         "role": "S6-G4",
+        "status": "merged",
         "lane": "Claude",
         "executor": "Claude Opus 5.6 · XHigh"
       }
@@ -39357,6 +39606,7 @@
       ],
       "p4Dispatch": {
         "role": "W0-R7",
+        "status": "merged",
         "lane": "Gemini",
         "executor": "Gemini Helium · High"
       }
@@ -39675,6 +39925,7 @@
       ],
       "p4Dispatch": {
         "role": "FIX1",
+        "status": "merged",
         "lane": "Claude",
         "executor": "Claude Opus 5.6 · High"
       }
@@ -39767,6 +40018,7 @@
       ],
       "p4Dispatch": {
         "role": "S6-H",
+        "status": "planned",
         "lane": "Codex",
         "executor": "Codex GPT-6.3 Astra · High"
       }
@@ -39788,16 +40040,49 @@
       "nextCrew": null,
       "relay": null,
       "starts": "66b3abfe155017420d378a38f3cc21271802617e",
-      "merges": [],
-      "commits": [],
+      "merges": [
+        {
+          "hash": "b6129fbf0c61e71758a94e894716d21e1071ce81",
+          "parents": [
+            "8ea8171f8dac8604f5053d59acfc2530f2fa1a7e",
+            "7e413f76fc7b3711c1a1c70818438b138212165a"
+          ],
+          "date": "2026-12-30T17:17:39+08:00",
+          "author": "Morii9961",
+          "subject": "merge(phase-4): 收录 Gemini 东急 2020 首轮源文件，未登记资源包",
+          "kind": "unit",
+          "label": "东急 2020 首轮源文件，未登记成品包",
+          "packages": [
+            "rail-3d-assets"
+          ]
+        }
+      ],
+      "commits": [
+        {
+          "hash": "7e413f76fc7b3711c1a1c70818438b138212165a",
+          "parents": [
+            "0885b8be65ec2ffea08d49af96ea86079382d79f"
+          ],
+          "date": "2026-12-30T17:16:48+08:00",
+          "author": "Morii9961",
+          "subject": "feat(rail-3d-assets): 保存 Gemini 东急 2020 首轮车模源文件，未登记资源包",
+          "shortstat": {
+            "files": 7,
+            "insertions": 2368,
+            "deletions": 0
+          }
+        }
+      ],
       "signals": [],
       "milestones": [],
       "shortstat": {
-        "files": 0,
-        "insertions": 0,
+        "files": 7,
+        "insertions": 2368,
         "deletions": 0
       },
-      "touched": [],
+      "touched": [
+        "rail-3d-assets"
+      ],
       "packages": [],
       "owned": [
         "`packages/rail-3d-assets/blender-src/p4-fleet/323/**`",
@@ -39815,7 +40100,7 @@
           "path": "docs/dispatch/phase-4/board.json"
         },
         {
-          "text": "323 待终审。Y500 第二轮中景仍有切线警告，暂缓合入。",
+          "text": "323、Y500、315、17000、18000 已合入。Y500 中景有切线警告。东急 2020 只有首轮源文件。",
           "path": "docs/dispatch/phase-4/board.json"
         }
       ],
@@ -39836,6 +40121,7 @@
       ],
       "p4Dispatch": {
         "role": "S5-D1",
+        "status": "in_progress",
         "lane": "Gemini",
         "executor": "Gemini 4 Neon · High"
       }
@@ -39858,6 +40144,21 @@
       "relay": null,
       "starts": "66b3abfe155017420d378a38f3cc21271802617e",
       "merges": [
+        {
+          "hash": "130e1a67eabdd47bd54fc000f0ca234323975cb1",
+          "parents": [
+            "56601174a412c026fa0ce5d0c76d7ea894668dd9",
+            "e01e8e9a479a93ada18539c727b36202523e9aad"
+          ],
+          "date": "2026-12-30T17:17:27+08:00",
+          "author": "Morii9961",
+          "subject": "merge(phase-4): Gemini 七款新车与 Y500、阪神 1000 返修，外观待终审",
+          "kind": "unit",
+          "label": "Gemini 三组共七款新车、Y500 和阪神 1000 返修",
+          "packages": [
+            "rail-3d-assets"
+          ]
+        },
         {
           "hash": "799e8b5be07974d48e96a0450afda24ce5b88923",
           "parents": [
@@ -39888,6 +40189,618 @@
         }
       ],
       "commits": [
+        {
+          "hash": "ebb21560d55891a4181a36f23aa7493db6365a1d",
+          "parents": [
+            "bed42045c7b2fbdce7d1c29dc659df9fc552e496",
+            "7dae626198a0b393b9e3dbce8656f080912a825a"
+          ],
+          "date": "2026-12-29T09:50:34+08:00",
+          "author": "Morii9961",
+          "subject": "Merge branch 'integration/phase-4-gemini' into gm/p4-d1-y500",
+          "shortstat": null
+        },
+        {
+          "hash": "ba3427e9238adee53cad34e18cf47456ec167a51",
+          "parents": [
+            "ebb21560d55891a4181a36f23aa7493db6365a1d"
+          ],
+          "date": "2026-12-29T10:10:29+08:00",
+          "author": "Morii9961",
+          "subject": "feat(rail-3d-assets): rework Y500 lofted FRP nose and flowing side wave (M1)",
+          "shortstat": {
+            "files": 3,
+            "insertions": 792,
+            "deletions": 421
+          }
+        },
+        {
+          "hash": "0d07f4d1f2667253ecf41e61a7a53c2f885d32fe",
+          "parents": [
+            "ba3427e9238adee53cad34e18cf47456ec167a51"
+          ],
+          "date": "2026-12-29T14:51:20+08:00",
+          "author": "Morii9961",
+          "subject": "chore(rail-3d-assets): publish Y500 R2 pack/LOD 2026.12.29-1 and report",
+          "shortstat": {
+            "files": 3,
+            "insertions": 189,
+            "deletions": 105
+          }
+        },
+        {
+          "hash": "503678d0df6c34b63e4a590e14da8b375b2c51d7",
+          "parents": [
+            "50b517813c2c87830eb604bb811b6bb7a2f78e74",
+            "0d07f4d1f2667253ecf41e61a7a53c2f885d32fe"
+          ],
+          "date": "2026-12-29T14:53:03+08:00",
+          "author": "Morii9961",
+          "subject": "Merge commit '6f1737689b77e20b8dae44704921834f6507235c' into integration/phase-4-gemini",
+          "shortstat": null
+        },
+        {
+          "hash": "35140c5e0fa586cae7c6bec93443e0b430d39883",
+          "parents": [
+            "503678d0df6c34b63e4a590e14da8b375b2c51d7",
+            "114936408205df4e89cfb56ac2c657b0008d1c86"
+          ],
+          "date": "2026-12-29T14:53:06+08:00",
+          "author": "Morii9961",
+          "subject": "Merge commit '114936408205df4e89cfb56ac2c657b0008d1c86' into integration/phase-4-gemini",
+          "shortstat": null
+        },
+        {
+          "hash": "6081ab8ed0d46bf8266994b2595230cf2fee00c7",
+          "parents": [
+            "35140c5e0fa586cae7c6bec93443e0b430d39883"
+          ],
+          "date": "2026-12-29T15:02:55+08:00",
+          "author": "Morii9961",
+          "subject": "docs(p4-gemini): mark Y500 R2 and E353 R2 ready for coord review and launch Metro 18000 & 733-3000",
+          "shortstat": {
+            "files": 1,
+            "insertions": 46,
+            "deletions": 26
+          }
+        },
+        {
+          "hash": "5efad6ab7f83c2a55ccd909602ce8cf39b352b89",
+          "parents": [
+            "8a772e50387f3b4c5985df3b3b4a807f614a1b00",
+            "b67a34a8253aec80333f4f054e1444a7f5f24e58"
+          ],
+          "date": "2026-12-29T09:57:56+08:00",
+          "author": "Morii9961",
+          "subject": "Merge branch 'integration/phase-4-gemini' into gm/p4-d2-hanshin-1000",
+          "shortstat": null
+        },
+        {
+          "hash": "43d874c88cc2c9629c142f5d870ca700ebda2801",
+          "parents": [
+            "5efad6ab7f83c2a55ccd909602ce8cf39b352b89"
+          ],
+          "date": "2026-12-29T10:11:09+08:00",
+          "author": "Morii9961",
+          "subject": "feat(hanshin-1000): reshape wrap-around rounded mask, narrow frame, and silver forward-raked skirt (M1)",
+          "shortstat": {
+            "files": 2,
+            "insertions": 398,
+            "deletions": 237
+          }
+        },
+        {
+          "hash": "322dd7c7f7fff98384841add57aee37718e75861",
+          "parents": [
+            "43d874c88cc2c9629c142f5d870ca700ebda2801"
+          ],
+          "date": "2026-12-29T15:05:08+08:00",
+          "author": "Morii9961",
+          "subject": "feat(hanshin-1000): pack 2026.12.29-1 fleet+LOD manifests and R2 rework report",
+          "shortstat": {
+            "files": 3,
+            "insertions": 144,
+            "deletions": 52
+          }
+        },
+        {
+          "hash": "0885b8be65ec2ffea08d49af96ea86079382d79f",
+          "parents": [
+            "6081ab8ed0d46bf8266994b2595230cf2fee00c7",
+            "322dd7c7f7fff98384841add57aee37718e75861"
+          ],
+          "date": "2026-12-29T15:06:33+08:00",
+          "author": "Morii9961",
+          "subject": "Merge commit '47c69204d22a3f2af205d8082505b927014d1634' into integration/phase-4-gemini",
+          "shortstat": null
+        },
+        {
+          "hash": "2486b07d5258d6d928395bb2254b13acf5f20965",
+          "parents": [
+            "0885b8be65ec2ffea08d49af96ea86079382d79f"
+          ],
+          "date": "2026-12-29T22:00:50+08:00",
+          "author": "Morii9961",
+          "subject": "docs(p4-gemini): record Hanshin 1000 R2 ready for coord review and launch Tokyu 2020 & Hakodate 9600",
+          "shortstat": {
+            "files": 1,
+            "insertions": 28,
+            "deletions": 15
+          }
+        },
+        {
+          "hash": "6cd05f1fd9ec855fef12b44018ee11358a00a891",
+          "parents": [
+            "2486b07d5258d6d928395bb2254b13acf5f20965",
+            "713905a9840cf79182b8d23bb00eb7745bb0184e"
+          ],
+          "date": "2026-12-30T10:30:32+08:00",
+          "author": "Morii9961",
+          "subject": "Merge remote-tracking branch 'origin/integration/phase-4' into integration/phase-4-gemini",
+          "shortstat": null
+        },
+        {
+          "hash": "4c383080b16c23a94ea478ceb06c039469b2b6be",
+          "parents": [
+            "b67a34a8253aec80333f4f054e1444a7f5f24e58"
+          ],
+          "date": "2026-12-29T22:03:10+08:00",
+          "author": "Morii9961",
+          "subject": "feat(rail-3d-assets): add JR Central 315 series M1 blender source",
+          "shortstat": {
+            "files": 7,
+            "insertions": 2783,
+            "deletions": 0
+          }
+        },
+        {
+          "hash": "cc0c00a40ed18ef4266ddd809c91bc38787ae28d",
+          "parents": [
+            "4c383080b16c23a94ea478ceb06c039469b2b6be",
+            "2486b07d5258d6d928395bb2254b13acf5f20965"
+          ],
+          "date": "2026-12-29T22:03:10+08:00",
+          "author": "Morii9961",
+          "subject": "Merge branch 'integration/phase-4-gemini' into gm/p4-d1-315",
+          "shortstat": null
+        },
+        {
+          "hash": "a91e75646b6b8d4d839dbf18f3e0f1c63345bfdd",
+          "parents": [
+            "cc0c00a40ed18ef4266ddd809c91bc38787ae28d"
+          ],
+          "date": "2026-12-30T10:30:57+08:00",
+          "author": "Morii9961",
+          "subject": "feat(rail-3d-assets): finalize JR Central 315 5-car M2 blender source",
+          "shortstat": {
+            "files": 5,
+            "insertions": 764,
+            "deletions": 207
+          }
+        },
+        {
+          "hash": "6acd713a51bf00186bde46b429653c9206781b9c",
+          "parents": [
+            "a91e75646b6b8d4d839dbf18f3e0f1c63345bfdd"
+          ],
+          "date": "2026-12-30T10:33:54+08:00",
+          "author": "Morii9961",
+          "subject": "feat(rail-3d-assets): publish JR Central 315 2026.12.29-1 pack, LODs, and D1 report",
+          "shortstat": {
+            "files": 3,
+            "insertions": 766,
+            "deletions": 0
+          }
+        },
+        {
+          "hash": "c32e657c920d835d87f073c09a943bfc62d018c8",
+          "parents": [
+            "6cd05f1fd9ec855fef12b44018ee11358a00a891",
+            "6acd713a51bf00186bde46b429653c9206781b9c"
+          ],
+          "date": "2026-12-30T10:34:56+08:00",
+          "author": "Morii9961",
+          "subject": "Merge branch 'gm/p4-d1-315' into integration/phase-4-gemini",
+          "shortstat": null
+        },
+        {
+          "hash": "b680d06c02f86b6c3a3e005f9afa19e5ec56f5ad",
+          "parents": [
+            "b67a34a8253aec80333f4f054e1444a7f5f24e58"
+          ],
+          "date": "2026-12-29T22:03:23+08:00",
+          "author": "Morii9961",
+          "subject": "feat(p4-fleet): add Tokyo Metro 2000 series M1 lead and mid exterior source",
+          "shortstat": {
+            "files": 6,
+            "insertions": 2311,
+            "deletions": 0
+          }
+        },
+        {
+          "hash": "5be44e34cfa092c1735b28585259aabd46bdefd1",
+          "parents": [
+            "b680d06c02f86b6c3a3e005f9afa19e5ec56f5ad",
+            "2486b07d5258d6d928395bb2254b13acf5f20965"
+          ],
+          "date": "2026-12-29T22:03:24+08:00",
+          "author": "Morii9961",
+          "subject": "Merge branch 'integration/phase-4-gemini' into gm/p4-d3-metro-2000",
+          "shortstat": null
+        },
+        {
+          "hash": "9f40deee78aaf36d7c091fa1283dfcfc1c1aaf18",
+          "parents": [
+            "5be44e34cfa092c1735b28585259aabd46bdefd1"
+          ],
+          "date": "2026-12-30T10:33:21+08:00",
+          "author": "Morii9961",
+          "subject": "feat(rail-3d-assets): finalize Tokyo Metro 2000 series M2 source (4 cars, lamps, displays)",
+          "shortstat": {
+            "files": 4,
+            "insertions": 401,
+            "deletions": 98
+          }
+        },
+        {
+          "hash": "55b778a6932939a583633011a22d03a3e94a44c3",
+          "parents": [
+            "9f40deee78aaf36d7c091fa1283dfcfc1c1aaf18"
+          ],
+          "date": "2026-12-30T10:36:25+08:00",
+          "author": "Morii9961",
+          "subject": "feat(rail-3d-assets): publish Tokyo Metro 2000 series 2026.12.29-1 pack, LODs & delivery report",
+          "shortstat": {
+            "files": 3,
+            "insertions": 652,
+            "deletions": 0
+          }
+        },
+        {
+          "hash": "4566d38eea0852a69b6b51072abcc406631db531",
+          "parents": [
+            "c32e657c920d835d87f073c09a943bfc62d018c8",
+            "55b778a6932939a583633011a22d03a3e94a44c3"
+          ],
+          "date": "2026-12-30T10:37:21+08:00",
+          "author": "Morii9961",
+          "subject": "Merge branch 'gm/p4-d3-metro-2000' into integration/phase-4-gemini",
+          "shortstat": null
+        },
+        {
+          "hash": "a6cb69e77241dfadcad3ff3d3786d63fb90a9c43",
+          "parents": [
+            "b67a34a8253aec80333f4f054e1444a7f5f24e58"
+          ],
+          "date": "2026-12-29T22:03:19+08:00",
+          "author": "Morii9961",
+          "subject": "feat(rail-3d-assets): add JR West 281 M1 source scripts (lead & mid)",
+          "shortstat": {
+            "files": 5,
+            "insertions": 1445,
+            "deletions": 0
+          }
+        },
+        {
+          "hash": "1ebd839c34d82cea692a0800e4b25fbded8e0d7a",
+          "parents": [
+            "a6cb69e77241dfadcad3ff3d3786d63fb90a9c43",
+            "2486b07d5258d6d928395bb2254b13acf5f20965"
+          ],
+          "date": "2026-12-29T22:03:20+08:00",
+          "author": "Morii9961",
+          "subject": "Merge branch 'integration/phase-4-gemini' into gm/p4-d2-281",
+          "shortstat": null
+        },
+        {
+          "hash": "66c738967a4aaa9d09a6ee1d4b275f3d6c2e6a9d",
+          "parents": [
+            "1ebd839c34d82cea692a0800e4b25fbded8e0d7a"
+          ],
+          "date": "2026-12-30T10:33:59+08:00",
+          "author": "Morii9961",
+          "subject": "feat(rail-3d-assets): finalize JR West 281 M2 6-car sources and 40 spp shots",
+          "shortstat": {
+            "files": 5,
+            "insertions": 745,
+            "deletions": 76
+          }
+        },
+        {
+          "hash": "3c8c9d7a4357a989e05ddcdbbc2c931ece405946",
+          "parents": [
+            "66c738967a4aaa9d09a6ee1d4b275f3d6c2e6a9d"
+          ],
+          "date": "2026-12-30T10:36:42+08:00",
+          "author": "Morii9961",
+          "subject": "fix(rail-3d-assets): prune empty saloon_lcd placeholder nodes on jr-west-281",
+          "shortstat": {
+            "files": 1,
+            "insertions": 6,
+            "deletions": 0
+          }
+        },
+        {
+          "hash": "c7a0b3ceb9ad02ff17c3de20d88ec5748ef23cc6",
+          "parents": [
+            "3c8c9d7a4357a989e05ddcdbbc2c931ece405946"
+          ],
+          "date": "2026-12-30T10:40:04+08:00",
+          "author": "Morii9961",
+          "subject": "feat(rail-3d-assets): register JR West 281 2026.12.29-1 pack, LOD manifest and report",
+          "shortstat": {
+            "files": 5,
+            "insertions": 1614,
+            "deletions": 235
+          }
+        },
+        {
+          "hash": "52ae6fa2309841bd3ab5240969a342dc793070ab",
+          "parents": [
+            "4566d38eea0852a69b6b51072abcc406631db531",
+            "c7a0b3ceb9ad02ff17c3de20d88ec5748ef23cc6"
+          ],
+          "date": "2026-12-30T10:40:53+08:00",
+          "author": "Morii9961",
+          "subject": "Merge branch 'gm/p4-d2-281' into integration/phase-4-gemini",
+          "shortstat": null
+        },
+        {
+          "hash": "f9469f526c267ecf20c41698efc59fa7291d676c",
+          "parents": [
+            "d00f3e0baefc66650c4b811493782807fe8340bb"
+          ],
+          "date": "2026-12-30T10:30:57+08:00",
+          "author": "Morii9961",
+          "subject": "feat(meitetsu-2000): add M1 lead and mid exterior/interior blender source",
+          "shortstat": {
+            "files": 6,
+            "insertions": 1719,
+            "deletions": 0
+          }
+        },
+        {
+          "hash": "9fc28ef3e2fe633346db823b4ccb9fdc4dce676d",
+          "parents": [
+            "f9469f526c267ecf20c41698efc59fa7291d676c",
+            "6cd05f1fd9ec855fef12b44018ee11358a00a891"
+          ],
+          "date": "2026-12-30T10:30:57+08:00",
+          "author": "Morii9961",
+          "subject": "Merge branch 'integration/phase-4-gemini' into gm/p4-d2-meitetsu-2000",
+          "shortstat": null
+        },
+        {
+          "hash": "051494499559e0610e6884f42f22ff135bae124e",
+          "parents": [
+            "9fc28ef3e2fe633346db823b4ccb9fdc4dce676d"
+          ],
+          "date": "2026-12-30T10:39:24+08:00",
+          "author": "Morii9961",
+          "subject": "feat(meitetsu-2000): complete 4-car consist, M2 polish fixes, and 40-spp shot framing",
+          "shortstat": {
+            "files": 5,
+            "insertions": 442,
+            "deletions": 42
+          }
+        },
+        {
+          "hash": "322dee37f257adea7596f84ed71a89bf02eb2f06",
+          "parents": [
+            "051494499559e0610e6884f42f22ff135bae124e"
+          ],
+          "date": "2026-12-30T10:42:42+08:00",
+          "author": "Morii9961",
+          "subject": "feat(meitetsu-2000): register 2026.12.29-1 fleet+LOD manifests and final M2 report",
+          "shortstat": {
+            "files": 6,
+            "insertions": 1354,
+            "deletions": 270
+          }
+        },
+        {
+          "hash": "b6260cc317770e4d7accfd1a241af242acb9899f",
+          "parents": [
+            "52ae6fa2309841bd3ab5240969a342dc793070ab",
+            "322dee37f257adea7596f84ed71a89bf02eb2f06"
+          ],
+          "date": "2026-12-30T10:43:36+08:00",
+          "author": "Morii9961",
+          "subject": "Merge branch 'gm/p4-d2-meitetsu-2000' into integration/phase-4-gemini",
+          "shortstat": null
+        },
+        {
+          "hash": "5588cf446bf0c43c3eb2a3a79e24221a899bd1f6",
+          "parents": [
+            "d00f3e0baefc66650c4b811493782807fe8340bb"
+          ],
+          "date": "2026-12-30T10:31:10+08:00",
+          "author": "Morii9961",
+          "subject": "feat(metro-17000): milestone 1 lead and mid exterior geometry and textures",
+          "shortstat": {
+            "files": 5,
+            "insertions": 2050,
+            "deletions": 0
+          }
+        },
+        {
+          "hash": "9f6e8e95734a4a862917f58073f2086f781f5dbf",
+          "parents": [
+            "5588cf446bf0c43c3eb2a3a79e24221a899bd1f6",
+            "6cd05f1fd9ec855fef12b44018ee11358a00a891"
+          ],
+          "date": "2026-12-30T10:31:10+08:00",
+          "author": "Morii9961",
+          "subject": "Merge branch 'integration/phase-4-gemini' into gm/p4-d1-metro-17000",
+          "shortstat": null
+        },
+        {
+          "hash": "3c54c95731c659921fca2c902997acd2e5735cd0",
+          "parents": [
+            "9f6e8e95734a4a862917f58073f2086f781f5dbf"
+          ],
+          "date": "2026-12-30T10:40:52+08:00",
+          "author": "Morii9961",
+          "subject": "feat(metro-17000): milestone 2 full 10-car consist, PT7174-B pantograph, saloon straps and headlamp polish",
+          "shortstat": {
+            "files": 5,
+            "insertions": 558,
+            "deletions": 75
+          }
+        },
+        {
+          "hash": "a8ea46100a3546bf86e577609194f3afa96b839a",
+          "parents": [
+            "3c54c95731c659921fca2c902997acd2e5735cd0"
+          ],
+          "date": "2026-12-30T10:43:37+08:00",
+          "author": "Morii9961",
+          "subject": "feat(metro-17000): register 2026.12.29-1 fleet+LOD manifests and M2 dispatch report",
+          "shortstat": {
+            "files": 3,
+            "insertions": 746,
+            "deletions": 0
+          }
+        },
+        {
+          "hash": "29a9e02697995f57c232a1536121537b86ab1181",
+          "parents": [
+            "b6260cc317770e4d7accfd1a241af242acb9899f",
+            "a8ea46100a3546bf86e577609194f3afa96b839a"
+          ],
+          "date": "2026-12-30T10:44:42+08:00",
+          "author": "Morii9961",
+          "subject": "Merge branch 'gm/p4-d1-metro-17000' into integration/phase-4-gemini",
+          "shortstat": null
+        },
+        {
+          "hash": "2d108cf78d09b619f0606105e631590297f8a693",
+          "parents": [
+            "35140c5e0fa586cae7c6bec93443e0b430d39883"
+          ],
+          "date": "2026-12-30T10:33:46+08:00",
+          "author": "Morii9961",
+          "subject": "feat(rail-3d-assets): add JR Hokkaido 733-3000 M1 exterior source (lead + mid)",
+          "shortstat": {
+            "files": 5,
+            "insertions": 1590,
+            "deletions": 0
+          }
+        },
+        {
+          "hash": "893d077410429f46b65191c87dc29a6d51358e11",
+          "parents": [
+            "2d108cf78d09b619f0606105e631590297f8a693",
+            "6cd05f1fd9ec855fef12b44018ee11358a00a891"
+          ],
+          "date": "2026-12-30T10:34:41+08:00",
+          "author": "Morii9961",
+          "subject": "Merge branch 'integration/phase-4-gemini' into gm/p4-d3-733-3000",
+          "shortstat": null
+        },
+        {
+          "hash": "049ba43f175df33ac54109bcbd30ae1bec0737bf",
+          "parents": [
+            "893d077410429f46b65191c87dc29a6d51358e11"
+          ],
+          "date": "2026-12-30T10:43:44+08:00",
+          "author": "Morii9961",
+          "subject": "feat(rail-3d-assets): complete JR Hokkaido 733-3000 6-car source incl. Car 4 u-seat",
+          "shortstat": {
+            "files": 6,
+            "insertions": 1006,
+            "deletions": 170
+          }
+        },
+        {
+          "hash": "9300fd54d446fde30d1c796411c0f1ac0044a97e",
+          "parents": [
+            "049ba43f175df33ac54109bcbd30ae1bec0737bf"
+          ],
+          "date": "2026-12-30T10:46:44+08:00",
+          "author": "Morii9961",
+          "subject": "feat(rail-3d-assets): register JR Hokkaido 733-3000 2026.12.29-1 pack, LOD and D3 report",
+          "shortstat": {
+            "files": 3,
+            "insertions": 649,
+            "deletions": 0
+          }
+        },
+        {
+          "hash": "f721b3a28ac7e24e609e74024dd813e222dfc67e",
+          "parents": [
+            "29a9e02697995f57c232a1536121537b86ab1181",
+            "9300fd54d446fde30d1c796411c0f1ac0044a97e"
+          ],
+          "date": "2026-12-30T10:47:59+08:00",
+          "author": "Morii9961",
+          "subject": "Merge branch 'gm/p4-d3-733-3000' into integration/phase-4-gemini",
+          "shortstat": null
+        },
+        {
+          "hash": "5bbe0fa9671038e320f237529fed6b740d16e207",
+          "parents": [
+            "35140c5e0fa586cae7c6bec93443e0b430d39883"
+          ],
+          "date": "2026-12-30T10:41:17+08:00",
+          "author": "Morii9961",
+          "subject": "feat(rail-3d-assets): add Tokyo Metro 18000 series M1 exterior source",
+          "shortstat": {
+            "files": 7,
+            "insertions": 2815,
+            "deletions": 0
+          }
+        },
+        {
+          "hash": "398d023151dfce310686c84d2c381f672d6e59c6",
+          "parents": [
+            "5bbe0fa9671038e320f237529fed6b740d16e207",
+            "52ae6fa2309841bd3ab5240969a342dc793070ab"
+          ],
+          "date": "2026-12-30T10:42:15+08:00",
+          "author": "Morii9961",
+          "subject": "Merge branch 'integration/phase-4-gemini' into gm/p4-d1-metro-18000",
+          "shortstat": null
+        },
+        {
+          "hash": "df603de14f50fc50afd3a547e472d0891c29e286",
+          "parents": [
+            "398d023151dfce310686c84d2c381f672d6e59c6"
+          ],
+          "date": "2026-12-30T10:50:26+08:00",
+          "author": "Morii9961",
+          "subject": "feat(rail-3d-assets): expand Tokyo Metro 18000 to full 10-car formation",
+          "shortstat": {
+            "files": 2,
+            "insertions": 131,
+            "deletions": 9
+          }
+        },
+        {
+          "hash": "1e41d1a0f111e5aa3bd95057e2a4807f6b04acdd",
+          "parents": [
+            "df603de14f50fc50afd3a547e472d0891c29e286"
+          ],
+          "date": "2026-12-30T10:56:12+08:00",
+          "author": "Morii9961",
+          "subject": "feat(rail-3d-assets): register Tokyo Metro 18000 pack 2026.12.29-1 and LODs",
+          "shortstat": {
+            "files": 6,
+            "insertions": 1278,
+            "deletions": 124
+          }
+        },
+        {
+          "hash": "e01e8e9a479a93ada18539c727b36202523e9aad",
+          "parents": [
+            "f721b3a28ac7e24e609e74024dd813e222dfc67e",
+            "1e41d1a0f111e5aa3bd95057e2a4807f6b04acdd"
+          ],
+          "date": "2026-12-30T10:57:19+08:00",
+          "author": "Morii9961",
+          "subject": "Merge branch 'gm/p4-d1-metro-18000' into integration/phase-4-gemini",
+          "shortstat": null
+        },
         {
           "hash": "7878826ff7e5798e4d014abf127be8994d652966",
           "parents": [
@@ -40805,11 +41718,42 @@
         }
       ],
       "signals": [],
-      "milestones": [],
+      "milestones": [
+        {
+          "id": "M1",
+          "label": "",
+          "path": "docs/dispatch/phase-4/s5-d-fleet-batch-3.md",
+          "hashes": [
+            "ba3427e9238adee53cad34e18cf47456ec167a51",
+            "43d874c88cc2c9629c142f5d870ca700ebda2801",
+            "4c383080b16c23a94ea478ceb06c039469b2b6be",
+            "b680d06c02f86b6c3a3e005f9afa19e5ec56f5ad",
+            "a6cb69e77241dfadcad3ff3d3786d63fb90a9c43",
+            "f9469f526c267ecf20c41698efc59fa7291d676c",
+            "2d108cf78d09b619f0606105e631590297f8a693",
+            "5bbe0fa9671038e320f237529fed6b740d16e207"
+          ],
+          "recorded": true
+        },
+        {
+          "id": "M2",
+          "label": "",
+          "path": "docs/dispatch/phase-4/s5-d-fleet-batch-3.md",
+          "hashes": [
+            "a91e75646b6b8d4d839dbf18f3e0f1c63345bfdd",
+            "9f40deee78aaf36d7c091fa1283dfcfc1c1aaf18",
+            "66c738967a4aaa9d09a6ee1d4b275f3d6c2e6a9d",
+            "051494499559e0610e6884f42f22ff135bae124e",
+            "322dee37f257adea7596f84ed71a89bf02eb2f06",
+            "a8ea46100a3546bf86e577609194f3afa96b839a"
+          ],
+          "recorded": true
+        }
+      ],
       "shortstat": {
-        "files": 161,
-        "insertions": 16766,
-        "deletions": 3902
+        "files": 277,
+        "insertions": 44188,
+        "deletions": 6064
       },
       "touched": [
         "rail-3d-assets"
@@ -40831,7 +41775,7 @@
           "path": "docs/dispatch/phase-4/board.json"
         },
         {
-          "text": "京阪 8000、阪急 2300 待终审。阪神 1000 第二轮中景仍有切线警告，暂缓合入。",
+          "text": "五款均已合入，待外观终审。阪神 1000 中景切线警告仍在，未放宽校验。",
           "path": "docs/dispatch/phase-4/board.json"
         }
       ],
@@ -40852,6 +41796,7 @@
       ],
       "p4Dispatch": {
         "role": "S5-D2",
+        "status": "review",
         "lane": "Gemini",
         "executor": "Gemini 4 Neon · High"
       }
@@ -40900,6 +41845,36 @@
           "subject": "merge(phase-4): E353 车头第二轮返修及整列分级",
           "kind": "unit",
           "label": "E353 第二轮车头返修及分级",
+          "packages": [
+            "rail-3d-assets"
+          ]
+        },
+        {
+          "hash": "8ea8171f8dac8604f5053d59acfc2530f2fa1a7e",
+          "parents": [
+            "130e1a67eabdd47bd54fc000f0ca234323975cb1",
+            "a2c4eb8d60f188a39fbb0c8ec00289f3bfe3bdd4"
+          ],
+          "date": "2026-12-30T17:17:35+08:00",
+          "author": "Morii9961",
+          "subject": "merge(phase-4): 收录 Gemini 函馆 9600 首轮源文件，未登记资源包",
+          "kind": "unit",
+          "label": "函馆 9600 首轮源文件，未登记成品包",
+          "packages": [
+            "rail-3d-assets"
+          ]
+        },
+        {
+          "hash": "c4318327099928d78bd2f565e7d8441ae33d8ac7",
+          "parents": [
+            "21aea52ea099ea73fc338231bb1247ee027b3333",
+            "b01fbb62a1d207cc7bfa394c0b3a22b542e5a17c"
+          ],
+          "date": "2026-12-31T13:43:47+08:00",
+          "author": "Morii9961",
+          "subject": "merge(phase-4): 函馆 9600 显示屏修正与两款初稿配置格式统一",
+          "kind": "unit",
+          "label": "函馆 9600 车内外显示修正及两车配置格式统一",
           "packages": [
             "rail-3d-assets"
           ]
@@ -41231,6 +42206,34 @@
             "insertions": 110,
             "deletions": 29
           }
+        },
+        {
+          "hash": "a2c4eb8d60f188a39fbb0c8ec00289f3bfe3bdd4",
+          "parents": [
+            "0885b8be65ec2ffea08d49af96ea86079382d79f"
+          ],
+          "date": "2026-12-30T17:10:42+08:00",
+          "author": "Morii9961",
+          "subject": "feat(rail-3d-assets): add hakodate-9600 M1 exterior & saloon blender source",
+          "shortstat": {
+            "files": 7,
+            "insertions": 1791,
+            "deletions": 0
+          }
+        },
+        {
+          "hash": "b01fbb62a1d207cc7bfa394c0b3a22b542e5a17c",
+          "parents": [
+            "b6129fbf0c61e71758a94e894716d21e1071ce81"
+          ],
+          "date": "2026-12-31T13:42:48+08:00",
+          "author": "Morii9961",
+          "subject": "fix(fleet): 对齐函馆 9600 系统号、站序和侧屏点距并格式化两车配置",
+          "shortstat": {
+            "files": 6,
+            "insertions": 557,
+            "deletions": 142
+          }
         }
       ],
       "signals": [],
@@ -41240,7 +42243,8 @@
           "label": "",
           "path": "docs/dispatch/phase-4/s5-d-fleet-batch-3.md",
           "hashes": [
-            "66856230013ae254822a95a5de3909de77df6608"
+            "66856230013ae254822a95a5de3909de77df6608",
+            "a2c4eb8d60f188a39fbb0c8ec00289f3bfe3bdd4"
           ],
           "recorded": true
         },
@@ -41255,9 +42259,9 @@
         }
       ],
       "shortstat": {
-        "files": 55,
-        "insertions": 8857,
-        "deletions": 1216
+        "files": 68,
+        "insertions": 11205,
+        "deletions": 1358
       },
       "touched": [
         "rail-3d-assets"
@@ -41278,7 +42282,7 @@
           "path": "docs/dispatch/phase-4/board.json"
         },
         {
-          "text": "E353 第二轮已合入，与大阪地铁 400 待终审。其余三款未完成。",
+          "text": "E353、大阪地铁 400、丸之内线 2000、733 系 3000 番台已合入。函馆 9600 已修显示，仍为初稿。",
           "path": "docs/dispatch/phase-4/board.json"
         }
       ],
@@ -41299,6 +42303,7 @@
       ],
       "p4Dispatch": {
         "role": "S5-D3",
+        "status": "in_progress",
         "lane": "Gemini",
         "executor": "Gemini 4 Neon · High"
       }
@@ -41361,6 +42366,7 @@
       ],
       "p4Dispatch": {
         "role": "S5-E1",
+        "status": "planned",
         "lane": "Codex",
         "executor": "Codex GPT-6.3 Astra · XHigh"
       }
@@ -41455,6 +42461,7 @@
       ],
       "p4Dispatch": {
         "role": "S5-E2",
+        "status": "returned",
         "lane": "Claude",
         "executor": "Claude Opus 5.6 · XHigh"
       }
@@ -42041,6 +43048,7 @@
       ],
       "p4Dispatch": {
         "role": "S5-E3",
+        "status": "merged",
         "lane": "Codex",
         "executor": "Codex GPT-6.3 Astra · High"
       }
@@ -42674,6 +43682,7 @@
       ],
       "p4Dispatch": {
         "role": "S5-G",
+        "status": "merged",
         "lane": "Gemini",
         "executor": "Gemini 4 Neon · High"
       }
@@ -43006,7 +44015,7 @@
           "path": "docs/dispatch/phase-4/board.json"
         },
         {
-          "text": "大阪站点与横滨岸缝修复已合入。大阪网页入口待接。横滨桥面和池岸需再修，未切包。山手全环未编。",
+          "text": "大阪站点和网页入口已合入。横滨岸缝已修，桥面和池岸未通过，未切包。山手全环未编。",
           "path": "docs/dispatch/phase-4/board.json"
         }
       ],
@@ -43027,6 +44036,7 @@
       ],
       "p4Dispatch": {
         "role": "S6-I",
+        "status": "in_progress",
         "lane": "Codex",
         "executor": "Codex GPT-6.3 Astra · High"
       }
@@ -43303,6 +44313,7 @@
       ],
       "p4Dispatch": {
         "role": "S9",
+        "status": "merged",
         "lane": "Claude",
         "executor": "Codex GPT-6.3 Astra · High"
       }
@@ -43538,6 +44549,7 @@
       ],
       "p4Dispatch": {
         "role": "S10",
+        "status": "merged",
         "lane": "Claude",
         "executor": "Claude Sonnet 5.6 · High"
       }
@@ -44228,6 +45240,7 @@
       ],
       "p4Dispatch": {
         "role": "S5-F",
+        "status": "merged",
         "lane": "Claude",
         "executor": "Claude Opus 5.6 · High"
       }
@@ -44551,6 +45564,7 @@
       ],
       "p4Dispatch": {
         "role": "S5-H",
+        "status": "merged",
         "lane": "Claude",
         "executor": "Claude Opus 5.6 · High"
       }
@@ -45046,6 +46060,7 @@
       ],
       "p4Dispatch": {
         "role": "S11",
+        "status": "merged",
         "lane": "Claude",
         "executor": "Claude Opus 5.6 · High"
       }
@@ -45693,6 +46708,7 @@
       ],
       "p4Dispatch": {
         "role": "S8",
+        "status": "merged",
         "lane": "Claude",
         "executor": "Claude Opus 5.6 · High"
       }
@@ -45879,6 +46895,7 @@
       ],
       "p4Dispatch": {
         "role": "S12-A",
+        "status": "merged",
         "lane": "Claude",
         "executor": "Claude Opus 5.6 · High"
       }
@@ -46367,6 +47384,7 @@
       ],
       "p4Dispatch": {
         "role": "S12-B",
+        "status": "merged",
         "lane": "Claude",
         "executor": "Claude Opus 5.6 · High"
       }
@@ -46502,6 +47520,7 @@
       ],
       "p4Dispatch": {
         "role": "S12-C",
+        "status": "merged",
         "lane": "Claude",
         "executor": "Claude Sonnet 5.6 · High"
       }
@@ -46765,6 +47784,7 @@
       ],
       "p4Dispatch": {
         "role": "S13",
+        "status": "merged",
         "lane": "Claude",
         "executor": "Claude Opus 5.6 · High"
       }
@@ -46786,16 +47806,135 @@
       "nextCrew": null,
       "relay": null,
       "starts": "155a94682dbca61051964f0fd069c4c93911d964",
-      "merges": [],
-      "commits": [],
+      "merges": [
+        {
+          "hash": "f5419059a17a3e6df2795fd49ba9a9da737af732",
+          "parents": [
+            "392e62c6420968200450548a59a17297757b7902",
+            "186fc0cf039d1b3510770eb458a3cf71aa273778"
+          ],
+          "date": "2026-12-31T13:48:50+08:00",
+          "author": "Morii9961",
+          "subject": "merge(phase-4): 大阪环状线与梅田区间接入 323 系并修正停站换向",
+          "kind": "unit",
+          "label": "大阪全环与梅田区间接入 323 系",
+          "packages": [
+            "web",
+            "world-3d-runtime"
+          ]
+        }
+      ],
+      "commits": [
+        {
+          "hash": "2d31643a7ff6ac57f478e0aa521b5b19377353c1",
+          "parents": [
+            "155a94682dbca61051964f0fd069c4c93911d964"
+          ],
+          "date": "2026-12-30T10:36:25+08:00",
+          "author": "Morii9961",
+          "subject": "fix(world): 闭环跳站保留切点前后全部停站和前视采样",
+          "shortstat": {
+            "files": 2,
+            "insertions": 23,
+            "deletions": 5
+          }
+        },
+        {
+          "hash": "60f03e600cbd0e1ef45adc77c41046b4fd64d5b4",
+          "parents": [
+            "2d31643a7ff6ac57f478e0aa521b5b19377353c1"
+          ],
+          "date": "2026-12-30T10:47:47+08:00",
+          "author": "Morii9961",
+          "subject": "feat(world): 接入大阪 LS21 八辆编组并核验双向全环停靠与开门",
+          "shortstat": {
+            "files": 15,
+            "insertions": 540,
+            "deletions": 26
+          }
+        },
+        {
+          "hash": "d5920544c00bdd8ce247663d9e0718e1e1426b51",
+          "parents": [
+            "60f03e600cbd0e1ef45adc77c41046b4fd64d5b4"
+          ],
+          "date": "2026-12-30T17:06:11+08:00",
+          "author": "Morii9961",
+          "subject": "feat(web): 保留梅田联动并开放大阪全环与双向 323 系切换",
+          "shortstat": {
+            "files": 8,
+            "insertions": 149,
+            "deletions": 11
+          }
+        },
+        {
+          "hash": "1fca7d9adfd6ad33a16d2baac6665ca9915e7162",
+          "parents": [
+            "d5920544c00bdd8ce247663d9e0718e1e1426b51"
+          ],
+          "date": "2026-12-31T13:41:45+08:00",
+          "author": "Morii9961",
+          "subject": "fix(web): 大阪换向跟随列车停站并校验双向跨切点下一站",
+          "shortstat": {
+            "files": 2,
+            "insertions": 18,
+            "deletions": 1
+          }
+        },
+        {
+          "hash": "abdb90b7fd66cb9bd2b9c4a2ff35222595ab7dac",
+          "parents": [
+            "1fca7d9adfd6ad33a16d2baac6665ca9915e7162"
+          ],
+          "date": "2026-12-31T13:43:08+08:00",
+          "author": "Morii9961",
+          "subject": "fix(world): 让大阪全环在大阪站使用已核实的站厅照明",
+          "shortstat": {
+            "files": 3,
+            "insertions": 5,
+            "deletions": 1
+          }
+        },
+        {
+          "hash": "4dcc125a2a502cb5dff3c090d15b32d00208e5ae",
+          "parents": [
+            "abdb90b7fd66cb9bd2b9c4a2ff35222595ab7dac"
+          ],
+          "date": "2026-12-31T13:46:12+08:00",
+          "author": "Morii9961",
+          "subject": "test(web): 核对大阪全环退出后的默认网址和关西地图",
+          "shortstat": {
+            "files": 1,
+            "insertions": 3,
+            "deletions": 1
+          }
+        },
+        {
+          "hash": "186fc0cf039d1b3510770eb458a3cf71aa273778",
+          "parents": [
+            "4dcc125a2a502cb5dff3c090d15b32d00208e5ae"
+          ],
+          "date": "2026-12-31T13:48:23+08:00",
+          "author": "Morii9961",
+          "subject": "docs(dispatch): 记录大阪 LS21 双向实包、站厅对照和浏览器复验",
+          "shortstat": {
+            "files": 1,
+            "insertions": 132,
+            "deletions": 0
+          }
+        }
+      ],
       "signals": [],
       "milestones": [],
       "shortstat": {
-        "files": 0,
-        "insertions": 0,
-        "deletions": 0
+        "files": 32,
+        "insertions": 870,
+        "deletions": 45
       },
-      "touched": [],
+      "touched": [
+        "web",
+        "world-3d-runtime"
+      ],
       "packages": [],
       "owned": [
         "`packages/world-3d-runtime/{rail-alignments,scripts/jobs}/{osaka-loop-line,osaka-umeda-loop}.json`",
@@ -46810,7 +47949,7 @@
           "path": "docs/dispatch/phase-4/board.json"
         },
         {
-          "text": "先接已合入的 323 系。大阪全环和梅田区间各留入口。横滨等水面与 Y500，难波千日前线不接中央线 400 系。",
+          "text": "大阪子项已合入，保留梅田入口。全环 19 站双向已验。横滨等待水面和 Y500；难波千日前线不接中央线 400 系。",
           "path": "docs/dispatch/phase-4/board.json"
         }
       ],
@@ -46831,6 +47970,7 @@
       ],
       "p4Dispatch": {
         "role": "S14",
+        "status": "in_progress",
         "lane": "Codex",
         "executor": "Codex GPT-6.3 Astra · High"
       }
@@ -46893,6 +48033,7 @@
       ],
       "p4Dispatch": {
         "role": "S15",
+        "status": "planned",
         "lane": "Codex",
         "executor": "Codex GPT-6.3 Astra · High"
       }
@@ -46947,6 +48088,7 @@
       ],
       "p4Dispatch": {
         "role": "EXIT",
+        "status": "planned",
         "lane": "Codex",
         "executor": "Codex GPT-6.3 Astra · XHigh"
       }
@@ -67453,6 +68595,538 @@
         "world-3d-runtime"
       ],
       "validation": null
+    },
+    {
+      "hash": "1d42aef3c2dc3f247aff9f13e8b973819c2fcddc",
+      "label": "docs(status): 同步大阪 323 系接入与 N700S 返修进度",
+      "phase": "P4",
+      "unitId": "P4-Coord",
+      "date": "2026-12-30T10:38:18+08:00",
+      "workspaces": [
+        "api",
+        "web",
+        "city-3d-compiler",
+        "city-3d-core",
+        "contracts",
+        "data-japan",
+        "data-kansai",
+        "data-pipeline",
+        "data-stations",
+        "data-tokyo-3d",
+        "domain-core",
+        "fare-engine",
+        "journey-store",
+        "local-db",
+        "rail-3d-assets",
+        "rail-3d-core",
+        "rail-3d-pipeline",
+        "rail-3d-scene",
+        "rolling-stock",
+        "route-engine",
+        "station-3d",
+        "sync-client",
+        "ticket-museum",
+        "ui-kit",
+        "world-3d-assets",
+        "world-3d-motion",
+        "world-3d-renderer",
+        "world-3d-runtime"
+      ],
+      "validation": null
+    },
+    {
+      "hash": "56601174a412c026fa0ce5d0c76d7ea894668dd9",
+      "label": "docs(phase-4): 登记大阪实景初审和 N700S 车门检查问题",
+      "phase": "P4",
+      "unitId": "P4-Coord",
+      "date": "2026-12-30T17:05:19+08:00",
+      "workspaces": [
+        "api",
+        "web",
+        "city-3d-compiler",
+        "city-3d-core",
+        "contracts",
+        "data-japan",
+        "data-kansai",
+        "data-pipeline",
+        "data-stations",
+        "data-tokyo-3d",
+        "domain-core",
+        "fare-engine",
+        "journey-store",
+        "local-db",
+        "rail-3d-assets",
+        "rail-3d-core",
+        "rail-3d-pipeline",
+        "rail-3d-scene",
+        "rolling-stock",
+        "route-engine",
+        "station-3d",
+        "sync-client",
+        "ticket-museum",
+        "ui-kit",
+        "world-3d-assets",
+        "world-3d-motion",
+        "world-3d-renderer",
+        "world-3d-runtime"
+      ],
+      "validation": null
+    },
+    {
+      "hash": "130e1a67eabdd47bd54fc000f0ca234323975cb1",
+      "label": "Gemini 三组共七款新车、Y500 和阪神 1000 返修",
+      "phase": "P4",
+      "unitId": "P4-S5-D2",
+      "date": "2026-12-30T17:17:27+08:00",
+      "workspaces": [
+        "api",
+        "web",
+        "city-3d-compiler",
+        "city-3d-core",
+        "contracts",
+        "data-japan",
+        "data-kansai",
+        "data-pipeline",
+        "data-stations",
+        "data-tokyo-3d",
+        "domain-core",
+        "fare-engine",
+        "journey-store",
+        "local-db",
+        "rail-3d-assets",
+        "rail-3d-core",
+        "rail-3d-pipeline",
+        "rail-3d-scene",
+        "rolling-stock",
+        "route-engine",
+        "station-3d",
+        "sync-client",
+        "ticket-museum",
+        "ui-kit",
+        "world-3d-assets",
+        "world-3d-motion",
+        "world-3d-renderer",
+        "world-3d-runtime"
+      ],
+      "validation": null
+    },
+    {
+      "hash": "8ea8171f8dac8604f5053d59acfc2530f2fa1a7e",
+      "label": "函馆 9600 首轮源文件，未登记成品包",
+      "phase": "P4",
+      "unitId": "P4-S5-D3",
+      "date": "2026-12-30T17:17:35+08:00",
+      "workspaces": [
+        "api",
+        "web",
+        "city-3d-compiler",
+        "city-3d-core",
+        "contracts",
+        "data-japan",
+        "data-kansai",
+        "data-pipeline",
+        "data-stations",
+        "data-tokyo-3d",
+        "domain-core",
+        "fare-engine",
+        "journey-store",
+        "local-db",
+        "rail-3d-assets",
+        "rail-3d-core",
+        "rail-3d-pipeline",
+        "rail-3d-scene",
+        "rolling-stock",
+        "route-engine",
+        "station-3d",
+        "sync-client",
+        "ticket-museum",
+        "ui-kit",
+        "world-3d-assets",
+        "world-3d-motion",
+        "world-3d-renderer",
+        "world-3d-runtime"
+      ],
+      "validation": null
+    },
+    {
+      "hash": "b6129fbf0c61e71758a94e894716d21e1071ce81",
+      "label": "东急 2020 首轮源文件，未登记成品包",
+      "phase": "P4",
+      "unitId": "P4-S5-D1",
+      "date": "2026-12-30T17:17:39+08:00",
+      "workspaces": [
+        "api",
+        "web",
+        "city-3d-compiler",
+        "city-3d-core",
+        "contracts",
+        "data-japan",
+        "data-kansai",
+        "data-pipeline",
+        "data-stations",
+        "data-tokyo-3d",
+        "domain-core",
+        "fare-engine",
+        "journey-store",
+        "local-db",
+        "rail-3d-assets",
+        "rail-3d-core",
+        "rail-3d-pipeline",
+        "rail-3d-scene",
+        "rolling-stock",
+        "route-engine",
+        "station-3d",
+        "sync-client",
+        "ticket-museum",
+        "ui-kit",
+        "world-3d-assets",
+        "world-3d-motion",
+        "world-3d-renderer",
+        "world-3d-runtime"
+      ],
+      "validation": null
+    },
+    {
+      "hash": "4107cb3d2ca1c8f0996203a6b482620fd2b19559",
+      "label": "chore(web): 重新生成新车资料所需的网页字体子集",
+      "phase": "P4",
+      "unitId": "P4-Coord",
+      "date": "2026-12-31T13:39:39+08:00",
+      "workspaces": [
+        "api",
+        "web",
+        "city-3d-compiler",
+        "city-3d-core",
+        "contracts",
+        "data-japan",
+        "data-kansai",
+        "data-pipeline",
+        "data-stations",
+        "data-tokyo-3d",
+        "domain-core",
+        "fare-engine",
+        "journey-store",
+        "local-db",
+        "rail-3d-assets",
+        "rail-3d-core",
+        "rail-3d-pipeline",
+        "rail-3d-scene",
+        "rolling-stock",
+        "route-engine",
+        "station-3d",
+        "sync-client",
+        "ticket-museum",
+        "ui-kit",
+        "world-3d-assets",
+        "world-3d-motion",
+        "world-3d-renderer",
+        "world-3d-runtime"
+      ],
+      "validation": null
+    },
+    {
+      "hash": "21aea52ea099ea73fc338231bb1247ee027b3333",
+      "label": "docs(phase-4): 登记 Gemini 三组合入、初稿边界和停止补位安排",
+      "phase": "P4",
+      "unitId": "P4-Coord",
+      "date": "2026-12-31T13:41:29+08:00",
+      "workspaces": [
+        "api",
+        "web",
+        "city-3d-compiler",
+        "city-3d-core",
+        "contracts",
+        "data-japan",
+        "data-kansai",
+        "data-pipeline",
+        "data-stations",
+        "data-tokyo-3d",
+        "domain-core",
+        "fare-engine",
+        "journey-store",
+        "local-db",
+        "rail-3d-assets",
+        "rail-3d-core",
+        "rail-3d-pipeline",
+        "rail-3d-scene",
+        "rolling-stock",
+        "route-engine",
+        "station-3d",
+        "sync-client",
+        "ticket-museum",
+        "ui-kit",
+        "world-3d-assets",
+        "world-3d-motion",
+        "world-3d-renderer",
+        "world-3d-runtime"
+      ],
+      "validation": null
+    },
+    {
+      "hash": "c4318327099928d78bd2f565e7d8441ae33d8ac7",
+      "label": "函馆 9600 车内外显示修正及两车配置格式统一",
+      "phase": "P4",
+      "unitId": "P4-S5-D3",
+      "date": "2026-12-31T13:43:47+08:00",
+      "workspaces": [
+        "api",
+        "web",
+        "city-3d-compiler",
+        "city-3d-core",
+        "contracts",
+        "data-japan",
+        "data-kansai",
+        "data-pipeline",
+        "data-stations",
+        "data-tokyo-3d",
+        "domain-core",
+        "fare-engine",
+        "journey-store",
+        "local-db",
+        "rail-3d-assets",
+        "rail-3d-core",
+        "rail-3d-pipeline",
+        "rail-3d-scene",
+        "rolling-stock",
+        "route-engine",
+        "station-3d",
+        "sync-client",
+        "ticket-museum",
+        "ui-kit",
+        "world-3d-assets",
+        "world-3d-motion",
+        "world-3d-renderer",
+        "world-3d-runtime"
+      ],
+      "validation": null
+    },
+    {
+      "hash": "392e62c6420968200450548a59a17297757b7902",
+      "label": "docs(status): 将项目看板切到第四阶段并登记函馆复验与暂停补位",
+      "phase": "P4",
+      "unitId": "P4-Coord",
+      "date": "2026-12-31T13:46:53+08:00",
+      "workspaces": [
+        "api",
+        "web",
+        "city-3d-compiler",
+        "city-3d-core",
+        "contracts",
+        "data-japan",
+        "data-kansai",
+        "data-pipeline",
+        "data-stations",
+        "data-tokyo-3d",
+        "domain-core",
+        "fare-engine",
+        "journey-store",
+        "local-db",
+        "rail-3d-assets",
+        "rail-3d-core",
+        "rail-3d-pipeline",
+        "rail-3d-scene",
+        "rolling-stock",
+        "route-engine",
+        "station-3d",
+        "sync-client",
+        "ticket-museum",
+        "ui-kit",
+        "world-3d-assets",
+        "world-3d-motion",
+        "world-3d-renderer",
+        "world-3d-runtime"
+      ],
+      "validation": null
+    },
+    {
+      "hash": "f5419059a17a3e6df2795fd49ba9a9da737af732",
+      "label": "大阪全环与梅田区间接入 323 系",
+      "phase": "P4",
+      "unitId": "P4-S14",
+      "date": "2026-12-31T13:48:50+08:00",
+      "workspaces": [
+        "api",
+        "web",
+        "city-3d-compiler",
+        "city-3d-core",
+        "contracts",
+        "data-japan",
+        "data-kansai",
+        "data-pipeline",
+        "data-stations",
+        "data-tokyo-3d",
+        "domain-core",
+        "fare-engine",
+        "journey-store",
+        "local-db",
+        "rail-3d-assets",
+        "rail-3d-core",
+        "rail-3d-pipeline",
+        "rail-3d-scene",
+        "rolling-stock",
+        "route-engine",
+        "station-3d",
+        "sync-client",
+        "ticket-museum",
+        "ui-kit",
+        "world-3d-assets",
+        "world-3d-motion",
+        "world-3d-renderer",
+        "world-3d-runtime"
+      ],
+      "validation": null
+    },
+    {
+      "hash": "f74225070fa9ac829ab9fff4b80ba560abb06933",
+      "label": "docs(phase-4): 登记大阪 323 系合入和站厅换向复核",
+      "phase": "P4",
+      "unitId": "P4-Coord",
+      "date": "2026-12-31T23:33:16+08:00",
+      "workspaces": [
+        "api",
+        "web",
+        "city-3d-compiler",
+        "city-3d-core",
+        "contracts",
+        "data-japan",
+        "data-kansai",
+        "data-pipeline",
+        "data-stations",
+        "data-tokyo-3d",
+        "domain-core",
+        "fare-engine",
+        "journey-store",
+        "local-db",
+        "rail-3d-assets",
+        "rail-3d-core",
+        "rail-3d-pipeline",
+        "rail-3d-scene",
+        "rolling-stock",
+        "route-engine",
+        "station-3d",
+        "sync-client",
+        "ticket-museum",
+        "ui-kit",
+        "world-3d-assets",
+        "world-3d-motion",
+        "world-3d-renderer",
+        "world-3d-runtime"
+      ],
+      "validation": null
+    },
+    {
+      "hash": "78dccc16d97899222e5e1db5bf7ce60b2c639296",
+      "label": "docs(status): 区分暂停派单、未完成和待验收状态",
+      "phase": "P4",
+      "unitId": "P4-Coord",
+      "date": "2026-12-31T23:36:56+08:00",
+      "workspaces": [
+        "api",
+        "web",
+        "city-3d-compiler",
+        "city-3d-core",
+        "contracts",
+        "data-japan",
+        "data-kansai",
+        "data-pipeline",
+        "data-stations",
+        "data-tokyo-3d",
+        "domain-core",
+        "fare-engine",
+        "journey-store",
+        "local-db",
+        "rail-3d-assets",
+        "rail-3d-core",
+        "rail-3d-pipeline",
+        "rail-3d-scene",
+        "rolling-stock",
+        "route-engine",
+        "station-3d",
+        "sync-client",
+        "ticket-museum",
+        "ui-kit",
+        "world-3d-assets",
+        "world-3d-motion",
+        "world-3d-renderer",
+        "world-3d-runtime"
+      ],
+      "validation": null
+    },
+    {
+      "hash": "779ee9be69e86320ebed097a8661f3877a64e5c9",
+      "label": "N700S 十六辆候选与分级",
+      "phase": "P4",
+      "unitId": "P4-S5-C2",
+      "date": "2026-12-31T23:40:02+08:00",
+      "workspaces": [
+        "api",
+        "web",
+        "city-3d-compiler",
+        "city-3d-core",
+        "contracts",
+        "data-japan",
+        "data-kansai",
+        "data-pipeline",
+        "data-stations",
+        "data-tokyo-3d",
+        "domain-core",
+        "fare-engine",
+        "journey-store",
+        "local-db",
+        "rail-3d-assets",
+        "rail-3d-core",
+        "rail-3d-pipeline",
+        "rail-3d-scene",
+        "rolling-stock",
+        "route-engine",
+        "station-3d",
+        "sync-client",
+        "ticket-museum",
+        "ui-kit",
+        "world-3d-assets",
+        "world-3d-motion",
+        "world-3d-renderer",
+        "world-3d-runtime"
+      ],
+      "validation": null
+    },
+    {
+      "hash": "184672635b6f482efaafdb7e6b747eaafea21647",
+      "label": "docs(phase-4): 登记 N700S 候选并同步停工后的项目看板与指令盘来源",
+      "phase": "P4",
+      "unitId": "P4-Coord",
+      "date": "2026-12-31T23:42:37+08:00",
+      "workspaces": [
+        "api",
+        "web",
+        "city-3d-compiler",
+        "city-3d-core",
+        "contracts",
+        "data-japan",
+        "data-kansai",
+        "data-pipeline",
+        "data-stations",
+        "data-tokyo-3d",
+        "domain-core",
+        "fare-engine",
+        "journey-store",
+        "local-db",
+        "rail-3d-assets",
+        "rail-3d-core",
+        "rail-3d-pipeline",
+        "rail-3d-scene",
+        "rolling-stock",
+        "route-engine",
+        "station-3d",
+        "sync-client",
+        "ticket-museum",
+        "ui-kit",
+        "world-3d-assets",
+        "world-3d-motion",
+        "world-3d-renderer",
+        "world-3d-runtime"
+      ],
+      "validation": null
     }
   ],
   "matrix": [
@@ -67633,8 +69307,8 @@
     }
   ],
   "kpis": {
-    "commits": 1737,
-    "merges": 208,
+    "commits": 1787,
+    "merges": 214,
     "relays": 28,
     "parallelMean": 3,
     "parallelPeak": 4
