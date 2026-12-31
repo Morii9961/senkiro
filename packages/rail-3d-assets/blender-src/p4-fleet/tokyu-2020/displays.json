@@ -245,10 +245,36 @@
             { "t": "rect", "box": [0, 0, 1280, 720], "color": "f4f6f5" },
             { "t": "rect", "box": [0, 0, 1280, 185], "color": "183850" },
             { "t": "round", "box": [28, 24, 190, 74], "r": 10, "color": "cc2834" },
-            { "t": "text", "s": "急行", "font": "jp", "box": [28, 34, 190, 52], "color": "ffffff", "align": "center" },
-            { "t": "text", "s": "中央林間 ゆき", "font": "jp", "box": [240, 34, 520, 54], "color": "ffffff" },
-            { "t": "text", "s": "次は  三軒茶屋  DT03", "font": "jp", "box": [240, 114, 620, 48], "color": "d8f6ec" },
-            { "t": "text", "s": "20:33", "font": "en", "box": [1080, 34, 168, 48], "color": "ffffff", "align": "right" },
+            {
+              "t": "text",
+              "s": "急行",
+              "font": "jp",
+              "box": [28, 34, 190, 52],
+              "color": "ffffff",
+              "align": "center"
+            },
+            {
+              "t": "text",
+              "s": "中央林間 ゆき",
+              "font": "jp",
+              "box": [240, 34, 520, 54],
+              "color": "ffffff"
+            },
+            {
+              "t": "text",
+              "s": "次は  三軒茶屋  DT03",
+              "font": "jp",
+              "box": [240, 114, 620, 48],
+              "color": "d8f6ec"
+            },
+            {
+              "t": "text",
+              "s": "20:33",
+              "font": "en",
+              "box": [1080, 34, 168, 48],
+              "color": "ffffff",
+              "align": "right"
+            },
             { "t": "rect", "box": [64, 385, 1152, 26], "color": "069a7c" },
             { "t": "disc", "at": [110, 398], "r": 26, "color": "ffffff" },
             { "t": "disc", "at": [110, 398], "r": 18, "color": "069a7c" },
@@ -257,14 +283,62 @@
             { "t": "disc", "at": [760, 398], "r": 22, "color": "ffffff" },
             { "t": "disc", "at": [980, 398], "r": 22, "color": "ffffff" },
             { "t": "disc", "at": [1170, 398], "r": 24, "color": "ffffff" },
-            { "t": "text", "s": "渋谷", "font": "jp", "box": [60, 440, 100, 36], "color": "18242c", "align": "center" },
-            { "t": "text", "s": "三軒茶屋", "font": "jp", "box": [240, 440, 160, 36], "color": "069a7c", "align": "center" },
-            { "t": "text", "s": "二子玉川", "font": "jp", "box": [460, 440, 160, 36], "color": "18242c", "align": "center" },
-            { "t": "text", "s": "溝の口", "font": "jp", "box": [680, 440, 160, 36], "color": "18242c", "align": "center" },
-            { "t": "text", "s": "長津田", "font": "jp", "box": [900, 440, 160, 36], "color": "18242c", "align": "center" },
-            { "t": "text", "s": "中央林間", "font": "jp", "box": [1090, 440, 160, 36], "color": "18242c", "align": "center" },
+            {
+              "t": "text",
+              "s": "渋谷",
+              "font": "jp",
+              "box": [60, 440, 100, 36],
+              "color": "18242c",
+              "align": "center"
+            },
+            {
+              "t": "text",
+              "s": "三軒茶屋",
+              "font": "jp",
+              "box": [240, 440, 160, 36],
+              "color": "069a7c",
+              "align": "center"
+            },
+            {
+              "t": "text",
+              "s": "二子玉川",
+              "font": "jp",
+              "box": [460, 440, 160, 36],
+              "color": "18242c",
+              "align": "center"
+            },
+            {
+              "t": "text",
+              "s": "溝の口",
+              "font": "jp",
+              "box": [680, 440, 160, 36],
+              "color": "18242c",
+              "align": "center"
+            },
+            {
+              "t": "text",
+              "s": "長津田",
+              "font": "jp",
+              "box": [900, 440, 160, 36],
+              "color": "18242c",
+              "align": "center"
+            },
+            {
+              "t": "text",
+              "s": "中央林間",
+              "font": "jp",
+              "box": [1090, 440, 160, 36],
+              "color": "18242c",
+              "align": "center"
+            },
             { "t": "rect", "box": [0, 620, 1280, 100], "color": "e4ece8" },
-            { "t": "text", "s": "Den-en-toshi Line  Express for Chūō-Rinkan  |  Next: Sangen-jaya", "font": "en", "box": [48, 650, 1184, 40], "color": "1e3630" }
+            {
+              "t": "text",
+              "s": "Den-en-toshi Line  Express for Chūō-Rinkan  |  Next: Sangen-jaya",
+              "font": "en",
+              "box": [48, 650, 1184, 40],
+              "color": "1e3630"
+            }
           ]
         }
       }
