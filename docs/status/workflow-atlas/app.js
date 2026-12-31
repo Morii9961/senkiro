@@ -120,16 +120,30 @@ function renderDispatch() {
 }
 renderDispatch();
 
+function dispatchLabel(unit) {
+  if (unit.phase === 'P4' && unit.state === 'coord-running' && data.phaseFour.paused) return '已暂停';
+  const status = unit.p4Dispatch?.status;
+  if (status === 'returned') return '退回返修';
+  if (status === 'review') return '待验收';
+  if (status === 'in_progress' && data.phaseFour.paused) return '未完成';
+  return stateNames[unit.state];
+}
+
 function renderPhaseFour() {
   const rows = data.units.filter((unit) => unit.p4Dispatch);
   const names = { 'P4-W0': 'Wave 0 · 契约与调研', 'P4-W1': 'Wave 1 · 首批并行', 'P4-W2': 'Wave 2 · 枢纽与首批车系', 'P4-W3': 'Wave 3 · 合流后：界面、实景与批产', 'P4-W4': 'Wave 4 · 其余枢纽、资料与修补', 'P4-W5': 'Wave 5 · 三主控并行', 'P4-W6': 'Wave 6 · 计算与数据', 'P4-W7': 'Wave 7 · 车票、上线与出口' };
-  const count = (name) => rows.filter((unit) => unit.state === name).length;
+  const counts = new Map();
+  for (const unit of rows) {
+    const label = dispatchLabel(unit);
+    counts.set(label, (counts.get(label) ?? 0) + 1);
+  }
+  $('#phase4-state').textContent = data.phaseFour.paused ? '自动补位已暂停' : '推进中';
   $('#phase4-summary').textContent = '看板更新 ' + data.phaseFour.updatedAt.slice(0, 16).replace('T', ' ')
-    + '　总控移交 Codex，Claude 与 Gemini 按派单施工　已合入 ' + count('merged') + '/' + rows.length + '　施工中 ' + count('running') + '　等待前置 ' + count('waiting');
+    + '　共 ' + rows.length + ' 单　' + [...counts].map(([label, n]) => label + ' ' + n).join('　');
   const wave = (id) => '<div class="phase4-wave"><h3>' + names[id] + '</h3><div class="dispatch-grid">'
     + rows.filter((unit) => unit.wave === id).map((unit) => '<button type="button" class="dispatch-row ' + unit.state
       + '" data-phase4="' + escape(unit.id) + '" title="' + escape(unit.p4Dispatch.executor) + '"><b class="mono">'
-      + escape(unit.p4Dispatch.role) + '</b><span>' + escape(unit.title) + '</span><small>' + stateNames[unit.state]
+      + escape(unit.p4Dispatch.role) + '</b><span>' + escape(unit.title) + '</span><small>' + dispatchLabel(unit)
       + (unit.state === 'merged' ? '' : ' · ' + escape(unit.p4Dispatch.lane)) + '</small></button>').join('') + '</div></div>';
   $('#phase4-items').innerHTML = wave('P4-W0') + wave('P4-W1');
   $('#phase4-later').innerHTML = wave('P4-W2') + wave('P4-W3') + wave('P4-W4') + wave('P4-W5') + wave('P4-W6') + wave('P4-W7');
@@ -373,7 +387,7 @@ function trainPoints(train) {
 function renderTrain(train) {
   const { unit, start, end, y, block } = train;
   const labelX = start;
-  const caption = unit.phase === 'Lab' ? short(unit.archive) : unit.lane === 'coord'
+  const caption = unit.phase === 'P4' && (unit.state === 'running' || unit.state === 'coord-running') ? dispatchLabel(unit) : unit.phase === 'Lab' ? short(unit.archive) : unit.lane === 'coord'
     ? (unit.state === 'coord-running' ? '推进中' : unit.phase === 'P3.5-R2' ? '已封板' : '已发布') : { ready: '待发车', running: '施工中' }[unit.state] ?? '';
   const live = ['ready', 'running'].includes(unit.state);
   const labels = highlights[unit.id] ?? [];
@@ -512,7 +526,7 @@ function valueOrEmpty(value) {
 function openDrawer(unit, selectedMerge) {
   const models = unit.crew.map((model) => '<span class="tag" ' + crewStyle(model) + '>' + model + '</span>');
   if (unit.nextCrew) models.push('<span class="tag" ' + crewStyle(unit.nextCrew) + '>' + unit.nextCrew + (unit.crew.length ? ' · 改派' : ' · 计划') + '</span>');
-  const intro = '<div class="drawer-meta"><span class="tag ' + unit.state + '">' + stateNames[unit.state] + '</span>'
+  const intro = '<div class="drawer-meta"><span class="tag ' + unit.state + '">' + dispatchLabel(unit) + '</span>'
     + '<span>' + drawerMd(unit.wave === 'queue' ? '余项派单' : unit.wave) + '</span></div><h2 id="drawer-title">' + escape(unit.id)
     + '</h2><p class="detail-subtitle">' + escape(unit.title) + '</p>'
     + '<div class="detail-crew">' + (unit.dispatch ?? unit.p4Dispatch ? escape((unit.dispatch ?? unit.p4Dispatch).executor) : models.length ? models.join('<span aria-hidden="true">→</span>') : '归档未标明执乘模型') + '</div>'
@@ -552,7 +566,7 @@ function openDrawer(unit, selectedMerge) {
         + '<small class="mono">' + escape(entry.date) + ' · ' + escape(entry.author)
         + (entry.shortstat ? ' · ' + entry.shortstat.files + ' 文件 +' + entry.shortstat.insertions
           + ' −' + entry.shortstat.deletions : ' · merge') + '</small></li>').join('') + '</ol>'
-      : '<p>' + (unit.state === 'running' ? '施工中，合入后列出提交。' : '等待启动，暂无 Git 提交。') + '</p>');
+      : '<p>' + (unit.state === 'running' ? dispatchLabel(unit) + '，合入后列出提交。' : '等待启动，暂无 Git 提交。') + '</p>');
   const labStats = unit.metrics ? '<p class="counts">Vitest ' + unit.metrics.unit + ' · Playwright '
     + unit.metrics.e2e.join('/') + '</p><small>' + unit.metrics.kind + '</small>' : '';
   const archive = detailSection('归档索引', '<nav>' + unit.links.map(({ path, label }) => link(path, label)).join('') + '</nav>');

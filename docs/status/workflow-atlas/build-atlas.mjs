@@ -490,7 +490,7 @@ function phaseFourUnits() {
     if (done) requireFact(unit.merges.at(-1).parents[1].startsWith(row.head.slice(0, 7)), 'Stale Phase 4 head ' + row.id);
     unit.wave = row.wave;
     unit.owned = row.owned_paths.length ? row.owned_paths.map((path) => '\x60' + path + '\x60') : ['派单时确定'];
-    unit.p4Dispatch = { role, lane: { claude: 'Claude', gemini: 'Gemini', codex: 'Codex' }[row.lane], executor: row.executor + ' · ' + (row.effort === 'xhigh' ? 'XHigh' : 'High') };
+    unit.p4Dispatch = { role, status: row.status, lane: { claude: 'Claude', gemini: 'Gemini', codex: 'Codex' }[row.lane], executor: row.executor + ' · ' + (row.effort === 'xhigh' ? 'XHigh' : 'High') };
     if (row.depends_on.length) unit.decisions.push({ text: '前置：' + row.depends_on.join('、'), path: phaseFourBoard });
     if (row.note) unit.decisions.push({ text: row.note, path: phaseFourBoard });
     return unit;
@@ -646,7 +646,7 @@ const data = {
     { id: 'P3.5-R2', label: 'PHASE 3.5-R2', title: '第二轮 · Wave 6 封板', gate: sha('41e7588') },
     { id: 'P3.5-R3', label: 'PHASE 3.5-R3', title: '第三轮 · 3D v1/v2/v3 重建线', gate: null },
     { id: 'P4', label: 'PHASE 4', title: '全国化 · 通票回本 · 多端同步 · 全车系精模', gate: null }],
-  phaseFour: { updatedAt: p4Board.updated_at, branch: p4Board.integration_branch },
+  phaseFour: { updatedAt: p4Board.updated_at, branch: p4Board.integration_branch, paused: p4Board.dispatch_paused === true },
   environment: r2.sessions.find((row) => row.id === 'Blender 安装').last_handback,
   units, packages, timeline, matrix, forward, rules, kpis,
 };
