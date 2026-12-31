@@ -876,9 +876,13 @@ export function WorldCockpit(props: Rail3dSlotProps) {
                       disabled={!ready}
                       onClick={() => {
                         if (outerLoop !== (i === 1)) {
+                          // The camera can still be travelling to a stop after a jump.
+                          const train = runtime.current?.snapshot().telemetry;
                           useRail3dStore
                             .getState()
-                            .setStartAnchorId(runtime.current?.snapshot().nearestHubId ?? null);
+                            .setStartAnchorId(
+                              train?.currentStationId ?? train?.nextStationId ?? null,
+                            );
                           setState(null);
                           setProgress({ stage: 'materials', fraction: 0 });
                           setOuterLoop(i === 1);

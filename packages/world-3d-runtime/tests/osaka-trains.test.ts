@@ -64,9 +64,21 @@ describe.skipIf(!packsInstalled(loop, 'p4-station-kit', 'p4-fleet', 'p4-fleet-lo
         let couplerError = 0;
         let gap = Infinity;
         let previous = '';
+        let lastSample = run.telemetry();
+        let cuts = 0;
         for (let tick = 0; tick < 30000; tick++) {
           run.update(0.1);
           const t = run.telemetry();
+          if (t.chainageM < lastSample.chainageM) {
+            // A reversal in motion must use the same upcoming station on either side of zero.
+            const next = outer ? 'temma' : 'tennoji';
+            for (const sample of [lastSample, t]) {
+              expect(sample.currentStationId).toBeNull();
+              expect(sample.nextStationId).toBe(next);
+            }
+            cuts++;
+          }
+          lastSample = t;
           for (const [i, c] of cars.entries()) {
             const prev = last[i];
             if (prev) {
@@ -132,6 +144,7 @@ describe.skipIf(!packsInstalled(loop, 'p4-station-kit', 'p4-fleet', 'p4-fleet-lo
         const ids = run.stops.map((s) => s.anchorId);
         const start = ids.indexOf('osaka');
         expect(visits).toEqual([...ids.slice(start), ...ids.slice(0, start + 1)]);
+        expect(cuts).toBe(1);
         expect(step).toBeLessThan(2.5);
         expect(gap).toBeGreaterThan(0);
         expect(couplerError).toBeLessThan(0.001);
