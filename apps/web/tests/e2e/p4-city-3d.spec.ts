@@ -223,7 +223,9 @@ test('Osaka full loop reloads and changes direction at the same station', async 
   await page.keyboard.press('Escape');
   await waitForMap(page);
   expect(searchParams(page).get('corridor')).toBeNull();
-  expect(searchParams(page).get('region')).toBe('kansai');
+  // The canonical Atlas URL omits the default region. Verify the actual map as well.
+  expect(searchParams(page).get('region')).toBeNull();
+  await expect(page.locator('[data-atlas-map]')).toHaveAttribute('data-atlas-region', 'kansai');
   expect(seen.problems).toEqual([]);
 });
 
