@@ -2,9 +2,9 @@
 
 > 由 `render-board.mjs` 从 `board.json` 生成，不要手改本文件。
 
-更新时间：2026-12-30 10:31 · 集成线：`integration/phase-4` · 主控：P4-Coord (Codex, 2026-12-28 起；此前 Claude Opus 5.6)
+更新时间：2026-12-31 13:41 · 集成线：`integration/phase-4` · 主控：P4-Coord (Codex, 2026-12-28 起；此前 Claude Opus 5.6)
 
-共 56 单：等前置 4 · 进行中 6 · 退回返修 1 · 已合入 45
+共 56 单：等前置 4 · 进行中 5 · 待验收 1 · 退回返修 1 · 已合入 45
 
 ## W0 · 契约与调研
 
@@ -70,9 +70,9 @@
 
 | 单号 | 内容 | 主控 | 模型 | 分支 | 前置 | 状态 | 备注 |
 |---|---|---|---|---|---|---|---|
-| [P4-S5-D1](s5-d-fleet-batch-3.md) | 323、Y500、315、17000、18000、东急 2020 | Gemini | Gemini 4 Neon · High | `gm/p4-d1-323` | P4-W0-R7 | 进行中 | 323 待终审。Y500 第二轮中景仍有切线警告，暂缓合入。 |
-| [P4-S5-D2](s5-d-fleet-batch-3.md) | 阪急 2300、京阪 8000、阪神 1000、281、名铁 2000 | Gemini | Gemini 4 Neon · High | `gm/p4-d2-hankyu-2300` | P4-W0-R7 | 进行中 | 京阪 8000、阪急 2300 待终审。阪神 1000 第二轮中景仍有切线警告，暂缓合入。 |
-| [P4-S5-D3](s5-d-fleet-batch-3.md) | E353、大阪地铁 400、丸之内 2000、733、函馆 9600 | Gemini | Gemini 4 Neon · High | `gm/p4-d3-e353` | P4-W0-R7 | 进行中 `73b22df` | E353 第二轮已合入，与大阪地铁 400 待终审。其余三款未完成。 |
+| [P4-S5-D1](s5-d-fleet-batch-3.md) | 323、Y500、315、17000、18000、东急 2020 | Gemini | Gemini 4 Neon · High | `gm/p4-d1-323` | P4-W0-R7 | 进行中 `b6129fb` | 323、Y500、315、17000、18000 已合入。Y500 中景有切线警告。东急 2020 只有首轮源文件。 |
+| [P4-S5-D2](s5-d-fleet-batch-3.md) | 阪急 2300、京阪 8000、阪神 1000、281、名铁 2000 | Gemini | Gemini 4 Neon · High | `gm/p4-d2-hankyu-2300` | P4-W0-R7 | 待验收 `130e1a6` | 五款均已合入，待外观终审。阪神 1000 中景切线警告仍在，未放宽校验。 |
+| [P4-S5-D3](s5-d-fleet-batch-3.md) | E353、大阪地铁 400、丸之内 2000、733、函馆 9600 | Gemini | Gemini 4 Neon · High | `gm/p4-d3-e353` | P4-W0-R7 | 进行中 `8ea8171` | E353、大阪地铁 400、丸之内线 2000、733 系 3000 番台已合入。函馆 9600 只有首轮源文件。 |
 | [P4-S5-E1](astra-e5-h5.md) | E5 与 H5 | Codex | Codex GPT-6.3 Astra · XHigh | `cx/p4-e5-h5` | P4-S5-C2 | 等前置 | 派单书已写好，没有开工 |
 | [P4-S5-E2](s5-e-codex-heavy.md) | 近铁 80000 与小田急 70000 | Claude | Opus 5.6 · XHigh | `claude/p4-panorama-20856b` | P4-W0-R7 | 退回返修 | 近铁 80000 已看四组对照图，退回清理两份脚本及提交历史中的用户目录。小田急 70000 仅预检。 |
 | [P4-S5-E3](s5-e-codex-heavy.md) | 通勤车转向架与车底设备部件 | Codex | Codex GPT-6.3 Astra · High | `cx/p4-running-gear` | P4-S5-A-R1 | 已合入 `67352ac` | E235-1000 换新包 2026.12.27-1，分级包已重出 |

@@ -5,7 +5,7 @@
   "integration_branch": "integration/phase-4",
   "integration_worktree": "E:/SENKIRO/worktrees/integration-phase-4",
   "fork": "38ba910",
-  "updated_at": "2026-12-30T10:31:00+08:00",
+  "updated_at": "2026-12-31T13:41:13+08:00",
   "units": [
     {
       "id": "P4-W0-S1",
@@ -988,7 +988,9 @@
       "status": "in_progress",
       "lane": "gemini",
       "launch": "66b3abf",
-      "note": "323 待终审。Y500 第二轮中景仍有切线警告，暂缓合入。"
+      "note": "323、Y500、315、17000、18000 已合入。Y500 中景有切线警告。东急 2020 只有首轮源文件。",
+      "head": "7e413f7",
+      "merge": "b6129fb"
     },
     {
       "id": "P4-S5-D2",
@@ -1012,10 +1014,12 @@
         "packages/rail-3d-assets/blender-src/p4-fleet/jr-west-281/**",
         "packages/rail-3d-assets/blender-src/p4-fleet/meitetsu-2000/**"
       ],
-      "status": "in_progress",
+      "status": "review",
       "lane": "gemini",
-      "note": "京阪 8000、阪急 2300 待终审。阪神 1000 第二轮中景仍有切线警告，暂缓合入。",
-      "launch": "66b3abf"
+      "note": "五款均已合入，待外观终审。阪神 1000 中景切线警告仍在，未放宽校验。",
+      "launch": "66b3abf",
+      "head": "e01e8e9",
+      "merge": "130e1a6"
     },
     {
       "id": "P4-S5-D3",
@@ -1041,9 +1045,9 @@
       "status": "in_progress",
       "lane": "gemini",
       "launch": "66b3abf",
-      "note": "E353 第二轮已合入，与大阪地铁 400 待终审。其余三款未完成。",
-      "head": "1149364",
-      "merge": "73b22df"
+      "note": "E353、大阪地铁 400、丸之内线 2000、733 系 3000 番台已合入。函馆 9600 只有首轮源文件。",
+      "head": "a2c4eb8",
+      "merge": "8ea8171"
     },
     {
       "id": "P4-S5-E1",
