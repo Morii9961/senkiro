@@ -5,7 +5,7 @@
   "integration_branch": "integration/phase-4",
   "integration_worktree": "E:/SENKIRO/worktrees/integration-phase-4",
   "fork": "38ba910",
-  "updated_at": "2026-12-31T13:44:42+08:00",
+  "updated_at": "2026-12-31T23:32:52+08:00",
   "units": [
     {
       "id": "P4-W0-S1",
@@ -1169,7 +1169,7 @@
       ],
       "status": "in_progress",
       "lane": "codex",
-      "note": "大阪站点与横滨岸缝修复已合入。大阪网页入口待接。横滨桥面和池岸需再修，未切包。山手全环未编。",
+      "note": "大阪站点和网页入口已合入。横滨岸缝已修，桥面和池岸未通过，未切包。山手全环未编。",
       "launch": "8b2f3a6",
       "head": "4093d74",
       "merge": "0b90232"
@@ -1467,8 +1467,10 @@
       "executor": "Codex GPT-6.3 Astra",
       "trailer": "Co-authored-by: Codex <267193182+codex@users.noreply.github.com>",
       "lane": "codex",
-      "note": "先接已合入的 323 系。大阪全环和梅田区间各留入口。横滨等水面与 Y500，难波千日前线不接中央线 400 系。",
-      "launch": "155a946"
+      "note": "大阪子项已合入，保留梅田入口。全环 19 站双向已验。横滨等待水面和 Y500；难波千日前线不接中央线 400 系。",
+      "launch": "155a946",
+      "head": "186fc0c",
+      "merge": "f541905"
     },
     {
       "id": "P4-S15",

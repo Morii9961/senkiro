@@ -2,7 +2,7 @@
 
 > 由 `render-board.mjs` 从 `board.json` 生成，不要手改本文件。
 
-更新时间：2026-12-31 13:44 · 集成线：`integration/phase-4` · 主控：P4-Coord (Codex, 2026-12-28 起；此前 Claude Opus 5.6)
+更新时间：2026-12-31 23:32 · 集成线：`integration/phase-4` · 主控：P4-Coord (Codex, 2026-12-28 起；此前 Claude Opus 5.6)
 
 共 56 单：等前置 4 · 进行中 5 · 待验收 1 · 退回返修 1 · 已合入 45
 
@@ -82,7 +82,7 @@
 
 | 单号 | 内容 | 主控 | 模型 | 分支 | 前置 | 状态 | 备注 |
 |---|---|---|---|---|---|---|---|
-| [P4-S6-I](codex-compute.md) | 编译器分块流式化，两条全环 | Codex | Codex GPT-6.3 Astra · High | `cx/p4-city-loops` | P4-S6-B1 | 进行中 `0b90232` | 大阪站点与横滨岸缝修复已合入。大阪网页入口待接。横滨桥面和池岸需再修，未切包。山手全环未编。 |
+| [P4-S6-I](codex-compute.md) | 编译器分块流式化，两条全环 | Codex | Codex GPT-6.3 Astra · High | `cx/p4-city-loops` | P4-S6-B1 | 进行中 `0b90232` | 大阪站点和网页入口已合入。横滨岸缝已修，桥面和池岸未通过，未切包。山手全环未编。 |
 | [P4-S9](codex-compute.md) | 真实时刻表进路线搜索 | Claude | Codex GPT-6.3 Astra · High | `cx/p4-timetables` | P4-S1 | 已合入 `50186e4` | 都营、神户、福冈、名古屋市营四家；网页接线归 P4-S13 |
 | [P4-S10](codex-compute.md) | 全国 JR 营业公里 | Claude | Sonnet 5.6 · High | `claude/p4-operating-km-6cd3f6` | P4-S1、P4-S3 | 已合入 `3bc399f` | 没有现行且可再分发的站间营业公里，不录数据 |
 | [P4-S5-F](codex-compute.md) | 车模细节分级与显存控制 | Claude | Opus 5.6 · High | `claude/p4-fleet-lod-0db41d` | P4-S5-C、P4-S5-A-R1 | 已合入 `48c9c42` | 十款都有分级包；整列帧时与显存待机器恢复后测 |
@@ -98,6 +98,6 @@
 | [P4-S12-B](s12-tickets-remake.md) | 车票契约与九张版式样票 | Claude | Opus 5.6 · High | `claude/p4-s12-faces-d170b3` | 无 | 已合入 `fc4042f` | 九张样票可查看、导出、打印，外观待终审。手写补充券留原分支，收藏与规则接线另派。 |
 | [P4-S12-C](s12-tickets-remake.md) | 车票实物版式与资料来源 | Claude | Sonnet 5.6 · High | `claude/p4-s12-photos-25d6a1` | 无 | 已合入 `2294d05` | 只登记资料和来源。照片留在仓外。 |
 | [P4-S13](ROADMAP.md) | 真实时刻表接进网页 | Claude | Opus 5.6 · High | `claude/p4-s13-timetables-cc8d49` | P4-S9 | 已合入 `ac6b6ed` | 都营与神户查直达车，福冈与名古屋查站点发车。关东换乘另排。 |
-| [P4-S14](s14-osaka-trains.md) | 实景线路接上新车模 | Codex | Codex GPT-6.3 Astra · High | `cx/p4-s14` | P4-S5-D1、P4-S6-B | 进行中 | 先接已合入的 323 系。大阪全环和梅田区间各留入口。横滨等水面与 Y500，难波千日前线不接中央线 400 系。 |
+| [P4-S14](s14-osaka-trains.md) | 实景线路接上新车模 | Codex | Codex GPT-6.3 Astra · High | `cx/p4-s14` | P4-S5-D1、P4-S6-B | 进行中 `f541905` | 大阪子项已合入，保留梅田入口。全环 19 站双向已验。横滨等待水面和 Y500；难波千日前线不接中央线 400 系。 |
 | [P4-S15](ROADMAP.md) | 资源包上线与更新 | Codex | Codex GPT-6.3 Astra · High | `cx/p4-s15` | P4-S6-B | 等前置 | 含四家时刻表包和 VITE_SENKIRO_PACKS_BASE_URL。需确认存储账号与费用。 |
 | P4-EXIT | 全国制霸统计、全栈联调与 Exit Gate 4 | Codex | Codex GPT-6.3 Astra · XHigh | `feat/p4-exit` | P4-FIX1、P4-S6-B、P4-S6-H、P4-S5-C2、P4-S5-C3、P4-S5-D1、P4-S5-D2、P4-S5-D3、P4-S5-E1、P4-S5-E2、P4-S5-E3、P4-S5-G、P4-S5-H、P4-S6-I、P4-S9、P4-S10、P4-S5-F、P4-S11、P4-S8 | 等前置 |  |
