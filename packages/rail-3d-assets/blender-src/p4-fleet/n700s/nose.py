@@ -13,28 +13,33 @@ def profile(x, z, y, lower):
 WALL = [(1.68, 1.24), (1.665, .96), (1.61, .67), (1.475, .42), (1.23, .38), (.62, .38), (0, .38)]
 CROWN = [0, .28, .55, .77, .91, 1.01, 1.14, 1.36, 1.68, 1.68, 1.68]
 BODY = [3.602, 3.595, 3.575, 3.552, 3.533, 3.516, 3.493, 3.46, 3.40, 3.25, 2.56]
-CAB = [0, .27, .5, .67, .79, .90, 1.02, 1.21, 1.50, 1.675, 1.68]
-HOOD = [0, .17, .37, .54, .68, .80, .97, 1.19, 1.43, 1.615, 1.65]
+# Turn the roof edge back under the cab, then roll out over the lamp housings.
+CAB = [0, .28, .53, .72, .84, 1.14, 1.35, 1.39, 1.28, 1.34, 1.63]
+HOOD = [0, .10, .19, .26, .34, .385, .51, .85, 1.32, 1.54, 1.65]
 
 
 def shell(base, tip):
     return Loft([
         profile(base, CROWN, BODY, WALL),
         profile(5.95, CROWN, BODY, WALL),
-        profile(6.95, CAB, [3.571, 3.565, 3.52, 3.45, 3.32, 3.23, 3.22, 3.18, 3.06, 2.85, 2.25], WALL),
-        profile(7.99, CAB, [3.43, 3.42, 3.37, 3.28, 3.09, 2.94, 2.89, 2.83, 2.68, 2.46, 2.09], WALL),
-        profile(8.91, CAB, [3.05, 3.04, 3.01, 2.94, 2.81, 2.68, 2.61, 2.48, 2.35, 2.22, 2.02], WALL),
-        profile(9.65, HOOD, [2.59, 2.58, 2.55, 2.51, 2.43, 2.33, 2.24, 2.18, 2.12, 2.05, 1.91], WALL),
-        profile(10.32, HOOD, [2.27, 2.26, 2.20, 2.14, 2.05, 2.01, 2.02, 2.035, 2.00, 1.91, 1.78], WALL),
-        profile(11.08, HOOD, [2.02, 2.01, 1.95, 1.89, 1.845, 1.84, 1.88, 1.90, 1.87, 1.79, 1.65], WALL),
-        profile(11.78, [0, .15, .32, .49, .63, .78, .96, 1.16, 1.36, 1.51, 1.58],
-                [1.87, 1.86, 1.81, 1.755, 1.72, 1.71, 1.75, 1.79, 1.77, 1.70, 1.56],
+        profile(6.95, [0, .28, .53, .72, .87, 1.00, 1.19, 1.50, 1.66, 1.44, 1.68],
+                [3.60, 3.59, 3.54, 3.46, 3.33, 3.29, 3.31, 3.31, 3.22, 2.70, 2.21], WALL),
+        profile(7.99, CAB, [3.47, 3.46, 3.42, 3.34, 3.16, 3.04, 3.04, 2.98, 2.14, 2.09, 1.96], WALL),
+        profile(8.91, [0, .27, .51, .67, .76, .93, 1.025, 1.06, 1.07, 1.43, 1.63],
+                [3.07, 3.06, 3.04, 2.96, 2.82, 2.76, 2.73, 2.65, 2.08, 2.04, 1.98], WALL),
+        profile(9.65, [0, .15, .31, .45, .55, .66, .717, .76, .89, 1.44, 1.63],
+                [2.58, 2.57, 2.54, 2.49, 2.47, 2.46, 2.44, 2.36, 2.02, 2.11, 2.03], WALL),
+        profile(10.32, [0, .11, .20, .28, .35, .425, .465, .50, .73, 1.43, 1.64],
+                [2.29, 2.28, 2.25, 2.23, 2.21, 2.20, 2.17, 2.08, 1.97, 2.18, 2.02], WALL),
+        profile(11.08, HOOD, [2.09, 2.08, 2.07, 2.05, 2.03, 1.96, 1.90, 1.95, 2.10, 2.02, 1.82], WALL),
+        profile(11.78, [0, .15, .28, .39, .55, .76, 1.06, 1.24, 1.39, 1.51, 1.58],
+                [1.98, 1.97, 1.94, 1.83, 1.81, 1.78, 1.85, 1.97, 1.97, 1.89, 1.69],
                 [(1.6,1.23), (1.59,.96), (1.54,.67), (1.42,.44), (1.20,.38), (.62,.38), (0,.38)]),
         profile(12.50, [0, .14, .30, .45, .58, .72, .91, 1.09, 1.27, 1.385, 1.49],
-                [1.76, 1.75, 1.70, 1.655, 1.64, 1.64, 1.655, 1.67, 1.645, 1.59, 1.46],
+                [1.87, 1.86, 1.81, 1.75, 1.71, 1.68, 1.68, 1.69, 1.69, 1.64, 1.54],
                 [(1.52,1.20), (1.52,.97), (1.48,.68), (1.33,.47), (1.10,.40), (.56,.38), (0,.38)]),
         profile(13.16, [0, .135, .27, .40, .535, .66, .795, .95, 1.095, 1.19, 1.26],
-                [1.645, 1.64, 1.60, 1.555, 1.525, 1.51, 1.495, 1.47, 1.425, 1.36, 1.26],
+                [1.72, 1.71, 1.66, 1.61, 1.59, 1.58, 1.575, 1.555, 1.52, 1.46, 1.32],
                 [(1.29,1.14), (1.29,.99), (1.24,.77), (1.085,.57), (.85,.455), (.44,.43), (0,.425)]),
         profile(tip, [0, .10, .20, .295, .38, .46, .54, .61, .67, .715, .75],
                 [1.475, 1.47, 1.455, 1.43, 1.398, 1.365, 1.33, 1.285, 1.24, 1.19, 1.15],
@@ -62,22 +67,40 @@ def trim(points, finish):
 
 def build_nose_shell(wing, car):
     skin, windows, trim_parts = Batch(), Batch(), Batch()
-    wind = [(3.02,0,1.93), (3.12,0,2.00), (4.20,0,2.08), (4.32,0,1.94), (4.40,0,1.45), (4.44,0,.30)]
-    side = [(2.02,3.97,4.25), (2.12,3.17,4.71), (2.25,2.54,4.91), (2.49,2.24,4.72),
-            (2.86,2.16,4.32), (3.53,2.21,3.64), (4.10,2.29,2.91), (4.27,2.32,2.45)]
-    pod = [(8.03,6.58,7.24), (8.18,5.99,7.88), (8.45,5.68,8.04), (8.85,5.60,7.81),
-           (9.14,5.55,7.25), (9.38,5.56,6.51), (9.56,5.63,5.73)]
+    wind = [(3.54,0,1.98), (3.59,0,2.04), (4.40,0,2.10), (4.55,0,2.02), (4.60,0,1.64), (4.63,0,.24)]
+    side = [(3.04,3.14,3.34), (3.12,2.58,3.77), (3.24,2.29,4.01), (3.43,2.18,4.18),
+            (3.83,2.19,4.29), (4.17,2.22,3.90), (4.44,2.23,3.08), (4.56,2.19,2.36)]
+    # Compensate for the taper so the inner edge stays near |Z| = .96 m.
+    pod = [(7.97,7.62,7.94), (8.03,7.03,8.47), (8.16,6.28,8.74), (8.30,6.01,8.78),
+           (8.52,5.99,8.72), (8.76,6.06,8.44), (8.99,6.23,7.84),
+           (9.16,6.40,7.07), (9.22,6.48,6.61)]
     roof = [(0,4.,4.), (.6,3.70,3.70), (1.05,2.65,2.65), (1.38,.15,.15)]
+    # Follow the shallow skirt line in physical height as the tip folds under.
+    apron = limits([(5.01,12.,17.), (6.,11.93,17.), (7.,11.70,17.), (8.,11.46,17.),
+                    (9.,11.38,17.), (10.,11.29,17.), (10.43,11.29,17.), (10.65,11.32,17.),
+                    (10.94,11.46,17.), (11.2,11.75,17.), (11.4,12.14,17.), (11.6,12.75,17.),
+                    (11.7,13.26,17.), (11.8,14.26,17.), (11.84,15.31,17.), (11.85,15.98,17.),
+                    (11.854,17.,17.)])
+
+    def slot(u):
+        t = (u-10.43)/.22
+        return 14.51-.46*t, 14.78-.46*t
+
+    grey = (skin, "skirt_grey")
     cuts = [trim(wind, (windows,"cab_glass")), trim(side, (windows,"side_glass")),
             trim(pod, (windows,"lamp_glass")),
             (0,1.38,lambda u: (0, limits(roof)(u)[1]), (skin, "roof_grey")),
             (0,5.01,lambda u: (12.,17.), None),
-            (5.01,12.,lambda u: (12. - min(1., (u-5.01)/5.)**2,17.), (skin,"skirt_grey"))]
+            (5.01,10.43,apron, grey),
+            (10.43,10.65,lambda u: (apron(u)[0],slot(u)[0]), grey),
+            (10.43,10.65,slot,(skin,"apron")),
+            (10.43,10.65,lambda u: (slot(u)[1],17.), grey),
+            (10.65,11.854,apron, grey)]
     wing.skin((skin, "paint_white"), cuts, steps=18)
     wing.emit(skin, "cab_front_assembly")
     wing.emit(windows, "cab_windscreen")
     for s in BOTH:
-        for points, mat, radius in [(wind,"mask",.028), (side,"mask",.030), (pod,"frit",.009)]:
+        for points, mat, radius in [(wind,"mask",.016), (side,"mask",.017), (pod,"frit",.005)]:
             a, b, span, _ = trim(points, None)
             us = [a + (b-a)*i/64 for i in range(64)] + [b]
             path = [(u,span(u)[1]) for u in us]
@@ -90,8 +113,8 @@ def build_nose_shell(wing, car):
                 path.append(path[0])
             wing.seam(trim_parts, mat, path, s, radius)
         # Removable coupling cover wraps round the front. Keep seams on the same surface.
-        for start, end in [(9.75,10.16),(10.82,11.05)]:
-            wing.seam(trim_parts, "seam", [(start+(end-start)*(i/60)**4, i*.20) for i in range(61)], s, .0027)
+        for start, end in [(9.48,10.11),(10.62,10.92)]:
+            wing.seam(trim_parts, "seam", [(start+(end-start)*(i/60)**4, i*.185) for i in range(61)], s, .0027)
         wing.seam(trim_parts, "rubber", [(5.01*i/42, 12) for i in range(43)], s, .010)
         # Fixed cover above the recessed bogie opening.
         lip = [wing.point(5.01*i/50, 12, s) for i in range(51)]
@@ -101,11 +124,28 @@ def build_nose_shell(wing, car):
         stripes(wing, trim_parts, s)
     trim_parts.emit("cab_trim")
     wiper = Batch()
-    for path, r in [([(4.50,0), (3.74,1.44)], .012), ([(4.22,1.40),(3.41,1.43)], .016)]:
+    for path, r in [([(4.67,0), (4.20,1.47)], .012), ([(4.54,.30),(3.98,1.67)], .016)]:
         (a,b),(c,d) = path
-        wiper.tube("graphite", [wing.point(a+(c-a)*i/16, b+(d-b)*i/16,-1)
+        wiper.tube("graphite", [wing.point(a+(c-a)*i/16, b+(d-b)*i/16,1)
                                + V((.025,.029,0)) for i in range(17)], r, 10)
     wiper.emit("cab_wiper_center")
+
+
+def reflector_cup(m, center, axis):
+    # Batch.lathe caps both ends. Keep the mouth open above the six LEDs and tail lens.
+    u = axis.orthogonal().normalized()
+    v = axis.cross(u)
+    circle = [u*cos(pi*i/24) + v*sin(pi*i/24) for i in range(48)]
+    profile = [("lamp_dish", .043, .089), ("lamp_dish", .054, .085),
+               ("reflector", .060, .081), ("reflector", .060, .078),
+               ("lamp_dish", .055, .077)]
+    profile.extend(("lamp_mirror", r*r/.112 + .004, r) for r in (.075,.071,.067,.063,.059))
+    profile.append(("lamp_dish", .010, .059))
+    ring = [center - axis*.091 + p*.089 for p in circle]
+    for material, depth, radius in profile:
+        inner = [center + axis*depth + p*radius for p in circle]
+        m.join(material, ring, inner)
+        ring = inner
 
 
 def lamps(wing, m, pod, s):
@@ -116,26 +156,45 @@ def lamps(wing, m, pod, s):
         u = pod[0][0] + (pod[-1][0]-pod[0][0])*j/32
         a,b = f(u)
         rim = [wing.point(u, a+(b-a)*i/12, s) for i in range(13)]
-        bowl = [p - V((.024,.158,0)) for p in rim]
+        bowl = [p - V((.102,.234,0)) for p in rim]
         if lines:
-            m.strip("lamp_dish", lines[-1], bowl)
+            m.strip("reflector", lines[-1], bowl)
         for i in (0,-1):
             if lines:
-                m.face("lamp_dish", [lines[-1][i], last[i], rim[i], bowl[i]])
+                m.face("reflector", [lines[-1][i], last[i], rim[i], bowl[i]])
         if j in (0,32):
-            m.strip("lamp_dish", rim, bowl)
+            m.strip("reflector", rim, bowl)
         lines.append(bowl)
         last = rim
-    axis = V((1,.10,0)).normalized()
-    for v in (6.35, 7.22):
-        center = wing.point(8.42,v,s) - V((0,.060,0))
-        m.lathe("inox",center,axis,[(-.076,.067),(.02,.067),(.026,.060),(.012,.057)],32)
-        m.lathe("lens_dark",center,axis,[(-.025,.056),(.010,.056)],28)
+    axis = V((1,.07,0)).normalized()
+    # Two forward-facing stepped reflectors per side, six emitters per reflector.
+    centers = [wing.point(8.30,v,s) - V((.074,.078,0)) for v in (6.77, 7.81)]
+    for center in centers:
+        reflector_cup(m, center, axis)
+        m.lathe("lamp_dish",center,axis,[(.007,.059),(.010,.059)],32)
         for i in range(6):
             angle = pi*i/3
-            p = center + axis*.015 + V((0,.039*cos(angle),.039*sin(angle)))
-            head.lathe("head",p,axis,[(0,.015),(.012,.014),(.015,.006)],16)
-        tail.lathe("tail",center+axis*.020,axis,[(0,.023),(.014,.021),(.016,.01)],20)
+            p = center + axis*.011 + V((0,.039*cos(angle),.039*sin(angle)))
+            m.lathe("reflector",p,axis,[(0,.019),(.012,.019),(.014,.016),(.007,.011)],24)
+            head.lathe("head",p,axis,[(.006,.009),(.015,.007),(.018,.004)],20)
+        tail.lathe("tail",center+axis*.012,axis,[(0,.023),(.021,.024),(.030,.020),(.034,.011)],32)
+    # The lower reflector spans the cavity. Return light from the two lenses
+    # with a pair of shallow, adjoining parabolic troughs under the cover.
+    previous = None
+    for j in range(33):
+        u = 8.31 + (pod[-1][0]-8.31)*j/32
+        a, b = f(u)
+        row = []
+        for i in range(33):
+            p = wing.point(u, a+(b-a)*i/32, s)
+            c = min(centers, key=lambda center: abs(center.z-p.z))
+            x = p.x-c.x
+            sag = (.132*(x-.012) - min(.086, abs(p.z-c.z))**2)**.5
+            y = min(p.y-.012, c.y+.14*x-sag)
+            row.append((p.x, y, p.z))
+        if previous:
+            m.strip("lamp_mirror", previous[::s], row[::s])
+        previous = row
     label = "L" if s < 0 else "R"
     head.emit("light_head_" + label)
     tail.emit("light_tail_" + label)
@@ -147,13 +206,15 @@ def stripes(wing, m, s):
     # A split spear above the two body stripes below the crew door.
     for points in [[(0,1.8,2.04),(.48,1.90,2.04),(.96,2.036,2.04)],
                    [(0,1.64,1.74),(.33,1.73,1.74)],
-                   [(0,2.10,2.31),(.65,2.10,2.34),(2.1,2.08,2.23),(3.83,2.042,2.047)]]:
+                   [(0,2.10,2.31),(.65,2.10,2.34),(2.1,2.10,2.30),(3.85,2.155,2.160)]]:
         a,b,span,_ = trim(points,None)
         rows = []
         for i in range(49):
             u = a+(b-a)*i/48
             row = []
-            for y in span(u):
+            low, high = span(u)
+            for j in range(7):
+                y = low + (high-low)*j/6
                 lo, hi = 7, 12
                 for _ in range(15):
                     v = (lo+hi)*.5
