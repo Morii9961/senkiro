@@ -152,6 +152,7 @@ export async function buildWorld(
   nearM = 700,
   /** Name of the alignment; the city is the one it was made for. */
   corridor: string = CITY.cityId,
+  reverse = false,
 ): Promise<{ world: WorldScene; free: () => void }> {
   const lib = await pbrLibrary();
   const rig = new PhysicalAtmosphereAndHdriRig({ library: lib, registry });
@@ -169,10 +170,11 @@ export async function buildWorld(
   };
   const raw = rawAlignment(corridor);
   const config = getBuiltinCityPack((raw as { cityId: string }).cityId);
+  const parsed = parseRailAlignment(raw, config);
   const world = await WorldScene.load({
     config,
     packUrl: `http://disk.test/packs/${config.cityId}`,
-    alignment: parseRailAlignment(raw, config),
+    alignment: reverse ? { ...parsed, tracks: [...parsed.tracks].reverse() } : parsed,
     library: lib,
     registry,
     models,

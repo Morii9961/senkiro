@@ -31,7 +31,7 @@
         "carLengthM": 20,
         "directionJa": "福島・西九条 方面",
         "directionEn": "for Fukushima & Nishikujo",
-        "headCarNumber": 8,
+        "headCarNumber": 1,
         "boardLayoutId": "jr-west-loop",
         "nameSignLayoutId": "jr-west-white",
         "guideSignLayoutId": "jr-west-white",
@@ -39,7 +39,10 @@
           "ja": "普通",
           "en": "Local"
         },
-        "fleetPack": null,
+        "fleetPack": {
+          "series": "jr-west-323",
+          "version": "2026.12.27-5"
+        },
         "rollingStock": {
           "ja": "323系",
           "en": "323 series"
@@ -124,7 +127,7 @@
         "carLengthM": 20,
         "directionJa": "京橋・鶴橋 方面",
         "directionEn": "for Kyobashi & Tsuruhashi",
-        "headCarNumber": 1,
+        "headCarNumber": 8,
         "boardLayoutId": "jr-west-loop",
         "nameSignLayoutId": "jr-west-white",
         "guideSignLayoutId": "jr-west-white",
@@ -132,7 +135,10 @@
           "ja": "普通",
           "en": "Local"
         },
-        "fleetPack": null,
+        "fleetPack": {
+          "series": "jr-west-323",
+          "version": "2026.12.27-5"
+        },
         "rollingStock": {
           "ja": "323系",
           "en": "323 series"

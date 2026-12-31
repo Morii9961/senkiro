@@ -17,6 +17,7 @@ const ALIGNMENTS: Readonly<Record<string, () => Promise<{ readonly default: unkn
     import('@senkiro/world-3d-runtime/rail-alignments/tokyo-yamanote-west.json'),
   'yokohama-minatomirai': () =>
     import('@senkiro/world-3d-runtime/rail-alignments/yokohama-minatomirai.json'),
+  'osaka-loop-line': () => import('@senkiro/world-3d-runtime/rail-alignments/osaka-loop-line.json'),
   'osaka-umeda-loop': () =>
     import('@senkiro/world-3d-runtime/rail-alignments/osaka-umeda-loop.json'),
   'osaka-namba': () => import('@senkiro/world-3d-runtime/rail-alignments/osaka-namba.json'),
@@ -57,7 +58,10 @@ export interface WorldSource {
 }
 
 /** Everything but the tiles themselves; throws at once when their pack is not there. */
-export async function loadWorldSource(world: WorldCorridor): Promise<WorldSource> {
+export async function loadWorldSource(
+  world: WorldCorridor,
+  outerLoop = false,
+): Promise<WorldSource> {
   const load = ALIGNMENTS[world.corridor];
   if (!load) {
     throw new WorldRuntimeError('ALIGNMENT_INVALID', `No alignment for ${world.corridor}.`);
@@ -68,7 +72,12 @@ export async function loadWorldSource(world: WorldCorridor): Promise<WorldSource
     throw new WorldRuntimeError('ASSET_MISSING', `No city pack at ${packUrl}`, packUrl);
   }
   const config = getBuiltinCityPack(world.cityId);
-  const alignment = parseRailAlignment(doc.default, config);
+  const parsed = parseRailAlignment(doc.default, config);
+  // The first track carries the train. Never mutate the cached JSON on a return visit.
+  const alignment =
+    outerLoop && parsed.tracks[1]?.trackId === 'osaka-loop-outer'
+      ? { ...parsed, tracks: [...parsed.tracks].reverse() }
+      : parsed;
   const page = window.location.href;
   const url = (path: string) => new URL(`${siteRoot()}/${path}`, page).href;
   return {

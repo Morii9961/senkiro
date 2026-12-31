@@ -383,7 +383,63 @@ function hankyu9300() {
   };
 }
 
+function west323() {
+  const d = displays('323');
+  // art.ps1 prints a representative number per file. LS21 uses different numbers in cars 2–7.
+  const car = (file, row, code) => ({
+    file,
+    plates: [{ rect: [0, 128 * row, 768, 128], draw: [label(code, 14, 14, 84, '262a2e')] }],
+  });
+  // The baked LCDs announce Osaka → Temma, car 1. Use a line page valid on both tracks.
+  const linePage = (name) =>
+    lcd(d, name, {
+      frames: [
+        {
+          id: 'loop',
+          elements: [
+            { t: 'rect', box: [0, 0, 1280, 720], color: 'f7f8fa' },
+            { t: 'rect', box: [0, 0, 1280, 120], color: 'dd1f38' },
+            { t: 'text', box: [48, 26, 148, 68], s: d.train.type },
+            { t: 'text', box: [240, 36, 148, 52], s: d.train.typeEn, font: 'en' },
+            { t: 'text', box: [210, 232, 860, 156], s: d.train.line, color: '18202a' },
+            {
+              t: 'text',
+              box: [278, 460, 724, 76],
+              s: d.train.destinationEn,
+              font: 'en',
+              color: '18202a',
+            },
+          ],
+        },
+      ],
+    });
+  return {
+    series: 'jr-west-323',
+    source:
+      '323/spec.json, displays.json and art.ps1; LS21, docs/dispatch/reports/p4-city-trains.md',
+    noseM: 9.82,
+    cabEyeM: [8.36, 2.66, -0.58],
+    seatEyeM: [2.355, 2.3, 1.1],
+    partitionM: [8.02, 8.14],
+    wallM: [1.36, 1.43],
+    cars: [
+      { file: 'lead' },
+      car('mid-pantograph-spare', 1, 'モハ323-42'),
+      car('mid', 2, 'モハ322-84'),
+      car('mid-women', 3, 'モハ322-83'),
+      car('mid-pantograph', 4, 'モハ323-541'),
+      car('mid', 2, 'モハ322-82'),
+      car('mid', 2, 'モハ322-81'),
+      { file: 'lead-rear' },
+    ],
+    gauges: {},
+    fonts: d.fonts,
+    screens: [linePage('doorLcdLeft'), linePage('endLcd')],
+  };
+}
+
 const SERIES = {
+  'jr-west-323': west323,
   'jr-east-e233-0': e2330,
   'jr-east-e235-1000': e2351000,
   'hankyu-9300': hankyu9300,

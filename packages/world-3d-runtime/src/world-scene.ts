@@ -284,9 +284,8 @@ export class WorldScene {
           planStops(alignment, t.trackId, trainLengthM(t.service.carCount, carPitchM)),
         ]),
       ),
-      // A car with three doors a side lists its last one twice, for the views from the doors.
       doorCentersM: train
-        ? [...new Set(train.doorPaneCentersX)]
+        ? train.boardingCentersX
         : evenDoorCentersM(this.service.signage?.doorsPerSide ?? 4, carPitchM),
       carPitchM,
       anisotropy: o.anisotropy,
@@ -308,7 +307,7 @@ export class WorldScene {
   }
 
   setFootprints(segments: readonly RiddenSegment[]): void {
-    this.footprints.set(placeRiddenSegments(this.#o.alignment, segments));
+    this.footprints.set(placeRiddenSegments(this.#o.alignment, segments, this.tracks));
   }
 
   /** Reopens the hall over the tracks when more buildings have arrived. */

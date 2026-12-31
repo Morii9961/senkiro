@@ -1,0 +1,225 @@
+{
+  "schema": "senkiro.fleet/1",
+  "series": "jr-west-323",
+  "source": "323/spec.json, displays.json and art.ps1; LS21, docs/dispatch/reports/p4-city-trains.md",
+  "noseM": 9.82,
+  "cabEyeM": [8.36, 2.66, -0.58],
+  "seatEyeM": [2.355, 2.3, 1.1],
+  "partitionM": [8.02, 8.14],
+  "wallM": [1.36, 1.43],
+  "cars": [
+    {
+      "file": "lead"
+    },
+    {
+      "file": "mid-pantograph-spare",
+      "plates": [
+        {
+          "rect": [0, 128, 768, 128],
+          "draw": [
+            {
+              "t": "label",
+              "s": "モハ323-42",
+              "at": [14, 14],
+              "size": 84,
+              "color": "262a2e"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "file": "mid",
+      "plates": [
+        {
+          "rect": [0, 256, 768, 128],
+          "draw": [
+            {
+              "t": "label",
+              "s": "モハ322-84",
+              "at": [14, 14],
+              "size": 84,
+              "color": "262a2e"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "file": "mid-women",
+      "plates": [
+        {
+          "rect": [0, 384, 768, 128],
+          "draw": [
+            {
+              "t": "label",
+              "s": "モハ322-83",
+              "at": [14, 14],
+              "size": 84,
+              "color": "262a2e"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "file": "mid-pantograph",
+      "plates": [
+        {
+          "rect": [0, 512, 768, 128],
+          "draw": [
+            {
+              "t": "label",
+              "s": "モハ323-541",
+              "at": [14, 14],
+              "size": 84,
+              "color": "262a2e"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "file": "mid",
+      "plates": [
+        {
+          "rect": [0, 256, 768, 128],
+          "draw": [
+            {
+              "t": "label",
+              "s": "モハ322-82",
+              "at": [14, 14],
+              "size": 84,
+              "color": "262a2e"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "file": "mid",
+      "plates": [
+        {
+          "rect": [0, 256, 768, 128],
+          "draw": [
+            {
+              "t": "label",
+              "s": "モハ322-81",
+              "at": [14, 14],
+              "size": 84,
+              "color": "262a2e"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "file": "lead-rear"
+    }
+  ],
+  "gauges": {},
+  "fonts": {
+    "jp": ["BIZ UDPGothic", "bold"],
+    "jpm": ["BIZ UDPGothic", "regular"],
+    "en": ["Arial", "bold"],
+    "enr": ["Arial", "regular"],
+    "enc": ["Arial Narrow", "bold"],
+    "sym": ["Segoe UI Semibold", "regular"]
+  },
+  "screens": [
+    {
+      "material": "mat_v3_lcd_info",
+      "kind": "lcd",
+      "size": [1280, 720],
+      "rule": "rotate",
+      "frames": [
+        {
+          "id": "loop",
+          "elements": [
+            {
+              "t": "rect",
+              "box": [0, 0, 1280, 720],
+              "color": "f7f8fa"
+            },
+            {
+              "t": "rect",
+              "box": [0, 0, 1280, 120],
+              "color": "dd1f38"
+            },
+            {
+              "t": "text",
+              "box": [48, 26, 148, 68],
+              "s": "普通"
+            },
+            {
+              "t": "text",
+              "box": [240, 36, 148, 52],
+              "s": "Local",
+              "font": "en"
+            },
+            {
+              "t": "text",
+              "box": [210, 232, 860, 156],
+              "s": "大阪環状線",
+              "color": "18202a"
+            },
+            {
+              "t": "text",
+              "box": [278, 460, 724, 76],
+              "s": "Ōsaka Loop Line",
+              "font": "en",
+              "color": "18202a"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "material": "mat_v3_lcd_loop",
+      "kind": "lcd",
+      "size": [1280, 720],
+      "rule": "rotate",
+      "frames": [
+        {
+          "id": "loop",
+          "elements": [
+            {
+              "t": "rect",
+              "box": [0, 0, 1280, 720],
+              "color": "f7f8fa"
+            },
+            {
+              "t": "rect",
+              "box": [0, 0, 1280, 120],
+              "color": "dd1f38"
+            },
+            {
+              "t": "text",
+              "box": [48, 26, 148, 68],
+              "s": "普通"
+            },
+            {
+              "t": "text",
+              "box": [240, 36, 148, 52],
+              "s": "Local",
+              "font": "en"
+            },
+            {
+              "t": "text",
+              "box": [210, 232, 860, 156],
+              "s": "大阪環状線",
+              "color": "18202a"
+            },
+            {
+              "t": "text",
+              "box": [278, 460, 724, 76],
+              "s": "Ōsaka Loop Line",
+              "font": "en",
+              "color": "18202a"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

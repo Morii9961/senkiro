@@ -73,11 +73,11 @@ test('travels from Tokyo through three cities and back to the exact map', async 
   await expect(page.locator('[data-world-3d-city]')).toHaveCount(2);
   await expect(city(page, SANDBOX)).toBeDisabled();
   await page.locator('[data-world-3d-cities-scope="all"]').click();
-  await expect(page.locator('[data-world-3d-city]')).toHaveCount(8);
+  await expect(page.locator('[data-world-3d-city]')).toHaveCount(9);
   await page.locator('[data-world-3d-open-cities]').click();
 
   const visits = [
-    ['osaka-umeda-loop', ['temma', 'osaka', 'fukushima'], false],
+    ['osaka-umeda-loop', ['temma', 'osaka', 'fukushima'], true],
     ['kyoto-hankyu-karasuma', ['kyoto-kawaramachi', 'karasuma'], true],
     ['sapporo-chuo', ['sapporo-subway', 'odori'], false],
   ] as const;
@@ -182,6 +182,53 @@ for (const [hub, place, corridor, anchor, pack] of [
   });
 }
 
+test('missing Osaka loop tiles leave the Umeda link separate', async ({ page }) => {
+  await page.route('**/world-3d/packs/osaka-loop-line/pack-manifest.json', (route) =>
+    route.fulfill({ status: 404, body: '' }),
+  );
+  await page.goto(enter('osaka-loop-line'));
+  await expect(page.locator('[data-rail-3d-fallback="missing_pack"]')).toBeVisible();
+  await expect(city(page, 'osaka-loop-line')).toBeDisabled();
+  await expect(city(page, 'osaka-umeda-loop')).toContainText('福岛 ⇄ 天满');
+  await expect(page.locator('canvas[data-rail-3d-canvas]')).toHaveCount(0);
+});
+
+test('Osaka full loop reloads and changes direction at the same station', async ({
+  page,
+  request,
+}) => {
+  await needsPacks(request, 'osaka-loop-line');
+  const seen = watch(page);
+  await page.goto(enter('osaka-loop-line'));
+  await waitForReady(page);
+  await page.reload();
+  await waitForReady(page);
+  expect(await hubs(page)).toHaveLength(19);
+  await expect(page.locator('[data-rail-3d-hub="temma"]')).toHaveText('天满');
+  expect((await snapshot(page)).telemetry.nextStationId).toBe('fukushima');
+  await page.locator('[data-rail-3d-hub="taisho"]').click();
+  await expect.poll(async () => (await snapshot(page)).telemetry.currentStationId).toBe('taisho');
+  for (const direction of ['outer', 'inner']) {
+    await page.locator(`[data-world-3d-loop="${direction}"]`).click();
+    await waitForReady(page);
+    const now = await snapshot(page);
+    expect(now.trainLevels).toHaveLength(8);
+    expect(now.assets).toMatchObject({ notFound: 0, failures: [] });
+    expect(now.telemetry).toMatchObject({
+      currentStationId: 'taisho',
+      nextStationId: direction === 'outer' ? 'bentencho' : 'ashiharabashi',
+    });
+    expect(await released(page)).toMatchObject({ clean: true, left: 0 });
+  }
+  await page.keyboard.press('Escape');
+  await waitForMap(page);
+  expect(searchParams(page).get('corridor')).toBeNull();
+  // The canonical Atlas URL omits the default region. Verify the actual map as well.
+  expect(searchParams(page).get('region')).toBeNull();
+  await expect(page.locator('[data-atlas-map]')).toHaveAttribute('data-atlas-region', 'kansai');
+  expect(seen.problems).toEqual([]);
+});
+
 test('ten visits to an underground city free every GPU object', async ({ page, request }) => {
   await needsPacks(request, 'osaka-namba');
   const seen = watch(page);
@@ -243,6 +290,13 @@ test('phone width: the list of cities and a station fit in three languages', asy
     await page.locator('[data-world-3d-open-cities]').click();
     await page.locator('[data-world-3d-cities-scope="all"]').click();
     await expect(city(page, 'sapporo-chuo')).toHaveAttribute('data-installed', /true|false/);
+    await expect(city(page, 'osaka-loop-line')).toContainText(
+      {
+        'zh-CN': '全环 · 19 站',
+        ja: '全周 · 19 駅',
+        en: 'Full loop · 19 stops',
+      }[lang],
+    );
     await expectNoOverflow(page, `${lang} cities`);
     await expectSquareHud(page);
   }

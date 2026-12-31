@@ -1,5 +1,5 @@
 import { createCityFrame, getBuiltinCityPack } from '@senkiro/city-3d-core';
-import { buildSmoothTrack, ConsistKinematics } from '@senkiro/world-3d-motion';
+import { buildSmoothTrack, ConsistKinematics, TrainDoorDriver } from '@senkiro/world-3d-motion';
 import * as THREE from 'three';
 import { describe, expect, it } from 'vitest';
 import { CorridorEnvelope } from '../src/corridor-envelope.ts';
@@ -11,7 +11,7 @@ import {
   parseRailAlignment,
   type RailAlignment,
 } from '../src/rail-alignment.ts';
-import { consistIndexOfCar, trainLengthM } from '../src/train-run.ts';
+import { consistIndexOfCar, TrainRun, trainLengthM } from '../src/train-run.ts';
 import { corridorHalfWidth } from '../src/world-scene.ts';
 import { alignment, CITY, rawAlignment } from './helpers.ts';
 
@@ -124,6 +124,32 @@ describe('mapped Osaka loop', () => {
         expect(nearest?.id, String(run.platformId)).toBe(run.anchorId);
       }
     }
+  });
+
+  it.each(loop.tracks)('$trackId keeps the entire loop after jumping to the last stop', (t) => {
+    const track = rails.get(t.trackId);
+    if (!track) {
+      throw new Error('Missing loop');
+    }
+    const stops = planStops(loop, t.trackId, 160);
+    const run = new TrainRun({
+      trackId: t.trackId,
+      track,
+      stops,
+      doors: new TrainDoorDriver({ cars: [] }),
+      carCount: 8,
+    });
+    expect(run.jumpTo(stops.at(-1)?.anchorId ?? '')).toBe(true);
+    expect(run.telemetry().nextStationId).toBe(stops[0]?.anchorId);
+    expect(run.framesAhead([1200])).toHaveLength(1);
+    const hop = {
+      fromAnchorId: stops.at(-1)?.anchorId ?? '',
+      toAnchorId: stops[0]?.anchorId ?? '',
+      rides: 1,
+    };
+    const spans = placeRiddenSegments(loop, [hop], rails);
+    expect(spans.map((s) => s.trackId)).toEqual([t.trackId]);
+    expect(spans[0]?.toM).toBeGreaterThan(track.lengthM);
   });
 
   it.each(loop.tracks)('$trackId closes and gives each of the 19 stations its own stop', (t) => {

@@ -65,7 +65,7 @@ describe('world corridors', () => {
       lineId,
     );
     // Every stretch between two neighbouring stops of the corridor, and nothing past its ends.
-    expect(lit).toHaveLength(called.size - 1);
+    expect(lit).toHaveLength(world.corridor === 'osaka-loop-line' ? 19 : called.size - 1);
   });
 });
 

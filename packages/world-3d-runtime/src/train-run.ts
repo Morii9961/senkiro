@@ -86,7 +86,7 @@ export class TrainRun {
   }
 
   #start(fromStop: number): TrainRunController {
-    const stops = this.stops.slice(fromStop).map((s) => ({
+    const stops = this.stops.slice(this.#track.closed ? 0 : fromStop).map((s) => ({
       stationId: s.anchorId,
       stopChainageM: s.headChainageM,
       dwellS: DWELL_S,
@@ -94,7 +94,7 @@ export class TrainRun {
     return new TrainRunController({
       track: this.#track,
       stops,
-      startChainageM: stops[0]?.stopChainageM ?? 0,
+      startChainageM: this.stops[fromStop]?.headChainageM ?? 0,
     });
   }
 
@@ -115,6 +115,10 @@ export class TrainRun {
     }
     this.#controller = this.#start(i);
     this.#resetDwell();
+    // A jump skips the departure, including closing the doors at the previous station.
+    this.#doors.command('L', 'close', this.#doorClockS);
+    this.#doors.command('R', 'close', this.#doorClockS);
+    this.#doorClockS += this.#doors.closeDurationS;
     this.kinematics.resetDynamics();
     this.kinematics.update(this.#controller.motion, 0);
     return true;
@@ -181,19 +185,22 @@ export class TrainRun {
     };
   }
 
-  /** Side the doors open on where the train stands now; `null` on the way. */
-  get platformSide(): DoorSide | null {
+  get currentStop(): StationStopPlan | null {
     const { phase, currentStationId } = this.#controller.telemetry();
     return phase === 'dwell'
-      ? (this.stops.find((s) => s.anchorId === currentStationId)?.doorSide ?? null)
+      ? (this.stops.find((s) => s.anchorId === currentStationId) ?? null)
       : null;
+  }
+
+  get platformSide(): DoorSide | null {
+    return this.currentStop?.doorSide ?? null;
   }
 
   /** Level car frames (X ahead, Z right) this many metres in front of the head of the train. */
   framesAhead(metres: readonly number[]): THREE.Matrix4[] {
     const from = this.#controller.motion.headChainageM;
     return metres
-      .filter((d) => from + d < this.#track.lengthM)
+      .filter((d) => this.#track.closed || from + d < this.#track.lengthM)
       .map((d) => {
         const p = this.#track.sample(from + d);
         return new THREE.Matrix4()

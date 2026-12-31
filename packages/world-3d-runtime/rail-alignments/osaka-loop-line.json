@@ -2937,7 +2937,7 @@
         "carLengthM": 20,
         "directionJa": "内回り",
         "directionEn": "inner loop",
-        "headCarNumber": 8,
+        "headCarNumber": 1,
         "boardLayoutId": "jr-west-loop",
         "nameSignLayoutId": "jr-west-white",
         "guideSignLayoutId": "jr-west-white",
@@ -2945,7 +2945,10 @@
           "ja": "普通",
           "en": "Local"
         },
-        "fleetPack": null,
+        "fleetPack": {
+          "series": "jr-west-323",
+          "version": "2026.12.27-5"
+        },
         "rollingStock": {
           "ja": "323系",
           "en": "323 series"
@@ -6163,7 +6166,7 @@
         "carLengthM": 20,
         "directionJa": "外回り",
         "directionEn": "outer loop",
-        "headCarNumber": 1,
+        "headCarNumber": 8,
         "boardLayoutId": "jr-west-loop",
         "nameSignLayoutId": "jr-west-white",
         "guideSignLayoutId": "jr-west-white",
@@ -6171,7 +6174,10 @@
           "ja": "普通",
           "en": "Local"
         },
-        "fleetPack": null,
+        "fleetPack": {
+          "series": "jr-west-323",
+          "version": "2026.12.27-5"
+        },
         "rollingStock": {
           "ja": "323系",
           "en": "323 series"
@@ -7419,5 +7425,6 @@
         }
       ]
     }
-  ]
+  ],
+  "stationHalls": ["osaka"]
 }
