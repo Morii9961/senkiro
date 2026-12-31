@@ -5,7 +5,7 @@
   "integration_branch": "integration/phase-4",
   "integration_worktree": "E:/SENKIRO/worktrees/integration-phase-4",
   "fork": "38ba910",
-  "updated_at": "2026-12-31T23:34:40+08:00",
+  "updated_at": "2026-12-31T23:40:32+08:00",
   "units": [
     {
       "id": "P4-W0-S1",
@@ -702,11 +702,12 @@
         "packages/rail-3d-assets/src/manifests/p4-fleet-cx.ts",
         "packages/rail-3d-assets/src/manifests/p4-fleet-lod.ts（仅 N700S）"
       ],
-      "status": "in_progress",
-      "note": "量产车车肩、灰裙、灯杯和客室返修中。灯杯已查几何遮挡，待实拍对照和整列分级，未换包。",
+      "status": "review",
+      "note": "16 辆原车和 32 件分级模型已合入候选。尾灯偏弱，量产驾驶室和转向架细节未核实。外观待终审。",
       "launch": "974c6d3",
       "lane": "codex",
-      "head": "b3d3e16"
+      "head": "3250067",
+      "merge": "779ee9b"
     },
     {
       "id": "P4-S5-C3",
