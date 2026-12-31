@@ -2,13 +2,14 @@
   "schema_version": "1.1",
   "project_id": "senkiro.main",
   "project_name": "SENKIRO",
-  "snapshot_at": "2026-12-17T21:29:56+08:00",
+  "snapshot_at": "2026-12-31T13:46:29+08:00",
   "source": {
-    "branch": "integration/phase-3.5",
+    "branch": "integration/phase-4",
     "base_main_sha": "a489c20",
-    "integration_sha": "f8fe0f4",
-    "tests_rerun": false,
+    "integration_sha": "c4318327",
+    "tests_rerun": true,
     "basis": [
+      "车模实包测试 684 项全部通过。检查和构建各 28 项通过，九份字体子集覆盖 2,557 个中日韩字符。整仓单元测试未运行。",
       "本次为文档交接，未重跑工程门禁。f8fe0f4 含 a0c7f00，最近单测复验 1,283 过，四配置 325 过、2 按需跳过。详见 docs/dispatch/phase-3.5/round-2/e1-e7-followup.md。",
       "2026-12-09 Phase 3.5 收尾（F1–F3、UI 重构、R1–R6）以双亲合并 a489c20 发布到 origin/main（父 1cd9458、7da059c），集成线快进到同一提交。",
       "2026-12-06 Exit Gate 3.5 以双亲合并 1cd9458 发布到 origin/main（父 a1a4eb6、17a5100），集成线快进到同一提交。",
@@ -29,10 +30,10 @@
   },
   "reporter": {
     "agent": "codex",
-    "note": "P3.5-Coord 整理剩余工作窗口，未分配执行者。"
+    "note": "第四阶段总控。已暂停自动补位，仅更新集成分支。"
   },
-  "stage": "phase_3_5_round_2",
-  "summary": "Phase 3.5 第二轮 15 单已合入集成线，E1、E3、E4、E7、E10 已修复。余 7 个 E 项，另列 WebKit 图库风险与发布前验收。main 仍为 a489c20。",
+  "stage": "phase_4",
+  "summary": "第四阶段共 56 单，已合入 45 单。Gemini 七款新车和两款返修已合入，东急 2020 与函馆 9600 仅收录初稿。仅收尾现有两单。主分支仍为 a489c20。",
   "overall_progress": null,
   "milestones": [
     {
@@ -314,37 +315,15 @@
   "blockers": [],
   "next_actions": [
     {
-      "id": "p35_3d_parallel",
-      "title": "Phase 3.5 SENKIRO 3D 并行线：新大久保→新宿内环 14 番线垂直切片（W0–W4 共 13 单）",
+      "id": "p4_close",
+      "title": "第四阶段收线",
       "priority": "P1",
-      "result": "独立集成线 integration/phase-3.5-3d（起点 a938370，最新合入 W4 Stage 1 80bad7c），总控 Gemini 4 Neon；3D 线自身已 100% 过 Exit Gate 门控（三角形 ≤ 825k / draw calls ≤ 94 / 4 组 --enforce 退出 0 / 21/21 E2E 过 / 入口 198.4 kB gzip），静待功能线 W5 封板后由 Codex Sol 执行 Stage 2 双线汇合。"
-    },
-    {
-      "id": "p35_round2",
-      "title": "交接 E6、E11、E8，分开安排调查和稳定性验证",
-      "priority": "P1",
-      "result": "派单见 docs/dispatch/phase-3.5/round-2/remaining-work.md。确认范围后冻结最终候选，完成四配置三轮验收再作发布决定。"
-    },
-    {
-      "id": "p3_handoff_limits",
-      "title": "Worker 提交回执丢失后的连接恢复与海报中间站标签",
-      "priority": "P2",
-      "result": "应用级同键重试已验证。底层 Worker 连接关闭后的自动恢复及中间站同前缀缩写，留后续独立处理。手机与 Expo 实机在对应阶段验证。"
-    },
-    {
-      "id": "rep01_backlog",
-      "title": "京都未核实事实、梅田 / 新宿逐条事实核查、新宿登记线路（Phase 1 §5.8-3/6）与默认分支 Dependabot 升级",
-      "priority": "P2",
-      "result": "后续独立单元按需安排，不阻断 Phase 3 Web MVP。"
-    },
-    {
-      "id": "phase_4_kickoff",
-      "title": "Phase 4 · 全国·通票·云同步（第二轮修订之后）",
-      "priority": "P2",
-      "result": "尚未写规范和派单（已纳入 P4-S5：车型图鉴全车系 2D 席位布局、E235-000/京阪 8000 3D 半剖面车厢内饰试点与棚拍展示台升级）。"
+      "result": "仅收尾现有两单。不补位，不发布到主分支。"
     }
   ],
-  "needs_morii": [],
+  "needs_morii": [
+    "车模与九张票面外观终审。"
+  ],
   "decisions": [
     {
       "id": "station_live_props_and_led_matrix_2026_12_18",
@@ -1457,7 +1436,39 @@
     ],
     "board_updated_at": "2026-12-20T11:15:00+08:00",
     "remaining_work": "docs/dispatch/phase-3.5/round-2/remaining-work.md",
-    "remaining_prompts": "docs/dispatch/phase-3.5/round-2/remaining-prompts.md"
+    "remaining_prompts": "docs/dispatch/phase-3.5/round-2/remaining-prompts.md",
+    "archived_next_actions": [
+      {
+        "id": "p35_3d_parallel",
+        "title": "Phase 3.5 SENKIRO 3D 并行线：新大久保→新宿内环 14 番线垂直切片（W0–W4 共 13 单）",
+        "priority": "P1",
+        "result": "独立集成线 integration/phase-3.5-3d（起点 a938370，最新合入 W4 Stage 1 80bad7c），总控 Gemini 4 Neon；3D 线自身已 100% 过 Exit Gate 门控（三角形 ≤ 825k / draw calls ≤ 94 / 4 组 --enforce 退出 0 / 21/21 E2E 过 / 入口 198.4 kB gzip），静待功能线 W5 封板后由 Codex Sol 执行 Stage 2 双线汇合。"
+      },
+      {
+        "id": "p35_round2",
+        "title": "交接 E6、E11、E8，分开安排调查和稳定性验证",
+        "priority": "P1",
+        "result": "派单见 docs/dispatch/phase-3.5/round-2/remaining-work.md。确认范围后冻结最终候选，完成四配置三轮验收再作发布决定。"
+      },
+      {
+        "id": "p3_handoff_limits",
+        "title": "Worker 提交回执丢失后的连接恢复与海报中间站标签",
+        "priority": "P2",
+        "result": "应用级同键重试已验证。底层 Worker 连接关闭后的自动恢复及中间站同前缀缩写，留后续独立处理。手机与 Expo 实机在对应阶段验证。"
+      },
+      {
+        "id": "rep01_backlog",
+        "title": "京都未核实事实、梅田 / 新宿逐条事实核查、新宿登记线路（Phase 1 §5.8-3/6）与默认分支 Dependabot 升级",
+        "priority": "P2",
+        "result": "后续独立单元按需安排，不阻断 Phase 3 Web MVP。"
+      },
+      {
+        "id": "phase_4_kickoff",
+        "title": "Phase 4 · 全国·通票·云同步（第二轮修订之后）",
+        "priority": "P2",
+        "result": "尚未写规范和派单（已纳入 P4-S5：车型图鉴全车系 2D 席位布局、E235-000/京阪 8000 3D 半剖面车厢内饰试点与棚拍展示台升级）。"
+      }
+    ]
   },
   "phase_3_5_3d": {
     "coordinator": "P3.5-3D-Coord (Gemini 4 Neon)",
@@ -1654,5 +1665,32 @@
         "next_step": "等功能线 integration/phase-3.5 W5-S4 封板后由 Codex Sol 启动 Stage 2 双线汇合与终签"
       }
     ]
+  },
+  "phase_4": {
+    "board": "docs/dispatch/phase-4/board.json",
+    "task_count": 56,
+    "counts": {
+      "merged": 45,
+      "in_progress": 5,
+      "planned": 4,
+      "review": 1,
+      "returned": 1
+    },
+    "auto_dispatch": false,
+    "work": [
+      {
+        "title": "Gemini 车模",
+        "note": "七款新车、两款返修已合入。东急 2020 和函馆 9600 只有初稿。Y500 与阪神 1000 的中景模型仍有切线警告。"
+      },
+      {
+        "title": "大阪环状线",
+        "note": "全环和梅田区间可见 323 系。大阪站厅已补光，大正双向换向已验证，退出地图仍待复测。"
+      },
+      {
+        "title": "N700S 新干线",
+        "note": "四辆样车已通过 14 组车门检查。尾灯仍偏弱，十六辆整列与分级模型待验。"
+      }
+    ],
+    "verification": "车模实包测试 684 项全部通过。检查和构建各 28 项通过，九份字体子集覆盖 2,557 个中日韩字符。整仓单元测试未运行。"
   }
 }

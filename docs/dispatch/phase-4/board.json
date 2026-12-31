@@ -5,7 +5,7 @@
   "integration_branch": "integration/phase-4",
   "integration_worktree": "E:/SENKIRO/worktrees/integration-phase-4",
   "fork": "38ba910",
-  "updated_at": "2026-12-31T13:41:13+08:00",
+  "updated_at": "2026-12-31T13:44:42+08:00",
   "units": [
     {
       "id": "P4-W0-S1",
@@ -1045,9 +1045,9 @@
       "status": "in_progress",
       "lane": "gemini",
       "launch": "66b3abf",
-      "note": "E353、大阪地铁 400、丸之内线 2000、733 系 3000 番台已合入。函馆 9600 只有首轮源文件。",
-      "head": "a2c4eb8",
-      "merge": "8ea8171"
+      "note": "E353、大阪地铁 400、丸之内线 2000、733 系 3000 番台已合入。函馆 9600 已修显示，仍为初稿。",
+      "head": "b01fbb6",
+      "merge": "c431832"
     },
     {
       "id": "P4-S5-E1",

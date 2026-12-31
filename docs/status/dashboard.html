@@ -91,6 +91,21 @@
       th, td { min-width: 6em; }
       #round2-sessions td:nth-last-child(-n+2) { min-width: 14em; }
     }
+    a { color:var(--primary); text-underline-offset:3px; }
+    .p4-links,.p4-row,.p4-counts { display:flex; align-items:center; flex-wrap:wrap; gap:8px 18px; }
+    .p4-row { justify-content:space-between; }
+    #p4-title { font-size:17px; margin:0; }
+    .p4-state { border-radius:6px; background:var(--sub); border:1px solid var(--border); padding:5px 10px; font-size:12px; }
+    .p4-number { font-size:40px; letter-spacing:-1px; font-weight:700; color:var(--primary); }
+    .p4-bar { display:flex; gap:3px; height:10px; border-radius:3px; overflow:hidden; }
+    .p4-counts { margin:12px 0 18px; font-size:12px; }
+    .p4-counts i { display:inline-block; width:9px; height:9px; border-radius:2px; margin-right:5px; }
+    #phase-four article { display:flex; flex-direction:column; padding:16px; }
+    #phase-four h3 { margin:0; font-size:15px; }
+    #phase-four p { margin:8px 0 14px; line-height:1.75; }
+    #phase-four article a { margin-top:auto; font-size:12px; }
+    .p4-checks { margin-top:16px; border-left:3px solid var(--primary); padding:3px 12px; line-height:1.8; }
+    @media (max-width:480px) { h1 { display:block; margin:6px 0; } .p4-row,.p4-counts { gap:6px 12px; } }
   </style>
 </head>
 <body>
@@ -100,27 +115,22 @@
         <div>
           <span class="badge">SENKIRO</span>
           <h1>全周期开发进度总看板</h1>
-          <div class="muted" style="margin-top:6px;">
-            发布线 <span class="mono">main@a489c20</span> · 集成线 <span class="mono">integration/phase-3.5</span> · <a href="#round2-sessions">当前看板</a> · <a href="./workflow-atlas.html#current-dispatch">総合指令盤</a>
-          </div>
+          <div class="muted" style="margin-top:6px">更新于 2026-12-31 13:46 · 第四阶段集成点 <span class="mono">c4318327</span></div>
         </div>
-        <div style="text-align:right;">
-          <div class="muted">当前所处项目坐标</div>
-          <div class="pri" style="font-weight:700;">Phase 3.5 第二轮 · 余项待分配</div>
-          <div class="muted mono">2026-12-17 交接 · 尚未发布 main</div>
-        </div>
+        <nav class="p4-links" aria-label="项目导航"><a href="./workflow-atlas.html#current-dispatch">综合指令盘 ↗</a><a href="../dispatch/phase-4/BOARD.md">全部任务</a><a href="#round2-sessions">历史记录</a></nav>
       </div>
-
-      <div class="subcard active" style="margin-bottom:14px;line-height:1.75;">
-        <strong>余项交接</strong>　<a href="../dispatch/phase-3.5/round-2/remaining-prompts.md">复制启动词</a> · <a href="../dispatch/phase-3.5/round-2/remaining-work.md">写区与验收标准</a> · <a href="../dispatch/phase-3.5/round-2/COORD-HANDOFF.md">接任总控</a>
-        <div>原定 15 单均已合入，E1、E3、E4、E7、E10 已修复。余下 7 个 E 项，另跟踪 WebKit 图库超时与最终验收。</div>
-        <div class="grid-3" style="margin:10px 0;">
-          <div><strong>可直接修</strong><br>E6 票夹站名 · E11 车辆筛选 · E8 英日文控件</div>
-          <div><strong>先调查或设计</strong><br>E5 站号证据 · E12 滚动遮挡 · E9 半屏地图</div>
-          <div><strong>独占机器，分时执行</strong><br>E2 路线基准 · WK 图库超时 · 冻结后再验三轮</div>
+      <section id="phase-four" aria-labelledby="p4-title">
+        <div class="p4-row"><h2 id="p4-title">第四阶段 · 实景铁路与车票</h2><span class="p4-state">仅收尾现有两单 · 自动补位已暂停</span></div>
+        <div class="p4-row">
+          <div><span class="p4-number">45</span><span class="muted"> / 56 单已合入</span></div>
+          <div class="muted">集成分支 <span class="mono">integration/phase-4</span> · 主分支未更新 <span class="mono">a489c20</span></div>
         </div>
-        <div class="muted">验收代码 a0c7f00 · 路线基准首跑超时，单测复验 1,283 项通过 · 四配置 325 过、2 项按需截图跳过 · <a href="../dispatch/phase-3.5/round-2/e1-e7-followup.md">复验记录</a></div>
-      </div>
+        <div class="p4-bar" aria-hidden="true"><span style="flex:45;background:var(--success)"></span><span style="flex:5;background:var(--primary)"></span><span style="flex:1;background:var(--accent)"></span><span style="flex:1;background:var(--warning)"></span><span style="flex:4;background:var(--muted)"></span></div>
+        <div class="p4-counts"><span><i style="background:var(--success)"></i>已合入 <b>45</b></span><span><i style="background:var(--primary)"></i>进行中 <b>5</b></span><span><i style="background:var(--accent)"></i>待验收 <b>1</b></span><span><i style="background:var(--warning)"></i>退回返修 <b>1</b></span><span><i style="background:var(--muted)"></i>等前置 <b>4</b></span></div>
+        <div class="grid-3"><article class="subcard"><h3>Gemini 车模</h3><p>七款新车、两款返修已合入。东急 2020 和函馆 9600 只有初稿。Y500 与阪神 1000 的中景模型仍有切线警告。</p><a href="../dispatch/phase-4/README.md#6-合入点">查看合入记录 ↗</a></article><article class="subcard"><h3>大阪环状线</h3><p>全环和梅田区间可见 323 系。大阪站厅已补光，大正双向换向已验证，退出地图仍待复测。</p><a href="../dispatch/phase-4/s14-osaka-trains.md">查看验收范围 ↗</a></article><article class="subcard"><h3>N700S 新干线</h3><p>四辆样车已通过 14 组车门检查。尾灯仍偏弱，十六辆整列与分级模型待验。</p><a href="../dispatch/reports/p4-fleet-n700s.md">查看审片记录 ↗</a></article></div>
+        <div class="p4-checks"><strong>集成复核</strong>　车模实包测试 684 项全部通过。检查和构建各 28 项通过，九份字体子集覆盖 2,557 个中日韩字符。整仓单元测试未运行。 <a href="../dispatch/phase-4/lanes/codex/STATUS.md">复核记录 ↗</a></div>
+      </section>
+      <h2 style="margin:20px 0 10px">历史发布与原路线图基线</h2>
       <div class="grid-4">
         <div class="subcard">
           <div class="muted">已发布基线（Phase 3.5）</div>
@@ -152,7 +162,7 @@
     <!-- R2-BOARD:BEGIN -->
     <section class="card" id="round2-sessions">
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
-        <h2 style="margin:0;">Phase 3.5 第二轮 · 会话状态</h2>
+        <h2 style="margin:0;">历史记录 · 第三阶段半第二轮</h2>
         <span class="muted mono">更新于 2026-12-20 11:15</span>
       </div>
       <p><strong>共 15 单 · 已合入 15</strong> · <a href="../dispatch/phase-3.5/round-2/README.md">计划</a> · <a href="../dispatch/phase-3.5/round-2/启动词合集.md">启动词合集</a> · <a href="../dispatch/mvp-revision/original-round-2.md">原话与原图</a></p>
@@ -215,15 +225,15 @@
           <div class="bar"><div style="width:100%;background:var(--success)"></div></div>
           <div class="muted">SQLite 四维制霸、3 套原创纪念票、关西车辆图鉴；Exit Gate 3 通过，已并入 main。</div>
         </div>
-        <div class="subcard active">
-          <div style="display:flex;justify-content:space-between;"><strong>Phase 3.5 · Web MVP 体验修订</strong><span class="mono pri">第二轮 15/15 合入 · 余项待分配</span></div>
+        <div class="subcard">
+          <div style="display:flex;justify-content:space-between;"><strong>Phase 3.5 · Web MVP 体验修订</strong><span class="mono pri">第二轮原定 15 单已合入</span></div>
           <div class="bar"><div style="width:100%"></div></div>
           <div class="muted">第一轮 19 单已发布 main@a489c20。第二轮含调研 4 单、实施 7 单、接线与验收 4 单，详见<a href="#round2-sessions">会话状态</a>。</div>
         </div>
-        <div class="subcard">
-          <div style="display:flex;justify-content:space-between;"><strong>Phase 4 · 全国·通票·云同步</strong><span class="mono muted">第二轮之后 · 0/5</span></div>
-          <div class="bar"><div style="width:0%"></div></div>
-          <div class="muted">全国 9,000+ 站 R2 PMTiles、8 款通票回本、Hono 同步。</div>
+        <div class="subcard active">
+          <div class="p4-row"><strong>第四阶段 · 实景铁路与车票</strong><span class="mono pri">45 / 56 单已合入</span></div>
+          <div class="bar"><div style="width:80.4%;background:var(--primary)"></div></div>
+          <div class="muted">按本阶段派单统计，含整车、实景、时刻表、票面与联调。<a href="#phase-four">回到当前看板</a></div>
         </div>
         <div class="subcard">
           <div style="display:flex;justify-content:space-between;"><strong>Phase 5 · Expo App·离线包</strong><span class="mono muted">0/4 · 0%</span></div>
@@ -261,7 +271,7 @@
           <tr><td><a href="../dispatch/phase-3.5/p3.5-r5-font-subset.md">P3.5-R5</a></td><td>中文字体瘦身</td><td>Gemini 4 Neon</td><td class="ok">已合入 7ee4bf7</td></tr>
           <tr><td><a href="../dispatch/phase-3.5/p3.5-r6-municipal-timeout.md">P3.5-R6</a></td><td>行政区几何单测冷启动超时</td><td>Claude</td><td class="ok">已合入 1808808</td></tr>
         </tbody></table>
-        <p>Exit Gate 3.5（2026-12-06，main@1cd9458）：13 项反馈 11 项通过，#9、#10 有条件通过，#10 的条件后由 F1 满足。之后合入 F1–F3、Exhibition Timetable UI 重构，并用 R1–R6 清掉 <a href="../dispatch/phase-3.5/p3.5-ui-merge.md">UI 合并问题清单</a>（A1–A9、B1–B8、C1 全部关闭），中文字体从 26.07 MiB 降到 2.82 MiB。发布前验证：四配置全量 E2E 三轮 153/153，站内 Hub WebKit 重复 30/30，强制单测四次 1151/1151，两套机位 44 + 64 张无问题。<strong>进行中：第二轮修订（9 条反馈，调研 4 单、实施 7 单），<a href="../dispatch/phase-3.5/round-2/README.md">计划与派单</a>；D1–D5 已按默认做法裁定。</strong></p>
+        <p>Exit Gate 3.5（2026-12-06，main@1cd9458）：13 项反馈 11 项通过，#9、#10 有条件通过，#10 的条件后由 F1 满足。之后合入 F1–F3、Exhibition Timetable UI 重构，并用 R1–R6 清掉 <a href="../dispatch/phase-3.5/p3.5-ui-merge.md">UI 合并问题清单</a>（A1–A9、B1–B8、C1 全部关闭），中文字体从 26.07 MiB 降到 2.82 MiB。发布前验证：四配置全量 E2E 三轮 153/153，站内 Hub WebKit 重复 30/30，强制单测四次 1151/1151，两套机位 44 + 64 张无问题。<strong>当时的第二轮修订（9 条反馈，调研 4 单、实施 7 单），<a href="../dispatch/phase-3.5/round-2/README.md">计划与派单</a>；D1–D5 已按默认做法裁定。</strong></p>
     </section>
 
     <section class="card">
