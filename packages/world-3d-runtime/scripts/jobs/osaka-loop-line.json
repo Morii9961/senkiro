@@ -7,6 +7,7 @@
   "maxGrade": 0.012,
   "platformFaceMaxM": 2.9,
   "platformMinLengthM": 120,
+  "stationHalls": ["osaka"],
   "tracks": [
     {
       "trackId": "osaka-loop-inner",

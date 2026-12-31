@@ -21,6 +21,8 @@ it.each([loop, 'osaka-umeda-loop'])('%s keeps the source services and the LS21 f
   const job = JSON.parse(
     readFileSync(new URL(`../scripts/jobs/${id}.json`, import.meta.url), 'utf8'),
   ) as RailAlignment;
+  expect(job.stationHalls).toEqual(['osaka']);
+  expect(alignment.stationHalls).toEqual(job.stationHalls);
   expect(alignment.tracks.map((t) => t.service)).toEqual(job.tracks.map((t) => t.service));
   expect(alignment.tracks.map((t) => t.service.headCarNumber)).toEqual([1, 8]);
   for (const { service } of alignment.tracks) {
